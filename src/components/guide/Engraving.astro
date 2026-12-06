@@ -1,0 +1,26 @@
+---
+import InlineChip from './InlineChip.astro';
+import { img } from '../../lib/skills';
+import { resolveEngraving, engravingTip } from '../../lib/engravings';
+
+interface Props {
+  /** Engraving name, e.g. "Grudge". */
+  name: string;
+  /** Explicit engraving id — for overrides. */
+  id?: string;
+  /** Icon override (path relative to /images). Normally resolved from `name`. */
+  icon?: string;
+}
+
+const { name, id, icon } = Astro.props;
+
+const match = resolveEngraving({ label: name, id });
+if (match.warning) console.warn(`[Engraving] ${match.warning}`);
+
+const engraving = match.engraving;
+const src = icon ? img(icon) : engraving?.image ? img(engraving.image) : (engraving?.cdn ?? '');
+const tipId = match.id && engraving ? match.id : undefined;
+const payload = tipId && engraving ? { [tipId]: engravingTip(engraving) } : undefined;
+---
+
+<InlineChip kind="engraving" tipId={tipId} src={src} label={name} payload={payload} />

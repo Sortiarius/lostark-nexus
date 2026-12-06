@@ -1,0 +1,31 @@
+---
+import InlineChip from './InlineChip.astro';
+import { resolveSkill, skillIcon, skillTip, skillLevelFrom } from '../../lib/skills';
+
+interface Props {
+  /** Skill name or registry id, e.g. "Death Yard" or "astaros". */
+  name: string;
+  /** Text shown in the chip — defaults to the skill's name. */
+  label?: string;
+  /** e.g. "Lvl 7" — the tooltip shows this level. Defaults to max level. */
+  level?: string;
+  /** Icon override (path relative to /images). Normally resolved from `name`. */
+  icon?: string;
+}
+
+const { name, label, level, icon } = Astro.props;
+
+const resolved = resolveSkill(name);
+if (resolved.warning) console.warn(`[Skill] ${resolved.warning}`);
+
+const tip = resolved.skill && resolved.id ? skillTip(resolved.id, resolved.skill, skillLevelFrom(level)) : undefined;
+const src = icon ? skillIcon(icon) : resolved.skill ? resolved.skill.cdn : skillIcon(name);
+---
+
+<InlineChip
+  kind="skill"
+  tipId={tip?.key}
+  src={src}
+  label={label ?? resolved.skill?.name ?? name}
+  payload={tip ? { [tip.key]: tip.tip } : undefined}
+/>

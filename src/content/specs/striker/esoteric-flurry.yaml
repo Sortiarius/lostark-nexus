@@ -1,0 +1,10 @@
+class: striker
+label: "Esoteric Flurry"
+traits:
+  - Mobility
+  - Continuous Attack
+  - Explosive Attack
+  - Weakness Exposure
+order: 2
+defaultBuild: placeholder
+incomplete: true

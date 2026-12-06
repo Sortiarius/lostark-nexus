@@ -1,0 +1,10 @@
+class: scrapper
+label: "Shock Training"
+traits:
+  - Stagger
+  - Continuous Attack
+  - Mobility
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

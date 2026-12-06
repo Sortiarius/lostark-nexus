@@ -1,0 +1,58 @@
+---
+/**
+ * Collapsible block shared by every build of a spec. Closed by default.
+ *
+ *   <SpecBlock id="souleater/full-moon/shared" label="Shared Notes"><Content /></SpecBlock>
+ *
+ * Every copy with the same id (one per build panel) opens and closes together.
+ */
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<details class="spec-block" data-spec-block={id}>
+  <summary>{label}</summary>
+  <div class="spec-block-body">
+    <slot />
+  </div>
+</details>
+
+<script>
+  const blocks = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-spec-block]'));
+
+  blocks.forEach((block) => {
+    block.addEventListener('toggle', () => {
+      blocks.forEach((other) => {
+        if (other !== block && other.dataset.specBlock === block.dataset.specBlock) {
+          other.open = block.open;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .spec-block {
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+  }
+  .spec-block summary {
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .spec-block[open] summary,
+  .spec-block summary:hover {
+    color: var(--gold-dim);
+  }
+  .spec-block-body {
+    margin-top: 12px;
+  }
+</style>

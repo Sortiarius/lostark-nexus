@@ -1,0 +1,10 @@
+class: sorceress
+label: "Igniter"
+traits:
+  - Casting
+  - Explosive Attack
+  - Wide Hit
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,36 @@
+---
+import InlineChip from './InlineChip.astro';
+import { resolveTripodSkill, findTripod, tripodKey, tripodImage, tripodTip } from '../../lib/tripods';
+
+interface Props {
+  /** Skill the tripod belongs to, e.g. "Death Yard". */
+  skill: string;
+  /** Tripod name, e.g. "Cry of the Dead". */
+  name?: string;
+  /** Alternative to `name`: the tier (1–3)… */
+  tier?: number;
+  /** …and the option number inside that tier (1-based). */
+  option?: number;
+}
+
+const { skill, name, tier, option } = Astro.props;
+
+const resolvedSkill = resolveTripodSkill(skill);
+const found = resolvedSkill.skill ? findTripod(resolvedSkill.skill, { name, tier, option }) : undefined;
+const warning = resolvedSkill.warning ?? found?.warning;
+if (warning) console.warn(`[Tripod] ${warning}`);
+
+const tripod = found?.tripod;
+const tripodTier = found?.tier;
+const key = tripod && resolvedSkill.skillId ? tripodKey(resolvedSkill.skillId, tripod) : undefined;
+const payload = tripod && tripodTier !== undefined && key ? { [key]: tripodTip(tripod, tripodTier) } : undefined;
+const label = name ?? tripod?.name ?? '';
+---
+
+<InlineChip
+  kind="tripod"
+  tipId={key}
+  src={tripod ? tripodImage(tripod) : undefined}
+  label={label}
+  payload={payload}
+/>

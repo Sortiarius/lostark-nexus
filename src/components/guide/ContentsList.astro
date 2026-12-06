@@ -1,0 +1,38 @@
+---
+import type { BuildContents } from '../../lib/builds';
+
+/**
+ * Table of contents for every build of a spec. Each build is a button that
+ * switches to it; only the active build's sections are listed.
+ */
+interface Props {
+  builds: BuildContents[];
+  defaultId?: string;
+}
+
+const { builds, defaultId } = Astro.props;
+---
+
+<div class="contents-list">
+  {
+    builds.map((build) => (
+      <div class="contents-build">
+        <button
+          type="button"
+          class:list={['contents-build-title', build.id === defaultId && 'active']}
+          data-build-target={build.id}
+          data-build-jump
+        >
+          {build.label}
+        </button>
+        <div class="contents-sections" data-build-sections={build.id} hidden={build.id !== defaultId}>
+          {build.sections.map((section) => (
+            <a class="side-nav-link" href={section.href}>
+              {section.title}
+            </a>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

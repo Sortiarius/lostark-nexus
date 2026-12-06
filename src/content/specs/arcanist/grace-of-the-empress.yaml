@@ -1,0 +1,10 @@
+class: arcanist
+label: "Grace of the Empress"
+traits:
+  - Continuous Attack
+  - Mobility
+  - Rage
+  - Weakness Exposure
+order: 1
+defaultBuild: placeholder
+incomplete: true

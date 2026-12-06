@@ -1,0 +1,10 @@
+class: reaper
+label: "Hunger"
+traits:
+  - Stealth
+  - Continuous Attack
+  - Mobility
+  - Armor Destruction
+order: 1
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,25 @@
+{
+  "name": "nexus-template",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "stop": "astro dev stop",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "data:arkgrid": "node scripts/build-arkgrid.mjs",
+    "data:arkpassive": "node scripts/build-arkpassive.mjs",
+    "data:engravings": "node scripts/build-engravings.mjs",
+    "data:skills": "node scripts/build-skills.mjs",
+    "data:tripods": "node scripts/build-tripods.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/mdx": "^8.1.6",
+    "astro": "^7.4.14"
+  }
+}

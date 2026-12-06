@@ -1,0 +1,30 @@
+---
+/** Text with inline `[[kind:…]]` references turned into tooltip chips. */
+import Core from './Core.astro';
+import Skill from './Skill.astro';
+import Engraving from './Engraving.astro';
+import ArkPassive from './ArkPassive.astro';
+import Tripod from './Tripod.astro';
+import ArticleLink from './ArticleLink.astro';
+import { richSegments } from '../../lib/richText';
+
+interface Props {
+  /** Plain text; references use the `[[kind:…]]` syntax (see `lib/richText.ts`). */
+  text: string;
+}
+
+const { text } = Astro.props;
+const segments = richSegments(text);
+---
+
+{
+  segments.map((segment) => {
+    if (segment.type === 'text') return segment.value;
+    if (segment.type === 'skill') return <Skill name={segment.name} level={segment.level} />;
+    if (segment.type === 'core') return <Core name={segment.name} id={segment.id} />;
+    if (segment.type === 'engraving') return <Engraving name={segment.name} id={segment.id} />;
+    if (segment.type === 'passive') return <ArkPassive name={segment.name} value={segment.value} id={segment.id} />;
+    if (segment.type === 'article') return <ArticleLink path={segment.path} preview={segment.preview} />;
+    return <Tripod skill={segment.skill} name={segment.name} tier={segment.tier} option={segment.option} />;
+  })
+}

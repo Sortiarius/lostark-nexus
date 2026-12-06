@@ -1,0 +1,10 @@
+class: artillerist
+label: "Firepower Enhancement"
+traits:
+  - Wide Hit
+  - Stagger
+  - Transformation
+  - Armor Destruction
+order: 1
+defaultBuild: placeholder
+incomplete: true

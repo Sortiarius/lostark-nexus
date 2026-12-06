@@ -1,0 +1,74 @@
+---
+/**
+ * Difficulty / Ceiling / Popularity bars for one build. Renders nothing when
+ * the build has no ratings.
+ *
+ *   <BuildRatings ratings={{ difficulty: 7.5, ceiling: 9 }} />
+ */
+import { ratedRows, ratingColor, type Ratings } from '../../lib/ratings';
+
+interface Props {
+  ratings?: Ratings;
+}
+
+const rows = ratedRows(Astro.props.ratings);
+---
+
+{
+  rows.length > 0 && (
+    <div class="build-ratings">
+      {rows.map(({ label, value }) => (
+        <div class="build-rating">
+          <span class="build-rating-label">{label}</span>
+          <span class="build-rating-track">
+            <span
+              class="build-rating-fill"
+              style={`width: ${value * 10}%; background: linear-gradient(90deg, color-mix(in srgb, ${ratingColor(value)} 70%, #000), ${ratingColor(value)})`}
+            />
+          </span>
+          <span class="build-rating-value">{value}/10</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .build-ratings {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .build-rating {
+    display: grid;
+    grid-template-columns: 84px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .build-rating-label {
+    text-align: left;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+  }
+  .build-rating-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .build-rating-fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+  }
+  .build-rating-value {
+    text-align: right;
+    color: var(--text-bright);
+  }
+</style>

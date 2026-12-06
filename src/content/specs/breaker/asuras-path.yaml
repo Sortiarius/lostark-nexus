@@ -1,0 +1,10 @@
+class: breaker
+label: "Asura's Path"
+traits:
+  - Domination
+  - Explosive Attack
+  - Rage
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

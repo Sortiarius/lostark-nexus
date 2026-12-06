@@ -1,0 +1,12 @@
+---
+/** A panel toggled by the sibling <Tabs> buttons. */
+interface Props {
+  id: string;
+  active?: boolean;
+}
+const { id, active = false } = Astro.props;
+---
+
+<div class:list={['tab-panel', active && 'active']} id={id}>
+  <slot />
+</div>

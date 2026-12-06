@@ -1,0 +1,10 @@
+class: summoner
+label: "Communication Overflow"
+traits:
+  - Purify
+  - Casting
+  - Summon
+  - Armor Destruction
+order: 2
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,133 @@
+---
+/**
+ * One build as a card: icon, bold name and description. `md` is the class page
+ * card, `sm` the compact picker on spec pages. Renders as a link (`as="a"`) or
+ * a switch button (`as="button"`). Extra content, such as rating bars, goes in
+ * the default slot.
+ *
+ *   <BuildCard as="a" href="/guides/souleater/full-moon/" size="md" label="333 Possession" icon="…" recommended />
+ */
+import RichText from './RichText.astro';
+
+interface Props {
+  as?: 'a' | 'button';
+  size?: 'md' | 'sm';
+  label: string;
+  summary?: string;
+  icon?: string;
+  recommended?: boolean;
+  active?: boolean;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  [attr: `data-${string}`]: string | undefined;
+}
+
+const { as: Tag = 'a', size = 'md', label, summary, icon, recommended = false, active = false, ...attrs } = Astro.props;
+---
+
+<Tag {...attrs} class:list={['build-card', `build-card-${size}`, recommended && 'recommended', active && 'active']}>
+  {recommended && <span class="build-card-tag">Recommended</span>}
+  {
+    icon ? (
+      <img class="build-card-icon" src={icon} alt="" loading="lazy" />
+    ) : (
+      <span class="build-card-icon build-card-icon-empty" aria-hidden="true">✦</span>
+    )
+  }
+  <strong class="build-card-name">{label}</strong>
+  {
+    summary && (
+      <span class="build-card-summary">
+        <RichText text={summary} />
+      </span>
+    )
+  }
+  <slot />
+</Tag>
+
+<style>
+  .build-card {
+    font: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .build-card-md {
+    flex: 1 1 200px;
+    max-width: 280px;
+    padding: 16px 14px;
+  }
+  .build-card-sm {
+    width: 100%;
+    gap: 6px;
+    padding: 12px 10px;
+  }
+  .build-card:hover {
+    background: var(--purple-glow);
+    border-color: var(--purple);
+  }
+  .build-card.active {
+    background: var(--purple-glow);
+    border-color: var(--purple);
+    box-shadow: 0 0 0 1px var(--purple);
+  }
+  .build-card.recommended {
+    border-color: var(--gold-dim);
+  }
+  .build-card-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    border-radius: 3px;
+    padding: 2px 8px;
+  }
+  .build-card-icon {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+  }
+  .build-card-icon-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: var(--gold-dim);
+  }
+  .build-card-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.04em;
+  }
+  .build-card-summary {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-dim);
+  }
+  .build-card-sm .build-card-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .build-card-sm .build-card-icon-empty {
+    font-size: 22px;
+  }
+  .build-card-sm .build-card-name {
+    font-size: 15px;
+  }
+  .build-card-sm .build-card-summary {
+    font-size: 12.5px;
+  }
+</style>

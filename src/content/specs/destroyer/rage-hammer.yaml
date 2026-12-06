@@ -1,0 +1,11 @@
+class: destroyer
+label: "Rage Hammer"
+traits:
+  - Taunt
+  - Domination
+  - Hardness
+  - Stagger
+  - Armor Destruction
+order: 1
+defaultBuild: placeholder
+incomplete: true

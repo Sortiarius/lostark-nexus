@@ -1,0 +1,10 @@
+class: bard
+label: "True Courage"
+traits:
+  - Recovery
+  - Shield
+  - Damage Reduction
+  - Attack Boost
+order: 1
+defaultBuild: placeholder
+tagline: Active builder-spender playstyle where you can unleash major burst damage with Deathlord Skills during [[skill:Deathlord Mode]].

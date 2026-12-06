@@ -1,0 +1,11 @@
+---
+/** Small italic footnote shown under a block. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<p class:list={['footnote', className]} style="font-size:15px;color:var(--text-dim);margin-top:10px;font-style:italic;">
+  <slot />
+</p>

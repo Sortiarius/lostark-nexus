@@ -1,0 +1,31 @@
+---
+import InlineChip from './InlineChip.astro';
+import { img } from '../../lib/skills';
+import { resolveArkPassive, passiveTipPayload } from '../../lib/arkpassive';
+
+interface Props {
+  /** Node name as written in the game, e.g. "Soul Guide". */
+  name: string;
+  /** Current rank, e.g. "2/5". The tooltip shows this level; defaults to max level. */
+  value?: string;
+  /** Explicit ark passive node id — for names shared by several classes. */
+  id?: string;
+  /** PCClass number or class name ("Souleater") — pins class-specific nodes. */
+  class?: number | string;
+}
+
+const { name, value, id, class: classRef } = Astro.props;
+
+const resolved = resolveArkPassive({ label: name, id, class: classRef });
+if (resolved.warning) console.warn(`[ArkPassive] ${resolved.warning}`);
+
+const parsed = value ? Number.parseInt(value.split('/')[0], 10) : NaN;
+const current = Number.isFinite(parsed) ? parsed : undefined;
+
+const node = resolved.node;
+const src = node?.image ? img(node.image) : (node?.cdn ?? '');
+const tipId = node && resolved.id ? resolved.id : undefined;
+const payload = node && tipId ? { [tipId]: passiveTipPayload(node, current) } : undefined;
+---
+
+<InlineChip kind="passive" tipId={tipId} src={src} label={name} payload={payload} />

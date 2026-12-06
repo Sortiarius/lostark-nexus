@@ -1,0 +1,10 @@
+class: sorceress
+label: "Reflux"
+traits:
+  - Casting
+  - Explosive Attack
+  - Wide Hit
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,10 @@
+class: machinist
+label: "Arthetinean Skill"
+traits:
+  - Continuous Attack
+  - Transformation
+  - Summon
+  - Fighting Spirit Enh.
+order: 1
+defaultBuild: placeholder
+incomplete: true

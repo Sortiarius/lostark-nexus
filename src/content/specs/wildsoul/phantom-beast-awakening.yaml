@@ -1,0 +1,10 @@
+class: wildsoul
+label: "Phantom Beast Awakening"
+traits:
+  - Transformation
+  - Mobility
+  - Hardness
+  - Armor Destruction
+order: 2
+defaultBuild: placeholder
+incomplete: true

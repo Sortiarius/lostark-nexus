@@ -1,0 +1,85 @@
+---
+import { skillIcon, skillName, resolveSkill, skillTip, img, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+
+/** A gem entry: either a plain skill reference, or a reference with an explicit separator. */
+type GemStep = SkillRef | { skill: SkillRef; sep?: string };
+
+interface Props {
+  /** "dmg" or "cdr" — selects the gem icon and the default separator between skills. */
+  type: 'dmg' | 'cdr';
+  /** e.g. "DMG" */
+  title: string;
+  /** Skills in priority order (most → least important). */
+  steps?: GemStep[];
+  class?: string;
+}
+
+const { type, title, steps = [], class: className = '' } = Astro.props;
+const defaultSep = type === 'dmg' ? '>' : '=';
+const gemIcon = type === 'dmg' ? 'gems/dmggem.webp' : 'gems/cdrgem.webp';
+
+const resolved = steps.map((step, index) => {
+  const isWrapped = typeof step === 'object' && step !== null && 'skill' in step;
+  const skill = isWrapped ? (step as { skill: SkillRef }).skill : (step as SkillRef);
+  const sep = isWrapped ? (step as { sep?: string }).sep : undefined;
+
+  const match = resolveSkill(skill);
+  if (match.warning) console.warn(`[GemRow] ${match.warning}`);
+  const tip = match.skill && match.id ? skillTip(match.id, match.skill) : undefined;
+
+  return {
+    index,
+    sep: index === 0 ? '' : (sep ?? defaultSep),
+    name: match.name || skillName(skill),
+    src: skillIcon(skill),
+    tipKey: tip?.key,
+    tip: tip ? { [tip.key]: tip.tip } : undefined,
+  };
+});
+
+// one payload for every skill in this row
+const used: Record<string, SkillTipPayload> = {};
+for (const step of resolved) if (step.tip) Object.assign(used, step.tip);
+---
+
+<div class:list={['gems-box', className]}>
+  <slot name="intro" />
+  <div class="gem-card">
+    <div class="gem-left">
+      <div class:list={['gem-type', type]}>
+        <img src={img(gemIcon)} alt={type === 'dmg' ? 'Damage Gem' : 'Cooldown Gem'} />
+      </div>
+      <div class="gem-title">{title}</div>
+    </div>
+    <div class="gem-icons">
+      {
+        resolved.map((step) => (
+          <>
+            {step.sep}
+            <div
+              class="skill-icon"
+              title={step.name}
+              data-arktip-id={step.tipKey}
+              data-arktip-kind="skill"
+              tabindex={step.tipKey ? '0' : undefined}
+            >
+              <img src={step.src} alt={step.name} />
+            </div>
+          </>
+        ))
+      }
+    </div>
+  </div>
+  <slot />
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="skill" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

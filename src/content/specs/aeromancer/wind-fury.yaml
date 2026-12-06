@@ -1,0 +1,11 @@
+class: aeromancer
+label: "Wind Fury"
+traits:
+  - Rage
+  - Damage Reduction
+  - Wide Hit
+  - Tactical Maneuver
+  - Weakness Exposure
+order: 1
+defaultBuild: placeholder
+incomplete: true

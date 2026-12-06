@@ -1,0 +1,10 @@
+class: deadeye
+label: "Pistoleer"
+traits:
+  - Rage
+  - Switch Stances
+  - Mobility
+  - Weakness Exposure
+order: 2
+defaultBuild: placeholder
+incomplete: true

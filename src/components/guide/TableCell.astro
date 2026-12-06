@@ -1,0 +1,22 @@
+---
+/**
+ * One cell of a TableRow. Accepts any MDX. `shaded` matches the labelled cells:
+ * same background, font, and centring. `expand` grows the cell to fill the rest
+ * of its row (one per row).
+ */
+interface Props {
+  shaded?: boolean;
+  expand?: boolean;
+}
+
+const { shaded = false, expand = false } = Astro.props;
+---
+
+<div
+  class:list={['table-cell', shaded && 'table-cell--shaded']}
+  role="cell"
+  data-table-cell
+  data-table-expand={expand ? '' : undefined}
+>
+  <slot />
+</div>

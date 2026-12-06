@@ -1,0 +1,10 @@
+class: arcanist
+label: "Order of the Emperor"
+traits:
+  - Continuous Attack
+  - Mobility
+  - Rage
+  - Weakness Exposure
+order: 2
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,11 @@
+class: guardianknight
+label: "Dreadful Roar"
+traits:
+  - Wide Hit
+  - Power Up
+  - Transformation
+  - Hardness
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

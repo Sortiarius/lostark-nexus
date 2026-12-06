@@ -1,0 +1,33 @@
+---
+interface Note {
+  /** Rendered before the link, e.g. "| loadout: " */
+  prefix?: string;
+  href: string;
+  label: string;
+}
+
+interface Props {
+  /** Main link of the entry. */
+  href: string;
+  /** Text of the main link. */
+  label: string;
+  /** Extra notes appended to the entry, e.g. "| lopec: <link>". */
+  notes?: Note[];
+}
+
+const { href, label, notes = [] } = Astro.props;
+---
+
+<div class="resource-entry">
+  <a class="resource-link" href={href} target="_blank" rel="noopener">{label}</a>
+  {
+    notes.map((note) => (
+      <span class="resource-note">
+        {note.prefix}
+        <a href={note.href} target="_blank" rel="noopener">
+          {note.label}
+        </a>
+      </span>
+    ))
+  }
+</div>

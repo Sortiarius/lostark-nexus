@@ -1,0 +1,39 @@
+---
+import type { ArkTipKind } from '../../lib/arkTooltip';
+
+interface Props {
+  /** Tooltip kind — selects the renderer and the payload block. */
+  kind: ArkTipKind;
+  /** Key of the tooltip payload. Missing → plain bold text, no tooltip. */
+  tipId?: string;
+  /** Icon URL for the 16px bubble. */
+  src?: string;
+  label: string;
+  /** Tooltip payload, keyed by `tipId`. */
+  payload?: Record<string, unknown>;
+}
+
+const { kind, tipId, src, label, payload } = Astro.props;
+---
+
+{
+  tipId && src ? (
+    <span class="inline-chip" data-arktip-id={tipId} data-arktip-kind={kind} tabindex="0">
+      <img src={src} alt="" />
+      <b>{label}</b>
+    </span>
+  ) : (
+    <b class="inline-chip-missing">{label}</b>
+  )
+}
+
+{
+  tipId && payload && (
+    <script type="application/json" data-arktip={kind} set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

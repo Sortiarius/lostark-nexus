@@ -1,0 +1,11 @@
+class: valkyrie
+label: "Shining Knight"
+traits:
+  - Damage Reduction
+  - Recovery
+  - Attack Boost
+  - Shield
+  - Explosive Attack
+order: 1
+defaultBuild: placeholder
+incomplete: true

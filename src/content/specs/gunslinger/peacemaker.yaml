@@ -1,0 +1,10 @@
+class: gunslinger
+label: "Peacemaker"
+traits:
+  - Rage
+  - Switch Stances
+  - Mobility
+  - Weakness Exposure
+order: 1
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,10 @@
+class: wardancer
+label: "Esoteric Skill Enhancement"
+traits:
+  - Continuous Attack
+  - Tactical Maneuver
+  - Mobility
+  - Weakness Exposure
+order: 1
+defaultBuild: placeholder
+incomplete: true

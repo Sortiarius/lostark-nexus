@@ -1,0 +1,11 @@
+class: destroyer
+label: "Gravity Training"
+traits:
+  - Taunt
+  - Domination
+  - Hardness
+  - Stagger
+  - Armor Destruction
+order: 2
+defaultBuild: placeholder
+incomplete: true

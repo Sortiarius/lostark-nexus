@@ -1,0 +1,10 @@
+class: slayer
+label: "Predator"
+traits:
+  - Continuous Attack
+  - Explosive Attack
+  - Power Up
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

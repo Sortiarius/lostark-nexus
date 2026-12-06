@@ -1,0 +1,10 @@
+class: sharpshooter
+label: "Death Strike"
+traits:
+  - Stealth
+  - Summon
+  - Mobility
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,70 @@
+---
+import { skillIcon, skillName, resolveSkill, skillTip, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+
+interface Props {
+  /** Phase label shown on the left, e.g. "Burst no T Skill". */
+  phase: string;
+  /** Optional description under the phase label. */
+  desc?: string;
+  /** Skill steps in cast order. Ids ("astaros"), paths ("skills/astaros.webp") or { icon, label }. */
+  steps?: SkillRef[];
+  /** Index of a step to highlight, or "last". */
+  highlight?: number | 'last';
+}
+
+const { phase, desc, steps = [], highlight } = Astro.props;
+const highlightIndex = highlight === 'last' ? steps.length - 1 : highlight;
+
+const resolved = steps.map((skill) => {
+  const match = resolveSkill(skill);
+  if (match.warning) console.warn(`[RotationCard] ${match.warning}`);
+  const tip = match.skill && match.id ? skillTip(match.id, match.skill) : undefined;
+  return {
+    name: match.name || skillName(skill),
+    src: skillIcon(skill),
+    tipKey: tip?.key,
+    tip: tip ? { [tip.key]: tip.tip } : undefined,
+  };
+});
+
+// one payload for every skill in this rotation
+const used: Record<string, SkillTipPayload> = {};
+for (const step of resolved) if (step.tip) Object.assign(used, step.tip);
+---
+
+<div class="rotation-card">
+  <div class="rotation-left">
+    <div class="rotation-phase">{phase}</div>
+    {desc && <div class="rotation-desc">{desc}</div>}
+  </div>
+  <div class="rotation-right">
+    {
+      resolved.map((step, index) => (
+        <>
+          {index > 0 && <span class="rot-sep">›</span>}
+          <div
+            class:list={['skill-icon', index === highlightIndex && 'rot-highlight']}
+            title={step.name}
+            data-arktip-id={step.tipKey}
+            data-arktip-kind="skill"
+            tabindex={step.tipKey ? '0' : undefined}
+          >
+            <img src={step.src} alt={step.name} />
+          </div>
+        </>
+      ))
+    }
+    <slot />
+  </div>
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="skill" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

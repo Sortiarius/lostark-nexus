@@ -1,0 +1,237 @@
+---
+import { skillIcon, resolveSkill, skillTip, type SkillTipPayload } from '../../lib/skills';
+
+interface DpsItem {
+  label: string;
+  value: number;
+  color: string;
+  /** Skill icon (path or CDN URL, optional — resolved from `label`). */
+  icon?: string;
+}
+
+interface Props {
+  /** Slices of the chart, e.g. [{ label: 'Astaros', value: 24, color: '#3d9ea7' }] */
+  data?: DpsItem[];
+  /** Height of the bar chart in px. */
+  height?: number;
+  /** Italic caption shown below the charts. */
+  note?: string;
+}
+
+const { data = [], height = 280, note } = Astro.props;
+const dataId = `dps-${crypto.randomUUID()}`;
+
+// explicit icons win; otherwise the skill is looked up by its label so the
+// chart picks up the CDN image like every other section. The tooltip resolves
+// by label first, then by the icon path ("T-Skill" → skills/fatalfinale.webp).
+const items = data.map((item) => {
+  let match = resolveSkill(item.label);
+  if (!match.skill && item.icon) match = resolveSkill(item.icon);
+  const tip = match.skill && match.id ? skillTip(match.id, match.skill) : undefined;
+  return {
+    label: item.label,
+    value: item.value,
+    color: item.color,
+    icon: item.icon ? skillIcon(item.icon) : match.skill ? match.skill.cdn : undefined,
+    tipKey: tip?.key,
+    tip: tip?.tip,
+  };
+});
+
+const used: Record<string, SkillTipPayload> = {};
+for (const item of items) {
+  if (item.tip && item.tipKey) used[item.tipKey] = item.tip;
+}
+const serial = items.map(({ tip: _tip, ...rest }) => rest);
+---
+
+<div class="dps-box" data-dps-box data-dps={JSON.stringify(serial)}>
+  {
+    data.length > 0 && (
+      <div class="dps-legend">
+        {data.map((item) => (
+          <span class="dps-legend-item">
+            <span class="dps-swatch" style={`background:${item.color};`} />
+            {item.label} ~{item.value}%
+          </span>
+        ))}
+      </div>
+    )
+  }
+  <div class="dps-charts">
+    <div class="dps-bar-wrap" style={`height:${height}px;`}>
+      <canvas id={`${dataId}-bar`}></canvas>
+    </div>
+    <div class="dps-donut-wrap">
+      <canvas id={`${dataId}-donut`}></canvas>
+    </div>
+  </div>
+  {note && <p class="dps-note">{note}</p>}
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="skill" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+
+  const CHART_JS_SRC =
+    'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.js';
+
+  let chartPromise: Promise<any> | null = null;
+
+  function loadChartJs(): Promise<any> {
+    const w = window as any;
+    if (w.Chart) return Promise.resolve(w.Chart);
+    if (!chartPromise) {
+      chartPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = CHART_JS_SRC;
+        script.crossOrigin = 'anonymous';
+        script.referrerPolicy = 'no-referrer';
+        script.onload = () => resolve(w.Chart);
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return chartPromise;
+  }
+
+  async function initBox(box: HTMLElement) {
+    if (box.dataset.dpsReady) return;
+    let data: {
+      label: string;
+      value: number;
+      color: string;
+      icon?: string;
+      tipKey?: string;
+    }[] = [];
+    try {
+      data = JSON.parse(box.dataset.dps || '[]');
+    } catch {
+      return;
+    }
+    if (data.length === 0) return;
+    box.dataset.dpsReady = 'true';
+
+    const Chart = await loadChartJs();
+
+    const barCanvas = box.querySelector<HTMLCanvasElement>('canvas[id$="-bar"]');
+    const donutCanvas = box.querySelector<HTMLCanvasElement>('canvas[id$="-donut"]');
+    const barWrap = box.querySelector<HTMLElement>('.dps-bar-wrap');
+    if (!barCanvas || !donutCanvas || !barWrap) return;
+
+    const labels = data.map((d) => d.label);
+    const values = data.map((d) => d.value);
+    const colors = data.map((d) => d.color);
+
+    const ICON_SIZE = 32;
+    const ICON_PAD = 6;
+
+    // The icons are real <img> elements layered over the canvas (instead of
+    // being painted into it) so the shared tooltip can treat them as triggers.
+    const overlays = data.map((d) => {
+      if (!d.icon) return null; // slices such as "Other" have no icon
+      const el = document.createElement('img');
+      el.className = 'dps-icon';
+      el.alt = d.label;
+      el.src = d.icon.startsWith('/') || d.icon.includes('://') ? d.icon : `/images/${d.icon}`;
+      if (d.tipKey) {
+        el.dataset.arktipId = d.tipKey;
+        el.dataset.arktipKind = 'skill';
+        el.tabIndex = 0;
+      }
+      el.style.left = '-9999px'; // positioned on the first chart render
+      barWrap.appendChild(el);
+      return el;
+    });
+
+    const iconLabelPlugin = {
+      id: 'iconLabels',
+      afterDraw(chart: any) {
+        const yAxis = chart.scales.y;
+        if (!yAxis) return;
+        yAxis.ticks.forEach((_tick: unknown, i: number) => {
+          const el = overlays[i];
+          if (!el) return;
+          const y = yAxis.getPixelForTick(i);
+          const x = yAxis.left - ICON_PAD - ICON_SIZE;
+          el.style.left = `${x}px`;
+          el.style.top = `${y - ICON_SIZE / 2}px`;
+        });
+      },
+    };
+
+    const textColor = '#7a7d94';
+    const gridColor = 'rgba(255,255,255,0.06)';
+    const maxValue = Math.max(...values, 10);
+    const axisMax = Math.ceil(maxValue / 5) * 5;
+
+    const donut = new Chart(donutCanvas, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [
+          {
+            data: values,
+            backgroundColor: colors,
+            borderColor: '#0f1117',
+            borderWidth: 2,
+            hoverOffset: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.label}: ~${ctx.parsed}%` } },
+        },
+      },
+    });
+
+    const bar = new Chart(barCanvas, {
+      type: 'bar',
+      plugins: [iconLabelPlugin],
+      data: {
+        labels,
+        datasets: [
+          { data: values, backgroundColor: colors, borderRadius: 3, borderSkipped: false },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { left: ICON_SIZE + ICON_PAD } },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: (ctx: any) => ` ~${ctx.parsed.x}%` } },
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: axisMax,
+            ticks: {
+              color: textColor,
+              font: { size: 13, family: 'JetBrains Mono, monospace' },
+              callback: (v: number) => v + '%',
+            },
+            grid: { color: gridColor },
+          },
+          y: { ticks: { display: false }, grid: { display: false } },
+        },
+      },
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-dps-box]').forEach((box) => {
+    initBox(box);
+  });
+</script>

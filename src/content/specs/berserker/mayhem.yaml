@@ -1,0 +1,10 @@
+class: berserker
+label: "Mayhem"
+traits:
+  - Continuous Attack
+  - Explosive Attack
+  - Power Up
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

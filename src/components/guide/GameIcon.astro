@@ -1,0 +1,75 @@
+---
+/** Game icon with tooltip: inline with text, or aligned in a full-width block. */
+import { resolveGameIcon } from '../../lib/gameIcon';
+import type { ArkTipKind } from '../../lib/arkTooltip';
+
+interface Props {
+  /** Game name of the icon, e.g. "Wind of Music" or "Soul Core". Optional. */
+  name?: string;
+  /** Pins the lookup to one kind when the name exists in several registries. */
+  kind?: ArkTipKind;
+  /** Skill that owns the tripod, e.g. "Death Yard". Required for tripods. */
+  skill?: string;
+  /** PCClass number or name, for ark passives shared between classes. */
+  class?: number | string;
+  /** Icon width: px or any CSS length. Height follows when only one is set. */
+  width?: number | string;
+  /** Icon height: px or any CSS length. Width follows when only one is set. */
+  height?: number | string;
+  /** Places the content in a full-width block of its parent. Omit to stay inline with the text. */
+  align?: 'left' | 'center' | 'right';
+  /** Draws a rounded 1px border around the icon, like the header icons of Table. */
+  border?: boolean;
+}
+
+const { name, kind, skill, class: classRef, width, height, align, border = false } = Astro.props;
+
+const resolved = name ? resolveGameIcon({ name, kind, skill, class: classRef }) : undefined;
+if (resolved?.warning) console.warn(`[GameIcon] ${resolved.warning}`);
+
+const Tag = align ? 'div' : 'span';
+const toCss = (value: number | string) => (typeof value === 'number' ? `${value}px` : value);
+const w = width ?? height;
+const h = height ?? w;
+const size = w === undefined || h === undefined ? undefined : `width:${toCss(w)};height:${toCss(h)}`;
+---
+
+<Tag class:list={['game-icon', align && `game-icon--${align}`]}>
+  {
+    resolved &&
+      (resolved.src ? (
+        <span
+          class:list={['game-icon-img', border && 'game-icon-img--bordered']}
+          data-arktip-id={resolved.tipId}
+          data-arktip-kind={resolved.tipKind}
+          tabindex={resolved.tipId ? '0' : undefined}
+        >
+          <img src={resolved.src} alt={resolved.alt} style={size} loading="lazy" />
+        </span>
+      ) : (
+        <b class="inline-chip-missing">{name}</b>
+      ))
+  }
+  {
+    Astro.slots.has('default') && (
+      <Tag class="game-icon-body">
+        <slot />
+      </Tag>
+    )
+  }
+</Tag>
+
+{
+  resolved?.payload && resolved.tipId && (
+    <script
+      type="application/json"
+      data-arktip={resolved.tipKind}
+      set:html={JSON.stringify(resolved.payload).replace(/</g, '\\u003c')}
+    />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

@@ -1,0 +1,11 @@
+class: guardianknight
+label: "Hellfire Successor"
+traits:
+  - Wide Hit
+  - Power Up
+  - Transformation
+  - Hardness
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,11 @@
+class: gunlancer
+label: "Combat Readiness"
+traits:
+  - Taunt
+  - Purify
+  - Shield
+  - Damage Reduction
+  - Tactical Command
+order: 1
+defaultBuild: placeholder
+incomplete: true

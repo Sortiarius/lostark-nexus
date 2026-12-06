@@ -1,0 +1,19 @@
+---
+/** FAQ accordion. Wrap items in <Faq>, each item is a <FaqItem>. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['faq-list', className]}>
+  <slot />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
+    if (item.dataset.bound) return;
+    item.dataset.bound = 'true';
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+</script>

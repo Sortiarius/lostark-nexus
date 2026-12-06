@@ -1,0 +1,57 @@
+---
+/**
+ * Generic grid: TableColumn headers, then TableRow rows. With `labelColumn`, an
+ * extra leading column holds each row's `label`. Anything else (e.g. a NoteBox)
+ * spans the full width at the bottom.
+ */
+interface Props {
+  /** Adds a leading column for row labels. Every TableRow should then have a `label`. */
+  labelColumn?: boolean;
+}
+
+const { labelColumn = false } = Astro.props;
+const content = await Astro.slots.render('default');
+const parts = content.split('data-table-row');
+const headOf = (part: string) => part.slice(0, part.indexOf('>'));
+const isEqual = (part: string) => headOf(part).includes('data-table-equal');
+const cellCount = (part: string) => (part.match(/data-table-cell/g) ?? []).length;
+
+const headerCount = (content.match(/data-table-column/g) ?? []).length;
+const columnCount = Math.max(
+  headerCount,
+  ...parts
+    .slice(1)
+    .filter((part) => !isEqual(part))
+    .map(cellCount),
+  0
+);
+
+// Rows are rewritten at build time: equal rows get their cell count, and the
+// expanding cell of a grid row gets the span that fills the remaining columns.
+const rendered = parts
+  .map((part, index) => {
+    if (index === 0) return part;
+    const head = headOf(part);
+    const rest = part.slice(head.length);
+    if (isEqual(part)) {
+      const cells = cellCount(part);
+      return head.replace(/data-table-equal(?:="")?/, (match) => `${match} style="--table-equal:${cells}"`) + rest;
+    }
+    const span = Math.max(1, columnCount - cellCount(part) + 1);
+    return part.replace(/data-table-cell(?:="")?(\s+data-table-expand(?:="")?)?/g, (match, expand) =>
+      expand ? `data-table-cell style="grid-column: span ${span}"${expand}` : match
+    );
+  })
+  .join('data-table-row');
+---
+
+<div class="table-scroll">
+  <div
+    class:list={['table-grid', labelColumn && 'table-grid--labeled']}
+    role="table"
+    style={`--table-cols:${columnCount}`}
+  >
+    {labelColumn && headerCount > 0 && <div class="table-corner" role="presentation"></div>}
+    <Fragment set:html={rendered} />
+  </div>
+</div>

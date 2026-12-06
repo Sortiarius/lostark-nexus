@@ -1,0 +1,11 @@
+class: gunlancer
+label: "Lone Knight"
+traits:
+  - Taunt
+  - Purify
+  - Shield
+  - Damage Reduction
+  - Tactical Command
+order: 2
+defaultBuild: placeholder
+incomplete: true

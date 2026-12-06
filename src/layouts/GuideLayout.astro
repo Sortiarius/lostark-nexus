@@ -1,0 +1,53 @@
+---
+import TopNav from '../components/guide/TopNav.astro';
+import SideNav from '../components/guide/SideNav.astro';
+import type { BuildContents } from '../lib/builds';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Back link shown on the left of the top nav. */
+  parent?: { href: string; label: string; icon?: string };
+  /** Sibling pages shown as a switcher on the left of the top nav. */
+  siblings?: { href: string; label: string; active: boolean }[];
+  /** Table of contents of every build on the page. Empty for pages without builds. */
+  contents?: BuildContents[];
+  /** Build shown when the URL has no valid ?build= parameter. */
+  defaultId?: string;
+}
+
+const { title, description, parent, siblings, contents = [], defaultId } = Astro.props;
+const metaDescription = description ?? title;
+const hasContents = contents.some((build) => build.sections.length > 0);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={metaDescription} />
+    <title>{title}</title>
+
+    <!-- Fonts are self-hosted in /fonts and declared in /css/style.css -->
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <TopNav parent={parent} siblings={siblings} />
+    {hasContents && <SideNav builds={contents} defaultId={defaultId} />}
+
+    <div class="page-wrap">
+      <slot />
+
+      <!-- ─── FOOTER ─── -->
+      <div class="site-footer">
+        <a href="#" class="back-top">↑ Back to Top</a>
+      </div>
+    </div><!-- /page-wrap -->
+  </body>
+</html>

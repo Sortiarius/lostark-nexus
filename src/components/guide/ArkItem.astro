@@ -1,0 +1,64 @@
+---
+import { img } from '../../lib/skills';
+import { resolveArkPassive, passiveTipPayload } from '../../lib/arkpassive';
+
+interface Props {
+  /** Node name as written in the game, e.g. "Soul Guide". */
+  label: string;
+  /** Rank shown under the label, e.g. "10/30". Also sets the tooltip's current level. */
+  value?: string;
+  /** Image override (path relative to /images). Normally resolved from `label`. */
+  icon?: string;
+  /** Explicit ark passive node id — for labels shared by several classes. */
+  id?: string;
+  /** PCClass number or class name ("Souleater") — pins class-specific nodes. */
+  class?: number | string;
+}
+
+const { label, value, icon, id, class: classRef } = Astro.props;
+
+const resolved = resolveArkPassive({ label, id, class: classRef });
+if (resolved.warning) console.warn(`[ArkItem] ${resolved.warning}`);
+
+const parsed = value ? Number.parseInt(value.split('/')[0], 10) : NaN;
+const current = Number.isFinite(parsed) ? parsed : undefined;
+
+const node = resolved.node;
+const src = icon ? img(icon) : node?.image ? img(node.image) : (node?.cdn ?? '');
+const payload = node && resolved.id ? passiveTipPayload(node, current) : undefined;
+---
+
+<div
+  class="ark-item"
+  data-arktip-id={resolved.id}
+  data-arktip-kind="passive"
+  tabindex={resolved.id ? '0' : undefined}
+>
+  <img src={src} alt={label} loading="lazy" />
+  <div class="label">
+    {label}
+    {
+      value && (
+        <>
+          <br />
+          <span class="small">{value}</span>
+        </>
+      )
+    }
+  </div>
+</div>
+
+{
+  payload && resolved.id && (
+    <script
+      type="application/json"
+      data-arktip="passive"
+      set:html={JSON.stringify({ [resolved.id]: payload }).replace(/</g, '\\u003c')}
+    />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

@@ -1,0 +1,212 @@
+---
+/**
+ * One card per specialization on a class page. Each card links to the spec's
+ * guide and to each of its builds. Taglines and summaries accept inline
+ * `[[skill:…]]` / `[[core:…]]` references.
+ *
+ *   <ClassComparison specs={[{ href, label, tagline, traits, builds: [{ label, href, summary }] }]} />
+ */
+import RichText from './RichText.astro';
+import BuildCard from './BuildCard.astro';
+import BuildRatings from './BuildRatings.astro';
+import SpecRole from './SpecRole.astro';
+import type { Ratings } from '../../lib/ratings';
+import type { SpecRole as Role } from '../../lib/specRoles';
+
+interface BuildLink {
+  label: string;
+  href: string;
+  summary?: string;
+  icon?: string;
+  recommended?: boolean;
+  ratings?: Ratings;
+}
+
+interface SpecCard {
+  href: string;
+  label: string;
+  tagline?: string;
+  traits: string[];
+  role: Role;
+  builds: BuildLink[];
+}
+
+interface Props {
+  specs: SpecCard[];
+  /** Colour and label specs by DPS / Support. Set only on classes that have a support spec. */
+  showRoles?: boolean;
+}
+
+const { specs, showRoles = false } = Astro.props;
+---
+
+{
+  showRoles && (
+    <div class="spec-legend">
+      <span class="spec-legend-item spec-legend-dps">DPS</span>
+      <span class="spec-legend-item spec-legend-support">Support</span>
+    </div>
+  )
+}
+<div class="spec-grid">
+  {
+    specs.map((spec) => (
+      <article class:list={['spec-card', showRoles && `spec-card-${spec.role}`]}>
+        <div class="spec-card-head">
+          <a class="spec-card-title" href={spec.href}>
+            <RichText text={spec.label} />
+          </a>
+          {showRoles && <SpecRole role={spec.role} />}
+        </div>
+        {spec.tagline && (
+          <p class="spec-tagline">
+            <RichText text={spec.tagline} />
+          </p>
+        )}
+        {
+          spec.traits.length > 0 && (
+            <div class="spec-traits">
+              {spec.traits.map((trait) => (
+                <span class="spec-trait">{trait}</span>
+              ))}
+            </div>
+          )
+        }
+        <div class="spec-builds-label">Then pick your Ark Grid</div>
+        <div class="spec-builds">
+          {spec.builds.length > 0 ? (
+            spec.builds.map((build) => (
+              <BuildCard
+                as="a"
+                href={build.href}
+                size="md"
+                label={build.label}
+                summary={build.summary}
+                icon={build.icon}
+                recommended={build.recommended}
+              >
+                <BuildRatings ratings={build.ratings} />
+              </BuildCard>
+            ))
+          ) : (
+            <span class="spec-empty">No builds yet</span>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .spec-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.15s;
+  }
+  .spec-card:hover {
+    border-color: var(--gold-dim);
+  }
+  .spec-card-dps {
+    border-color: var(--red-bright);
+  }
+  .spec-card-support {
+    border-color: var(--green-light);
+  }
+  .spec-card-dps:hover {
+    border-color: var(--red-bright);
+    box-shadow: 0 0 18px var(--red-glow);
+  }
+  .spec-card-support:hover {
+    border-color: var(--green-light);
+    box-shadow: 0 0 18px var(--green-glow);
+  }
+  .spec-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .spec-legend-item::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .spec-legend-dps {
+    color: var(--red-bright);
+  }
+  .spec-legend-support {
+    color: var(--green-light);
+  }
+  .spec-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .spec-card-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .spec-card-title:hover {
+    color: var(--gold);
+  }
+  .spec-tagline {
+    color: var(--text-dim);
+    font-style: italic;
+  }
+  .spec-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .spec-trait {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--gold-dim);
+    border: 1px solid var(--border-bright);
+    border-radius: 3px;
+    padding: 2px 8px;
+  }
+  .spec-builds-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .spec-builds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .spec-empty {
+    color: var(--text-dim);
+    font-style: italic;
+  }
+</style>

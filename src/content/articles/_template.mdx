@@ -1,0 +1,50 @@
+---
+# Copy this file to src/content/articles/<name>.mdx and remove the leading underscore.
+# This file is not published because its name starts with "_".
+title: Article Title
+# URL from the site root. Use "/" to nest, e.g. "ark-grid/tier-list".
+path: article-path
+subtitle: Category
+# Shown on cards, search results and hover previews. Supports inline [[…]] references.
+summary: One-line summary of the article.
+date: 2026-12-06
+lastUpdated: December 6, 2026
+tags:
+  - guide
+# Shows the article in the Guides dropdown, under a subsection with this name.
+# Articles with the same navGroup are listed together. Leave out to hide it from the dropdown.
+# navGroup: Ark Grid
+editors: Your Name
+# Hero artwork, also used on cards, in search and in hover previews. Path is relative to public/images/.
+# Recommended ratio: 32:17.
+# heroImage: articles/your-image.jpg
+# Italic note under the hero. HTML tags are allowed.
+# note: Optional note.
+---
+
+{/* ─── INTRODUCTION ─── */}
+
+<Section id="intro" title="Introduction">
+  Write the opening paragraph here.
+
+  Link to another article with a hover preview: <ArticleLink path="ark-grid" />. Use `preview={false}` to turn the preview off.
+</Section>
+
+<Section id="details" title="Details">
+  <NoteBox>
+    Callout box for tips and warnings.
+  </NoteBox>
+
+  <Table labelColumn>
+    <TableColumn>Option</TableColumn>
+    <TableColumn>Notes</TableColumn>
+    <TableRow label="First">
+      <TableCell>Something</TableCell>
+      <TableCell>More detail</TableCell>
+    </TableRow>
+  </Table>
+</Section>
+
+<Section id="related" title="Related">
+  <ArticleCard path="ark-grid" />
+</Section>

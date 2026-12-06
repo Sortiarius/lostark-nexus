@@ -1,0 +1,205 @@
+---
+import { leafIdOf } from '../../lib/builds';
+import { plainText } from '../../lib/richText';
+import { baseClasses } from '../../lib/baseClasses';
+import { getPublishedClasses, getPublishedSpecs } from '../../lib/published';
+import { articleHref, getArticleNavGroups } from '../../lib/articles';
+import ClassIcon from './ClassIcon.astro';
+import SiteSearch from './SiteSearch.astro';
+
+interface Props {
+  parent?: { href: string; label: string; icon?: string };
+  siblings?: { href: string; label: string; active: boolean }[];
+}
+
+const { parent, siblings = [] } = Astro.props;
+const hasLocalNav = Boolean(parent) || siblings.length > 0;
+
+const [classes, specs] = await Promise.all([getPublishedClasses(), getPublishedSpecs()]);
+
+const guides = classes
+  .sort((a, b) => a.data.title.localeCompare(b.data.title))
+  .map((cls) => ({
+    href: `/guides/${cls.id}/`,
+    label: cls.data.title,
+    icon: cls.data.icon,
+    baseClass: cls.data.baseClass,
+    specs: specs
+      .filter((spec) => spec.data.class === cls.id)
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((spec) => ({
+        href: `/guides/${cls.id}/${leafIdOf(spec)}/`,
+        label: plainText(spec.data.label),
+      })),
+  }));
+
+const baseGroups = baseClasses
+  .map((label) => ({
+    label,
+    classes: guides.filter((cls) => cls.baseClass === label),
+  }))
+  .filter((group) => group.classes.length > 0);
+
+const articleGroups = await getArticleNavGroups();
+---
+
+<nav class="site-nav">
+  <div class="nav-left">
+    {
+      parent && (
+        <a class="nav-back" href={parent.href}>
+          <span class="nav-back-arrow">←</span>
+          {parent.icon && <ClassIcon icon={parent.icon} size={20} />}
+          <span class="nav-back-label">{parent.label}</span>
+        </a>
+      )
+    }
+    {
+      siblings.length > 0 && (
+        <div class="nav-switch">
+          {siblings.map((sibling) => (
+            <a
+              class:list={['nav-switch-link', sibling.active && 'active']}
+              href={sibling.href}
+              aria-current={sibling.active ? 'page' : undefined}
+            >
+              {sibling.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <div class="nav-start">
+  {
+    hasLocalNav && (
+      <details class="nav-local" id="localMenu">
+        <summary aria-label="Page navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </summary>
+        <div class="nav-panel nav-panel-local">
+          {
+            parent && (
+              <a class="nav-back" href={parent.href}>
+                <span class="nav-back-arrow">←</span>
+                {parent.icon && <ClassIcon icon={parent.icon} size={20} />}
+          <span class="nav-back-label">{parent.label}</span>
+              </a>
+            )
+          }
+          {
+            siblings.length > 0 && (
+              <select class="nav-select" aria-label="Spec" data-spec-select>
+                {siblings.map((sibling) => (
+                  <option value={sibling.href} selected={sibling.active}>
+                    {sibling.label}
+                  </option>
+                ))}
+              </select>
+            )
+          }
+        </div>
+      </details>
+    )
+  }
+    <button type="button" class="search-icon-btn" data-search-open aria-label="Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    </button>
+  </div>
+
+  <a class="nav-logo-link" href="/" aria-label="Lost Ark Nexus home">
+    <img class="nav-logo" src="/images/nexus_trimmed.png" alt="Lost Ark Nexus" />
+  </a>
+
+  <div class="nav-right">
+    <button type="button" class="search-pill" data-search-open aria-label="Search guides">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <span class="search-pill-label">Search</span>
+      <kbd class="search-pill-kbd" data-search-kbd>Ctrl K</kbd>
+    </button>
+    <details class="nav-dropdown" id="guidesMenu">
+      <summary>Guides <span aria-hidden="true">▾</span></summary>
+      <div class="nav-panel">
+        {
+          baseGroups.map((base) => (
+            <div class="nav-panel-base">
+              <div class="nav-panel-base-label">{base.label}</div>
+              {base.classes.map((cls) => (
+                <div class="nav-panel-group">
+                  <a class="nav-panel-class" href={cls.href}>
+                    <ClassIcon icon={cls.icon} size={24} />
+                    {cls.label}
+                  </a>
+                  {cls.specs.map((spec) => (
+                    <a class="nav-panel-spec" href={spec.href}>{spec.label}</a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+        {
+          articleGroups.length > 0 && (
+            <div class="nav-panel-base">
+              <div class="nav-panel-base-label">Articles</div>
+              {articleGroups.map((group) => (
+                <div class="nav-panel-group">
+                  <div class="nav-panel-class nav-panel-heading">{group.label}</div>
+                  {group.articles.map((article) => (
+                    <a class="nav-panel-spec" href={articleHref(article)}>
+                      {article.data.title}
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </details>
+  </div>
+</nav>
+
+<SiteSearch />
+
+<script>
+  const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('.site-nav details'));
+
+  function closeMenus(except?: HTMLDetailsElement) {
+    menus.forEach((menu) => {
+      if (menu !== except) menu.open = false;
+    });
+  }
+
+  menus.forEach((menu) => {
+    menu.addEventListener('toggle', () => {
+      if (menu.open) closeMenus(menu);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    menus.forEach((menu) => {
+      if (menu.open && !menu.contains(target)) menu.open = false;
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenus();
+  });
+
+  document.querySelectorAll<HTMLSelectElement>('[data-spec-select]').forEach((select) => {
+    select.addEventListener('change', () => {
+      window.location.href = select.value;
+    });
+  });
+</script>

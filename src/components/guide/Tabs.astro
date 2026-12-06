@@ -1,0 +1,57 @@
+---
+/**
+ * Tab / pill switcher. Renders the buttons plus the panels passed as children.
+ *
+ *   <Tabs variant="pills" tabs={[{ id: 'a', label: 'A', active: true }, { id: 'b', label: 'B' }]}>
+ *     <Panel id="a" active>...</Panel>
+ *     <Panel id="b">...</Panel>
+ *   </Tabs>
+ */
+interface Tab {
+  id: string;
+  label: string;
+  active?: boolean;
+}
+
+interface Props {
+  tabs: Tab[];
+  /** "tabs" (underlined nav) or "pills" (rounded buttons) */
+  variant?: 'tabs' | 'pills';
+}
+
+const { tabs, variant = 'tabs' } = Astro.props;
+---
+
+<div class="tab-group">
+  <div class:list={[variant === 'pills' ? 'pill-nav' : 'tabs']}>
+    {
+      tabs.map((tab) => (
+        <button
+          type="button"
+          class:list={['tab-btn', variant === 'pills' && 'pill-btn', tab.active && 'active']}
+          data-tab-target={tab.id}
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+  <slot />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-tab-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('.tab-group');
+      if (!group) return;
+      const targetId = btn.dataset.tabTarget;
+
+      group.querySelectorAll<HTMLButtonElement>('.tab-btn, .pill-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+      group.querySelectorAll<HTMLElement>('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === targetId);
+      });
+    });
+  });
+</script>

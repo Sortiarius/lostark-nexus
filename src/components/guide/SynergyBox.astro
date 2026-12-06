@@ -1,0 +1,86 @@
+---
+import { img, skillIcon, skillName, resolveSkill, skillTip, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+
+interface Skill {
+  icon: SkillRef;
+  name?: string;
+  duration?: string;
+}
+
+interface Props {
+  icon?: string;
+  label: string;
+  type?: string;
+  skills?: Skill[];
+}
+
+const { icon, label, type, skills = [] } = Astro.props;
+
+const resolved = skills.map((skill) => {
+  // tooltip: the display name first (labels such as "Deathlord Mode (Z)" are
+  // decoration, so fall back to the icon reference when it does not match)
+  let match = skill.name ? resolveSkill(skill.name) : undefined;
+  if (!match?.skill) match = resolveSkill(skill.icon);
+  if (!match?.skill) console.warn(`[SynergyBox] no skill for "${skill.name ?? skill.icon}"`);
+
+  const tip = match?.skill && match.id ? skillTip(match.id, match.skill) : undefined;
+  return {
+    label: skill.name ?? match?.name ?? skillName(skill.icon),
+    duration: skill.duration,
+    src: skillIcon(skill.icon),
+    tipKey: tip?.key,
+    tip: tip ? { [tip.key]: tip.tip } : undefined,
+  };
+});
+
+const used: Record<string, SkillTipPayload> = {};
+for (const skill of resolved) if (skill.tip) Object.assign(used, skill.tip);
+---
+
+<div class="synergy-box">
+  <div class="synergy-header">
+    {icon && (
+      <div class="synergy-icon">
+        <img src={img(icon)} alt={label} />
+      </div>
+    )}
+    <div>
+      <div class="synergy-label">{label}</div>
+      {type && <div class="synergy-type">{type}</div>}
+    </div>
+  </div>
+  <div class="synergy-desc"><slot /></div>
+  {
+    resolved.length > 0 && (
+      <div class="synergy-skills">
+        {resolved.map((skill) => (
+          <div
+            class="synergy-skill"
+            data-arktip-id={skill.tipKey}
+            data-arktip-kind="skill"
+            tabindex={skill.tipKey ? '0' : undefined}
+          >
+            <div class="skill-icon-sm">
+              <img src={skill.src} alt={skill.label} />
+            </div>
+            <span>
+              {skill.label}{' '}
+              {skill.duration && <span class="dur">({skill.duration})</span>}
+            </span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="skill" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

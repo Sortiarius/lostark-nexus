@@ -1,0 +1,10 @@
+class: slayer
+label: "Punisher"
+traits:
+  - Continuous Attack
+  - Explosive Attack
+  - Power Up
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

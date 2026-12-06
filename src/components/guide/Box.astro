@@ -1,0 +1,11 @@
+---
+/** Generic styled container: `<Box class="ark-passives-box">…</Box>` */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={[className]}>
+  <slot />
+</div>

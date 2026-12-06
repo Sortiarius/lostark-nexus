@@ -1,0 +1,58 @@
+---
+/**
+ * Link to an article by its path. Hovering or focusing it shows a preview card
+ * (title, summary, thumbnail). Use `preview={false}` for a plain link.
+ * The link text defaults to the article title; pass children to override it.
+ */
+import { getArticleByPath, articleHref } from '../../lib/articles';
+import { plainText } from '../../lib/richText';
+import { img } from '../../lib/skills';
+
+interface Props {
+  /** Article path, e.g. "ark-grid". */
+  path: string;
+  /** Show the hover preview. Defaults to true. */
+  preview?: boolean;
+}
+
+const { path, preview = true } = Astro.props;
+const article = await getArticleByPath(path);
+const href = articleHref(article);
+
+const summary = plainText(article.data.summary ?? article.data.description ?? '');
+const image = article.data.heroImage ? img(article.data.heroImage) : undefined;
+const payload = { [path]: { title: article.data.title, summary, image } };
+---
+
+<a
+  class="article-link"
+  href={href}
+  data-arktip-id={preview ? path : undefined}
+  data-arktip-kind={preview ? 'article' : undefined}
+  tabindex={preview ? 0 : undefined}
+>
+  <slot>{article.data.title}</slot>
+</a>
+
+{
+  preview && (
+    <script type="application/json" data-arktip="article" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>
+
+<style>
+  .article-link {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 169, 110, 0.35);
+    text-underline-offset: 3px;
+  }
+  .article-link:hover {
+    text-decoration-color: var(--gold);
+  }
+</style>

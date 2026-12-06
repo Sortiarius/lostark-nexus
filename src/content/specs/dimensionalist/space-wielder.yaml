@@ -1,0 +1,10 @@
+class: dimensionalist
+label: "Space Wielder"
+traits:
+  - Explosive Attack
+  - Mobility
+  - Continuous Attack
+  - Armor Destruction
+order: 2
+defaultBuild: placeholder
+incomplete: true

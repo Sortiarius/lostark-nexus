@@ -1,0 +1,10 @@
+class: machinist
+label: "Evolutionary Legacy"
+traits:
+  - Continuous Attack
+  - Transformation
+  - Summon
+  - Fighting Spirit Enh.
+order: 2
+defaultBuild: placeholder
+incomplete: true

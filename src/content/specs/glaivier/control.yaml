@@ -1,0 +1,10 @@
+class: glaivier
+label: "Control"
+traits:
+  - Mobility
+  - Switch Stances
+  - Rage
+  - Target Weak Point
+order: 2
+defaultBuild: placeholder
+incomplete: true

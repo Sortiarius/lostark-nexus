@@ -1,0 +1,10 @@
+class: gunslinger
+label: "Time to Hunt"
+traits:
+  - Rage
+  - Switch Stances
+  - Mobility
+  - Weakness Exposure
+order: 2
+defaultBuild: placeholder
+incomplete: true

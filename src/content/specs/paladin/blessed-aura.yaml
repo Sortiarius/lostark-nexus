@@ -1,0 +1,12 @@
+class: paladin
+label: "Blessed Aura"
+traits:
+  - Recovery
+  - Shield
+  - Damage Reduction
+  - Purify
+  - Attack Boost
+order: 2
+defaultBuild: placeholder
+support: true
+incomplete: true

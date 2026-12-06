@@ -1,0 +1,21 @@
+---
+/** One row of a Table: an optional label followed by one TableCell per column. */
+interface Props {
+  /** Row heading. Shown in the label column when the Table has `labelColumn`. */
+  label?: string;
+  /** Splits the row into equal-width cells, ignoring the column dividers above. */
+  equal?: boolean;
+}
+
+const { label, equal = false } = Astro.props;
+---
+
+<div
+  class:list={['table-row', equal && 'table-row--equal', label !== undefined && 'table-row--labeled']}
+  role="row"
+  data-table-row
+  data-table-equal={equal ? '' : undefined}
+>
+  {label !== undefined && <div class="table-label" role="rowheader">{label}</div>}
+  <slot />
+</div>

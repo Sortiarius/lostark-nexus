@@ -1,0 +1,66 @@
+---
+import { img } from '../../lib/skills';
+import { resolveEngraving, engravingTip } from '../../lib/engravings';
+
+type EngravingRef = string | { label: string; icon?: string; id?: string };
+
+interface Props {
+  /** Engravings to show — plain labels, or objects with an `icon`/`id` override. */
+  engravings?: EngravingRef[];
+  /** Gold border for core engravings. */
+  core?: boolean;
+}
+
+const { engravings = [], core = false } = Astro.props;
+
+// Resolve the tooltip payload for the engravings actually used on this page —
+// only those entries are serialized into the HTML, everything else stays out.
+const resolved = engravings.map((ref) => {
+  const { label, icon, id } = typeof ref === 'string' ? { label: ref, icon: undefined, id: undefined } : ref;
+  const match = resolveEngraving({ label, id });
+  if (match.warning) console.warn(`[Engravings] ${match.warning}`);
+
+  const engraving = match.engraving;
+  const src = icon ? img(icon) : engraving?.image ? img(engraving.image) : (engraving?.cdn ?? '');
+  return {
+    label,
+    src,
+    tipId: match.id && engraving ? match.id : undefined,
+    tip: engraving && match.id ? { [match.id]: engravingTip(engraving) } : undefined,
+  };
+});
+
+const used: Record<string, ReturnType<typeof engravingTip>> = {};
+for (const item of resolved) {
+  if (item.tip) Object.assign(used, item.tip);
+}
+---
+
+<div class="engraving-row">
+  {
+    resolved.map((engraving) => (
+      <div
+        class:list={['engraving-pill', core && 'core']}
+        data-arktip-id={engraving.tipId}
+        data-arktip-kind="engraving"
+        tabindex={engraving.tipId ? '0' : undefined}
+      >
+        <div class="e-icon">
+          <img src={engraving.src} alt={engraving.label} loading="lazy" />
+        </div>
+        {engraving.label}
+      </div>
+    ))
+  }
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="engraving" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

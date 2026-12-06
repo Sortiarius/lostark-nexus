@@ -1,0 +1,10 @@
+class: berserker
+label: "Berserker's Technique"
+traits:
+  - Continuous Attack
+  - Explosive Attack
+  - Power Up
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

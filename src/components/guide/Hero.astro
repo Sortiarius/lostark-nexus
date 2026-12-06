@@ -1,0 +1,79 @@
+---
+import { img } from '../../lib/skills';
+import ClassIcon from './ClassIcon.astro';
+
+interface Props {
+  /** Plain-text title, used for the artwork's alt text. A `title` slot can render the heading with inline references. */
+  title: string;
+  subtitle?: string;
+  heroImage?: string;
+  /** Class icon shown left of the title. */
+  icon?: string;
+  /** Class icon shown left of the subtitle. */
+  subtitleIcon?: string;
+  lastUpdated?: string;
+  editors?: string;
+  /** Italic note under the hero — HTML tags are allowed. */
+  note?: string;
+  /** Turns the subtitle into a back link with an arrow, e.g. "/guides/souleater/". */
+  backHref?: string;
+}
+
+const { title, subtitle, heroImage, icon, subtitleIcon, lastUpdated, editors, note, backHref } = Astro.props;
+const artwork = heroImage ? img(heroImage) : undefined;
+---
+
+<div class="hero">
+  <div class="hero-inner">
+    {artwork && <img class="hero-img" src={artwork} alt={title} />}
+    <div class="hero-text">
+      {
+        subtitle &&
+          (backHref ? (
+            <a class="hero-subtitle hero-back" href={backHref}>
+              <span class="hero-back-arrow" aria-hidden="true">←</span>
+              {subtitleIcon && <ClassIcon icon={subtitleIcon} size={20} class="hero-subtitle-icon" />}
+              {subtitle}
+            </a>
+          ) : (
+            <div class="hero-subtitle">
+              {subtitleIcon && <ClassIcon icon={subtitleIcon} size={20} class="hero-subtitle-icon" />}
+              {subtitle}
+            </div>
+          ))
+      }
+      <h1 class="hero-class">
+        {icon && <ClassIcon icon={icon} size={48} class="hero-class-icon" />}
+        {Astro.slots.has('title') ? <slot name="title" /> : title}
+      </h1>
+      <div class="hero-meta">
+        {
+          lastUpdated && (
+            <div>
+              <div class="label">Last Updated</div>
+              <div class="value">{lastUpdated}</div>
+            </div>
+          )
+        }
+        {
+          editors && (
+            <div>
+              <div class="label">Editors</div>
+              <div class="value">{editors}</div>
+            </div>
+          )
+        }
+      </div>
+      {
+        Astro.slots.has('note') ? (
+          <p class="hero-note">
+            <slot name="note" />
+          </p>
+        ) : (
+          note && <p class="hero-note" set:html={note}></p>
+        )
+      }
+    </div>
+  </div>
+  <div class="ornament">✦ ✦ ✦</div>
+</div>

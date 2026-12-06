@@ -1,0 +1,187 @@
+---
+import { getCollection, render } from 'astro:content';
+import GuideLayout from '../../../../layouts/GuideLayout.astro';
+import Hero from '../../../../components/guide/Hero.astro';
+import * as guide from '../../../../components/guide';
+import RichText from '../../../../components/guide/RichText.astro';
+import { buildContents, leafIdOf, type BuildSection } from '../../../../lib/builds';
+import { skillIcon } from '../../../../lib/skills';
+import { plainText } from '../../../../lib/richText';
+import { getPublishedSpecs, isPublished } from '../../../../lib/published';
+import { classHasRoles, roleOf } from '../../../../lib/specRoles';
+
+export async function getStaticPaths() {
+  const [allClasses, allSpecs, allBuilds, specBlocks] = await Promise.all([
+    getCollection('classes'),
+    getCollection('specs'),
+    getCollection('builds'),
+    getCollection('specBlocks'),
+  ]);
+
+  for (const build of allBuilds) {
+    if (!allSpecs.some((spec) => spec.id === build.data.spec)) {
+      throw new Error(`Build "${build.id}" points at unknown spec "${build.data.spec}"`);
+    }
+  }
+
+  for (const block of specBlocks) {
+    if (!allSpecs.some((spec) => spec.id === block.data.spec)) {
+      throw new Error(`Spec block "${block.id}" points at unknown spec "${block.data.spec}"`);
+    }
+  }
+
+  for (const spec of allSpecs) {
+    if (!allClasses.some((cls) => cls.id === spec.data.class)) {
+      throw new Error(`Spec "${spec.id}" points at unknown class "${spec.data.class}"`);
+    }
+  }
+
+  const classes = allClasses.filter(isPublished);
+  const builds = allBuilds.filter(isPublished);
+
+  return allSpecs.filter(isPublished).flatMap((spec) => {
+    const cls = classes.find((entry) => entry.id === spec.data.class);
+    if (!cls) return [];
+
+    return [
+      {
+        params: { class: spec.data.class, spec: leafIdOf(spec) },
+        props: {
+          cls,
+          spec,
+          builds: builds
+            .filter((build) => build.data.spec === spec.id)
+            .sort((a, b) => a.data.order - b.data.order),
+          specBlocks: specBlocks
+            .filter((block) => block.data.spec === spec.id)
+            .sort((a, b) => a.data.order - b.data.order),
+        },
+      },
+    ];
+  });
+}
+
+const { cls, spec, builds, specBlocks } = Astro.props;
+
+const rendered = await Promise.all(
+  builds.map(async (entry) => {
+    const { Content, remarkPluginFrontmatter } = await render(entry);
+    return {
+      entry,
+      id: leafIdOf(entry),
+      Content,
+      sections: (remarkPluginFrontmatter?.sections ?? []) as BuildSection[],
+    };
+  }),
+);
+
+const renderedBlocks = await Promise.all(
+  specBlocks.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  }),
+);
+
+const defaultId = rendered.some((build) => build.id === spec.data.defaultBuild)
+  ? spec.data.defaultBuild
+  : rendered[0]?.id;
+const defaultBuild = rendered.find((build) => build.id === defaultId);
+
+const contents = rendered.map((build) => buildContents(build.id, build.entry.data.label, build.sections));
+const picker = rendered.map((build) => ({
+  id: build.id,
+  label: build.entry.data.label,
+  summary: build.entry.data.summary,
+  icon: build.entry.data.icon ? skillIcon(build.entry.data.icon) : undefined,
+  ratings: build.entry.data.ratings,
+}));
+const pageTitle = `${plainText(spec.data.label)} | ${cls.data.title}`;
+
+const classSpecs = (await getPublishedSpecs())
+  .filter((entry) => entry.data.class === cls.id)
+  .sort((a, b) => a.data.order - b.data.order);
+const siblings = classSpecs.map((entry) => ({
+  href: `/guides/${cls.id}/${leafIdOf(entry)}/`,
+  label: plainText(entry.data.label),
+  active: entry.id === spec.id,
+}));
+const showRole = classHasRoles(classSpecs);
+---
+
+<GuideLayout
+  title={pageTitle}
+  description={plainText(spec.data.tagline ?? pageTitle)}
+  parent={{ href: `/guides/${cls.id}/`, label: cls.data.title, icon: cls.data.icon }}
+  siblings={siblings}
+  contents={contents}
+  defaultId={defaultId}
+>
+  {
+    rendered.length === 0 && (
+      <Hero
+        title={plainText(spec.data.label)}
+        subtitle={cls.data.title}
+        subtitleIcon={cls.data.icon}
+        backHref={`/guides/${cls.id}/`}
+        heroImage={spec.data.heroImage ?? cls.data.heroImage}
+        editors={spec.data.editors ?? cls.data.editors}
+      >
+        <Fragment slot="title">
+          <RichText text={spec.data.label} />
+        </Fragment>
+        {
+          spec.data.tagline && (
+            <Fragment slot="note">
+              <RichText text={spec.data.tagline} />
+            </Fragment>
+          )
+        }
+      </Hero>
+    )
+  }
+
+  {
+    rendered.map(({ entry, id, Content }) => (
+      <div class="build-panel" data-build-panel={id} hidden={id !== defaultId}>
+        <Hero
+          title={entry.data.title}
+          subtitle={entry.data.subtitle}
+          backHref={`/guides/${cls.id}/`}
+          heroImage={entry.data.heroImage ?? spec.data.heroImage ?? cls.data.heroImage}
+          lastUpdated={entry.data.lastUpdated}
+          editors={entry.data.editors ?? spec.data.editors ?? cls.data.editors}
+          note={entry.data.note}
+        />
+        {
+          showRole && (
+            <div class="spec-role-bar">
+              <guide.SpecRole role={roleOf(spec)} />
+            </div>
+          )
+        }
+        <div class="build-picker">
+          <guide.BuildBadges builds={picker} defaultId={defaultId ?? ''} activeId={id} />
+        </div>
+        {
+          renderedBlocks.map((block) => (
+            <guide.SpecBlock id={block.entry.id} label={block.entry.data.label}>
+              <block.Content components={{ ...guide }} />
+            </guide.SpecBlock>
+          ))
+        }
+        <Content components={{ ...guide }} />
+      </div>
+    ))
+  }
+</GuideLayout>
+
+<style>
+  .spec-role-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .build-picker {
+    margin-top: 24px;
+  }
+</style>

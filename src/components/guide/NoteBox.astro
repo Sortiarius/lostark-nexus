@@ -1,0 +1,11 @@
+---
+/** Gold-bordered callout box. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['note-box', className]}>
+  <slot />
+</div>

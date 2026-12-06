@@ -1,0 +1,11 @@
+class: aeromancer
+label: "Drizzle"
+traits:
+  - Rage
+  - Damage Reduction
+  - Wide Hit
+  - Tactical Maneuver
+  - Weakness Exposure
+order: 2
+defaultBuild: placeholder
+incomplete: true

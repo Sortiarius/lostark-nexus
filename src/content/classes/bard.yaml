@@ -1,0 +1,10 @@
+title: Bard
+baseClass: Mages
+subtitle: Lost Ark Nexus Guide
+description: Bard guides for every specialization and Ark Grid build.
+heroImage: images/background/Bard.webp
+icon: images/ClassIcons/Mage/Mage_Bard.png
+editors: Claude, Dmitri & Edelgard
+note: >-
+  This is a description of what the class does. It should make the character sound interesting to play. Lorem Ipsum dolor sit aquat
+  with <code>?build=&lt;id&gt;</code>.

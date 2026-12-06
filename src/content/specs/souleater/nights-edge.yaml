@@ -1,0 +1,9 @@
+class: souleater
+label: Night's Edge
+tagline: Tempo-switching build alternating between a builder-spender playstyle and a faster-paced, rotation-free identity state.
+traits:
+  - Consistent Damage
+  - Crit
+  - Swift
+order: 2
+defaultBuild: 413-frenzyscythe

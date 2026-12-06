@@ -1,0 +1,10 @@
+class: artillerist
+label: "Barrage Enhancement"
+traits:
+  - Wide Hit
+  - Stagger
+  - Transformation
+  - Armor Destruction
+order: 2
+defaultBuild: placeholder
+incomplete: true

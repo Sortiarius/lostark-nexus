@@ -1,0 +1,10 @@
+class: reaper
+label: "Lunar Voice"
+traits:
+  - Stealth
+  - Continuous Attack
+  - Mobility
+  - Armor Destruction
+order: 2
+defaultBuild: placeholder
+incomplete: true

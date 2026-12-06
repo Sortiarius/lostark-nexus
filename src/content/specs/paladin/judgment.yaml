@@ -1,0 +1,11 @@
+class: paladin
+label: "Judgment"
+traits:
+  - Recovery
+  - Shield
+  - Damage Reduction
+  - Purify
+  - Attack Boost
+order: 1
+defaultBuild: placeholder
+incomplete: true

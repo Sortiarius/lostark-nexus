@@ -1,0 +1,10 @@
+class: striker
+label: "Deathblow"
+traits:
+  - Mobility
+  - Continuous Attack
+  - Explosive Attack
+  - Weakness Exposure
+order: 1
+defaultBuild: placeholder
+incomplete: true

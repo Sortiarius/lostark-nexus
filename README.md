@@ -1,0 +1,414 @@
+# Lost Ark Guide Template
+
+An [Astro](https://astro.build) template for building Lost Ark class/build guides.
+Every guide is a single **MDX file**: the frontmatter describes the page shell
+(hero, top nav, side nav) and the body describes each section with content
+components. Styling, assets and behaviour are copied from the original
+[333 Souleater guide](https://soukaiwot.github.io/333-souleater/souleater).
+
+## 🧞 Commands
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run data:arkgrid`    | Regenerate `src/data/arkgrid-cores.json` from `gamedata/` |
+| `npm run data:arkpassive` | Regenerate `src/data/arkpassive-nodes.json` + fetch any missing icons |
+| `npm run data:engravings` | Regenerate `src/data/engravings.json` + fetch any missing icons |
+| `npm run data:skills` | Regenerate `src/data/skills.json` (add `--check-cdn` to verify every icon URL) |
+| `npm run data:tripods` | Regenerate `src/data/tripods.json` + fetch any missing icons |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 📁 Project structure
+
+```text
+/
+├── public/
+│   ├── css/style.css        # design system copied from the original site
+│   └── images/              # all guide artwork (skills, runes, cores, …)
+├── scripts/
+│   ├── lib/                 # shared game-text renderer + class-name lookup
+│   ├── build-arkgrid.mjs    # regenerates the Ark Grid core database (read-only on gamedata/)
+│   ├── build-arkpassive.mjs # regenerates the Ark Passive node database + icons
+│   ├── build-engravings.mjs # regenerates the engraving database + icons
+│   ├── build-skills.mjs     # regenerates the skill database (icons stay on the CDN)
+│   └── build-tripods.mjs    # regenerates the skill tripod database + icons
+└── src/
+    ├── components/guide/    # content components used inside MDX
+    ├── content/
+    │   ├── classes/         # ← one .yaml per class (landing page)
+    │   ├── specs/<class>/   # ← one .yaml per specialization
+    │   └── builds/<class>/<spec>/  # ← one .mdx per Ark Grid build
+    ├── data/arkgrid-cores.json     # generated Ark Grid core names + 10–20p effects
+    ├── data/arkpassive-nodes.json  # generated Ark Passive nodes, icons + per-level effects
+    ├── data/engravings.json        # generated engravings, icons + max-level effects
+    ├── data/skills.json            # generated skills, CDN icons + per-level effects
+    ├── data/tripods.json           # generated skill tripods, icons + effects per tier
+    ├── layouts/GuideLayout.astro
+    ├── lib/arkTooltip.ts    # shared hover card (cores + passives + engravings + skills + tripods)
+    ├── lib/arkpassive.ts    # label → ark passive node resolution
+    ├── lib/build-ids-plugin.mjs # Satteri plugin: prefixes <Section> ids per build
+    ├── lib/builds.ts        # build ids, scoped anchors, ?build= links
+    ├── lib/engravings.ts    # label → engraving resolution
+    ├── lib/skills.ts        # skill id → name/icon registry + skill database lookup
+    ├── lib/tripods.ts       # skill → per-tier tripod lookup + selection parsing
+    └── pages/
+        ├── index.astro      # class list
+        └── guides/
+            ├── [class]/index.astro          # class comparison page
+            └── [class]/[spec]/index.astro   # spec page with its builds
+```
+
+Routes:
+
+| URL | Source |
+| :-- | :----- |
+| `/` | every class in `src/content/classes` |
+| `/guides/<class>/` | class comparison page: one card per spec |
+| `/guides/<class>/<spec>/` | spec page; `?build=<id>` opens a specific build |
+
+## ✍️ Adding a class, spec or build
+
+Every class, specialization and Ark Grid build is its own file, so nothing in
+the code needs to change to add one.
+
+**Class** — `src/content/classes/<class>.yaml`:
+
+```yaml
+title: Souleater
+subtitle: Lost Ark Class Guide
+logo: Souleater Guide
+heroImage: images/background/souleater.png
+editors: me :3
+note: Pick a specialization below.   # optional, HTML allowed
+```
+
+**Specialization** — `src/content/specs/<class>/<spec>.yaml`. The file name is the
+spec slug, so `full-moon.yaml` gives `/guides/souleater/full-moon/`:
+
+```yaml
+class: souleater
+label: Full Moon Harvester
+tagline: Stygian burst built around Deathlord Mode and Destiny.
+traits: [Burst, Deathlord Mode]
+order: 1                       # sort order on the class page
+defaultBuild: 333-possession   # build shown without ?build=
+```
+
+**Build** — `src/content/builds/<class>/<spec>/<build>.mdx`. The file name is the
+build id used in `?build=`. Everything in the body can differ from other builds
+of the same spec: cores, passives, engravings, skills, gems, rotation, FAQ and text.
+
+```yaml
+---
+spec: souleater/full-moon      # <class>/<spec>, must match a spec file
+label: 333 Possession          # build button text
+summary: Relic-free Order cores with Possession.   # card tooltip
+order: 1
+title: Souleater Guide         # hero title
+subtitle: 333 망소빙
+logo: 333 Full Moon Guide
+lastUpdated: May 20, 2026
+---
+```
+
+Then compose the body with components and markdown. Every `<Section id="…">` is
+namespaced automatically, so the same section ids can be reused in other builds:
+
+```mdx
+<Section id="skills" title="Skills">
+  <div class="skill-grid">
+    <SkillCard
+      name="Astaros: 3-2-1"           <!-- "Astaros" = name, "3-2-1" = tripod chips -->
+      level="Lvl 14"
+      runes={[{ icon: 'runes/wealth_epic.webp', label: 'Wealth' }]}
+      tags={[{ label: 'Damage', type: 'damage' }]}
+      tripods={['Mind Enhancement — MP Cost Decrease']}
+    />
+  </div>
+</Section>
+```
+
+Hero artwork (`heroImage`) and `editors` are inherited: a build uses its own value,
+otherwise its spec's, otherwise its class's. Set them on the spec or build only to override.
+
+Components are available without imports in build files.
+
+Builds are switched in place with the badges under the hero. The chosen build is
+written to `?build=<id>`, so any build can be linked directly, and the class
+comparison cards link to each build.
+
+The table of contents is generated from the `<Section>` tags of every build: the
+sidebar lists all builds, and only the active build's sections are expanded. It is
+hidden on screens narrower than 1300px. Give every `<Section>` a unique `id` and a `title`.
+
+Wrap skill cards in `<div class="skill-grid">` to get the Mokokompendium-style
+responsive card grid. Each card shows the icon, level, name and rune pills
+inline; the part of `name` after `:` becomes the small tripod chips on the
+right. Every card has a chevron accordion: `tags` render first inside it,
+followed by `tripods` and any child content.
+
+Markdown works everywhere (including inside component bodies), so headings,
+lists, links, `**bold**` and `<s>strike</s>` can be used in prose sections.
+
+### Available components
+
+| Component | Purpose |
+| :-------- | :------ |
+| `Section` | `<Section id="…" title="…">` — one anchored section with an `<h2>` |
+| `NoteBox` | Gold-bordered callout |
+| `Footnote` | Small italic note under a block |
+| `SynergyBox` | Party synergy header + description + skill list |
+| `ArkCores` | Ark Grid core grid with `tabs` (`Sun/Moon/Star`) and `cores`; hovering a core name opens its point-by-point tooltip |
+| `ArkGrid` / `ArkColumn` / `ArkRow` | Ark passive tree columns and rows |
+| `ArkItem` | One passive node — the icon is resolved from `label` (`value` shows the rank); hovering opens its level tooltip |
+| `Tabs` + `Panel` | Switchable panels (`variant="tabs"` or `"pills"`) |
+| `Engravings` | Engraving pills (`core` gives the gold border); the icon resolves from the label and hovering opens its tooltip |
+| `SkillCard` | Compact skill card in a `.skill-grid` (icon resolved from `name`, level, rune pills, `tripods="1-(2|3)-X"` selection rendered as tier-coloured icons with numbered badges, accordion holding tags + child content); hovering the icon or name opens the skill tooltip at the card's level, hovering a tripod opens its tooltip |
+| `Tripod` | Inline tripod mention in prose — `<Tripod skill="Death Yard" name="Cry of the Dead" />` (or `tier={2} option={2}`):16px icon bubble + name + tooltip |
+| `Skill` | Inline skill mention — `<Skill name="Astaros" level="Lvl 14" />` (`level` optional, max level otherwise) |
+| `Engraving` | Inline engraving mention — `<Engraving name="Grudge" />` |
+| `Core` | Inline ark grid core mention — `<Core name="Soul Core" />` |
+| `ArkPassive` | Inline ark passive mention — `<ArkPassive name="Soul Guide" value="2/5" />` (`value` optional, max level otherwise) |
+| `GemRow` | Gem priority card (`type="dmg" \| "cdr"`, `steps=[…]` — skill icons resolved from the refs, each with a tooltip) |
+| `DpsDistribution` | Bar + donut Chart.js charts (`data=[{label,value,color,icon}]`; `icon` resolved from `label` when omitted) |
+| `Rotation` + `RotationCard` | Rotation cards (`steps`, `highlight`, note slot — icons resolved from the refs, each with a tooltip) |
+| `Faq` + `FaqItem` | Accordion (`<FaqItem q="Question">answer</FaqItem>`) |
+| `Resources` + `Resource` | Resource link list with `notes` |
+
+Spec taglines and build summaries (frontmatter) can reference game data inline.
+`RichText` renders each reference as the same chip, with the same tooltip, as
+the matching component:
+
+| Reference | Component | Example |
+| :-------- | :-------- | :------ |
+| `[[skill:Name@level]]` | `Skill` | `[[skill:Astaros@14]]` (`@level` optional) |
+| `[[core:Name#id]]` | `Core` | `[[core:Soul Core]]` (`#id` for ambiguous names) |
+| `[[engraving:Name#id]]` | `Engraving` | `[[engraving:Grudge]]` |
+| `[[passive:Name@rank#id]]` | `ArkPassive` | `[[passive:Soul Guide@2/5]]` |
+| `[[tripod:Skill/Tripod]]` | `Tripod` | `[[tripod:Death Yard/Cry of the Dead]]` or `[[tripod:Death Yard/2.2]]` (tier.option) |
+
+The chips don't navigate when they sit inside a card link. The same references
+work in a spec's `label`, which is shown on its class card and hero title.
+
+Skill references accept a short id (`'astaros'`), a path
+(`'skills/astaros.webp'`) or an object `{ icon, label }`. Short ids live in
+`src/lib/skills.ts` — add new skills there.
+
+Image paths are resolved relative to `public/images/`, so both
+`'skills/astaros.webp'` and `'images/skills/astaros.webp'` work.
+
+### Ark Grid core tooltips
+
+`ArkCores` renders a Mokokompendium-style hover card for every core in its
+`cores` list: header (icon, name, category · grade) plus one row per point
+threshold (10p, 14p, 17p, 18p, 19p, 20p) with the game's colored effect text.
+
+The data comes from `src/data/arkgrid-cores.json`, generated from the game
+database dumps in `gamedata/` (opened read-only):
+
+```sh
+npm run data:arkgrid
+```
+
+The script (`scripts/build-arkgrid.mjs`) resolves every one of the 558 cores —
+30 classes × 18 Order cores plus the 18 class-agnostic Chaos cores — from the
+Ancient (highest) grade row, localizes names and descriptions, evaluates the
+game's `<$CALC …/>` / `<$TABLE_…/>` macros against `CombatEffect`, `SkillBuff`,
+etc., and prints a validation report (entry counts, unresolved keys, the few
+effects that depend on your character's stats and are kept as `[…]`). Re-run it
+whenever `gamedata/` is updated.
+
+Core entries are matched by `label` (must be unique across the game) or can be
+pinned explicitly:
+
+```mdx
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Soul Core', id: '673012433' },
+  ]}
+/>
+```
+
+Only the cores a page actually uses are serialized into a
+`<script type="application/json" data-arktip="core">` block at build time
+(≈1 KB per core) — nothing is fetched at runtime, so the built site stays fully
+static and unused entries never ship.
+
+### Ark Passive tooltips
+
+`ArkItem` resolves its own image from the `label`, so the MDX only carries
+names and ranks:
+
+```mdx
+<ArkItem label="Soul Guide" value="2/5" />
+```
+
+Resolution lives in `src/lib/arkpassive.ts` and reads
+`src/data/arkpassive-nodes.json` (694 nodes — every class's Enlightenment and
+Leap trees plus the class-agnostic Evolution nodes), regenerated with:
+
+```sh
+npm run data:arkpassive
+```
+
+The generator (`scripts/build-arkpassive.mjs`) localizes names, evaluates the
+game's macros (shared with the Ark Grid generator via
+`scripts/lib/render-game-text.mjs`), stores the effect at **each level**, and
+makes sure every node has a local icon in `public/images/passive/` — missing
+ones are downloaded from the AGS CDN (`https://cdn.ags.lol/icon/<slug>.png`),
+which is also recorded per node as `cdn`.
+
+Hovering a node opens the same Mokokompendium-style card as the cores, tinted
+by tree (amber = Evolution, purple = Enlightenment, cyan = Leap), showing the
+effect at the **current level** (from `value`) — or at max level when the node
+is fully leveled / carries no rank — with that row highlighted.
+
+Some names exist several times — either class-agnostic vs. class-specific
+(`Limit Break`) or with different effects per class (`Instant Spell`). The
+resolver prefers the class-agnostic node and warns during the build when it
+cannot decide; pin those with `class` or `id`:
+
+```mdx
+<ArkItem label="Instant Spell" class="Souleater" />   <!-- or class={405} -->
+<ArkItem label="Soul Guide" id="2460400" />
+```
+
+`icon="…"` is still accepted as an explicit override when a label cannot be
+resolved to a node.
+
+Only the nodes a page uses are serialized, in
+`<script type="application/json" data-arktip="passive">` blocks — same
+build-time-only, fully static approach as the core tooltips.
+
+### Engraving tooltips
+
+`Engravings` resolves its icons from the labels, so the MDX is just a list of
+names (an object with `icon`/`id` is still accepted as an override):
+
+```mdx
+<Engravings core engravings={['Grudge', 'Cursed Doll', 'Keen Blunt Weapon']} />
+```
+
+The data comes from `src/data/engravings.json` — all **95 engravings** in the
+game (43 combat + 52 class), regenerated with:
+
+```sh
+npm run data:engravings
+```
+
+The generator (`scripts/build-engravings.mjs`) takes the registry from
+`EFTable_AbilityEngrave` (the `Ability` table carries 68 more unused
+"engraving" rows such as immunities and negatives), reads each engraving's
+name and description at its max level (3 levels × 5 points) through the shared
+game-text renderer, and downloads every icon from the AGS CDN
+(`https://cdn.ags.lol/icon/<slug>.png`) into `public/images/engravings/`.
+
+Hovering a pill opens the Mokokompendium-style card: 44px icon, name and the
+max-level effect with the game's colors. Only the engravings a page uses are
+serialized into `<script type="application/json" data-arktip="engraving">`
+blocks.
+
+### Skill tooltips
+
+Skill icons are **not** stored locally — there are far too many of them.
+`src/lib/skills.ts` resolves a skill reference (registry id `"astaros"`,
+display name `"Death Yard"` or an icon path) to its entry in
+`src/data/skills.json` and hot-links the icon from the AGS CDN
+(`https://cdn.ags.lol/icon/<slug>.png`). Every section goes through that one
+resolver, so the Skills cards, Gem Priority, Rotation, Party Synergies and the
+DPS chart all auto-fill from the skill name — and every one of those icons
+opens the same tooltip when hovered (the chart's icons are layered over the
+canvas as real `<img>` elements so they can act as triggers):
+
+```mdx
+<SkillCard name="Death Yard: 1-(2|3)-X" level="Lvl 7" />
+<GemRow type="dmg" title="DMG" steps={['astaros', 'gluttony', 'vestige']} />
+```
+
+`icon` is still accepted as an explicit override, and the short ids live in
+`src/lib/skills.ts`.
+
+Regenerate the database with:
+
+```sh
+npm run data:skills          # add --check-cdn to HEAD every icon URL
+```
+
+The generator (`scripts/build-skills.mjs`) writes **2,432 skills** — every
+skill with a localized name and an icon — with `name`, `class`, `cdn`,
+`maxLevel`, `cooldown` and the effect at **each level**. Effects are evaluated
+per level (`<$TABLE_SKILLEFFECT …/>` reads that level's row) and damage macros
+are expanded with Mokokompendium's compendium convention — a fixed 140,000
+attack power — so the numbers match their published tooltips exactly (Death
+Yard L20 = 733,422).
+
+Hovering a skill icon or name opens the Mokokompendium-style card: 64px icon,
+name, `Cooldown 16s` line and the description at the card's level (the
+`level` prop, e.g. `Lvl 7` → level 7 numbers; max level otherwise). Payloads
+are keyed `<id>@<level>` so the same skill can appear at different levels on
+one page, and only referenced skills are serialized into
+`<script type="application/json" data-arktip="skill">` blocks.
+
+### Skill tripod tooltips
+
+Tripods are kept apart from the skill name: `name="Death Yard"` is the skill
+and the selection lives in its own prop, one part per tier (`|` = alternatives,
+`X`/empty = no tripod):
+
+```mdx
+<SkillCard name="Death Yard" tripods="1-(2|3)-X" level="Lvl 7">
+
+- Cry of the dead - Changes to normal skill
+
+</SkillCard>
+```
+
+Each selection resolves to the game's tripod: a **40px icon with a tier-coloured
+border** (1 blue, 2 green, 3 yellow) and a **numbered badge** for the option
+inside that tier, and hovering it opens the matching tier-tinted tooltip.
+The free-text accordion content moved from `tripods` to the default slot
+(children), like `FaqItem`.
+
+Regenerate the database with:
+
+```sh
+npm run data:tripods
+```
+
+The generator (`scripts/build-tripods.mjs`) writes **4,966 tripods across 636
+skills** into `src/data/tripods.json`, grouped per skill and per tier (`tiers`
+arrays are in slot order, so index + 1 is the option number). Each entry has
+`slot`, `name`, `cdn`, `image` and `effect` rendered at the skill's max level —
+validated against Mokokompendium's published descriptions (Death Yard /
+Damage Amplification = `+6.0% for12s`, Nimble Movement = `+18.0%`, Weak Point
+Detection = `+120.0%`). Tier comes from the icon sheet rather than the slot
+number, because one skill in the whole database disagrees with the slot rule.
+All394 icons are downloaded into `public/images/tripods/` on the first run.
+
+For inline mentions in prose there are the chip components — a 16px icon bubble
+plus the name, with the same tooltip. They all share `InlineChip.astro`:
+
+```mdx
+…while using the <Tripod skill="Gluttony" name="Possession" /> tripod.
+<Tripod skill="Death Yard" tier={2} option={2} />
+<Skill name="Astaros" level="Lvl 14" />
+<Engraving name="Grudge" />
+<Core name="Soul Core" />
+<ArkPassive name="Soul Guide" value="2/5" />
+```
+
+- `Skill` shows max level unless `level` is given (`"Lvl 7"`). `label` overrides the chip text.
+- `ArkPassive` shows max level unless `value` is given (`"2/5"` → level 2). Pass `class` or `id` for shared names.
+- `Core` and `Engraving` only show their max-level tooltip. Pass `id` when a name is ambiguous.
+
+## 📖 Documentation
+
+Full documentation: https://docs.astro.build
+
+- [Adding content collections](https://docs.astro.build/en/guides/content-collections/)
+- [Working with MDX](https://docs.astro.build/en/guides/integrate-with-mdx/)
+- [Astro components](https://docs.astro.build/en/basics/astro-components/)

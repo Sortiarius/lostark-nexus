@@ -1,0 +1,12 @@
+class: valkyrie
+label: "Liberator"
+traits:
+  - Damage Reduction
+  - Recovery
+  - Attack Boost
+  - Shield
+  - Explosive Attack
+order: 2
+defaultBuild: placeholder
+support: true
+incomplete: true

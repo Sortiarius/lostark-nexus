@@ -1,0 +1,10 @@
+class: sharpshooter
+label: "Loyal Companion"
+traits:
+  - Stealth
+  - Summon
+  - Mobility
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

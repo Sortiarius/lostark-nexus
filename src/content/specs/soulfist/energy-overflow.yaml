@@ -1,0 +1,10 @@
+class: soulfist
+label: "Energy Overflow"
+traits:
+  - Power Up
+  - Continuous Attack
+  - Explosive Attack
+  - Fighting Spirit Enh.
+order: 1
+defaultBuild: placeholder
+incomplete: true

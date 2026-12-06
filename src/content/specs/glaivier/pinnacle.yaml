@@ -1,0 +1,10 @@
+class: glaivier
+label: "Pinnacle"
+traits:
+  - Mobility
+  - Switch Stances
+  - Rage
+  - Target Weak Point
+order: 1
+defaultBuild: placeholder
+incomplete: true

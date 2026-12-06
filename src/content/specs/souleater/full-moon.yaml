@@ -1,0 +1,9 @@
+class: souleater
+label: Full Moon Harvester
+tagline: Active builder-spender playstyle where you can unleash major burst damage with Deathlord Skills during [[skill:Deathlord Mode]].
+traits:
+  - Burst
+  - Spec
+  - Crit
+order: 1
+defaultBuild: 333-possession

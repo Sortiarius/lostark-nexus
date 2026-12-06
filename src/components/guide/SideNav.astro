@@ -1,0 +1,53 @@
+---
+import ContentsList from './ContentsList.astro';
+import type { BuildContents } from '../../lib/builds';
+
+interface Props {
+  /** Contents of every build; only the active build's sections are expanded. */
+  builds: BuildContents[];
+  defaultId?: string;
+}
+
+const { builds, defaultId } = Astro.props;
+---
+
+<nav class="side-nav" id="sideNav">
+  <button class="side-nav-toggle" id="sideNavToggle" title="Toggle contents">
+    <span class="side-nav-arrow" id="sideNavArrow">‹</span>
+  </button>
+  <div class="side-nav-inner">
+    <div class="side-nav-title">Contents</div>
+    <div class="side-nav-links">
+      <a class="side-nav-link side-nav-top" href="#">↑ Back to Top</a>
+      <hr class="side-nav-divider" />
+      <ContentsList builds={builds} defaultId={defaultId} />
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('sideNavToggle');
+  toggle?.addEventListener('click', () => {
+    document.getElementById('sideNav')?.classList.toggle('collapsed');
+  });
+
+  function onScroll() {
+    const y = window.scrollY + 100;
+    const group = document.querySelector<HTMLElement>('.contents-sections:not([hidden])');
+    document.querySelectorAll<HTMLAnchorElement>('.side-nav-link').forEach((l) => l.classList.remove('active'));
+    if (!group) return;
+
+    const links = Array.from(group.querySelectorAll<HTMLAnchorElement>('.side-nav-link'));
+    let currentId: string | null = links[0]?.getAttribute('href')?.slice(1) ?? null;
+    for (const link of links) {
+      const section = document.getElementById(link.getAttribute('href')!.slice(1));
+      if (section && y >= section.getBoundingClientRect().top + window.scrollY) currentId = section.id;
+    }
+    if (!currentId) return;
+    links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('build:change', onScroll);
+  onScroll();
+</script>

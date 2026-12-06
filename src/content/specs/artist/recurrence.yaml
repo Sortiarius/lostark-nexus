@@ -1,0 +1,11 @@
+class: artist
+label: "Recurrence"
+traits:
+  - Recovery
+  - Shield
+  - Tactical Maneuver
+  - Purify
+  - Attack Boost
+order: 1
+defaultBuild: placeholder
+incomplete: true

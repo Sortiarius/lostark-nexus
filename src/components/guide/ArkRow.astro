@@ -1,0 +1,11 @@
+---
+/** One row of ark items. `single` centers a lone item instead of spacing a row. */
+interface Props {
+  single?: boolean;
+}
+const { single = false } = Astro.props;
+---
+
+<div class:list={['evo-row', single && 'single']}>
+  <slot />
+</div>

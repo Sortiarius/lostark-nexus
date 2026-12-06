@@ -1,0 +1,14 @@
+---
+interface Props {
+  /** Column heading, e.g. "Evolution", "Enlightenment", "Leap". */
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="ark-col">
+  <h4>{title}</h4>
+  <div class="evo-grid">
+    <slot />
+  </div>
+</div>

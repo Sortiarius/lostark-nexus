@@ -1,0 +1,39 @@
+---
+/**
+ * DPS / Support label for a spec. Colour and text together, so the role is
+ * readable without relying on colour alone.
+ *
+ *   <SpecRole role="support" />
+ */
+import type { SpecRole as Role } from '../../lib/specRoles';
+
+interface Props {
+  role: Role;
+}
+
+const { role } = Astro.props;
+const label = role === 'support' ? 'Support' : 'DPS';
+---
+
+<span class:list={['spec-role', `spec-role-${role}`]}>{label}</span>
+
+<style>
+  .spec-role {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 2px 8px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .spec-role-dps {
+    color: var(--red-bright);
+  }
+  .spec-role-support {
+    color: var(--green-light);
+  }
+</style>

@@ -1,0 +1,226 @@
+---
+import { img, skillIcon, skillName, resolveSkill, skillTip, skillLevelFrom, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+import {
+  tripodSkills,
+  parseTripodSelection,
+  selectTripods,
+  tripodImage,
+  tripodTip,
+  type TripodTipPayload,
+} from '../../lib/tripods';
+
+export type TagType = 'damage' | 'synergy' | 'meter' | 'counter' | 'utility';
+
+interface Rune {
+  /** Image path relative to /images, e.g. "runes/galewind_epic.webp" */
+  icon: string;
+  label: string;
+}
+
+interface Props {
+  /**
+   * Icon override: a registry id ("astaros"), a path ("skills/astaros.webp")
+   * or { icon, label }. Normally the icon is resolved from `name`.
+   */
+  icon?: SkillRef;
+  /** Skill name only, e.g. "Death Yard". */
+  name: string;
+  /** e.g. "Lvl 7" — shown above the name, and sets the tooltip's level. */
+  level?: string;
+  /**
+   * Tripod selection per tier: "1-(2|3)-X" or ['1', '2|3'] — each part is
+   * one tier, "|" separates alternatives, "X"/empty means no tripod there.
+   */
+  tripods?: string | string[];
+  runes?: Rune[];
+  /** Tags, shown inside the accordion above the slot content. */
+  tags?: { label: string; type?: TagType }[];
+}
+
+const { icon, name, level, tripods, runes = [], tags = [] } = Astro.props;
+
+// Resolve the skill for its CDN icon + tooltip.
+let resolved = resolveSkill(name);
+if (!resolved.skill && level) {
+  // some cards name the skill in the `level` line ("Fatal Finale")
+  const byLevel = resolveSkill(level);
+  if (byLevel.skill) resolved = byLevel;
+}
+if (resolved.warning) console.warn(`[SkillCard] ${resolved.warning}`);
+
+const src = skillIcon(icon ?? (resolved.skill ? resolved.skill.name : name));
+const alt = icon ? skillName(icon, name) : (resolved.skill ? resolved.skill.name : name);
+const tip =
+  resolved.skill && resolved.id ? skillTip(resolved.id, resolved.skill, skillLevelFrom(level)) : undefined;
+
+// Tripods selected for this skill — resolved from the skill name + numbers.
+const tripodSkill = resolved.id ? tripodSkills[resolved.id] : undefined;
+let selected: ReturnType<typeof selectTripods>['items'] = [];
+if (tripods) {
+  if (tripodSkill && resolved.id) {
+    const selection = selectTripods(resolved.id, tripodSkill, parseTripodSelection(tripods));
+    selected = selection.items;
+    if (selection.missing.length) {
+      console.warn(`[SkillCard] "${name}" has no tripod for ${selection.missing.join(', ')}`);
+    }
+  } else {
+    console.warn(`[SkillCard] cannot resolve tripods for "${name}"`);
+  }
+}
+
+const skillPayload: Record<string, SkillTipPayload> = tip ? { [tip.key]: tip.tip } : {};
+const tripodPayload: Record<string, TripodTipPayload> = {};
+for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, item.tier);
+---
+
+<div class="skill-card" data-skill-card>
+  <div class="skill-head">
+    <div
+      class="skill-img"
+      data-arktip-id={tip?.key}
+      data-arktip-kind="skill"
+      tabindex={tip ? '0' : undefined}
+    >
+      <img src={src} alt={alt} />
+    </div>
+
+    <div class="skill-meta">
+      {level && <div class="skill-level">{level}</div>}
+      <h3
+        class="skill-name"
+        data-arktip-id={tip?.key}
+        data-arktip-kind="skill"
+        tabindex={tip ? '0' : undefined}
+      >
+        {name}
+      </h3>
+      {
+        runes.length > 0 && (
+          <div class="skill-runes">
+            {runes.map((rune) => (
+              <span class="rune rune-with-label">
+                <img src={img(rune.icon)} alt="" />
+                <span>{rune.label}</span>
+              </span>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="skill-side">
+      {
+        selected.length > 0 && (
+          <div class="skill-tripod-icons">
+            {selected.map((item) => (
+              <div
+                class="skill-tripod"
+                data-tier={item.tier}
+                data-arktip-id={item.key}
+                data-arktip-kind="tripod"
+                tabindex="0"
+              >
+                <img src={tripodImage(item.tripod)} alt={item.tripod.name} loading="lazy" />
+                <span class="skill-tripod-badge">{item.option}</span>
+              </div>
+            ))}
+          </div>
+        )
+      }
+      <button
+        type="button"
+        class="skill-toggle"
+        aria-label="Toggle skill notes"
+        aria-expanded="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="skill-notes" hidden>
+    {
+      tags.length > 0 && (
+        <div class="skill-tags">
+          {tags.map((tag) => (
+            <span class:list={['tag', tag.type && `tag-${tag.type}`]}>{tag.label}</span>
+          ))}
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</div>
+
+<style>
+  .skill-notes :global(ul) {
+    list-style: none;
+    padding-left: 0;
+    font-size: 16px;
+    color: var(--text-dim);
+  }
+  .skill-notes :global(li) {
+    list-style: none;
+    padding-left: 14px;
+    position: relative;
+  }
+  .skill-notes :global(li)::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-size: 12px;
+    top: 2px;
+  }
+</style>
+
+{
+  Object.keys(skillPayload).length > 0 && (
+    <script type="application/json" data-arktip="skill" set:html={JSON.stringify(skillPayload).replace(/</g, '\\u003c')} />
+  )
+}
+{
+  Object.keys(tripodPayload).length > 0 && (
+    <script type="application/json" data-arktip="tripod" set:html={JSON.stringify(tripodPayload).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+
+  document.querySelectorAll<HTMLElement>('[data-skill-card]').forEach((card) => {
+    const notes = card.querySelector<HTMLElement>('.skill-notes');
+    const btn = card.querySelector<HTMLButtonElement>('.skill-toggle');
+    if (!notes || !btn || card.dataset.bound) return;
+    card.dataset.bound = 'true';
+
+    const toggle = () => {
+      const opening = notes.hasAttribute('hidden');
+      if (opening) notes.removeAttribute('hidden');
+      else notes.setAttribute('hidden', '');
+      card.classList.toggle('open', opening);
+      btn.setAttribute('aria-expanded', String(opening));
+    };
+
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggle();
+    });
+    // clicking a tripod only arms its tooltip — it must not expand the notes
+    card.querySelectorAll('.skill-tripod').forEach((tripod) => {
+      tripod.addEventListener('click', (event) => event.stopPropagation());
+    });
+    card.querySelector('.skill-head')?.addEventListener('click', toggle);
+  });
+</script>

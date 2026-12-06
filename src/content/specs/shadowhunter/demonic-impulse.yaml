@@ -1,0 +1,10 @@
+class: shadowhunter
+label: "Demonic Impulse"
+traits:
+  - Domination
+  - Transformation
+  - Power Up
+  - Damage Amplification
+order: 2
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,10 @@
+class: shadowhunter
+label: "Perfect Suppression"
+traits:
+  - Domination
+  - Transformation
+  - Power Up
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

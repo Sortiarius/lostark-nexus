@@ -1,0 +1,164 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { baseClasses } from './lib/baseClasses';
+import { ARTICLE_PATH_PATTERN } from './lib/articlePaths';
+
+/**
+ * Class landing pages (`/guides/<class>/`). One YAML file per class in
+ * `src/content/classes`, e.g. `souleater.yaml`.
+ */
+const classes = defineCollection({
+  loader: glob({ base: './src/content/classes', pattern: '**/*.{yaml,yml,json}' }),
+  schema: z.object({
+    /** Text shown as the <h1> of the hero and the page title. */
+    title: z.string(),
+    subtitle: z.string().optional(),
+    description: z.string().optional(),
+    /** Base class this class belongs to, used to group the guide lists. */
+    baseClass: z.enum(baseClasses),
+    heroImage: z.string().optional(),
+    /** Class icon shown next to the class name, e.g. "images/ClassIcons/Assassin/Assassin_Souleater.png". */
+    icon: z.string().optional(),
+    lastUpdated: z.string().optional(),
+    editors: z.string().optional(),
+    /** Italic note under the hero. HTML tags are allowed. */
+    note: z.string().optional(),
+    /** Hides the class and its pages from the site until set to false. */
+    incomplete: z.boolean().default(false),
+  }),
+});
+
+/**
+ * Playstyles / specializations (`/guides/<class>/<spec>/`). One YAML file per
+ * spec in `src/content/specs/<class>/`, e.g. `souleater/full-moon.yaml`.
+ * The id is `<class>/<spec>`.
+ */
+const specs = defineCollection({
+  loader: glob({ base: './src/content/specs', pattern: '**/*.{yaml,yml,json}' }),
+  schema: z.object({
+    /** Class id this spec belongs to, e.g. "souleater". */
+    class: z.string(),
+    /** Display name, e.g. "Full Moon Harvester". Supports inline `[[…]]` references, like the tagline. */
+    label: z.string(),
+    /** One-line description shown on the class comparison card. Supports inline `[[skill:…]]`, `[[core:…]]`, `[[engraving:…]]`, `[[passive:…]]` and `[[tripod:…]]` tooltips. */
+    tagline: z.string().optional(),
+    /** Short bullet points shown as tags on the class comparison card. */
+    traits: z.array(z.string()).default([]),
+    /** Sort order on the class page (ascending). */
+    order: z.number().default(0),
+    /** Build file name (without extension) shown when no ?build= is given. */
+    defaultBuild: z.string().optional(),
+    /** Hero artwork; builds without their own inherit it. Falls back to the class. */
+    heroImage: z.string().optional(),
+    /** Editors; builds without their own inherit it. Falls back to the class. */
+    editors: z.string().optional(),
+    /** Marks a support build. Omitted or false means DPS. On classes with a support spec, specs are labelled DPS or Support. */
+    support: z.boolean().default(false),
+    /** Hides the spec and its pages from the site until set to false. */
+    incomplete: z.boolean().default(false),
+  }),
+});
+
+/**
+ * Ark Grid builds. One MDX file per build in `src/content/builds/<class>/<spec>/`,
+ * e.g. `souleater/full-moon/333-possession.mdx`. The file name (without
+ * extension) is the build id used by `?build=<id>`. The whole body is
+ * build-specific: every section can differ between builds.
+ */
+const builds = defineCollection({
+  loader: glob({ base: './src/content/builds', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    /** Spec id this build belongs to, e.g. "souleater/full-moon". */
+    spec: z.string(),
+    /** Name of the build button, e.g. "333 Possession". */
+    label: z.string(),
+    /** One-line description shown on the class comparison card. Supports inline `[[skill:…]]`, `[[core:…]]`, `[[engraving:…]]`, `[[passive:…]]` and `[[tripod:…]]` tooltips. */
+    summary: z.string().optional(),
+    /** Icon on the class comparison card: a skill name or registry id (e.g. "Astaros"), or an image path. */
+    icon: z.string().optional(),
+    /** Ratings 0–10 (decimals allowed) shown as bars on the class comparison card. Each one is optional. */
+    ratings: z
+      .object({
+        difficulty: z.number().min(0).max(10).optional(),
+        ceiling: z.number().min(0).max(10).optional(),
+        popularity: z.number().min(0).max(10).optional(),
+      })
+      .optional(),
+    /** Sort order within the spec (ascending). */
+    order: z.number().default(0),
+    /** Hero <h1> of the build. */
+    title: z.string(),
+    /** Small uppercase kicker above the title, e.g. "333 망소빙". */
+    subtitle: z.string().optional(),
+    /** Description used for <meta name="description">. */
+    description: z.string().optional(),
+    /** Hero artwork. Falls back to the spec, then the class. */
+    heroImage: z.string().optional(),
+    lastUpdated: z.string().optional(),
+    /** Editors. Falls back to the spec, then the class. */
+    editors: z.string().optional(),
+    /** Italic note under the hero. HTML tags are allowed. */
+    note: z.string().optional(),
+    /** Hides the build from the site until set to false. */
+    incomplete: z.boolean().default(false),
+  }),
+});
+
+/**
+ * Shared blocks of a spec, shown above the build picker of every build. One MDX
+ * file per block, next to the spec's YAML in `src/content/specs/<class>/`, named
+ * `<spec>.shared.mdx`, e.g. `souleater/full-moon.shared.mdx`. Collapsed by default.
+ */
+const specBlocks = defineCollection({
+  loader: glob({
+    base: './src/content/specs',
+    pattern: '**/*.shared.{md,mdx}',
+    generateId: ({ entry }) => entry.replace(/\.shared\.(md|mdx)$/, '/shared'),
+  }),
+  schema: z.object({
+    /** Spec id this block belongs to, e.g. "souleater/full-moon". */
+    spec: z.string(),
+    /** Dropdown title, e.g. "Shared Notes". */
+    label: z.string(),
+    /** Sort order among the blocks of one spec (ascending). */
+    order: z.number().default(0),
+  }),
+});
+
+/**
+ * Standalone articles, served from the site root at their `path`. One MDX file
+ * per article in `src/content/articles/`. Files starting with `_` (such as
+ * `_template.mdx`) are not published.
+ */
+const articles = defineCollection({
+  loader: glob({ base: './src/content/articles', pattern: '**/[!_]*.{md,mdx}' }),
+  schema: z.object({
+    /** Page title, shown as the <h1> of the hero and in cards and search. */
+    title: z.string(),
+    /** URL of the article from the site root, e.g. "ark-grid" or "ark-grid/tier-list". */
+    path: z.string().regex(ARTICLE_PATH_PATTERN, 'Use lowercase letters, numbers and hyphens, separated by "/"'),
+    subtitle: z.string().optional(),
+    /** One-line summary shown on cards, search results and hover previews. Supports inline `[[…]]` references. */
+    summary: z.string().optional(),
+    /** Description used for <meta name="description">. Falls back to the summary. */
+    description: z.string().optional(),
+    /** Publish date. Articles are listed newest first. */
+    date: z.coerce.date(),
+    lastUpdated: z.string().optional(),
+    /** Hero artwork, also used as the thumbnail in cards, search and hover previews. Paths are relative to `public/images/`, e.g. "articles/01.jpg". Recommended ratio 32:17. */
+    heroImage: z.string().optional(),
+    /** Icon shown next to the title in search results. */
+    icon: z.string().optional(),
+    editors: z.string().optional(),
+    /** Italic note under the hero. HTML tags are allowed. */
+    note: z.string().optional(),
+    /** Used to filter the article list on the home page. */
+    tags: z.array(z.string()).default([]),
+    /** Shows the article in the Guides dropdown, under a subsection with this name, e.g. "Ark Grid". */
+    navGroup: z.string().trim().min(1).optional(),
+    /** Hides the article from routes, the home page, search and links until set to false. */
+    incomplete: z.boolean().default(false),
+  }),
+});
+
+export const collections = { classes, specs, builds, specBlocks, articles };

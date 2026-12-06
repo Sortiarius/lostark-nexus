@@ -1,0 +1,10 @@
+class: breaker
+label: "Brawl King Storm"
+traits:
+  - Domination
+  - Explosive Attack
+  - Rage
+  - Damage Amplification
+order: 1
+defaultBuild: placeholder
+incomplete: true

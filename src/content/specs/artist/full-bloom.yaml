@@ -1,0 +1,12 @@
+class: artist
+label: "Full Bloom"
+traits:
+  - Recovery
+  - Shield
+  - Tactical Maneuver
+  - Purify
+  - Attack Boost
+order: 2
+defaultBuild: placeholder
+support: true
+incomplete: true

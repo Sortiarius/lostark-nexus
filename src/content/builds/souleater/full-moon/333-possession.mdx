@@ -1,0 +1,745 @@
+---
+spec: souleater/full-moon
+label: 333 Possession
+summary: Full Moon 333 Harvester cores with [[core:Possession]], [[core:Soul Core]] and [[core:Footsteps of the Dead]].
+icon: Astaros
+ratings:
+  difficulty: 9
+  ceiling: 9
+  popularity: 8
+order: 1
+title: Full Moon Harvester Guide
+subtitle: Souleater
+description: 333 Full Moon Souleater guide for the KR April 2026 balance patch — ark grid, ark passives, engravings, skills, gems, rotation and FAQ.
+lastUpdated: May 20, 2026
+# HTML tags are allowed in `note`
+note: >-
+  This guide is created specifically for the new 333 Full Moon build coming with the future balance patch. See
+  <a href="https://maxroll.gg/lost-ark/news/kr-balance-patch-april-2026" target="_blank">KR's April 2026 Balance Patch</a> for details.
+---
+
+
+{/* ─── OVERVIEW ─── */}
+
+<Section id="overview" title="Why Play This Build?">
+  This build has a ceiling that is basically 30% stronger than current NE builds.
+  Literally just swap OMG
+
+  What changed in KR's April balance patch:
+
+  **Soul Core (Order Moon)**
+
+  - 10p: Changed to: During Deathlord Mode, cooldown of [Stygian] skills -50%
+  - 14p: <s>Entering Deathlord Mode</s> → Using Vestige activates destiny.
+  - 17p: [Stygian] casting speed +15% **and MP cost -50%. [Stygian] skill damage +20/25% while in Deathlord mode.**
+
+  **Possession (Order Star)**
+
+  - 14p: (same as before) + Gain Push Immunity.
+
+  With the new changes to Soul Core, Stygian (green skills) gain 50% CDR inside Deathlord mode, which allows you to cast multiple enhanced Gluttony/Astaros by activating Destiny with Vestige (newly changed 14p effect).
+  The new Destiny activation method (Vestige) allows you to basically reset your Stygian cooldowns in builder cycle with 2 casts of Vestige.
+  Stygian skills also gain a considerable damage boost inside Death Lord from this core (+11% compared to current Soul Core).
+
+  Possession core also grants Gluttony it's push immunity back while using the <Tripod skill="Gluttony" name="Possession" /> tripod.
+</Section>
+
+{/* ─── SYNERGY ─── */}
+
+<Section id="synergy" title="Party Synergies">
+  <SynergyBox
+    icon="icons/tripod_tier_1_97.png"
+    label="Damage Amplification"
+    type="Consistent Synergy"
+    skills={[
+      { icon: 'skills/deathyard.webp', name: 'Death Yard', duration: '12s' },
+      { icon: 'skills/lunaticedge.webp', name: 'Lunatic Edge', duration: '10s' },
+      { icon: 'skills/deathlord.webp', name: 'Deathlord Mode (Z)', duration: '10s' },
+    ]}
+  >
+    On hit, damage to foes from all party members **+6%**
+  </SynergyBox>
+
+  <Footnote>
+    Note: Deathlord Mode (Z) provides the same party-wide synergy as the skills listed above. Do not
+    confuse this duration with the self-buff duration of Deathlord Mode.
+  </Footnote>
+</Section>
+
+{/* ─── ARK GRID CORES ─── */}
+
+<Section id="ark-cores" title="Ark Grid Cores">
+  <ArkCores
+    tabs={['Sun', 'Moon', 'Star']}
+    cores={[
+      { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Footsteps of the Dead' },
+      { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Soul Core' },
+      { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Possession' },
+      { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+      { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+      { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+    ]}
+  >
+    <NoteBox>
+      333 Full Moon Harvester Cores. Having all 3 Relic Order Cores 17p+ activated is highly
+      recommended before swapping to this build.
+
+      The **absolute minimum requirement** is Relic <Core name="Soul Core" /> (Moon) + Legendary Footsteps (Sun) +
+      Legendary Possession (Star). This allows the rotation to function properly, but you are 21.8%
+      weaker than full Relic.
+
+      The **recommended minimum requirement** is Relic Soul Core (Moon) + Relic Footsteps (Sun) +
+      Relic Possession (Star). This setup is 9.4% weaker than full Relic.
+
+      Full Ancient Order cores are roughly 4.8% stronger than full Relic, not considering better
+      side nodes from slotting better astrogems. The Ancient Core upgrade priority is as follows:
+      Footsteps of the Dead (Sun, ~2.2%) > Soul Core (Moon, ~1.6%) > Possession (Star, ~1.0%).
+
+      Taken from [333 Order Core Analysis](https://www.inven.co.kr/board/lostark/5996/36377)
+    </NoteBox>
+  </ArkCores>
+</Section>
+
+{/* ─── ARK PASSIVES ─── */}
+
+<Section id="ark-passives" title="Ark Passives">
+  <Box class="ark-passives-box">
+    <Tabs
+      variant="pills"
+      tabs={[
+        { id: 'ark-blunt', label: 'Blunt Thorn', active: true },
+        { id: 'ark-standing', label: 'Standing Striker' },
+      ]}
+    >
+      <Panel id="ark-blunt" active>
+        <ArkGrid>
+          <ArkColumn title="Evolution">
+            <ArkRow>
+              <ArkItem label="Crit" value="10/30" />
+              <ArkItem label="Specialization" value="30/30" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Illicit Spell" value="2/2" />
+              <ArkItem label="Limit Break" value="1/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Zealous Smite" value="2/2" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Critical" value="1/1" />
+              <ArkItem label="Master" value="1/1" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Blunt Thorn" value="2/2" />
+            </ArkRow>
+          </ArkColumn>
+
+          <ArkColumn title="Enlightenment">
+            <ArkRow single>
+              <ArkItem label="Soul Affinity" value="3/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Full Moon Harvester" value="3/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Execution Enhancement" value="3/3" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Soul Guide" value="2/5" />
+              <ArkItem label="Soul Resonance" value="3/3" />
+            </ArkRow>
+          </ArkColumn>
+
+          <ArkColumn title="Leap">
+            <ArkRow>
+              <ArkItem label="Unleashed Power" value="5/5" />
+              <ArkItem label="Release Potential" value="4/5" />
+              <ArkItem class="Souleater" label="Instant Spell" value="2/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Death March of Darkness" value="3/3" />
+            </ArkRow>
+          </ArkColumn>
+        </ArkGrid>
+      </Panel>
+
+      <Panel id="ark-standing">
+        <ArkGrid>
+          <ArkColumn title="Evolution">
+            <ArkRow>
+              <ArkItem label="Crit" value="10/30" />
+              <ArkItem label="Specialization" value="30/30" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Illicit Spell" value="2/2" />
+              <ArkItem label="Limit Break" value="1/3" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Zealous Smite" value="1/2" />
+              <ArkItem label="Destruction Charger" value="1/2" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Critical" value="1/1" />
+              <ArkItem label="Master" value="1/1" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Standing Striker" value="2/2" />
+            </ArkRow>
+          </ArkColumn>
+
+          <ArkColumn title="Enlightenment">
+            <ArkRow single>
+              <ArkItem label="Soul Affinity" value="3/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Full Moon Harvester" value="3/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Execution Enhancement" value="3/3" />
+            </ArkRow>
+            <ArkRow>
+              <ArkItem label="Soul Guide" value="2/5" />
+              <ArkItem label="Soul Resonance" value="3/3" />
+            </ArkRow>
+          </ArkColumn>
+
+          <ArkColumn title="Leap">
+            <ArkRow>
+              <ArkItem label="Unleashed Power" value="5/5" />
+              <ArkItem label="Release Potential" value="4/5" />
+              <ArkItem class="Souleater" label="Instant Spell" value="2/3" />
+            </ArkRow>
+            <ArkRow single>
+              <ArkItem label="Death March of Darkness" value="3/3" />
+            </ArkRow>
+          </ArkColumn>
+        </ArkGrid>
+      </Panel>
+    </Tabs>
+
+    <NoteBox>
+      Default to <ArkPassive name="Blunt Thorn" /> (it's stronger, you get plenty of crit from ark passive without losing
+      anything). Standing Striker if you dislike white numbers. MPF is another option but you might
+      just oom.
+
+      General rule to follow is:
+
+      - If town crit rate including crit synergies is < 73%: Critical + Master
+      - If town crit rate including crit synergies is > 73%: Critical + Pulverize
+      - With 2 crit syns, move 1 point of zealous smite to destruction charger on top.
+
+      Basically just use your brain and adjust your ark passive nodes around to meet your desired
+      crit rate with/without crit syn.
+    </NoteBox>
+  </Box>
+</Section>
+
+{/* ─── ENGRAVINGS ─── */}
+
+<Section id="engravings" title="Engravings">
+  ### Core Engravings
+
+  <Engravings
+    core="true"
+    engravings={[
+      'Grudge',
+      'Cursed Doll',
+      'Keen Blunt Weapon',
+      'Raid Captain',
+      'Adrenaline',
+    ]}
+  />
+
+    ### Pick Two
+
+    <Engravings
+        engravings={[
+            'Heavy Armor',
+            'Magick Stream',
+        ]}
+    />
+</Section>
+
+<Section id="tables" title="Table Examples">
+    ### Comparison Table
+
+    <Table labelColumn>
+        <TableColumn>
+            <GameIcon name="Wind of Music" width={56} border/>
+            Soul Core
+        </TableColumn>
+        <TableColumn>
+            <GameIcon name="Possession" width={56} border/>
+            Possession
+        </TableColumn>
+        <TableRow label="Playstyle">
+            <TableCell>
+                - Constant uptime damage
+            </TableCell>
+            <TableCell>
+                - <Skill name="Astaros"/> burst
+            </TableCell>
+        </TableRow>
+        <NoteBox>
+
+            Any MDX here spans the full table width.
+
+            - Test
+
+        </NoteBox>
+    </Table>
+
+    ### Info Table
+
+    <Table>
+        <TableRow>
+            <TableCell shaded expand>
+                EXAMPLE
+            </TableCell>
+            <TableCell>
+                - <Skill name="Astaros"/> burst
+            </TableCell>
+            <TableCell>
+                - <Skill name="Astaros"/> burst
+            </TableCell>
+        </TableRow>
+        <TableRow equal>
+            <TableCell>
+                - These cells split evenly
+            </TableCell>
+            <TableCell>
+                - These cells split evenly
+            </TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell>
+                - Should be half
+            </TableCell>
+            <TableCell expand>
+                - This cell expands to fill the remaining space.
+            </TableCell>
+        </TableRow>
+        <NoteBox>
+
+            Any MDX here spans the full table width.
+
+            - Test
+
+        </NoteBox>
+    </Table>
+</Section>
+
+
+
+{/* ─── SKILLS ─── */}
+
+<Section id="skills" title="Skills">
+  <SkillGrid>
+      <SkillCard
+        name="Death Yard" tripods="1-2"
+        level="Lvl 7"
+        runes={[
+          { icon: 'runes/quickrecharge_epic.webp', label: 'Quick Recharge' },
+          { icon: 'runes/galewind_epic.webp', label: 'Galewind' },
+        ]}
+        tags={[
+          { label: 'Synergy', type: 'synergy' },
+          { label: 'Meter Gen', type: 'meter' },
+          { label: 'Mid Stagger', type: 'utility' },
+          { label: 'Paralysis Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Damage Amplification — Synergy
+        - Cry of the Dead - Changes to normal skill
+        - For 2nd row tripod, this is up to preference but do note the 3rd tripod makes the skill cast faster at the cost of mobility (and is a combo skill)
+      </SkillCard>
+
+      <SkillCard
+        name="Death Order" tripods="1-1-1"
+        level="Lvl 11"
+        runes={[{ icon: 'runes/wealth_legendary.webp', label: 'Wealth' }]}
+        tags={[
+          { label: 'Meter Gen', type: 'meter' },
+          { label: 'Mid Stagger', type: 'utility' },
+        ]}
+      >
+
+        - Soul Reversal - More meter generation
+        - Long Order — Extra hits for more meter generation
+        - Weak Point Detection - Damage increase
+      </SkillCard>
+
+      <SkillCard
+        name="Soul Drain" tripods="1-3-2"
+        level="Lvl 10"
+        runes={[{ icon: 'runes/wealth_epic.webp', label: 'Wealth' }]}
+        tags={[
+          { label: 'Meter Gen', type: 'meter' },
+          { label: 'Mid Stagger', type: 'utility' },
+          { label: 'Paralysis Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Soul Reversal - More meter generation
+        - Gravedigger - Changes to normal skill
+        - Death Grudge - More meter generation
+      </SkillCard>
+
+      <SkillCard
+        name="Astaros" tripods="3-2-1"
+        level="Lvl 14"
+        runes={[{ icon: 'runes/wealth_epic.webp', label: 'Wealth' }]}
+        tags={[
+          { label: 'Damage', type: 'damage' },
+          { label: 'Meter Gen', type: 'meter' },
+          { label: 'Weak Point Lv.1', type: 'utility' },
+          { label: 'Mid-High Stagger', type: 'utility' },
+          { label: 'Paralysis Immunity', type: 'utility' },
+        ]}
+      >
+
+        - <Tripod skill={"Astaros"} name={"Mind Enhancement"} /> — MP Cost Decrease
+        - Possession - Damage, also buffed by Order Star Core
+        - Delain Shackles — 20% crit rate on skill and more damage
+      </SkillCard>
+
+      <SkillCard
+        name="Gluttony" tripods="1-2-1"
+        level="Lvl 14"
+        runes={[
+          { icon: 'runes/rage_legendary.webp', label: 'Rage' },
+          { icon: 'runes/wealth_rare.webp', label: 'Wealth' },
+        ]}
+        tags={[
+          { label: 'Damage', type: 'damage' },
+          { label: 'Counter', type: 'counter' },
+          { label: 'Meter Gen', type: 'meter' },
+          { label: 'Low Stagger', type: 'utility' },
+          { label: 'Front Attack', type: 'utility' },
+          { label: 'Push Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Soul Reversal - More meter generation
+        - Possession - Damage, also buffed by Order Star Core (which also grants push immunity with this tripod)
+        - Onyx Moon Energy - More meter generation and damage
+      </SkillCard>
+
+      <SkillCard
+        name="Guillotine Swing" tripods="2-2-2"
+        level="Lvl 14"
+        runes={[{ icon: 'runes/wealth_rare.webp', label: 'Wealth' }]}
+        tags={[
+          { label: 'Damage', type: 'damage' },
+          { label: 'Weak Point Lv.1', type: 'utility' },
+          { label: 'Mid-High Stagger', type: 'utility' },
+          { label: 'Paralysis Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Concussion — Increases Stagger, or Weak Point Enhancement - Weak Point Lv. +1
+        - Scaffold - Highest damage tripod, can also opt for Weak Point Detection
+        - Otherworldly Monarch - More meter generation and damage
+      </SkillCard>
+
+      <SkillCard
+        name="Reaper's Scythe" tripods="2-3-2"
+        level="Lvl 14"
+        runes={[{ icon: 'runes/galewind_legendary.webp', label: 'Galewind' }]}
+        tags={[
+          { label: 'Damage', type: 'damage' },
+          { label: 'Mid-High Stagger', type: 'utility' },
+          { label: 'Back Attack', type: 'utility' },
+          { label: 'Push Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Tenacity - Grants Push Immunity
+        - Weak Point Detection — Damage Increase
+        - Otherworldly Monarch - More meter generation and damage
+      </SkillCard>
+
+      <SkillCard
+        name="Vestige" tripods="1-2-1"
+        level="Lvl 14"
+        runes={[{ icon: 'runes/galewind_legendary.webp', label: 'Galewind' }]}
+        tags={[
+          { label: 'Destiny', type: 'synergy' },
+          { label: 'Damage', type: 'damage' },
+          { label: 'Mid-High Stagger', type: 'utility' },
+          { label: 'Paralysis Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Mind Enhancement - MP Cost Reduction
+        - Rear Blast - Instant vestige as it is used to proc destiny; speeds up cycle speed
+        - Two Souls — Damage Increase + Skill stacks to two
+      </SkillCard>
+  </SkillGrid>
+</Section>
+
+{/* ─── T-SKILL + AWAKENING ─── */}
+
+<Section id="awakening" title="T Skill & Awakening">
+  <SkillGrid>
+      <SkillCard
+        name="Fatal Finale"
+        level="Hyper Awakening Skill (T Skill)"
+        tags={[
+          { label: 'Damage', type: 'damage' },
+          { label: 'Mid-High Stagger', type: 'utility' },
+          { label: 'Paralysis Immunity', type: 'utility' },
+        ]}
+      >
+
+        - Use only inside deathlord mode.
+        - Replaces Reaper's Scythe during your deathlord rotation.
+      </SkillCard>
+
+      <SkillCard
+        name="The End"
+        level="Awakening / Hyper Awakening"
+        tags={[
+          { label: 'Damage', type: 'damage' },
+          { label: 'High Stagger', type: 'utility' },
+          { label: 'Push Immunity, Status Ailment Immunity', type: 'utility' },
+        ]}
+      >
+
+        - You can use awakening in your atropine/opener rotation to make full use of the 10s window, right before your second Gluttony/Astaros rotation in burst.
+      </SkillCard>
+  </SkillGrid>
+</Section>
+
+{/* ─── GEMS ─── */}
+
+<Section id="gems" title="Gem Priority">
+  <GemRow
+    type="dmg"
+    title="DMG"
+    steps={['astaros', 'gluttony', 'vestige', 'guillotine', 'reaperscythe', 'deathorder']}
+  >
+    <NoteBox slot="intro">
+      Gems are listed in order of most to least important from left to right.
+    </NoteBox>
+  </GemRow>
+
+  <GemRow
+    type="cdr"
+    title="CDR"
+    steps={[
+      'astaros',
+      { skill: 'vestige', sep: '>' },
+      { skill: 'deathorder', sep: '=' },
+      { skill: 'gluttony', sep: '=' },
+      { skill: 'souldrain', sep: '=' },
+    ]}
+  >
+    <NoteBox>
+      The most important cooldown gems are <Skill name="Astaros" />, followed by Vestige, then Death Order.
+
+      - This build is fully functional on Lv.8 CDR gems. Your cooldowns coming back up is mostly
+        from destiny activation on Vestige.
+      - You can also get away with using lower level CDR gems (6/7s), you will only feel the
+        difference on Astaros/Vestige.
+      - Try to keep your other cdr gems around maximum 2 levels lower than your Astaros/Vestige gems.
+
+      The damage split between between Gluttony/Guillotine Swing/Vestige is pretty close (~16-17%
+      each, might be some variance too), would recommend upgrading them equally.
+
+      - Guillotine Swing in real raid might have a lower dmg distribution, e.g in EX Nightmare Brel.
+      - Damage distribution currently looks something like this: Astaros ~24%,
+        Gluttony/Guillotine Swing/Vestige ~16-17% each, T-skill ~14-17% (depends on how many casts u
+        can get off), Reaper's Scythe ~7-8%. (Will update when we can test on NA).
+    </NoteBox>
+  </GemRow>
+</Section>
+
+{/* ─── DPS DISTRIBUTION ─── */}
+
+<Section id="dps" title="DPS Distribution">
+  <DpsDistribution
+    data={[
+      { label: 'Astaros', value: 24, color: '#3d9ea7' },
+      { label: 'Gluttony', value: 17, color: '#3d9ea7' },
+      { label: 'Vestige', value: 17, color: '#9b6fd4' },
+      { label: 'Guillotine Swing', value: 15, color: '#9b6fd4' },
+      { label: 'Fatal Finale', value: 14, color: '#7e53b6', icon: 'skills/fatalfinale.webp' },
+      { label: "Reaper's Scythe", value: 8, color: '#9b6fd4' },
+      { label: 'Death Order', value: 3, color: '#3d9ea7' },
+      { label: 'Other', value: 2, color: '#3d4060' },
+    ]}
+    note="Vestige and Gluttony are very close (16-17% with some variance), Guillotine Swing is around 14-15% in a real raid, T-Skill range is 14–17%."
+  />
+</Section>
+
+{/* ─── ROTATION ─── */}
+
+<Section id="rotation" title="Rotation">
+  <Rotation>
+    <RotationCard
+      phase="Adrenaline/Opener"
+      desc="Any 4 skills besides Astaros and Gluttony. Vestige at least once to activate Destiny."
+      steps={['souldrain', 'vestige', 'deathyard', 'guillotine', 'deathlord']}
+      highlight="last"
+    />
+
+    <RotationCard
+      phase="Burst no T Skill"
+      steps={['astaros', 'gluttony', 'vestige', 'guillotine', 'reaperscythe', 'gluttony', 'astaros']}
+    />
+
+    <RotationCard
+      phase="Burst with T Skill"
+      steps={['astaros', 'gluttony', 'vestige', 'guillotine', 'fatalfinale', 'gluttony', 'astaros']}
+    />
+
+    <RotationCard
+      phase="Exiting burst"
+      steps={['deathorder', 'vestige']}
+      highlight="last"
+    >
+      <NoteBox>
+        Vestige here directly after Death Order to exit Deathlord mode, which allows most of Death
+        Order's ticks to hit outside of form for meter gen.
+      </NoteBox>
+    </RotationCard>
+
+    <RotationCard
+      phase="Builder cycle"
+      steps={[
+        'souldrain',
+        'deathyard',
+        'gluttony',
+        'deathorder',
+        'astaros',
+        'vestige',
+        'vestige',
+        'guillotine',
+        'reaperscythe',
+        'deathorder',
+        'souldrain',
+        'deathyard',
+        'deathlord',
+      ]}
+      highlight="last"
+    >
+      <NoteBox>
+        This is the ideal 2.5 Death Order builder cycle. If you miss skills and need to recover,
+        use Gluttony/Astaros as needed to fill and skip them inside the first part of your Burst
+        rotation.
+
+        If you are unable to cast Death Order before using Vestige to exit Deathlord mode, you can
+        cast Death Order right after Vestige (3 Death Order Rotation)
+
+        - Slightly longer (~2 seconds) rotation as you need to wait for 2nd Death Order cd to come
+          off before double Vestige in builder.
+      </NoteBox>
+    </RotationCard>
+  </Rotation>
+</Section>
+
+{/* ─── FAQ ─── */}
+
+<Section id="faq" title="FAQ">
+  <Faq>
+    <FaqItem>
+
+      <FaqQuestion>
+
+          <span>Can you cap  <Engraving name={"Raid Captain"} />  without  <Skill name={"Lunatic Edge"} />  ?</span>
+
+      </FaqQuestion>
+
+      <FaqAnswer>
+
+      Yes, but only inside Deathlord mode. 20% Deathlord, 1% Mainstat, 9% Yearning, 5% Feast, 5% Sun
+      Core → 40% Movespeed
+
+      Out of form you will be at 20% Movespeed base, but keep in mind some supports have extra
+      sources to grant movespeed with for example:
+
+      - Artist has 10% movespeed from Identity (80-85% uptime).
+      - Valkyrie has 8% movespeed from Identity (100% uptime).
+
+      </FaqAnswer>
+
+    </FaqItem>
+
+    <FaqItem>
+
+      <FaqQuestion>
+
+      Is it really 30% stronger than NE???
+
+      </FaqQuestion>
+
+      <FaqAnswer>
+
+      Yes. Post KR Balance nerf it is still 19-20% stronger.
+
+      </FaqAnswer>
+
+    </FaqItem>
+  </Faq>
+</Section>
+
+{/* ─── RESOURCES ─── */}
+
+<Section id="resources" title="Resources">
+  <Resources>
+    <Resource
+      href="https://www.youtube.com/watch?v=YSvyF-hNZ3s"
+      label="4249CP Playemonster Ratlympics Serca G2"
+      notes={[
+        {
+          prefix: '| loadout: ',
+          href: 'https://lostark.bible/character/snapshot/v3/090071af85716b7246ccd7daaa277fbb845c39d70aefa981c508dd8e2a419c15?i=UGxheWVtb25zdGVyLU5BLTM0MDM3ZGU3',
+          label: 'young and talented playemonster',
+        },
+        {
+          prefix: '| stream: ',
+          href: 'https://www.twitch.tv/mattshew',
+          label: 'young and talented ttv/mattshew',
+        },
+      ]}
+    />
+
+    <Resource
+      href="https://www.youtube.com/watch?v=cNzHeG5ChO4"
+      label="5138CP 675mil Trixion"
+      notes={[
+        {
+          prefix: '| lopec: ',
+          href: 'https://lopec.kr/character/specPoint/%EA%B7%B8%EB%A6%BC%EB%8D%94%EC%9C%84%EC%B9%98',
+          label: '그림더위치',
+        },
+      ]}
+    />
+
+    <Resource
+      href="https://www.youtube.com/watch?v=lzc2YrdOLds"
+      label="8568CP 1.145bil Trixion"
+      notes={[
+        {
+          prefix: '| lopec: ',
+          href: 'https://lopec.kr/character/specPoint/%ED%9D%AC%EC%98%81',
+          label: '희영',
+        },
+      ]}
+    />
+
+    <Resource
+      href="https://www.youtube.com/watch?v=rCd4I2xX9DQ"
+      label="7642CP EX Nightmare Brelshaza"
+      notes={[
+        {
+          prefix: '| lopec: ',
+          href: 'https://lopec.kr/character/specPoint/%EC%88%9C%ED%95%9C%EC%96%91',
+          label: '순한양',
+        },
+      ]}
+    />
+  </Resources>
+</Section>

@@ -1,0 +1,11 @@
+---
+/** Vertical list of rotation cards. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['rotation-box', className]}>
+  <slot />
+</div>

@@ -1,0 +1,75 @@
+---
+import { img } from '../../lib/skills';
+import { resolveArkGridCore, coreTip } from '../../lib/arkgrid';
+
+interface Core {
+  icon: string;
+  label: string;
+  /** Optional ark grid entry id (`tip.name.core_*` suffix). Resolved from `label` when omitted. */
+  id?: string;
+}
+
+interface Props {
+  /** Labels of the static header tabs, e.g. ['Sun', 'Moon', 'Star']. */
+  tabs?: string[];
+  /** Cores rendered in the 3-column grid, in display order. */
+  cores?: Core[];
+}
+
+const { tabs = [], cores = [] } = Astro.props;
+
+// Resolve the tooltip payload for the cores actually used on this page — only
+// those entries are serialized into the HTML, everything else stays out.
+const used: Record<string, ReturnType<typeof coreTip>> = {};
+const resolved = cores.map((core) => {
+  const match = resolveArkGridCore({ label: core.label, id: core.id });
+  if (match.warning) console.warn(`[ArkCores] ${match.warning}`);
+  if (match.id && match.entry) used[match.id] = coreTip(match.entry);
+  return { ...core, tipId: match.id && match.entry ? match.id : undefined };
+});
+---
+
+<div class="ark-passives-box">
+  {
+    tabs.length > 0 && (
+      <div class="core-tabs">
+        {tabs.map((tab) => (
+          <button type="button" class="core-tab">
+            {tab}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="core-grid">
+    {
+      resolved.map((core) => (
+        <div class="core-col">
+          <div class="core-item">
+            <div class="core-icon">
+              <img src={img(core.icon)} alt={core.label} />
+            </div>
+            <div class="core-label" data-arktip-id={core.tipId} data-arktip-kind="core" tabindex={core.tipId ? '0' : undefined}>
+              {core.label}
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <slot />
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="core" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>
+

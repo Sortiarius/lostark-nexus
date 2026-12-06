@@ -1,0 +1,10 @@
+class: soulfist
+label: "Robust Spirit"
+traits:
+  - Power Up
+  - Continuous Attack
+  - Explosive Attack
+  - Fighting Spirit Enh.
+order: 2
+defaultBuild: placeholder
+incomplete: true

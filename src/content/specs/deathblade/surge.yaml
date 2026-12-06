@@ -1,0 +1,10 @@
+class: deathblade
+label: "Surge"
+traits:
+  - Continuous Attack
+  - Mobility
+  - Explosive Attack
+  - Tactical Command
+order: 2
+defaultBuild: placeholder
+incomplete: true

@@ -1,0 +1,20 @@
+---
+/**
+ * Ark passive tree layout: three columns of items.
+ *
+ *   <ArkGrid>
+ *     <ArkColumn title="Evolution">
+ *       <ArkRow>
+ *         <ArkItem icon="passive/..." label="Crit" value="10/30" />
+ *       </ArkRow>
+ *     </ArkColumn>
+ *   </ArkGrid>
+ */
+---
+
+<div class="ark-passives-box">
+  <div class="ark-grid">
+    <slot />
+  </div>
+  <slot name="notes" />
+</div>

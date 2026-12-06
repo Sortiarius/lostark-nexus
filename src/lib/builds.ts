@@ -1,0 +1,45 @@
+/** A section of a build, as recorded by `src/lib/build-ids-plugin.mjs`. */
+export interface BuildSection {
+  /** Id as written in the build file, e.g. "skills". */
+  id: string;
+  title: string;
+}
+
+/** One entry of the table of contents: a build and its sections. */
+export interface BuildContents {
+  id: string;
+  label: string;
+  sections: { title: string; href: string }[];
+}
+
+/**
+ * Separator between the build id and a section id. Must match the value in
+ * `src/lib/build-ids-plugin.mjs`, which prefixes every <Section id> in build files.
+ */
+export const BUILD_SCOPE_SEPARATOR = '--';
+
+/** Last path segment of a content id: "souleater/full-moon/333-possession" → "333-possession". */
+export function leafIdOf(entry: { id: string }): string {
+  return entry.id.split('/').pop() ?? entry.id;
+}
+
+/** Anchor of one section inside one build. */
+export function scopedSectionId(buildId: string, sectionId: string): string {
+  return `${buildId}${BUILD_SCOPE_SEPARATOR}${sectionId}`;
+}
+
+export function buildContents(buildId: string, label: string, sections: BuildSection[]): BuildContents {
+  return {
+    id: buildId,
+    label,
+    sections: sections.map((section) => ({
+      title: section.title,
+      href: `#${scopedSectionId(buildId, section.id)}`,
+    })),
+  };
+}
+
+/** Link to a spec page that preselects one build. */
+export function buildHref(specHref: string, buildId: string): string {
+  return `${specHref}?build=${encodeURIComponent(buildId)}`;
+}

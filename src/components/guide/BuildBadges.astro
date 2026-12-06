@@ -1,0 +1,136 @@
+---
+/**
+ * Build picker. Each build is a compact card. Clicking one shows that build's
+ * panel in place and writes `?build=<id>` into the URL, so the current build
+ * can be linked. All builds of a spec are rendered; this only toggles which one
+ * is visible. The same switch is used by the table of contents
+ * (`data-build-target` buttons). Rating bars sit behind a "Details" toggle.
+ *
+ *   <BuildBadges builds={[{ id: '333-possession', label: '333 Possession' }]} defaultId="333-possession" />
+ */
+import BuildCard from './BuildCard.astro';
+import BuildRatings from './BuildRatings.astro';
+import { hasRatings, type Ratings } from '../../lib/ratings';
+
+interface BuildOption {
+  id: string;
+  label: string;
+  summary?: string;
+  icon?: string;
+  ratings?: Ratings;
+}
+
+interface Props {
+  builds: BuildOption[];
+  defaultId: string;
+  activeId?: string;
+}
+
+const { builds, defaultId, activeId = defaultId } = Astro.props;
+---
+
+{
+  builds.length > 0 && (
+    <div class="hero-builds" data-default-build={defaultId}>
+      {builds.map((build) => (
+        <div class="build-option">
+          <BuildCard
+            as="button"
+            type="button"
+            size="sm"
+            label={build.label}
+            summary={build.summary}
+            icon={build.icon}
+            active={build.id === activeId}
+            data-build-target={build.id}
+          />
+          {hasRatings(build.ratings) && (
+            <details class="build-details">
+              <summary>Details</summary>
+              <BuildRatings ratings={build.ratings} />
+            </details>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .hero-builds {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .build-option {
+    flex: 0 1 200px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .build-details {
+    font-family: var(--font-mono);
+  }
+  .build-details summary {
+    cursor: pointer;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .build-details[open] summary,
+  .build-details summary:hover {
+    color: var(--gold-dim);
+  }
+</style>
+
+<script>
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-build-panel]'));
+  const targets = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-build-target]'));
+  const sectionGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-build-sections]'));
+  const defaultId = document.querySelector<HTMLElement>('[data-default-build]')?.dataset.defaultBuild;
+
+  if (panels.length > 0 && defaultId) {
+    const ids = panels.map((panel) => panel.dataset.buildPanel);
+
+    function activate(requested: string | null) {
+      const active = requested && ids.includes(requested) ? requested : defaultId!;
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.buildPanel !== active;
+      });
+      sectionGroups.forEach((group) => {
+        group.hidden = group.dataset.buildSections !== active;
+      });
+      targets.forEach((target) => {
+        target.classList.toggle('active', target.dataset.buildTarget === active);
+      });
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('build', active);
+      history.replaceState(history.state, '', url);
+      document.dispatchEvent(new CustomEvent('build:change', { detail: { id: active } }));
+      return active;
+    }
+
+    targets.forEach((target) => {
+      target.addEventListener('click', () => {
+        const active = activate(target.dataset.buildTarget ?? null);
+        if (target.hasAttribute('data-build-jump')) {
+          document
+            .querySelector<HTMLElement>(`[data-build-panel="${active}"]`)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    activate(new URLSearchParams(window.location.search).get('build'));
+  }
+</script>

@@ -1,0 +1,40 @@
+---
+/**
+ * Class icon next to a class name. Decorative: the name next to it carries the meaning.
+ *
+ *   <ClassIcon icon={cls.data.icon} size={24} />
+ */
+import { img } from '../../lib/skills';
+
+interface Props {
+  /** Raw path from the class entry, e.g. "images/ClassIcons/Assassin/Assassin_Souleater.png". */
+  icon?: string;
+  /** Width and height in px. */
+  size?: number;
+  class?: string;
+}
+
+const { icon, size = 24, class: className } = Astro.props;
+---
+
+{
+  icon && (
+    <img
+      class:list={['class-icon', className]}
+      src={img(icon)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+    />
+  )
+}
+
+<style>
+  .class-icon {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+</style>
