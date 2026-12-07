@@ -13,7 +13,7 @@
  * components may therefore repeat entries without duplicating work.
  */
 
-export type ArkTipKind = 'core' | 'passive' | 'engraving' | 'skill' | 'tripod' | 'article';
+export type ArkTipKind = 'core' | 'passive' | 'engraving' | 'skill' | 'tripod' | 'item' | 'article';
 
 export interface ArkGridCoreTip {
   name: string;
@@ -48,6 +48,10 @@ export interface ArkSkillTip {
   name: string;
   /** Cooldown in seconds (0 when the skill has none). */
   cooldown: number;
+  /** Class subtype, shown as "[label]" under the name; absent when the skill has none. */
+  subtype?: { label: string; color: string; plain?: boolean };
+  /** Weak Point, attack type, counter, stagger and super armor lines; empty when none apply. */
+  details: { text: string; tone: 'yellow' | 'orange' }[];
   image: string;
   /** Effect at the requested level; empty when the skill has no text. */
   effect: string;
@@ -60,6 +64,21 @@ export interface ArkTripodTip {
   image: string;
   /** Empty when GameMsg has no English text for the tripod. */
   effect: string;
+}
+
+export interface ArkItemTip {
+  name: string;
+  /** Item grade, 0–9; drives the card tint. */
+  grade: number;
+  /** Rarity label, e.g. "Legendary"; empty for unknown grades. */
+  gradeLabel: string;
+  /** Name colour for the grade. */
+  gradeColor: string;
+  image: string;
+  /** Description with game colors; empty when the item has none. */
+  effect: string;
+  /** Astrogem processing attempts at this rarity; absent for other items. */
+  attempts?: number;
 }
 
 export interface ArkArticleTip {
@@ -138,9 +157,17 @@ function renderEngraving(engraving: ArkEngravingTip): string {
 
 /** Mokokompendium-style skill card: icon, name, cooldown, description. */
 function renderSkill(skill: ArkSkillTip): string {
-  const meta = skill.cooldown > 0 ? `<div class="ark-tip-cat">Cooldown ${skill.cooldown}s</div>` : '';
-  const body = skill.effect
-    ? `<div class="ark-tip-body">${skill.effect}</div>`
+  const subtype = skill.subtype
+    ? `<div class="ark-tip-subtype" style="color: ${esc(skill.subtype.color)}">${skill.subtype.plain ? esc(skill.subtype.label) : `[${esc(skill.subtype.label)}]`}</div>`
+    : '';
+  const cooldown = skill.cooldown > 0 ? `<div class="ark-tip-cat">Cooldown ${skill.cooldown}s</div>` : '';
+  const meta = subtype + cooldown;
+  const effect = skill.effect ? `<div class="ark-tip-body">${skill.effect}</div>` : '';
+  const details = (skill.details ?? [])
+    .map((d) => `<div class="ark-tip-detail ark-tip-detail--${d.tone}">${esc(d.text)}</div>`)
+    .join('');
+  const body = effect || details
+    ? `${effect}${details ? `<div class="ark-tip-details">${details}</div>` : ''}`
     : `<div class="ark-tip-body ark-tip-empty">No description available</div>`;
 
   return (
@@ -165,6 +192,28 @@ function renderTripod(tripod: ArkTripodTip): string {
   );
 }
 
+/** Item card: grade-tinted name, rarity line, description. */
+function renderItem(item: ArkItemTip): string {
+  const cat = item.gradeLabel
+    ? `<div class="ark-tip-cat ark-tip-cat--grade" style="color: ${esc(item.gradeColor)}">${esc(item.gradeLabel)}</div>`
+    : '';
+  const body = item.effect
+    ? `<div class="ark-tip-body">${item.effect}</div>`
+    : `<div class="ark-tip-body ark-tip-empty">No description available</div>`;
+  const attempts =
+    item.attempts !== undefined
+      ? `<div class="ark-tip-details"><div class="ark-tip-detail ark-tip-detail--plain">Processing attempts: ${item.attempts}</div></div>`
+      : '';
+
+  return (
+    `<div class="ark-tip-head">` +
+    `<img class="ark-tip-icon ark-tip-icon--item" src="${esc(item.image)}" alt="" />` +
+    `<div><div class="ark-tip-name" style="color: ${esc(item.gradeColor)}">${esc(item.name)}</div>${cat}</div></div>` +
+    body +
+    attempts
+  );
+}
+
 /** Article preview: optional thumbnail, title and plain-text summary. */
 function renderArticle(article: ArkArticleTip): string {
   const thumb = article.image ? `<img class="ark-tip-thumb" src="${esc(article.image)}" alt="" />` : '';
@@ -181,6 +230,7 @@ const RENDERERS: Record<ArkTipKind, (data: never) => string> = {
   engraving: renderEngraving as (data: never) => string,
   skill: renderSkill as (data: never) => string,
   tripod: renderTripod as (data: never) => string,
+  item: renderItem as (data: never) => string,
   article: renderArticle as (data: never) => string,
 };
 
@@ -232,6 +282,8 @@ export function initArkTooltip(): void {
     } else if (kind === 'tripod') {
       const tier = (data as ArkTripodTip).tier;
       if (tier) variant = ` ark-tip--tripod-${tier}`;
+    } else if (kind === 'item') {
+      variant = ` ark-tip--grade-${(data as ArkItemTip).grade}`;
     }
     card.className = 'ark-tip ark-tip--' + kind + variant;
     card.innerHTML = render(data as never);

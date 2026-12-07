@@ -17,6 +17,12 @@
  *               never copied into public/ — there are far too many of them)
  *     maxLevel  highest SecondaryKey (20 for most levelable skills)
  *     cooldown  seconds (0 when the skill has no cooldown)
+ *     subtype   IdentityCategory code (class subtype such as Holy or Ghast; 0 = none).
+ *               Labels live in src/lib/skillSubtype.ts.
+ *     combat    raw combat codes from the Skill table, constant across levels:
+ *               weakPoint (Weak Point Lv.), stagger (Stiffness tooltip type),
+ *               superArmor, directionalAttack, counterAttack.
+ *               Labels live in src/lib/skillCombat.ts.
  *     levels    effect text at each level, game colors as HTML, indexed
  *               from level 1 (levels[0] = level 1)
  *
@@ -117,7 +123,9 @@ const className = createClassNameResolver({ dbMsg, dbPC, onWarning: (w) => warni
 // ── build ───────────────────────────────────────────────────────────────────
 const rows = dbSkill
   .prepare(
-    `SELECT PrimaryKey, SecondaryKey, Name, "Desc", Icon, IconIndex, LearnClass, Cooltime
+    `SELECT PrimaryKey, SecondaryKey, Name, "Desc", Icon, IconIndex, LearnClass, Cooltime,
+            PartsAttackLevelTooltip, StiffnessTooltipType, SuperArmorTooltip,
+            DirectionalAttackTooltipType, CounterAttackTooltipType, IdentityCategory
        FROM Skill
       WHERE Name LIKE ? AND Icon != ?
       ORDER BY PrimaryKey, SecondaryKey`
@@ -178,6 +186,14 @@ for (const [id, group] of Object.entries(byId)) {
     cdn: `${ICON_CDN}/${slug}.png`,
     maxLevel,
     cooldown: Math.round((base.Cooltime || 0) / 1000),
+    subtype: base.IdentityCategory,
+    combat: {
+      weakPoint: base.PartsAttackLevelTooltip,
+      stagger: base.StiffnessTooltipType,
+      superArmor: base.SuperArmorTooltip,
+      directionalAttack: base.DirectionalAttackTooltipType,
+      counterAttack: base.CounterAttackTooltipType,
+    },
     levels,
   };
   if (byName.has(name)) byName.get(name).push(id);

@@ -12,6 +12,8 @@ interface Props {
   skill?: string;
   /** PCClass number or name, for ark passives shared between classes. */
   class?: number | string;
+  /** Item id, for items that share a name with another item. */
+  id?: string;
   /** Icon width: px or any CSS length. Height follows when only one is set. */
   width?: number | string;
   /** Icon height: px or any CSS length. Width follows when only one is set. */
@@ -22,9 +24,9 @@ interface Props {
   border?: boolean;
 }
 
-const { name, kind, skill, class: classRef, width, height, align, border = false } = Astro.props;
+const { name, kind, skill, class: classRef, id, width, height, align, border = false } = Astro.props;
 
-const resolved = name ? resolveGameIcon({ name, kind, skill, class: classRef }) : undefined;
+const resolved = name ? resolveGameIcon({ name, kind, skill, class: classRef, id }) : undefined;
 if (resolved?.warning) console.warn(`[GameIcon] ${resolved.warning}`);
 
 const Tag = align ? 'div' : 'span';

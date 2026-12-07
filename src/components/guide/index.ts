@@ -34,6 +34,7 @@ export { default as TableColumn } from './TableColumn.astro';
 export { default as TableRow } from './TableRow.astro';
 export { default as TableCell } from './TableCell.astro';
 export { default as GameIcon } from './GameIcon.astro';
+export { default as Item } from './Item.astro';
 export { default as BuildBadges } from './BuildBadges.astro';
 export { default as SpecBlock } from './SpecBlock.astro';
 export { default as ClassComparison } from './ClassComparison.astro';

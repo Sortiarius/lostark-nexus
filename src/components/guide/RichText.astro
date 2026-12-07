@@ -5,6 +5,7 @@ import Skill from './Skill.astro';
 import Engraving from './Engraving.astro';
 import ArkPassive from './ArkPassive.astro';
 import Tripod from './Tripod.astro';
+import Item from './Item.astro';
 import ArticleLink from './ArticleLink.astro';
 import { richSegments } from '../../lib/richText';
 
@@ -24,6 +25,7 @@ const segments = richSegments(text);
     if (segment.type === 'core') return <Core name={segment.name} id={segment.id} />;
     if (segment.type === 'engraving') return <Engraving name={segment.name} id={segment.id} />;
     if (segment.type === 'passive') return <ArkPassive name={segment.name} value={segment.value} id={segment.id} />;
+    if (segment.type === 'item') return <Item name={segment.name} id={segment.id} grade={segment.grade} />;
     if (segment.type === 'article') return <ArticleLink path={segment.path} preview={segment.preview} />;
     return <Tripod skill={segment.skill} name={segment.name} tier={segment.tier} option={segment.option} />;
   })

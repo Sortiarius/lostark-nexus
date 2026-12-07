@@ -12,6 +12,9 @@
  *   [[tripod:Death Yard/2.2]]               Tripod by tier.option
  *   [[article:ark-grid]]                    Article link with hover preview
  *   [[article:ark-grid|nopreview]]          Article link without hover preview
+ *   [[item:Ark Grid Stone]]                 Item by name
+ *   [[item:Ark Grid Stone#1234]]            Item by id, for shared names
+ *   [[item:Order Astrogem: Stability@Epic]] Item at a rank, for items sold at several ranks
  *
  * `@value` and `#id` are optional and can be combined as `@value#id`.
  */
@@ -23,9 +26,10 @@ export type RichSegment =
   | { type: 'engraving'; name: string; id?: string }
   | { type: 'passive'; name: string; value?: string; id?: string }
   | { type: 'tripod'; skill: string; name?: string; tier?: number; option?: number }
+  | { type: 'item'; name: string; id?: string; grade?: string }
   | { type: 'article'; path: string; preview: boolean };
 
-const REF = /\[\[(skill|core|engraving|passive|tripod|article):([^\]]+)\]\]/g;
+const REF = /\[\[(skill|core|engraving|passive|tripod|item|article):([^\]]+)\]\]/g;
 
 function splitBody(body: string): { target: string; value?: string; id?: string } {
   let rest = body.trim();
@@ -59,6 +63,8 @@ function refSegment(kind: string, body: string): RichSegment {
       return { type: 'engraving', name: target, id };
     case 'passive':
       return { type: 'passive', name: target, value, id };
+    case 'item':
+      return { type: 'item', name: target, id, grade: value };
     default: {
       const slash = target.indexOf('/');
       const skill = slash >= 0 ? target.slice(0, slash).trim() : target;

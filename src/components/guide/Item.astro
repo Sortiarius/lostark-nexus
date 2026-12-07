@@ -1,0 +1,32 @@
+---
+import InlineChip from './InlineChip.astro';
+import { resolveItem, itemTip, ITEM_GRADES } from '../../lib/items';
+
+interface Props {
+  /** Display name of the item, e.g. "Ark Grid Stone". */
+  name: string;
+  /** Text shown in the chip — defaults to the item's name. */
+  label?: string;
+  /** Item id, for names shared by several items. */
+  id?: string;
+  /** Rarity, for items that exist at several ranks (astrogems), e.g. "Epic". Defaults to the highest rank. */
+  grade?: string;
+}
+
+const { name, label, id, grade } = Astro.props;
+
+const resolved = resolveItem({ name, id, grade });
+if (resolved.warning) console.warn(`[Item] ${resolved.warning}`);
+
+const tip = resolved.item && resolved.id ? itemTip(resolved.id, resolved.item) : undefined;
+const color = resolved.item ? ITEM_GRADES[resolved.item.grade]?.color : undefined;
+---
+
+<InlineChip
+  kind="item"
+  tipId={tip?.key}
+  src={resolved.item?.cdn}
+  label={label ?? resolved.item?.name ?? name}
+  payload={tip ? { [tip.key]: tip.tip } : undefined}
+  color={color}
+/>

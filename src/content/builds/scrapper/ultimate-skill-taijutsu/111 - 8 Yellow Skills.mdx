@@ -1,0 +1,586 @@
+---
+spec: scrapper/ultimate-skill-taijutsu
+label: 111 - 8 Yellow Skills
+title: "Ultimate Skill: Taijutsu Scrapper Guide"
+subtitle: Scrapper
+order: 1
+summary: "[[skill:Earth Rend]] becomes your main damge skill. [[core:Earth Collapse]], [[core:Fighting Spirit Enhancement]] and [[core:Ground-Breaker]]."
+icon: Earth Rend
+ratings:
+  difficulty: 4
+  ceiling: 6
+  popularity: 9
+description: 111 im a nub
+lastUpdated: Dec 6, 2026
+# HTML tags are allowed in `note`
+note: >-
+  Yeah
+---
+---
+
+
+{/* ─── OVERVIEW ─── */}
+
+<Section id="overview" title="Why Play This Build?">
+    WIP
+</Section>
+
+{/* ─── SYNERGY ─── */}
+
+<Section id="synergy" title="Party Synergies">
+    <SynergyBox
+        icon="icons/tripod_tier_1_97.png"
+        label="Damage Amplification"
+        type="Consistent Synergy"
+        skills={[
+            { icon: 'Fierce Tiger Strike', name: 'Fierce Tiger Strike', duration: '8s' },
+            { icon: 'Tenacity Release', name: 'Tenacity Release', duration: '10s' },
+
+            ]}
+    >
+        On hit, damage to foes from all party members **+6%**
+    </SynergyBox>
+
+    <Footnote>
+        Note: Tenacity Release is when you press your identity (default key z).
+    </Footnote>
+</Section>
+
+{/* ─── ARK GRID CORES ─── */}
+
+<Section id="ark-cores" title="Ark Grid Cores">
+    <ArkCores
+        tabs={['Sun', 'Moon', 'Star']}
+        cores={[
+            { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Earth Collapse' },
+            { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Fighting Spirit Enhancement' },
+            { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Ground-Breaker' },
+            { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+            { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+            { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+        ]}
+    >
+        <NoteBox>
+
+            The **absolute minimum requirement**:<br />
+            <Core name="Earth Collapse" /> 17<br />
+            <Core name="Fighting Spirit Enhancement" /> 14<br />
+            This allows the rotation to function properly.<br />
+
+            **Recommended**:<br />
+            <Core name="Earth Collapse" /> 17<br />
+            <Core name="Fighting Spirit Enhancement" /> (Moon) 17<br />
+            <Core name="Ground-Breaker" /> (Star) 17<br />
+            <br />
+
+            Order Prio for Red Ancient Cores:<br />
+            <Core name="Ground-Breaker" /> > <Core name="Earth Collapse" /> > <Core name="Fighting Spirit Enhancement" />   <br />
+            Order Usable Blue Ancient Cores (beside BIS cores):<br />
+            <Core name="Crushing Strike" /> good <br /> <Core name="Swift Attack" /> bad  <br />
+
+        </NoteBox>
+    </ArkCores>
+</Section>
+
+{/* ─── ARK PASSIVES ─── */}
+
+<Section id="ark-passives" title="Ark Passives">
+    <Box class="ark-passives-box">
+        <Tabs
+            variant="pills"
+            tabs={[
+                { id: 'ark-blunt', label: 'Blunt Thorn', active: true },
+                { id: 'ark-standing', label: 'Standing Striker' },
+            ]}
+        >
+            <Panel id="ark-blunt" active>
+                <ArkGrid>
+                    <ArkColumn title="Evolution">
+                        <ArkRow>
+                            <ArkItem label="Crit" value="20/30" />
+                            <ArkItem label="Swiftness" value="20/30" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Keen Sense" value="2/2" />
+                            <ArkItem label="Limit Break" value="1/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Strike" value="2/2" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Critical" value="1/1" />
+                            <ArkItem label="Master" value="1/1" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Blunt Thorn" value="2/2" />
+                        </ArkRow>
+                    </ArkColumn>
+
+                    <ArkColumn title="Enlightenment">
+                        <ArkRow single>
+                            <ArkItem label="Stamina Recovery" value="3/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Tenacity Recovery" value="3/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Ultimate Skill: Taijutsu" value="3/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Earth Rend" value="3/3" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Duck II" value="1/5" />
+                            <ArkItem label="One-Sided Strike" value="1/5" />
+                        </ArkRow>
+                    </ArkColumn>
+
+                    <ArkColumn title="Leap">
+                        <ArkRow>
+                            <ArkItem label="Unleashed Power" value="5/5" />
+                            <ArkItem label="Release Potential" value="4/5" />
+                            <ArkItem class="Souleater" label="Instant Spell" value="2/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Rage Fist" value="3/3" />
+                        </ArkRow>
+                    </ArkColumn>
+                </ArkGrid>
+            </Panel>
+
+            <Panel id="ark-standing">
+                <ArkGrid>
+                    <ArkColumn title="Evolution">
+                        <ArkRow>
+                            <ArkItem label="Crit" value="20/30" />
+                            <ArkItem label="Swiftness" value="20/30" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Limit Break" value="3/3" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Strike" value="2/2" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Critical" value="1/1" />
+                            <ArkItem label="Pulverize" value="1/1" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Standing Striker" value="2/2" />
+                        </ArkRow>
+                    </ArkColumn>
+
+                    <ArkColumn title="Enlightenment">
+                        <ArkRow single>
+                            <ArkItem label="Stamina Recovery" value="3/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Tenacity Recovery" value="3/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Ultimate Skill: Taijutsu " value="3/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Earth Rend" value="3/3" />
+                        </ArkRow>
+                        <ArkRow>
+                            <ArkItem label="Duck II" value="1/5" />
+                            <ArkItem label="One-Sided Strike" value="1/5" />
+                        </ArkRow>
+                    </ArkColumn>
+
+                    <ArkColumn title="Leap">
+                        <ArkRow>
+                            <ArkItem label="Unleashed Power" value="5/5" />
+                            <ArkItem label="Release Potential" value="4/5" />
+                            <ArkItem class="Souleater" label="Instant Spell" value="2/3" />
+                        </ArkRow>
+                        <ArkRow single>
+                            <ArkItem label="Rage Fist" value="3/3" />
+                        </ArkRow>
+                    </ArkColumn>
+                </ArkGrid>
+            </Panel>
+        </Tabs>
+
+        <NoteBox>
+            <ArkPassive name="Blunt Thorn" /> build it's stronger, you get plenty of crit rate from ark passive and back attack, use <ArkPassive name="Standing Striker" /> build if you dislike white numbers.
+            <br />
+            if <ArkPassive name="Blunt Thorn" />:<br />
+            Crit Rate: 119% = Adrenaline (20%) + Master (7%) + Back Attack (10%) + Base Crit Rate + Synergy + Rest (Bracelete/supp Bracelete)
+
+            if <ArkPassive name="Standing Striker" />:<br />
+            Crit Rate: 90->100% = Adrenaline (20%) + Back Attack (10%) + Base Crit Rate + Synergy + Rest (Bracelete/supp Bracelete)
+            <br />
+            For pet and main stat (Crit/Swiftness) adjust depending on your build.
+            Basically, just adjust your **Crit Rate** based on what you have.
+        </NoteBox>
+    </Box>
+</Section>
+
+{/* ─── ENGRAVINGS ─── */}
+
+<Section id="engravings" title="Engravings">
+    ### Core Engravings
+
+    <Engravings
+        core="true"
+        engravings={[
+            'Grudge',
+            'Adrenaline',
+            'Ambush Master',
+
+
+            ]}
+    />
+
+    ### Pick 2
+
+    <Engravings
+        engravings={[
+            'Raid Captain',
+            'Keen Blunt Weapon',
+            'Cursed Doll',
+            'Mass Increase',
+
+            ]}
+    />
+</Section>
+
+
+
+
+
+
+{/* ─── SKILLS ─── */}
+
+<Section id="skills" title="Skills">
+    <SkillGrid>
+
+        <SkillCard
+            name="Roundup Sweep" tripods="3-3-1"
+            level="Lvl 14"
+            runes={[
+                { icon: 'runes/wealth_legendary.webp', label: 'Wealth' },
+            ]}
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'Meter Gen', type: 'meter' },
+                { label: 'Back Attack', type: 'utility' },
+                { label: 'Low Stagger', type: 'utility' },
+                { label: 'Counter', type: 'utility' },
+            ]}
+        >
+            - Main Meter Gen Skill
+            - Low Damage Skill
+            - Mid Range, Wide and Fast Counter
+        </SkillCard>
+
+        <SkillCard
+            name="Fierce Tiger Strike" tripods="2-1"
+            level="Lvl 7"
+            runes={[{ icon: 'runes/wealth_legendary.webp', label: 'Wealth' }]}
+            tags={[
+                { label: 'Meter Gen', type: 'meter' },
+                { label: 'Low Stagger', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+
+                ]}
+        >
+            - Damage Amplification — Synergy
+        </SkillCard>
+
+        <SkillCard
+            name="Battering Fists" tripods="2-2-1"
+            level="Lvl 14"
+            runes={[{ icon: 'runes/wealth_epic.webp', label: 'Galewind' }]}
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'Mid-High Stagger', type: 'utility' },
+                { label: 'Weak Point Lv.1', type: 'utility' },
+                { label: 'Paralysis Immunity', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+            ]}
+        >
+            - Main Damage Skill
+        </SkillCard>
+
+        <SkillCard
+            name="Iron Cannon Blow" tripods="3-3-1"
+            level="Lvl 14"
+            runes={[{ icon: 'runes/wealth_epic.webp', label: 'Galewind' }]}
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'Weak Point Lv.1', type: 'utility' },
+                { label: 'Mid Stagger', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+            ]}
+        >
+            - Main Damage Skill
+        </SkillCard>
+
+        <SkillCard
+            name="Explosive Fist" tripods="1-2-1"
+            level="Lvl 14"
+            runes={[
+                { icon: 'runes/galewind_epic.webp', label: 'Galewind' },
+            ]}
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'Mid Stagger', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+
+                ]}
+        >
+
+            - Main Damage Skill
+            - Can run Rampage (111) for a longer range and 6% more skill damage, but at the cost of a ~50% longer animation (lowering Earth Rend CPM) and losing the stagger damage bonus.
+        </SkillCard>
+
+        <SkillCard
+            name="Instant Hit" tripods="2-1-1"
+            level="Lvl 10"
+            runes={[{ icon: 'runes/wealth_rare.webp', label: 'Wealth' }]}
+            tags={[
+                { label: 'Counter', type: 'counter' },
+                { label: 'Meter Gen', type: 'meter' },
+                { label: 'Front Attack', type: 'utility' },
+            ]}
+        >
+
+            - Fast Close Range Counter
+            - High Meter Gen if Hit
+        </SkillCard>
+
+        <SkillCard
+            name="Dragon Advent" tripods="2-3-1"
+            level="Lvl 14"
+            runes={[{ icon: 'runes/galewind_legendary.webp', label: 'Wealth' }]}
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'Meter Gen', type: 'meter' },
+                { label: 'Mid-High Stagger', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+                { label: 'Paralysis Immunity', type: 'utility' },
+                { label: 'Push Immunity', type: 'utility' },
+            ]}
+        >
+            - Can run **Conflagration Attack** if you dont need the push immune (221)
+        </SkillCard>
+
+        <SkillCard
+            name="Charging Blow" tripods="2-3-2"
+            level="Lvl 10"
+            runes={[
+                { icon: 'runes/bleeding_legendary.png', label: 'Bleeding' },
+                { icon: 'runes/quickrecharge_legendary.webp', label: 'Quick Recharge' },
+                { icon: 'runes/quickrecharge_legendary.webp', label: 'Purify' },
+
+                ]}
+            tags={[
+                { label: 'Meter Gen', type: 'meter' },
+                { label: 'Low Stagger', type: 'utility' },
+                { label: 'Weak Point Lv.1', type: 'utility' },
+                { label: 'Paralysis Immunity', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+                { label: 'Mobility', type: 'utility' },
+            ]}
+        >
+            - Good Mobility Skill
+            - Low Cooldown Skill (for Adrenaline Stacks)
+        </SkillCard>
+    </SkillGrid>
+</Section>
+
+{/* ─── T-SKILL + AWAKENING ─── */}
+
+<Section id="awakening" title="T Skill & Awakening">
+    <SkillGrid>
+        <SkillCard
+            name="Blazing Bombardment"
+            level="Hyper Awakening Skill (T Skill)"
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'High Stagger', type: 'utility' },
+                { label: 'Paralysis Immunity', type: 'utility' },
+                { label: 'Back Attack', type: 'utility' },
+            ]}
+        >
+
+            - Use Only Inside Tenacity Release
+            - No Push Immmune with Long Animation
+        </SkillCard>
+
+        <SkillCard
+            name="Undefeated Dragon King"
+            level="Awakening / Hyper Awakening"
+            tags={[
+                { label: 'Damage', type: 'damage' },
+                { label: 'High Stagger', type: 'utility' },
+                { label: 'Push Immunity, Status Ailment Immunity', type: 'utility' },
+            ]}
+        >
+
+            - You can use awakening for a free Earth Rend (Gives Full Gauge)
+        </SkillCard>
+    </SkillGrid>
+</Section>
+
+{/* ─── GEMS ─── */}
+
+<Section id="gems" title="Gem Priority">
+    <GemRow
+        type="dmg"
+        title="DMG"
+        steps={['Iron Cannon Blow',
+            { skill: 'Battering Fists', sep: '=' },
+            { skill: 'Explosive Fist', sep: '>' },
+            { skill: 'Roundup Sweep', sep: '>>>' },
+            { skill: 'Dragon Advent', sep: '>' },
+        ]}
+    >
+        <NoteBox slot="intro">
+            Gems are listed in order of most to least important from left to right.
+        </NoteBox>
+    </GemRow>
+
+    <GemRow
+        type="cdr"
+        title="CDR"
+        steps={['Iron Cannon Blow',
+            { skill: 'Battering Fists', sep: '' },
+            { skill: 'Explosive Fist', sep: '' },
+            { skill: 'Roundup Sweep', sep: '' },
+            { skill: 'Charging Blow', sep: '' },
+            { skill: 'Dragon Advent', sep: '' },
+        ]}
+    >
+        <NoteBox>
+            - 3 Main DMG Gems are more important than the rest. For the last 2 DMG Gems they are dispensable.
+            - This build can be played with low level gems, because main skill (Earth Rend) does not have a gem.
+            - You will need to test what level of CD you need depending on how much Swiftness you have and how does your CPM look like. You should not be waiting for any skill to come out of cooldown.
+        </NoteBox>
+    </GemRow>
+</Section>
+
+{/* ─── DPS DISTRIBUTION ─── */}
+
+<Section id="dps" title="DPS Distribution">
+    <DpsDistribution
+        data={[
+            { label: 'Earth Rend', value: 35, color: '#E0AA36' },
+            { label: 'Iron Cannon Blow', value: 15, color: '#BFA044' },
+            { label: 'Battering Fists', value: 15, color: '#C9A94F' },
+            { label: 'Blazing Bombardment', value: 15, color: '#D99B45' },
+            { label: 'Explosive Fist', value: 10, color:'#DDBB55'},
+            { label: "Roundup Sweep", value: 3, color: '#E5C453' },
+            { label: 'Dragon Advent', value: 2, color: '#E0C477' },
+            { label: 'Other', value: 5, color: '#D9D18B' },
+        ]}
+        note="This is an approximation, it could vary depending on the raid or your gameplay, but still a fair approximation."
+    />
+</Section>
+
+{/* ─── ROTATION ─── */}
+
+<Section id="rotation" title="Rotation">
+    <Rotation>
+
+        <RotationCard
+            phase="Builder cycle"
+            steps={[ 'Roundup Sweep','Charging Blow', 'Fierce Tiger Strike', 'Instant Hit','Roundup Sweep', 'Dragon Advent','Roundup Sweep', 'Charging Blow', ]}
+        >
+            <NoteBox>
+                This works perfert only if you have destiny activated and casted the 3 main skills inside Tenacity Realese. (Red Ark Grid Core: Earth Collapse)
+            </NoteBox>
+        </RotationCard>
+
+        <RotationCard
+            phase="Burst"
+            steps={['Tenacity Release', 'Blazing Bombardment', 'Iron Cannon Blow', 'Battering Fists', 'Explosive Fist', 'Earth Rend',]}
+
+        >
+        <NoteBox>
+            - If no T skill just skip. Can use T skill after any main dmg skill, but before Earth Rend. Only wait for T skill if it's under 2s cooldown. You prio T skill because One-Sided Strike gives you 5s of weak point.
+            - If you know the boss is going to go away and you are going to lose Tenacity Realese just use Earth Rend. If boss came back really soon or made a mistake just use main damage skills to put them on cooldown a generate some meter. (This is bad could affect your CPM)
+        </NoteBox>
+    </RotationCard>
+
+    <RotationCard
+        phase="Atropine"
+        desc="8-10s rotation"
+        steps={['Tenacity Release', 'Blazing Bombardment', 'Earth Rend', 'Undefeated Dragon King','Tenacity Release', 'Iron Cannon Blow', 'Battering Fists', 'Explosive Fist','Earth Rend',]}
+    />
+
+    <RotationCard
+        phase="Spam for Meter "
+        desc="When cant hit boss to farm gauge"
+        steps={[ 'Roundup Sweep','Charging Blow']}
+
+    >
+    <NoteBox>
+        Also to keep Adrenaline stacks
+    </NoteBox>
+</RotationCard>
+
+
+<RotationCard
+    phase="No Gauge Start"
+    desc="Only for Guardians Raids after this just cycle normal rotation"
+    steps={['Fierce Tiger Strike', 'Iron Cannon Blow', 'Battering Fists','Explosive Fist']}
+
+/>
+<NoteBox>
+    You should always start the raid with full identity and ideally with adrenaline stacks.
+</NoteBox>
+
+</Rotation>
+</Section>
+
+{/* ─── FAQ ─── */}
+
+<Section id="faq" title="FAQ">
+    <Faq>
+        <FaqItem>
+
+            <FaqQuestion>
+
+                WIP
+
+            </FaqQuestion>
+
+            <FaqAnswer>
+
+                WIP
+
+            </FaqAnswer>
+
+        </FaqItem>
+
+        <FaqItem>
+
+            <FaqQuestion>
+
+                WIP
+
+            </FaqQuestion>
+
+            <FaqAnswer>
+
+                WIP
+
+            </FaqAnswer>
+
+        </FaqItem>
+    </Faq>
+</Section>
+
+{/* ─── RESOURCES ─── */}
+
+<Section id="resources" title="Resources">
+    <Resources>
+        <Resource
+            WIP
+        />
+    </Resources>
+</Section>

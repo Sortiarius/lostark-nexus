@@ -10,6 +10,7 @@ import { resolveArkPassive, passiveTipPayload } from './arkpassive';
 import { resolveEngraving, engravingTip } from './engravings';
 import { resolveSkill, skillTip } from './skills';
 import { findTripod, resolveTripodSkill, tripodKey, tripodTip } from './tripods';
+import { resolveItem, itemTip } from './items';
 
 export interface GameIconRef {
   name: string;
@@ -19,6 +20,8 @@ export interface GameIconRef {
   skill?: string;
   /** PCClass number or name, for ark passives shared between classes. */
   class?: number | string;
+  /** Item id, for items that share a name with another item. */
+  id?: string;
 }
 
 export interface GameIconResult {
@@ -31,7 +34,7 @@ export interface GameIconResult {
   warning?: string;
 }
 
-export function resolveGameIcon({ name, kind, skill, class: classRef }: GameIconRef): GameIconResult {
+export function resolveGameIcon({ name, kind, skill, class: classRef, id }: GameIconRef): GameIconResult {
   const finders: Record<ArkTipKind, () => GameIconResult | undefined> = {
     skill: () => {
       const match = resolveSkill(name);
@@ -104,9 +107,27 @@ export function resolveGameIcon({ name, kind, skill, class: classRef }: GameIcon
         payload: { [key]: tip },
       };
     },
+
+    item: () => {
+      const match = resolveItem({ name, id });
+      if (!match.id || !match.item) return undefined;
+      const tip = itemTip(match.id, match.item);
+      return {
+        src: tip.tip.image,
+        alt: tip.tip.name,
+        tipKind: 'item',
+        tipId: tip.key,
+        payload: { [tip.key]: tip.tip },
+        warning: match.warning,
+      };
+    },
   };
 
-  const order: ArkTipKind[] = kind ? [kind] : skill ? ['tripod'] : ['skill', 'engraving', 'core', 'passive'];
+  const order: ArkTipKind[] = kind
+    ? [kind]
+    : skill
+      ? ['tripod']
+      : ['skill', 'engraving', 'core', 'passive', 'item'];
   for (const candidate of order) {
     const found = finders[candidate]();
     if (found) return found;

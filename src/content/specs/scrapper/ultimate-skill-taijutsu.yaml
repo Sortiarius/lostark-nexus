@@ -1,10 +1,11 @@
 class: scrapper
 label: "Ultimate Skill: Taijutsu"
+#[[passive:Taijutsu]]
+#SpecImage: images/passive/ark_passive_if_5.png
 traits:
-  - Stagger
+  - Stagger Over Time
   - Continuous Attack
   - Mobility
   - Damage Amplification
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: 111 - 8 Yellow Skills

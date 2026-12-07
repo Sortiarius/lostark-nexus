@@ -3,4 +3,8 @@ baseClass: Fighters
 subtitle: Lost Ark Nexus Guide
 description: Scrapper guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Fighter/Fighter_Scrapper.png
-incomplete: true
+heroImage: images/background/Scrapper.png
+editors: Claude, Dimitri, and Edelgard
+note: >-
+  This is a description of what the class does. It should make the character sound interesting to play. Lorem Ipsum dolor sit aquat
+  with <code>?build=&lt;id&gt;</code>.

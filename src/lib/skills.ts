@@ -9,6 +9,8 @@
  * database does not know.
  */
 import skillsData from '../data/skills.json';
+import { combatDetails, type CombatDetail, type SkillCombat } from './skillCombat';
+import { skillSubtypeOf, type SkillSubtype } from './skillSubtype';
 
 export type SkillRef = string | { icon: string; label?: string };
 
@@ -31,6 +33,10 @@ export interface SkillEntry {
   maxLevel: number;
   /** Cooldown in seconds (0 when the skill has none). */
   cooldown: number;
+  /** IdentityCategory code (0 = none), the same at every level. */
+  subtype: number;
+  /** Raw combat codes, the same at every level. */
+  combat: SkillCombat;
   /** Effect text per level — levels[0] is level 1. */
   levels: string[];
 }
@@ -186,6 +192,10 @@ export interface SkillTipPayload {
   name: string;
   image: string;
   cooldown: number;
+  /** Class subtype shown under the name, e.g. Holy Skill; absent when the skill has none. */
+  subtype?: SkillSubtype;
+  /** Weak Point, attack type, counter, stagger and super armor lines, shown under the description. */
+  details: CombatDetail[];
   effect: string;
 }
 
@@ -210,6 +220,8 @@ export function skillTip(
       name: skill.name,
       image: skill.cdn,
       cooldown: skill.cooldown,
+      subtype: skillSubtypeOf(skill.class, skill.subtype, skill.name),
+      details: combatDetails(skill.combat),
       effect: skill.levels[at - 1] ?? '',
     },
   };

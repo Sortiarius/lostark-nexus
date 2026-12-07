@@ -11,14 +11,22 @@ interface Props {
   label: string;
   /** Tooltip payload, keyed by `tipId`. */
   payload?: Record<string, unknown>;
+  /** Rarity colour: tints the label and the icon border. */
+  color?: string;
 }
 
-const { kind, tipId, src, label, payload } = Astro.props;
+const { kind, tipId, src, label, payload, color } = Astro.props;
 ---
 
 {
   tipId && src ? (
-    <span class="inline-chip" data-arktip-id={tipId} data-arktip-kind={kind} tabindex="0">
+    <span
+      class:list={['inline-chip', color && 'inline-chip--tinted']}
+      style={color ? `--chip-color: ${color}` : undefined}
+      data-arktip-id={tipId}
+      data-arktip-kind={kind}
+      tabindex="0"
+    >
       <img src={src} alt="" />
       <b>{label}</b>
     </span>

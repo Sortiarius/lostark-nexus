@@ -405,6 +405,54 @@ plus the name, with the same tooltip. They all share `InlineChip.astro`:
 - `ArkPassive` shows max level unless `value` is given (`"2/5"` → level 2). Pass `class` or `id` for shared names.
 - `Core` and `Engraving` only show their max-level tooltip. Pass `id` when a name is ambiguous.
 
+### Item tooltips
+
+Every item in the game that has a name and an icon can be referenced — gear,
+consumables, materials, quest and event items alike. Icons are hot-linked from
+the AGS CDN (`https://cdn.ags.lol/icon/<slug>.png`); nothing is copied into
+`public/`.
+
+```mdx
+<Item name="Ark Grid Stone" />
+<Item name="Ark Grid Stone" label="stone" id="1234" />
+<GameIcon name="Ark Grid Stone" kind="item" />
+```
+
+Some items exist at several ranks under one name, such as astrogems. Set the
+rank with `grade` (the rank label, e.g. `Epic`); without it the highest rank is
+used:
+
+```mdx
+<Item name="Order Astrogem: Stability" grade="Epic" />
+```
+
+Inline in frontmatter or prose, use the reference syntax:
+`[[item:Ark Grid Stone]]`, `[[item:Ark Grid Stone#1234]]` to pin one of several
+items that share a name, or `[[item:Order Astrogem: Stability@Epic]]` to pick a
+rank.
+
+Hovering opens a card with the icon, the name in its grade colour, the grade
+label, the description and, for astrogems, the processing attempts at that rank
+(Uncommon 5, Rare 7, Epic 9 for Stability). Gear stat rolls are not included yet.
+
+Items are never added to the header search — they are only reachable through
+references on a page.
+
+Regenerate the database with:
+
+```sh
+npm run data:items           # add --check-cdn to HEAD every icon URL (slow)
+```
+
+The generator (`scripts/build-items.mjs`) reads `gamedata/EFTable_Item.db` and
+writes two files: `src/data/items-index.json` (display name → ids) and one
+shard per first letter in `src/data/items/` (id → name, grade, icon, description).
+Only the shards a page needs are read at build time, so nothing item-related
+ships to the browser unless a page references it.
+
+Grade labels and colours (`src/lib/items.ts`, `ITEM_GRADES`) follow the standard
+rarity order and are **not** read from the game dumps; check them in-game.
+
 ## 📖 Documentation
 
 Full documentation: https://docs.astro.build
