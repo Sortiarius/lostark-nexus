@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** Centered image with an optional caption. Pass an image imported in the MDX file, e.g. import shot from './assets/shot.jpg'. */
+interface Props {
+  src: string | ImageMetadata;
+  alt?: string;
+  caption?: string;
+  class?: string;
+}
+const { src, alt, caption, class: className = '' } = Astro.props;
+const altText = alt ?? caption ?? '';
+---
+
+<figure class:list={['figure', className]}>
+  {
+    typeof src === 'string' ? (
+      <img src={src} alt={altText} loading="lazy" />
+    ) : (
+      <Image src={src} alt={altText} loading="lazy" />
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 1.5rem auto;
+    max-width: calc(100% - 2rem);
+    text-align: center;
+  }
+
+  .figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .figure figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .figure {
+      max-width: 100%;
+    }
+  }
+</style>

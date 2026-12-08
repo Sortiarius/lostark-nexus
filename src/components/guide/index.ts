@@ -42,3 +42,6 @@ export { default as ClassComparison } from './ClassComparison.astro';
 export { default as SpecRole } from './SpecRole.astro';
 export { default as ArticleLink } from './ArticleLink.astro';
 export { default as ArticleCard } from './ArticleCard.astro';
+export { default as Figure } from './Figure.astro';
+export { default as Photo } from './Photo.astro';
+export { default as img } from './MarkdownImage.astro';

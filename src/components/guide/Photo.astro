@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/** Image with explicit styling. Pass an image imported in the MDX file, e.g. import shot from './assets/shot.jpg'. */
+interface Props {
+  src: string | ImageMetadata;
+  alt?: string;
+  caption?: string;
+  /** Any CSS width, e.g. "50%" or "400px". Defaults to the full article width. */
+  width?: string;
+  /** Left and right float the image so the text wraps beside it. */
+  align?: 'left' | 'center' | 'right';
+  /** Any CSS border radius, e.g. "8px". */
+  rounded?: string;
+  /** Thin outline around the image. */
+  border?: boolean;
+  /** Any CSS aspect ratio, e.g. "16 / 9". Crops the image to that shape. */
+  aspect?: string;
+  /** How the image fits its box when aspect is set. */
+  fit?: 'cover' | 'contain' | 'fill' | 'none';
+  class?: string;
+}
+const {
+  src,
+  alt,
+  caption,
+  width,
+  align = 'center',
+  rounded,
+  border = false,
+  aspect,
+  fit = 'cover',
+  class: className = '',
+} = Astro.props;
+const altText = alt ?? caption ?? '';
+const figureStyle = width ? `width:${width}` : undefined;
+const imgStyle = [
+  rounded && `border-radius:${rounded}`,
+  aspect && `aspect-ratio:${aspect}`,
+  aspect && `object-fit:${fit}`,
+]
+  .filter(Boolean)
+  .join(';');
+const imgClass = ['photo-img', width && 'photo-sized', border && 'photo-bordered'].filter(Boolean).join(' ');
+---
+
+<figure class:list={['photo', `photo-${align}`, className]} style={figureStyle}>
+  {
+    typeof src === 'string' ? (
+      <img src={src} alt={altText} class={imgClass} style={imgStyle || undefined} loading="lazy" />
+    ) : (
+      <Image src={src} alt={altText} class={imgClass} style={imgStyle || undefined} loading="lazy" />
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .photo {
+    margin: 1.5rem auto;
+    max-width: calc(100% - 2rem);
+    text-align: center;
+  }
+
+  .photo-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .photo-left {
+    float: left;
+    margin: 0.5rem 1rem 1rem 0;
+  }
+
+  .photo-right {
+    float: right;
+    margin: 0.5rem 0 1rem 1rem;
+  }
+
+  .photo-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .photo-sized {
+    width: 100%;
+  }
+
+  .photo-bordered {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .photo figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  @media (max-width: 640px) {
+    .photo-left,
+    .photo-right {
+      float: none;
+      width: 100%;
+      max-width: 100%;
+      margin: 1.5rem auto;
+    }
+
+    .photo {
+      max-width: 100%;
+    }
+  }
+</style>
