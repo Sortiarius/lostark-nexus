@@ -1,5 +1,6 @@
 ---
-# Copy this file to src/content/articles/<name>.mdx and remove the leading underscore.
+# Copy this file to src/content/articles/<name>/<name>.mdx and remove the leading underscore.
+# Put images for the article in src/content/articles/<name>/assets/ and reference them with "./assets/<file>".
 # This file is not published because its name starts with "_".
 title: Article Title
 # URL from the site root. Use "/" to nest, e.g. "ark-grid/tier-list".
@@ -15,9 +16,9 @@ tags:
 # Articles with the same navGroup are listed together. Leave out to hide it from the dropdown.
 # navGroup: Ark Grid
 editors: Your Name
-# Hero artwork, also used on cards, in search and in hover previews. Path is relative to public/images/.
+# Hero artwork, also used on cards, in search and in hover previews. Path is relative to this file.
 # Recommended ratio: 32:17.
-# heroImage: articles/your-image.jpg
+# heroImage: ./assets/your-image.jpg
 # Italic note under the hero. HTML tags are allowed.
 # note: Optional note.
 ---

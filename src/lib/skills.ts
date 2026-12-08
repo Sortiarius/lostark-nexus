@@ -8,6 +8,7 @@
  * `public/`. The registry paths below remain as a fallback for names the
  * database does not know.
  */
+import type { ImageMetadata } from 'astro';
 import skillsData from '../data/skills.json';
 import { combatDetails, type CombatDetail, type SkillCombat } from './skillCombat';
 import { skillSubtypeOf, type SkillSubtype } from './skillSubtype';
@@ -174,8 +175,9 @@ export function skillName(ref: SkillRef, fallback?: string): string {
   return fallback ?? ref;
 }
 
-/** Prefix a relative asset path with /images (leaves absolute URLs alone). */
-export function img(path: string): string {
+/** Prefix a relative asset path with /images (leaves absolute URLs alone). Optimized assets from `image()` return their URL. */
+export function img(path: string | ImageMetadata): string {
+  if (typeof path !== 'string') return path.src;
   if (/^(https?:)?\/\//.test(path) || path.startsWith('/')) return path;
   // both "skills/astaros.webp" and "images/skills/astaros.webp" are accepted
   return `/images/${path.replace(/^\.?\//, '').replace(/^images\//, '')}`;

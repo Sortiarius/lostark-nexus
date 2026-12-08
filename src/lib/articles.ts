@@ -12,11 +12,11 @@ export function articleHref(article: Article): string {
   return `/${article.data.path}/`;
 }
 
-/** Throws when a local `heroImage` is not in `public/images/`. Absolute URLs are not checked. */
+/** Throws when a string `heroImage` is not in `public/images/`. Absolute URLs and `image()` assets (checked at build) are not. */
 export function assertArticleImages(articles: Article[]): void {
   for (const article of articles) {
     const image = article.data.heroImage;
-    if (!image || /^(https?:)?\/\//.test(image) || image.startsWith('/')) continue;
+    if (!image || typeof image !== 'string' || /^(https?:)?\/\//.test(image) || image.startsWith('/')) continue;
 
     const relative = image.replace(/^\.?\//, '').replace(/^images\//, '');
     if (!existsSync(path.join(PUBLIC_IMAGES, relative))) {

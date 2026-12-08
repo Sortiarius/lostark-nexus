@@ -35,7 +35,8 @@ const classes = defineCollection({
  */
 const specs = defineCollection({
   loader: glob({ base: './src/content/specs', pattern: '**/*.{yaml,yml,json}' }),
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     /** Class id this spec belongs to, e.g. "souleater". */
     class: z.string(),
     /** Display name, e.g. "Full Moon Harvester". Supports inline `[[…]]` references, like the tagline. */
@@ -48,8 +49,8 @@ const specs = defineCollection({
     order: z.number().default(0),
     /** Build file name (without extension) shown when no ?build= is given. */
     defaultBuild: z.string().optional(),
-    /** Hero artwork; builds without their own inherit it. Falls back to the class. */
-    heroImage: z.string().optional(),
+    /** Hero artwork; builds without their own inherit it. Falls back to the class. Relative paths are resolved from the YAML file, e.g. "../../builds/souleater/full-moon/assets/hero.webp". */
+    heroImage: z.union([image(), z.string()]).optional(),
     /** Editors; builds without their own inherit it. Falls back to the class. */
     editors: z.string().optional(),
     /** Marks a support build. Omitted or false means DPS. On classes with a support spec, specs are labelled DPS or Support. */
@@ -67,7 +68,8 @@ const specs = defineCollection({
  */
 const builds = defineCollection({
   loader: glob({ base: './src/content/builds', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     /** Spec id this build belongs to, e.g. "souleater/full-moon". */
     spec: z.string(),
     /** Name of the build button, e.g. "333 Possession". */
@@ -92,8 +94,8 @@ const builds = defineCollection({
     subtitle: z.string().optional(),
     /** Description used for <meta name="description">. */
     description: z.string().optional(),
-    /** Hero artwork. Falls back to the spec, then the class. */
-    heroImage: z.string().optional(),
+    /** Hero artwork. Falls back to the spec, then the class. Relative paths are resolved from the file, e.g. "./assets/hero.webp". */
+    heroImage: z.union([image(), z.string()]).optional(),
     lastUpdated: z.string().optional(),
     /** Editors. Falls back to the spec, then the class. */
     editors: z.string().optional(),
@@ -132,7 +134,8 @@ const specBlocks = defineCollection({
  */
 const articles = defineCollection({
   loader: glob({ base: './src/content/articles', pattern: '**/[!_]*.{md,mdx}' }),
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     /** Page title, shown as the <h1> of the hero and in cards and search. */
     title: z.string(),
     /** URL of the article from the site root, e.g. "ark-grid" or "ark-grid/tier-list". */
@@ -145,8 +148,8 @@ const articles = defineCollection({
     /** Publish date. Articles are listed newest first. */
     date: z.coerce.date(),
     lastUpdated: z.string().optional(),
-    /** Hero artwork, also used as the thumbnail in cards, search and hover previews. Paths are relative to `public/images/`, e.g. "articles/01.jpg". Recommended ratio 32:17. */
-    heroImage: z.string().optional(),
+    /** Hero artwork, also used as the thumbnail in cards, search and hover previews. Relative paths are resolved from the article file, e.g. "./assets/01.jpg". Recommended ratio 32:17. */
+    heroImage: z.union([image(), z.string()]).optional(),
     /** Icon shown next to the title in search results. */
     icon: z.string().optional(),
     editors: z.string().optional(),
