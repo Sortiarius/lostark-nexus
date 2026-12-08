@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Lightbox from './Lightbox.astro';
 
 /** Image with explicit styling. Pass an image imported in the MDX file, e.g. import shot from './assets/shot.jpg'. */
 interface Props {
@@ -20,6 +21,8 @@ interface Props {
   /** How the image fits its box when aspect is set. */
   fit?: 'cover' | 'contain' | 'fill' | 'none';
   class?: string;
+  /** Opens the image in a full-screen viewer on click. Set to false to disable. */
+  zoom?: boolean;
 }
 const {
   src,
@@ -32,8 +35,19 @@ const {
   aspect,
   fit = 'cover',
   class: className = '',
+  zoom = true,
 } = Astro.props;
 const altText = alt ?? caption ?? '';
+const fullSrc = typeof src === 'string' ? src : src.src;
+const zoomAttrs = zoom
+  ? {
+      'data-zoom-src': fullSrc,
+      'data-zoom-caption': caption ?? altText,
+      tabindex: 0,
+      role: 'button',
+      'aria-label': `Enlarge image${altText ? `: ${altText}` : ''}`,
+    }
+  : {};
 const figureStyle = width ? `width:${width}` : undefined;
 const imgStyle = [
   rounded && `border-radius:${rounded}`,
@@ -48,12 +62,13 @@ const imgClass = ['photo-img', width && 'photo-sized', border && 'photo-bordered
 <figure class:list={['photo', `photo-${align}`, className]} style={figureStyle}>
   {
     typeof src === 'string' ? (
-      <img src={src} alt={altText} class={imgClass} style={imgStyle || undefined} loading="lazy" />
+      <img src={src} alt={altText} class={imgClass} style={imgStyle || undefined} loading="lazy" {...zoomAttrs} />
     ) : (
-      <Image src={src} alt={altText} class={imgClass} style={imgStyle || undefined} loading="lazy" />
+      <Image src={src} alt={altText} class={imgClass} style={imgStyle || undefined} loading="lazy" {...zoomAttrs} />
     )
   }
   {caption && <figcaption>{caption}</figcaption>}
+  {zoom && <Lightbox />}
 </figure>
 
 <style>

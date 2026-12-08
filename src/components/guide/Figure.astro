@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Lightbox from './Lightbox.astro';
 
 /** Centered image with an optional caption. Pass an image imported in the MDX file, e.g. import shot from './assets/shot.jpg'. */
 interface Props {
@@ -8,20 +9,33 @@ interface Props {
   alt?: string;
   caption?: string;
   class?: string;
+  /** Opens the image in a full-screen viewer on click. Set to false to disable. */
+  zoom?: boolean;
 }
-const { src, alt, caption, class: className = '' } = Astro.props;
+const { src, alt, caption, class: className = '', zoom = true } = Astro.props;
 const altText = alt ?? caption ?? '';
+const fullSrc = typeof src === 'string' ? src : src.src;
+const zoomAttrs = zoom
+  ? {
+      'data-zoom-src': fullSrc,
+      'data-zoom-caption': caption ?? altText,
+      tabindex: 0,
+      role: 'button',
+      'aria-label': `Enlarge image${altText ? `: ${altText}` : ''}`,
+    }
+  : {};
 ---
 
 <figure class:list={['figure', className]}>
   {
     typeof src === 'string' ? (
-      <img src={src} alt={altText} loading="lazy" />
+      <img src={src} alt={altText} loading="lazy" {...zoomAttrs} />
     ) : (
-      <Image src={src} alt={altText} loading="lazy" />
+      <Image src={src} alt={altText} loading="lazy" {...zoomAttrs} />
     )
   }
   {caption && <figcaption>{caption}</figcaption>}
+  {zoom && <Lightbox />}
 </figure>
 
 <style>
