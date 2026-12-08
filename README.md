@@ -49,7 +49,7 @@ components. Styling, assets and behaviour are copied from the original
     ├── layouts/GuideLayout.astro
     ├── lib/arkTooltip.ts    # shared hover card (cores + passives + engravings + skills + tripods)
     ├── lib/arkpassive.ts    # label → ark passive node resolution
-    ├── lib/build-ids-plugin.mjs # Satteri plugin: prefixes <Section> ids per build
+    ├── lib/build-ids-plugin.mjs # Satteri plugin: prefixes <Section> and <Sub> ids per build
     ├── lib/builds.ts        # build ids, scoped anchors, ?build= links
     ├── lib/engravings.ts    # label → engraving resolution
     ├── lib/skills.ts        # skill id → name/icon registry + skill database lookup
@@ -140,9 +140,21 @@ Builds are switched in place with the badges under the hero. The chosen build is
 written to `?build=<id>`, so any build can be linked directly, and the class
 comparison cards link to each build.
 
-The table of contents is generated from the `<Section>` tags of every build: the
+The table of contents is generated from the `<Section>` and `<Sub>` tags of every build: the
 sidebar lists all builds, and only the active build's sections are expanded. It is
-hidden on screens narrower than 1300px. Give every `<Section>` a unique `id` and a `title`.
+hidden on screens narrower than 1300px. Give every `<Section>` and `<Sub>` a unique `id` and a `title`.
+
+Nest `<Sub>` inside a `<Section>` to add a subheading, and nest another `<Sub>` inside it for
+a deeper one. The heading level follows the nesting: 3 directly under a `<Section>`, then 4, 5
+and 6. Nesting deeper than h6, or a `<Sub>` outside any `<Section>`, fails the build.
+
+```mdx
+<Section id="cores" title="Cores">
+  <Sub id="soul-cores" title="Soul Cores">
+    <Sub id="soul-core-stats" title="Stats">…</Sub>
+  </Sub>
+</Section>
+```
 
 Wrap skill cards in `<div class="skill-grid">` to get the Mokokompendium-style
 responsive card grid. Each card shows the icon, level, name and rune pills
@@ -158,6 +170,7 @@ lists, links, `**bold**` and `<s>strike</s>` can be used in prose sections.
 | Component | Purpose |
 | :-------- | :------ |
 | `Section` | `<Section id="…" title="…">` — one anchored section with an `<h2>` |
+| `Sub` | `<Sub id="…" title="…">` — anchored subheading inside a `Section` or another `Sub`, `<h3>` to `<h6>` by depth |
 | `NoteBox` | Gold-bordered callout |
 | `Footnote` | Small italic note under a block |
 | `SynergyBox` | Party synergy header + description + skill list |

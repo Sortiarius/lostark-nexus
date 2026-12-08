@@ -559,9 +559,13 @@ body:has(.site-search[open]) { overflow: hidden; }
   gap: 2px;
   padding: 4px 0 8px 12px;
 }
-.contents-sections .side-nav-link { font-size: 13px; }
+.contents-sections .side-nav-link {
+  font-size: 13px;
+  padding-left: calc(8px + (var(--level, 2) - 2) * 12px);
+}
 .build-panel { scroll-margin-top: 100px; }
-.section { scroll-margin-top: 90px; }
+.section,
+.sub-section { scroll-margin-top: 90px; }
 
 /* ─── SIDE NAV ─── */
 .side-nav {
@@ -768,6 +772,19 @@ h3 {
   letter-spacing: 0.08em;
   margin: 18px 0 10px;
 }
+.sub-section { margin-top: 24px; }
+.sub-section h4,
+.sub-section h5,
+.sub-section h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.06em;
+  margin: 14px 0 8px;
+}
+.sub-section h4 { font-size: 15px; }
+.sub-section h5 { font-size: 14px; }
+.sub-section h6 { font-size: 13px; }
 
 /* ─── TABS ─── */
 .tabs {

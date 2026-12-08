@@ -1,0 +1,18 @@
+---
+interface Props {
+  /** Anchor id, e.g. "soul-cores" → #soul-cores */
+  id: string;
+  /** Heading text, e.g. "Soul Cores" */
+  title: string;
+  /** Heading level (3–6), set by `src/lib/build-ids-plugin.mjs` from the nesting depth. */
+  level?: string;
+}
+
+const { id, title, level = '3' } = Astro.props;
+const Heading = `h${level}` as 'h3' | 'h4' | 'h5' | 'h6';
+---
+
+<div class="sub-section" id={id}>
+  <Heading>{title}</Heading>
+  <slot />
+</div>

@@ -1,15 +1,17 @@
-/** A section of a build, as recorded by `src/lib/build-ids-plugin.mjs`. */
+/** A section or sub-section of a build, as recorded by `src/lib/build-ids-plugin.mjs`. */
 export interface BuildSection {
   /** Id as written in the build file, e.g. "skills". */
   id: string;
   title: string;
+  /** Heading level: 2 for `<Section>`, 3–6 for `<Sub>` by nesting depth. */
+  level: number;
 }
 
 /** One entry of the table of contents: a build and its sections. */
 export interface BuildContents {
   id: string;
   label: string;
-  sections: { title: string; href: string }[];
+  sections: { title: string; href: string; level: number }[];
 }
 
 /**
@@ -35,6 +37,7 @@ export function buildContents(buildId: string, label: string, sections: BuildSec
     sections: sections.map((section) => ({
       title: section.title,
       href: `#${scopedSectionId(buildId, section.id)}`,
+      level: section.level,
     })),
   };
 }

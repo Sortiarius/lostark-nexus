@@ -1,4 +1,5 @@
 export { default as Section } from './Section.astro';
+export { default as Sub } from './Sub.astro';
 export { default as NoteBox } from './NoteBox.astro';
 export { default as Footnote } from './Footnote.astro';
 export { default as SynergyBox } from './SynergyBox.astro';

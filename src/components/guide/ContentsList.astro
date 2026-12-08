@@ -27,7 +27,7 @@ const { builds, defaultId } = Astro.props;
         </button>
         <div class="contents-sections" data-build-sections={build.id} hidden={build.id !== defaultId}>
           {build.sections.map((section) => (
-            <a class="side-nav-link" href={section.href}>
+            <a class="side-nav-link" href={section.href} style={`--level: ${section.level}`}>
               {section.title}
             </a>
           ))}
