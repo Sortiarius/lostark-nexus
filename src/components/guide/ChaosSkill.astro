@@ -1,0 +1,65 @@
+---
+/**
+ * Compact card for a T-Skill or Awakening in a chaos build. Shows only the
+ * icon (with the skill tooltip), the name and the type. Use inside
+ * <ChaosSkillRow>.
+ *
+ *   <ChaosSkillRow>
+ *     <ChaosSkill name="Vivace" type="T-Skill" />
+ *     <ChaosSkill name="Oratorio" type="Awakening" />
+ *   </ChaosSkillRow>
+ */
+import { resolveSkill, skillIcon, skillTip, type SkillRef } from '../../lib/skills';
+import { initArkTooltip } from '../../lib/arkTooltip';
+
+interface Props {
+  /** Skill name or registry id, e.g. "Vivace". */
+  name: string;
+  /** Shown under the name. */
+  type: 'T-Skill' | 'Awakening';
+  /** Icon override, normally resolved from `name`. */
+  icon?: SkillRef;
+}
+
+const { name, type, icon } = Astro.props;
+
+const resolved = resolveSkill(name);
+if (resolved.warning) console.warn(`[ChaosSkill] ${resolved.warning}`);
+
+const src = icon ? skillIcon(icon) : resolved.skill ? resolved.skill.cdn : skillIcon(name);
+const tip = resolved.skill && resolved.id ? skillTip(resolved.id, resolved.skill) : undefined;
+const payload = tip ? { [tip.key]: tip.tip } : undefined;
+---
+
+<div class:list={['chaos-skill', `chaos-skill-${type === 'T-Skill' ? 't' : 'awakening'}`]}>
+  <div
+    class="chaos-skill-icon"
+    data-arktip-id={tip?.key}
+    data-arktip-kind="skill"
+    tabindex={tip ? '0' : undefined}
+  >
+    <img src={src} alt={name} loading="lazy" />
+  </div>
+  <div class="chaos-skill-meta">
+    <div
+      class="chaos-skill-name"
+      data-arktip-id={tip?.key}
+      data-arktip-kind="skill"
+      tabindex={tip ? '0' : undefined}
+    >
+      {name}
+    </div>
+    <div class="chaos-skill-type">{type}</div>
+  </div>
+</div>
+
+{
+  payload && (
+    <script type="application/json" data-arktip="skill" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>

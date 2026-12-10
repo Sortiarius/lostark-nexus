@@ -164,4 +164,30 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { classes, specs, builds, specBlocks, articles };
+/**
+ * Chaos build of a class, shown on its class page under Specializations. One
+ * MDX file per class in `src/content/chaos/`, named after the class id, e.g.
+ * `bard.mdx`. The body is plain MDX: paste `<SkillCard>` blocks from a build
+ * page. Files starting with `_` (such as `_template.mdx`) are not published.
+ */
+const chaosBuilds = defineCollection({
+  loader: glob({ base: './src/content/chaos', pattern: '[!_]*.{md,mdx}' }),
+  schema: z.object({
+    /** Section heading on the class page. */
+    label: z.string().default('Chaos Build'),
+    /** Short intro shown above the skills. Supports inline `[[skill:…]]` references. */
+    summary: z.string().optional(),
+    /** The in-game skill code for this build. Whitespace is stripped; the copy button only appears when set. */
+    code: z
+      .string()
+      .regex(/^[0-9A-F\s]+$/i, 'Skill code must be hexadecimal')
+      .transform((value) => value.replace(/\s+/g, ''))
+      .optional(),
+    /** Text of the copy button. */
+    codeLabel: z.string().default('Copy skill code'),
+    /** Hides the chaos build from the class page until set to false. */
+    incomplete: z.boolean().default(false),
+  }),
+});
+
+export const collections = { classes, specs, builds, specBlocks, articles, chaosBuilds };

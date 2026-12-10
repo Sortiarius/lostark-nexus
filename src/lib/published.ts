@@ -17,6 +17,11 @@ export async function getPublishedBuilds() {
   return (await getCollection('builds')).filter(isPublished);
 }
 
+/** Published chaos builds; the id is the class id. */
+export async function getPublishedChaosBuilds() {
+  return (await getCollection('chaosBuilds')).filter(isPublished);
+}
+
 /** Published articles, newest first. */
 export async function getPublishedArticles() {
   return (await getCollection('articles'))

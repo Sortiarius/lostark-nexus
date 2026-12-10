@@ -2007,6 +2007,46 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
 .skill-codes-content { font-size: 14px; color: var(--text); }
 .skill-codes-content > p { margin: 0 0 8px; }
 .skill-codes-content > .skill-code-card { margin-bottom: 12px; }
+
+/* Chaos build (class page, under Specializations) */
+.chaos-build { display: flex; flex-direction: column; gap: 16px; }
+.chaos-summary { color: var(--text-dim); font-size: 15px; }
+.chaos-skills .prose > :first-child { margin-top: 0; }
+/* Inside a skill grid the compact cards take grid cells like the skill cards.
+   On narrow screens (one-column grid) they sit two per row. */
+.chaos-skill-row { display: contents; }
+@media (max-width: 700px) {
+  .chaos-skill-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+.chaos-skill {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 6px;
+  padding: 8px 12px 8px 8px;
+}
+.chaos-skill-icon {
+  width: 40px; height: 40px; flex-shrink: 0; background: var(--bg4);
+  border: 1px solid var(--border-bright); border-radius: 6px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.chaos-skill-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chaos-skill-icon:focus-visible, .chaos-skill-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.chaos-skill-meta { min-width: 0; }
+.chaos-skill-name {
+  font-family: var(--font-display); font-size: 15px; font-weight: 600;
+  color: var(--text-bright); line-height: 1.25;
+}
+.chaos-skill-type {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--text-dim); margin-top: 2px;
+}
+.chaos-skill-awakening .chaos-skill-type { color: var(--gold); }
+.chaos-code { display: flex; justify-content: center; position: relative; }
+.chaos-code .skill-code-copy { margin: 0; }
+/* Off-screen but selectable: the copy fallback selects this for Ctrl+C. */
+.chaos-code-source {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: pre; margin: 0;
+}
 .skill-code-copy {
   background: var(--bg3); color: var(--text-bright); border: 1px solid var(--gold-dim);
   border-radius: 6px; padding: 7px 14px; cursor: pointer;

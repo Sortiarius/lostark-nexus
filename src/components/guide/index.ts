@@ -50,4 +50,7 @@ export { default as ArticleLink } from './ArticleLink.astro';
 export { default as ArticleCard } from './ArticleCard.astro';
 export { default as Figure } from './Figure.astro';
 export { default as Photo } from './Photo.astro';
+export { default as ChaosBuild } from './ChaosBuild.astro';
+export { default as ChaosSkill } from './ChaosSkill.astro';
+export { default as ChaosSkillRow } from './ChaosSkillRow.astro';
 export { default as img } from './MarkdownImage.astro';

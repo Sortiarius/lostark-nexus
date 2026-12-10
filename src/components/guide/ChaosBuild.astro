@@ -1,0 +1,50 @@
+---
+/**
+ * The chaos build of a class, shown under Specializations on its class page.
+ * The body is MDX from `src/content/chaos/<class>.mdx`, usually a set of
+ * <SkillCard> blocks. The skill code, when provided, gets a copy button.
+ *
+ * Rendered by `src/pages/guides/[class]/index.astro`; not used in MDX bodies.
+ */
+import RichText from './RichText.astro';
+
+interface Props {
+  /** Intro shown above the skills. Supports inline `[[skill:…]]` references. */
+  summary?: string;
+  /** Skill code, whitespace already stripped. The copy block is shown only when set. */
+  code?: string;
+  /** Text of the copy button. */
+  codeLabel?: string;
+}
+
+const { summary, code, codeLabel = 'Copy skill code' } = Astro.props;
+---
+
+<div class="chaos-build">
+  {summary && (
+    <div class="chaos-summary">
+      <RichText text={summary} />
+    </div>
+  )}
+
+  {
+    code && (
+      <div class="chaos-code">
+        <button type="button" class="skill-code-copy" data-copy-code={code} aria-live="polite">
+          {codeLabel}
+        </button>
+        {/* Visually hidden copy of the code, so the copy fallback can select it for Ctrl+C. */}
+        <pre class="chaos-code-source" aria-hidden="true" data-skill-code-text><code>{code}</code></pre>
+      </div>
+    )
+  }
+
+  <div class="chaos-skills">
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { bindSkillCodeCopy } from '../../lib/skillCodeCopy';
+  bindSkillCodeCopy();
+</script>

@@ -1,10 +1,16 @@
 ---
+import { render } from 'astro:content';
 import GuideLayout from '../../../layouts/GuideLayout.astro';
 import Hero from '../../../components/guide/Hero.astro';
-import { ClassComparison, Section } from '../../../components/guide';
+import * as guide from '../../../components/guide';
 import { buildHref, leafIdOf } from '../../../lib/builds';
 import { skillIcon } from '../../../lib/skills';
-import { getPublishedBuilds, getPublishedClasses, getPublishedSpecs } from '../../../lib/published';
+import {
+  getPublishedBuilds,
+  getPublishedChaosBuilds,
+  getPublishedClasses,
+  getPublishedSpecs,
+} from '../../../lib/published';
 import { classHasRoles, roleOf } from '../../../lib/specRoles';
 
 export async function getStaticPaths() {
@@ -15,7 +21,14 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const classHref = `/guides/${entry.id}/`;
 
-const [specs, builds] = await Promise.all([getPublishedSpecs(), getPublishedBuilds()]);
+const [specs, builds, chaosBuilds] = await Promise.all([
+  getPublishedSpecs(),
+  getPublishedBuilds(),
+  getPublishedChaosBuilds(),
+]);
+
+const chaosEntry = chaosBuilds.find((item) => item.id === entry.id);
+const chaos = chaosEntry ? await render(chaosEntry) : undefined;
 
 const classSpecs = specs
   .filter((spec) => spec.data.class === entry.id)
@@ -63,7 +76,23 @@ const cards = classSpecs.map((spec) => {
     note={entry.data.note}
   />
 
-  <Section id="specs" title="Specializations">
-    <ClassComparison specs={cards} showRoles={showRoles} />
-  </Section>
+  <guide.Section id="specs" title="Specializations">
+    <guide.ClassComparison specs={cards} showRoles={showRoles} />
+  </guide.Section>
+
+  {
+    chaosEntry && chaos && (
+      <guide.Section id="chaos" title={chaosEntry.data.label}>
+        <guide.ChaosBuild
+          summary={chaosEntry.data.summary}
+          code={chaosEntry.data.code}
+          codeLabel={chaosEntry.data.codeLabel}
+        >
+          <div class="prose">
+            <chaos.Content components={{ ...guide }} />
+          </div>
+        </guide.ChaosBuild>
+      </guide.Section>
+    )
+  }
 </GuideLayout>
