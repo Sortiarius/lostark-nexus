@@ -1,0 +1,98 @@
+---
+/**
+ * Skill Codes: a trigger button that opens a dialog. Whatever is placed inside
+ * (<SkillCode> cards, plus any MDX such as notes) renders in the dialog, so the
+ * codes stay off the page itself.
+ *
+ *   <SkillCodes>
+ *     <SkillCode title="Support Standard Build" skill="Prelude of Storm" code="EC95…08" />
+ *     <SkillCode title="Support Standard Build" skill="Soundholic" code="DFE4…93" />
+ *
+ *     *A note for the whole set, in Markdown.*
+ *   </SkillCodes>
+ */
+
+interface Props {
+  /** Text on the trigger and heading of the dialog. */
+  label?: string;
+  class?: string;
+}
+
+const { label = 'Skill Codes', class: className = '' } = Astro.props;
+
+// Unique per instance so several lists can share a page.
+const dialogId = `skill-codes-${Math.random().toString(36).slice(2, 8)}`;
+const titleId = `${dialogId}-title`;
+---
+
+<div class:list={['skill-codes', className]}>
+  <button
+    type="button"
+    class="skill-codes-trigger"
+    aria-haspopup="dialog"
+    aria-controls={dialogId}
+    data-skill-codes-open
+  >
+    <span>View {label}</span>
+    <span class="skill-codes-count" data-skill-codes-count></span>
+  </button>
+
+  <dialog id={dialogId} class="skill-codes-dialog" aria-labelledby={titleId}>
+    <div class="skill-codes-body">
+      <header class="skill-codes-head">
+        <h3 id={titleId}>{label}</h3>
+        <button type="button" class="skill-codes-close" aria-label="Close" data-skill-codes-close>×</button>
+      </header>
+      <div class="skill-codes-content">
+        <slot />
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  function setupSkillCodes() {
+    document.querySelectorAll<HTMLElement>('.skill-codes').forEach((root) => {
+      // Dock the trigger directly under the build selector of its build panel.
+      const picker = root.closest('.build-panel')?.querySelector<HTMLElement>('.build-picker');
+      if (picker && root.previousElementSibling !== picker) picker.after(root);
+
+      const dialog = root.querySelector<HTMLDialogElement>('dialog.skill-codes-dialog');
+      const count = root.querySelector<HTMLElement>('[data-skill-codes-count]');
+      if (dialog && count) count.textContent = String(dialog.querySelectorAll('.skill-code-card').length);
+    });
+  }
+  setupSkillCodes();
+
+  // Return focus to the trigger however the dialog closed (Esc, close button, backdrop).
+  document.addEventListener(
+    'close',
+    (event) => {
+      const dialog = event.target as HTMLDialogElement;
+      if (!dialog.classList?.contains('skill-codes-dialog')) return;
+      document.querySelector<HTMLElement>(`[aria-controls="${dialog.id}"]`)?.focus();
+    },
+    true,
+  );
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+
+    const opener = target.closest<HTMLButtonElement>('[data-skill-codes-open]');
+    if (opener) {
+      const dialog = document.getElementById(opener.getAttribute('aria-controls') ?? '') as HTMLDialogElement | null;
+      dialog?.showModal();
+      return;
+    }
+
+    if (target.closest('[data-skill-codes-close]')) {
+      target.closest<HTMLDialogElement>('dialog.skill-codes-dialog')?.close();
+      return;
+    }
+
+    // Clicking the backdrop lands on the <dialog> itself, since its body fills it.
+    if (target instanceof HTMLDialogElement && target.classList.contains('skill-codes-dialog')) {
+      target.close();
+    }
+  });
+</script>

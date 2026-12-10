@@ -1,0 +1,137 @@
+---
+/**
+ * One skill code, rendered as a card with a Copy button. Use inside <SkillCodes>.
+ * Children (e.g. notes, Markdown or other MDX) render below the code.
+ *
+ *   <SkillCodes>
+ *     <SkillCode title="Support Standard Build" skill="Soundholic" code="DFE4CA…93">
+ *       Optional note, **Markdown** allowed.
+ *     </SkillCode>
+ *   </SkillCodes>
+ *
+ * `skill` accepts anything `resolveSkill` takes (display name, registry id or
+ * icon path) and shows that skill's icon beside the card.
+ */
+import { skillIcon, skillName, resolveSkill, type SkillRef } from '../../lib/skills';
+
+interface Props {
+  /** Build label, e.g. "DPS Standard Build". */
+  title: string;
+  /** Primary skill for the build; its icon and name are shown on the card. */
+  skill?: SkillRef;
+  /** The code exactly as the game exports it (whitespace is stripped). */
+  code: string;
+  class?: string;
+}
+
+const { title, skill, class: className = '' } = Astro.props;
+const code = Astro.props.code.replace(/\s+/g, '');
+if (!/^[0-9A-F]+$/i.test(code)) {
+  console.warn(`[SkillCode] "${title}" does not look like a skill code (expected hex).`);
+}
+
+let src: string | undefined;
+let name: string | undefined;
+if (skill) {
+  const match = resolveSkill(skill);
+  if (match.warning) console.warn(`[SkillCode] ${match.warning}`);
+  src = skillIcon(skill);
+  name = match.name || skillName(skill);
+}
+
+const hasNotes = Astro.slots.has('default');
+---
+
+<article class:list={['skill-code-card', className]}>
+  <div class="skill-code-head">
+    {
+      src && (
+        <div class="skill-icon">
+          <img src={src} alt={name} />
+        </div>
+      )
+    }
+    <div class="skill-code-meta">
+      <div class="skill-code-title">{title}</div>
+      {name && <div class="skill-code-skill">with {name}</div>}
+    </div>
+  </div>
+
+  <pre class="skill-code-text" tabindex="0" data-skill-code-text><code>{code}</code></pre>
+
+  {hasNotes && (
+    <div class="skill-code-notes">
+      <slot />
+    </div>
+  )}
+
+  <div class="skill-code-actions">
+    <button type="button" class="skill-code-copy" data-copy-code={code} aria-live="polite">Copy code</button>
+  </div>
+</article>
+
+<script>
+  const COPIED_MS = 2000;
+
+  function copyViaTextarea(text: string): Promise<void> {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error('copy command failed'));
+  }
+
+  // Clipboard API first; fall back to execCommand when it is unavailable
+  // (non-secure context, e.g. a LAN preview) or refused.
+  function copyText(text: string): Promise<void> {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(() => copyViaTextarea(text));
+    }
+    return copyViaTextarea(text);
+  }
+
+  function selectAll(el: HTMLElement) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+
+    const copyBtn = target.closest<HTMLButtonElement>('[data-copy-code]');
+    if (copyBtn) {
+      const code = copyBtn.dataset.copyCode ?? '';
+      const original = copyBtn.dataset.label ?? copyBtn.textContent ?? 'Copy code';
+      copyBtn.dataset.label = original;
+      copyText(code).then(
+        () => {
+          copyBtn.textContent = 'Copied ✓';
+          copyBtn.classList.add('copied');
+          window.setTimeout(() => {
+            copyBtn.textContent = original;
+            copyBtn.classList.remove('copied');
+          }, COPIED_MS);
+        },
+        () => {
+          // Copy failed: select the code so the reader can press Ctrl+C.
+          const pre = copyBtn.closest('.skill-code-card')?.querySelector<HTMLElement>('[data-skill-code-text]');
+          if (pre) selectAll(pre);
+          copyBtn.textContent = 'Press Ctrl+C';
+          window.setTimeout(() => (copyBtn.textContent = original), COPIED_MS);
+        },
+      );
+      return;
+    }
+
+    const pre = target.closest<HTMLElement>('[data-skill-code-text]');
+    if (pre) selectAll(pre);
+  });
+</script>

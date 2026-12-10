@@ -1368,6 +1368,8 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
 
 .ark-tip {
   position: fixed;
+  inset: auto;
+  margin: 0;
   z-index: 300;
   width: min(360px, calc(100vw - 24px));
   background: #1a1d24;
@@ -1778,13 +1780,13 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
 .skill-tripod-icons { display: flex; gap: 8px; }
 .skill-tripod {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 4px;
 }
 .skill-tripod img {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   object-fit: cover;
   display: block;
   border-radius: 4px;
@@ -1933,6 +1935,92 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--text-dim);
+}
+
+/* Skill Codes: trigger on the page, codes live in a dialog */
+.skill-codes { display: flex; justify-content: center; margin: 12px 0; }
+.skill-codes-trigger {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--bg3); color: var(--text-bright);
+  border: 1px solid var(--gold-dim); border-radius: 6px;
+  padding: 8px 14px; cursor: pointer;
+  font-family: var(--font-display); font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.skill-codes-trigger:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-glow); }
+.skill-codes-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.skill-codes-count {
+  min-width: 22px; padding: 1px 6px; border-radius: 999px;
+  background: var(--bg4); border: 1px solid var(--border-bright);
+  color: var(--gold); font-size: 12px; text-align: center;
+}
+
+.skill-codes-dialog {
+  margin: auto; inset: 0; height: fit-content;
+  width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 64px);
+  padding: 0; border: 1px solid var(--border-bright); border-radius: 10px;
+  background: var(--bg2, var(--bg3)); color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.skill-codes-dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(2px); }
+.skill-codes-dialog[open] { display: flex; flex-direction: column; }
+.skill-codes-body { padding: 18px; overflow-y: auto; }
+.skill-codes-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.skill-codes-head h3 {
+  margin: 0; font-family: var(--font-display); font-size: 14px;
+  color: var(--text-bright); text-transform: uppercase; letter-spacing: 0.12em;
+}
+.skill-codes-close {
+  background: none; border: 1px solid transparent; border-radius: 4px;
+  color: var(--text-dim); font-size: 22px; line-height: 1; width: 32px; height: 32px; cursor: pointer;
+}
+.skill-codes-close:hover { color: var(--gold); border-color: var(--gold-dim); }
+.skill-codes-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.skill-code-card {
+  background: var(--bg4); border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px; margin-bottom: 12px;
+}
+.skill-code-card:last-child { margin-bottom: 0; }
+.skill-code-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.skill-code-meta { min-width: 0; }
+.skill-code-title { font-size: 13px; color: var(--text-dim); }
+.skill-code-skill {
+  font-family: var(--font-display); font-size: 15px; color: var(--text-bright);
+  letter-spacing: 0.04em;
+}
+.skill-code-text {
+  margin: 0; padding: 10px 12px; background: var(--bg2, var(--bg3));
+  border: 1px solid var(--border); border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; line-height: 1.5;
+  color: var(--text); white-space: pre-wrap; word-break: break-all;
+  user-select: all; cursor: text; max-height: 9em; overflow-y: auto;
+}
+.skill-code-text:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.skill-code-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.skill-code-notes { margin-top: 10px; font-size: 13px; color: var(--text-dim); }
+.skill-code-notes p { margin: 0 0 6px; }
+.skill-code-notes ul { margin: 4px 0 6px; padding-left: 18px; }
+.skill-codes-content { font-size: 14px; color: var(--text); }
+.skill-codes-content > p { margin: 0 0 8px; }
+.skill-codes-content > .skill-code-card { margin-bottom: 12px; }
+.skill-code-copy {
+  background: var(--bg3); color: var(--text-bright); border: 1px solid var(--gold-dim);
+  border-radius: 6px; padding: 7px 14px; cursor: pointer;
+  font-family: var(--font-display); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  min-width: 124px;
+}
+.skill-code-copy:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-glow); }
+.skill-code-copy:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.skill-code-copy.copied { color: #7fd17f; border-color: #4f8f4f; }
+
+@media (max-width: 700px) {
+  .skill-codes-dialog { width: calc(100vw - 16px); max-height: calc(100vh - 32px); }
+  .skill-codes-body { padding: 12px; }
+  .skill-code-text { font-size: 11px; }
 }
 
 /* Gems section card layout */

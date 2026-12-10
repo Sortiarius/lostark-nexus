@@ -24,6 +24,8 @@ export { default as RichText } from './RichText.astro';
 export { default as Engraving } from './Engraving.astro';
 export { default as ArkPassive } from './ArkPassive.astro';
 export { default as GemRow } from './GemRow.astro';
+export { default as SkillCodes } from './SkillCodes.astro';
+export { default as SkillCode } from './SkillCode.astro';
 export { default as DpsDistribution } from './DpsDistribution.astro';
 export { default as Rotation } from './Rotation.astro';
 export { default as RotationCard } from './RotationCard.astro';

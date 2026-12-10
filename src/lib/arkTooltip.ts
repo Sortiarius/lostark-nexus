@@ -262,7 +262,9 @@ export function initArkTooltip(): void {
   const card = document.createElement('div');
   card.className = 'ark-tip';
   card.setAttribute('role', 'tooltip');
-  card.hidden = true;
+  // A manual popover lives in the top layer, so it stays above an open <dialog>
+  // (showModal), which z-index alone cannot do. Shown/hidden via showPopover().
+  card.setAttribute('popover', 'manual');
   document.body.appendChild(card);
 
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -294,7 +296,7 @@ export function initArkTooltip(): void {
     card.className = 'ark-tip ark-tip--' + kind + variant;
     card.innerHTML = render(data as never);
 
-    card.hidden = false;
+    if (!card.matches(':popover-open')) card.showPopover();
     const rect = trigger.getBoundingClientRect();
     const gap = 10;
     const margin = 12;
@@ -315,7 +317,7 @@ export function initArkTooltip(): void {
     card.classList.remove('visible');
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (mySeq === seq && !card.hidden) card.classList.add('visible');
+        if (mySeq === seq && card.matches(':popover-open')) card.classList.add('visible');
       })
     );
   }
@@ -326,7 +328,7 @@ export function initArkTooltip(): void {
     seq++;
     card.classList.remove('visible');
     hideTimer = setTimeout(() => {
-      if (!card.classList.contains('visible')) card.hidden = true;
+      if (!card.classList.contains('visible') && card.matches(':popover-open')) card.hidePopover();
     }, 140);
   }
 

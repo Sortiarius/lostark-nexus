@@ -11,12 +11,690 @@ ratings:
     popularity: 2
 order: 1
 description: Press Z. But you're support this time.
-lastUpdated: May 20, 2026
+lastUpdated: October 18, 2026
 # HTML tags are allowed in `note`
 note: >-
   This guide is created specifically for the pigs in bard chat.
 ---
 
-<Section id="overview" title="Overview">
-    This build guide is being written.
+
+{/* ─── SKILL CODES ─── */}
+
+<SkillCodes>
+  <SkillCode
+    title="Support Standard Build"
+    skill="Prelude of Storm"
+    code="EC95B8336DD801633317AE99BD7FF97E8402B7FE72B0FF277650283970F08837F532DAC06DBD8B87919AB00C51F1BE4ADA847228213C31A6DD541DE6DCCC8B08"
+  />
+  <SkillCode
+    title="Support Standard Build"
+    skill="Soundholic"
+    code="DFE4CA694CC557D09DDBF7B8AFFCEEC8968475F41440B431E2C18E24AAB9B966292E859564FC7D2352F3CAD4427EC2BE06A44049CA627B18CB092E7552FF1F93"
+  >
+      Set "Sound Barrier" tripod 2 for <Skill name="Soundholic" /> if you are using the "Sound Deluge" Star Core.
+  </SkillCode>
+
+Skill Codes load preset Skill loadouts, Engravings, Gems, and Ark Passives for your own character. Find the setting in the "Combat Skills" (K) menu under the "Skill Code" button.
+
+*Adjust your skill hotbars and various Ark Passive/tripod options to your preference after.*
+
+*For gems, if you are NOT using bound gems, you will need to manually set your gems:*
+
+- Damage Gems on <Skill name="Serenade of Courage" />, <Skill name="Heavenly Tune" />, and <Skill name="Sonic Vibration" />. Cooldown Gems on all equipped skills.
+    
+*Thanks to PhaiLLuRRe for assistance in validating the codes.*
+</SkillCodes>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Specialization" value="10/30" />
+      <ArkItem label="Swiftness" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Goddess of Blessings" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Passionate Dance" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Luminary" value="1/1" />
+      <ArkItem label="Prayer" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Perfect Harmony" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Desperate Salvation" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Serenade of Amplification" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Serenade of Branding" value="2/5" />
+      <ArkItem label="Serenade of Secrets" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Transcendent Power" value="2/5" />
+      <ArkItem label="Awakening Amplifier" value="3/3" />
+      <ArkItem label="Release Potential" value="5/5" />
+      <ArkItem label="Instant Spell" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Rhapsody of Abundance" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Do not take any other nodes in the <ArkPassive name="Goddess of Blessings" /> and <ArkPassive name="Passionate Dance" /> rows. Those two are non-negotiable.
+- As long as you are able to maintain 100% AP and Brand uptime on your party, you can move points from <ArkPassive name="Swiftness" /> to <ArkPassive name="Specialization" />. Keep 30 points in <ArkPassive name="Swiftness" /> if you are a low investment character, if you are a beginner to intermediate player, or if you are doing challenging content with high uptime on defensive skills required.
+- Swap 1 point from <ArkPassive name="Serenade of Branding" /> to <ArkPassive name="Serenade of Tolerance" /> if needed for mana.
+- <ArkPassive name="Awakening Amplifier" /> is better for endgame raids that require more than 8 awakenings, while <ArkPassive name="Transcendent Power" /> is better for shorter raids and farm/homework content. Allocate points between these nodes at your own preference.
+- <ArkPassive name="Charged Fury" /> is poorly worded; this node only activates once in a fight the moment your Hyper Awakening gauge fully fills. It is difficult to control when this occurs, and so this node may not even gain you an extra use of your Awakening. Only use this node if you are confident you can gain an extra use of Awakening from it.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+Cut a stone with 7+ nodes on Awakening as it is the most efficient engraving. <Engraving name="Drops of Ether" /> is the ideal secondary line, with <Engraving name="Magick Stream" /> as a weaker alternative.
+
+<Engravings
+    core="true"
+    engravings={[
+        'Awakening',
+        'Magick Stream',
+        'Drops of Ether',
+    ]}
+/>
+
+### Pick Two
+
+There are different circumstances where you might not need <Engraving name="Expert" /> and can grab other engravings.
+
+<Engravings
+    engravings={[
+        'Expert',
+        'Heavy Armor',
+        'Max MP Increase',
+        'Explosive Expert',
+        'Vital Point Hit',
+    ]}
+/>
+
+The addon engraving you choose will depend on the content you are doing:
+
+- <Engraving name="Heavy Armor" /> is an easy choice for beginner to intermediate players, or for raids with high damage output.
+- <Engraving name="Max MP Increase" /> can enable greedier skill and rune choices, allow MP Furnace to be picked, or alleviate the need for Combat Resource Recovery food. This engraving all but guarantees ZERO MANA PROBLEMS.
+- <Engraving name="Explosive Expert" /> is the only remaining support engraving that can be a direct damage gain with Dark Grenades, and can contribute extra Stagger or Destruction with Whirlwind Grenades or Destruction/Corrosive Grenades.
+- <Engraving name="Vital Point Hit" /> can increase Bard's stagger contribution, particularly if you are using <Skill name="Sound Shock" />.
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Heavenly Tune" level="Lvl 14" tripods="1-2-1">
+
+Main Attack Power Buff, Attack Speed, Party MP Regen, Paralysis Immune.
+
+- <Skill name="Heavenly Tune" /> has no Push Immunity. Avoid having it canceled by boss patterns.
+- Does not stack with <Skill name="Sonic Vibration" />, cycle between these skills for high buff uptime.
+- Press this skill whenever it's off cooldown. It is the best support buff spell in the game.
+- <Tripod skill="Heavenly Tune" name="Tough Tune" /> provides 8% extra attack speed instead of the raidwide damage mitigation that <Tripod skill="Heavenly Tune" name="Courageous Tune" /> provides. See Tripod Comparisons.
+
+</SkillCard>
+
+<SkillCard name="Sonic Vibration" level="Lvl 14" tripods="3-2-1">
+
+Main Attack Power Buff, Weak Point Lv.2, Stagger, Push Immune.
+
+- Does not stack with <Skill name="Heavenly Tune" />, cycle these skills for high buff uptime.
+- Requires party members to stand in the <Skill name="Sonic Vibration" /> circle.
+- Has the highest stagger of your core skills, making it useful during stagger mechanics with damage reduction.
+- Can be canceled with spacebar when the ball/center beam of light appears at the apex. See Animation Cancels.
+
+</SkillCard>
+
+<SkillCard name="Guardian Tune" level="Lvl 14" tripods="1-1-2">
+
+Damage Reduction, Shielding, Debuff Block, Push Immune.
+
+- This is your best damage reduction and shielding skill over the course of a raid encounter, use this skill on cooldown whenever possible.
+- <Tripod skill="Guardian Tune" name="Agile Cast" /> can be used instead if you prefer a much faster, reactive damage reduction tool. Remember that without <Tripod skill="Guardian Tune" name="Tenacity" />, this spell does not have Paralysis Immune.
+- <Tripod skill="Wind of Music" name="Wind of Protection" /> can block certain disabling Debuffs which is useful in certain raids. Plan ahead of time to block telegraphed debuffs when possible, but do not hold this skill too long for random debuffs.
+
+See Tripod Comparisons for a deeper dive on <Skill name="Guardian Tune" />'s tripods.
+
+</SkillCard>
+
+<SkillCard name="Wind of Music" level="Lvl 10" tripods="2-1-2">
+
+Shielding, Meter Generation, Paralysis Immune.
+
+- Aim to hit both the boss and allies with <Skill name="Wind of Music" />, for meter generation and shielding.
+- Must be close range to apply the shield.
+- <Tripod skill="Wind of Music" name="Superspeed Cast" /> can be used to sacrifice the shield component for much more meter generation. See Tripod Comparisons.
+
+</SkillCard>
+
+<SkillCard name="Rhapsody of Light" level="Lvl 10" tripods="2-1-2">
+
+Damage Reduction, Shielding, Weak Point Lv.1, Push Immune.
+
+- Shining Protection gives Bard 50% Damage Reduction for the duration of the cast, and 75% to any Allies for 3 seconds.
+- Shield, Damage Reduction, and duration is reapplied on every tick of the spell. Your character does not need to be standing in the circle to receive the Damage Reduction.
+
+</SkillCard>
+
+<SkillCard name="Rhythm Buckshot" level="Lvl 10" tripods="1-2-1">
+
+Meter Generation, Counter, Weak Point Lv. 1, Push Immune, Mid Stagger.
+
+Use Legendary Wealth on this skill unless you are running <Skill name="Wind of Music" /> with <Tripod skill="Wind of Music" name="Superspeed Cast" /> (WomWom), or <Skill name="Soundholic" />.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="brand-skills" title="Brand (Pick One)">
+<SkillGrid>
+<SkillCard name="Sonatina" level="Lvl 10" tripods="1-3-2">
+
+Brand, Meter Generation, Weak Point Lv. 1, Paralysis Immune.
+
+- Recommended Brand.
+- No Push Immune, avoid having this skill canceled.
+- Has decent meter generation and Weak Point.
+- Longest brand duration makes it most comfortable to upkeep.
+
+</SkillCard>
+
+<SkillCard name="Sound Shock" level="Lvl 10" tripods="3-1-1">
+
+Brand, High Stagger.
+
+- No Paralysis Immune, avoid having this skill canceled.
+- Tripods greatly increase this skill's stagger. Despite the in-game description for this skill, <Skill name="Sound Shock" /> is Bard's best stagger skill.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="utility-skills" title="Utility/Meter Gain Skill (Pick One)">
+<SkillGrid>
+<SkillCard name="Prelude of Storm" level="Lvl 10" tripods="2-2-1">
+
+Meter Generation, Counter.
+
+- More consistent for most builds, high swift builds should default to this.
+- Inferior to <Skill name="Rhythm Buckshot" /> as a counter, but similar meter gain with a small cooldown advantage.
+- Legendary Wealth on <Skill name="Rhythm Buckshot" label="Buckshot" /> is more consistent, but can be put on Prelude if you can ensure the ground ticks always hit.
+
+</SkillCard>
+
+<SkillCard name="Soundholic" level="Lvl 10" tripods="3-1-1">
+
+Meter Generation, Party MP Regen, Paralysis Immune.
+
+- Decent alternative to Prelude with higher Spec Investment.
+- Regens mana at a rate of 0.5% max MP per tick for 15 ticks total. Aim to hit the boss and any party members with mana at the same time.
+- Cancel the skill cast early if you have a higher priority skill come off cooldown.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="awakening-t-skill" title="Awakening and T Skill">
+<SkillGrid>
+<SkillCard name="Aria" level="T Skill" tags={[{ label: 'Damage', type: 'damage' }, { label: 'Hyper Awakening Damage', type: 'damage' }]}>
+
+- Grants all party members a 10% damage increase for 15 seconds, and grants all party members a 20% Hyper Awakening damage increase for 30 seconds.
+- This effect stacks with your AP Buff, Brand, and your Identity.
+- Use it off cooldown, it is not worth holding as the damage buff is quite significant. Only hold <Skill name="Aria" /> if the boss will leave during the duration of this skill.
+
+</SkillCard>
+
+<SkillCard name="Symphonia" level="Awakening / Hyper Awakening: Symphony Melody" tags={[{ label: 'Shield', type: 'utility' }, { label: 'Damage Reduction', type: 'utility' }]}>
+
+- All party members within a 24m range receive a shield worth 100% of your Max HP. Inflicts any enemies hit with -30% attack power and -20% attack speed. Gain 1 bar worth of meter for your identity.
+- Typically, you should use this skill every time it's off cooldown to generate additional meter. Be careful about using your Awakening during cutscenes or patterns that bypass Status & Push Immunity, as it can be canceled.
+- You can elect to save this skill for dangerous patterns, multiple damage patterns, or mechanics.
+- Your Hyper Awakening does everything that <Skill name="Symphonia" /> does, but also provides 30s Crisis Evasion to Party. It is also the highest direct damage skill Bard has, which can help your team push through tight DPS phases.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Serenade of Courage', 'Heavenly Tune', 'Sonic Vibration']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Heavenly Tune', 'Sonic Vibration', 'Sonatina', 'Guardian Tune', 'Wind of Music', 'Rhythm Buckshot', 'Prelude of Storm', 'Soundholic', 'Rhapsody of Light']}>
+
+Keep your <Skill name="Heavenly Tune" /> and <Skill name="Sonic Vibration" /> CDR gems the same level to avoid cooldown drift.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Brave Accent' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Brave Pulse' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Buckshot Acceleration' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Faith Enhancement' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Echoing Brand' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Weapon' },
+  ]}
+>
+  <NoteBox>
+    Sun: <Core name="Brave Accent" /> or <Core name="Aria Accent" />. Moon: <Core name="Brave Pulse" /> or <Core name="Aria Pulse" />. Star: <Core name="Buckshot Acceleration" /> or <Core name="Sound Deluge" />.
+
+    **Order Cores:** Ancient Core > Relic Core > Legendary Core. It is fine to use a suboptimal Order Sun/Moon core that is higher grade than the standard choice.
+
+    - High Identity (65%~ 3 Bar): Brave > Seraphic >>> <Skill name="Aria" />
+    - Mid Identity (50-65%~ 3 Bar): Seraphic > Brave = <Skill name="Aria" />
+    - Low Identity (49% and Lower 3 Bar): Seraphic > <Skill name="Aria" /> > Brave
+
+    These rules are not ironclad. Use the Lost Ark Support Buff Calculator to verify your best Order Sun/Moon cores against your own personal uptime, Specialization stat, gear level, and party DPS gear level.
+
+    **<Core name="Buckshot Acceleration" />:**
+
+    - Somewhat improves your action economy. As you do not need to keep <Skill name="Rhythm Buckshot" label="Buckshot" /> on cooldown perfectly, you can keep other skills on cooldown easier.
+    - Improves your opportunities for hitting counters, and rewards you for hitting counters. Hitting counters makes this Core pull ahead in meter generation slightly.
+    - Gives you even more Push Immunity to chain together when needed.
+    - Strong for resolving mechanics with stagger/destruction/counter checks.
+    - You can use either <Skill name="Soundholic" /> or <Skill name="Prelude of Storm" /> as your flex skill with this core.
+
+    **<Core name="Sound Deluge" />:**
+
+    - You must take the <Tripod skill="Soundholic" name="Sound Barrier" /> tripod with this Core.
+    - Reduces the cast time of <Skill name="Soundholic" />, from 15 ticks to 10 ticks.
+    - Dramatically improves your action economy as you spend less time casting <Skill name="Soundholic" />.
+    - More consistent meter gain as you do not need to hit counters to come ahead.
+    - Slightly easier on mana as you cast slightly fewer skills versus <Core name="Buckshot Acceleration" /> and gain mana from casting <Skill name="Soundholic" />.
+    - The stagger is about the same as regular <Skill name="Soundholic" />. It also slightly reduces the mana gained due to fewer ticks.
+    - <Skill name="Soundholic" /> is required to be your flex skill.
+
+    Pick whichever Core suits your playstyle. Both Star Cores provide similar meter generation through various Spec/Swift allocations. <Core name="Prosperous Zephyr" /> sucks in homework content and only has limited use in niche circumstances. Not the worst Star Core for difficult progression fights. WOMWOM still has priority on Legendary Wealth over <Skill name="Rhythm Buckshot" label="Buckshot" />/Soundholic in all circumstances.
+
+    **Chaos Cores:** ALWAYS use <Core name="Faith Enhancement" />, <Core name="Echoing Brand" />, and Weapon no matter what you have for Ancients, Relics, or Legendaries.
+  </NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="tripod-comparisons" title="Tripod Comparisons">
+Bard has many options when it comes to tripod choices. As Bard does not have a strict rotation requirement, your choices can be up to playstyle preference, and to help address particular issues.
+
+<Sub id="tripods-wind-of-music" title="Wind of Music">
+<Table>
+  <TableColumn width="0.8fr">
+    <GameIcon name="Wind of Music" kind="skill" width={56} border />
+    Wind of Music
+  </TableColumn>
+  <TableColumn width="1.9fr">
+    <GameIcon kind="tripod" skill="Wind of Music" name="Wind of Protection" width={56} border />
+    <Tripod skill="Wind of Music" name="Wind of Protection" /> (Shield WOM)
+  </TableColumn>
+  <TableColumn width="1.8fr">
+    <GameIcon kind="tripod" skill="Wind of Music" name="Superspeed Cast" width={56} border />
+    <Tripod skill="Wind of Music" name="Superspeed Cast" /> (WomWom)
+  </TableColumn>
+  <TableRow>
+    <TableCell shaded>Pros</TableCell>
+    <TableCell>
+
+- Consistent shielding
+- Low maintenance playstyle
+- Strong for progs, full melee parties, average skill level players
+
+</TableCell>
+    <TableCell>
+
+- Highest meter generator by far
+- Strong for homework raids and parsing
+- Slightly higher stagger
+- Faster animation
+
+</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell shaded>Cons</TableCell>
+    <TableCell>
+
+- Only a tiny fraction of shields get used
+- Bad coverage with ranged classes
+
+</TableCell>
+    <TableCell>
+
+- Bad animation lock
+- High maintenance and high skill cap playstyle
+- Heavy reliance on Rhapsody & GT
+- Dangerous for high damage and prog raids
+
+</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell shaded>Notes</TableCell>
+    <TableCell>
+
+- Typically, only 1% or less of provided shields from this tripod actually blocks damage.
+
+</TableCell>
+    <TableCell>
+
+- This tripod prevents you from hitting the maximum damage buff ceiling Bard has to offer.
+- Extremely high maintenance playstyle, made to maximize your <Skill name="Serenade of Courage" /> uptime as much as possible. Demands significant attention to patterns and teammates to keep up with defensives.
+- Healing is fine with this tripod, do not be a pig and only buff.
+
+</TableCell>
+  </TableRow>
+</Table>
+</Sub>
+
+<Sub id="tripods-heavenly-tune" title="Heavenly Tune">
+<Table>
+  <TableColumn width="0.8fr">
+    <GameIcon name="Heavenly Tune" kind="skill" width={56} border />
+    Heavenly Tune
+  </TableColumn>
+  <TableColumn width="1.9fr">
+    <GameIcon kind="tripod" skill="Heavenly Tune" name="Courageous Tune" width={56} border />
+    Courageous Tune
+  </TableColumn>
+  <TableColumn width="1.8fr">
+    <GameIcon kind="tripod" skill="Heavenly Tune" name="Tough Tune" width={56} border />
+    Tough Tune
+  </TableColumn>
+  <TableRow>
+    <TableCell shaded>Pros</TableCell>
+    <TableCell>
+
+- Attack Power reduction is highly efficient and uncommon
+- Extremely high value, cutting boss damage by 1/3 or more
+- Affects the entire raid
+- Affects boss patterns that grab players, which normal shields and DR cannot mitigate
+- Helps with lower swift investment Bards that do not cap Attack Speed
+- Can be a damage gain for certain DPS specs
+- Can help DPS with <Engraving name="Mass Increase" /> or Supersonic Breakthrough
+
+</TableCell>
+    <TableCell />
+  </TableRow>
+  <TableRow>
+    <TableCell shaded>Cons</TableCell>
+    <TableCell>
+
+- Must hit the boss to apply debuff
+- Limited use to low damage raids or with vastly overleveled characters
+- Useless for some DPS specs
+- Useless for Attack Speed capped Bards
+- Nearly useless when with Deathblade or Wardancer
+
+</TableCell>
+    <TableCell />
+  </TableRow>
+  <TableRow>
+    <TableCell shaded>Notes</TableCell>
+    <TableCell>
+
+- This should be the standard choice for the vast majority of players. Your team's effective HP with this tripod, coupled with shields and other damage reduction, goes through the roof.
+- <Skill name="Heavenly Tune" /> still provides 8% attack speed with this tripod.
+- DPS Specs that gain direct damage: GT Destroyer, ESO Wardancer, Spec EO Soulfist
+- DPS Specs that gain QOL: BK Breaker, RH Destroyer, MS Summoner, EVO Machinist, Gunlancer
+- Other specs gain little to no QOL. Only use this tripod if requested by your party.
+
+</TableCell>
+    <TableCell>
+
+Provides 8% extra attack speed instead of the raidwide damage mitigation that <Tripod skill="Heavenly Tune" name="Courageous Tune" /> provides.
+
+</TableCell>
+  </TableRow>
+</Table>
+</Sub>
+
+<Sub id="tripods-guardian-tune" title="Guardian Tune">
+<Table>
+  <TableColumn width="0.8fr">
+    <GameIcon name="Guardian Tune" kind="skill" width={56} border />
+    Guardian Tune
+  </TableColumn>
+  <TableColumn width="1.9fr">
+    <GameIcon kind="tripod" skill="Guardian Tune" name="Tenacity" width={56} border />
+    Tenacity
+  </TableColumn>
+  <TableColumn width="1.8fr">
+    <GameIcon kind="tripod" skill="Guardian Tune" name="Agile Cast" width={56} border />
+    Agile Cast
+  </TableColumn>
+  <TableRow>
+    <TableCell shaded>Pros</TableCell>
+    <TableCell>
+
+- Able to chain push immunes back to back with other skills
+- Easier to use when controlling boss aggro
+- Can save spacebar for animation canceling
+- Very comfortable in raids with fall damage
+
+</TableCell>
+    <TableCell>
+
+- Extremely fast, especially when paired with **Galewind**
+- Better for reactive mitigation
+- Easier to keep other skills on cooldown
+- Strong for raids that punish taking damage
+- Good for reactive application of Debuff Block/<Tripod skill="Wind of Music" name="Wind of Protection" />
+
+</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell shaded>Cons</TableCell>
+    <TableCell>
+
+- Slow animation
+- Can cause other skills to get delayed
+
+</TableCell>
+    <TableCell>
+
+- GT does NOT have Paralysis Immune by default, so you can be interrupted by anything
+
+</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell shaded>Notes</TableCell>
+    <TableCell expand>Pick whichever suits your playstyle</TableCell>
+  </TableRow>
+</Table>
+</Sub>
+</Section>
+
+<Section id="animation-cancels" title="Animation Cancels">
+Bard has a number of useful animation cancels to help speed up casting, or to help reposition quicker. As Bard thrives off of high casting per minute, these can be helpful to keep everything on cooldown. The most helpful ones are listed below.
+
+All cancels with spacebar can also be done by using Perfect Block/Clash.
+
+<Table>
+  <TableColumn width="260px">Skill</TableColumn>
+  <TableColumn>Timing & Link to Example</TableColumn>
+  <TableRow>
+    <TableCell><Skill name="Sonic Vibration" /></TableCell>
+    <TableCell>Small inner circle approaches apex of height, then Space Bar</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell><Skill name="Rhapsody of Light" /></TableCell>
+    <TableCell>Right after first tick occurs, then any skill or movement</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell><Skill name="Sound Shock" /></TableCell>
+    <TableCell>Anytime after first shot, then Space Bar</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell><Skill name="Sonatina" /></TableCell>
+    <TableCell>As skill comes out, then Space Bar</TableCell>
+  </TableRow>
+  <TableRow>
+    <TableCell><Skill name="Rhythm Buckshot" /> </TableCell>
+    <TableCell>As skill comes out, then Space Bar</TableCell>
+  </TableRow>
+</Table>
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What Accessory/Bracelet/Ark Grid effects do I want?</FaqQuestion>
+<FaqAnswer>
+
+- **Necklace:** Brand Power %, Serenade Meter Gain %. Prioritize Brand Power as high as you can afford.
+- **Earrings:** Weapon Power %. Flat Weapon Power and Max HP can be filler stats.
+- **Rings:** Ally Damage Enhancement, Ally Atk Power Enhancement. Ally Damage Enhancement is slightly better.
+- **Bracelet:** Hybrid Lines bolded and underlined, other lines. Lines include:
+  - On hit, Target's Crit Damage -x.x% for 8s. Ally Atk Power Enhancement +x%.
+  - On hit, Target's Crit Resistance -x.x% for 8s. Ally Atk Power Enhancement +x%.
+  - On hit, Target's Defense -x.x% for 8s. Ally Atk Power Enhancement +x%.
+  - Targets that have a party-wide protective effect are granted Outgoing Damage x.x% for 5s. Ally Atk Power Enhancement +x%.
+  - Ally Damage Enhancement +x%
+  - Ally Atk. Power Enhancement +x%
+  - Weapon Power lines (all)
+  - Intelligence
+
+Swiftness and Specialization are important, but if you have multiple hybrid lines on a bracelet, you may forgo one of the primary stats. Use the Support Buff Calculator if you are unsure of a bracelet's potency.
+
+**Ark Grid Sidelines:** Ally Attack Power > Brand Power > Ally Damage. Use the Ark Grid Optimizer built in game (coming soon), or the unofficial Ark Grid Optimizer made by some korean guy.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>What order should I do Karma?</FaqQuestion>
+<FaqAnswer>
+
+Leap 1 -> Enlightenment 5 or 6 (enough for 100 points) -> Leap 6 -> Evolution 6
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>How do I stop running out of mana?</FaqQuestion>
+<FaqAnswer>
+
+The bolded and underlined options are higher impact:
+
+- Equipping <Engraving name="Max MP Increase" /> Engraving
+- Consistently use 3 Bar <Skill name="Serenade of Courage" /> + <Skill name="Major Chord" />
+- Using Combat Resource Recovery Food (24%), or using Azena's Blessing
+- Cutting Ability Stone with <Engraving name="Magick Stream" />. Not ideal as you lose <Engraving name="Drops of Ether" /> on your stone.
+- Play with a Summoner with the class engraving "Master Summoner". Some Communication Overflow summoners may also take the relevant 'Shurdi' tripod.
+- Don't use MP Furnace
+- Allocating points from <ArkPassive name="Swiftness" /> into <ArkPassive name="Specialization" />
+- Allocating one point from <ArkPassive name="Serenade of Branding" /> to <ArkPassive name="Serenade of Tolerance" /> (Max MP +8%)
+- Use Bracelet Line: Combat Resource Recovery 8/10/12%
+- Use <Core name="Aria Accent" /> Sun Core (Gain 6% Max MP on Destiny Proc)
+- Use <Skill name="Soundholic" /> as your flex skill
+- Use Focus Rune on <Skill name="Guardian Tune" /> or Rhapsody
+- Use Conviction & Judgement on <Skill name="Sonatina" /> and <Skill name="Sonic Vibration" /> (interchangeable). Due to inconsistency, this option is inefficient.
+- Higher uptime on <Skill name="Heavenly Tune" />
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I keep losing track of my buffs, how can I improve their visibility?</FaqQuestion>
+<FaqAnswer>
+
+To change your buff icon priorities: Settings -> Gameplay -> Combat Related Settings -> Scroll to the bottom.
+
+Attack Support Buff is the most important option and should be the only option at Very High. As these settings are global for all characters on your account, you may want to make changes to accommodate your other characters.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Is Spec Bard viable in Tier 4?</FaqQuestion>
+<FaqAnswer>
+
+<Skill name="Aria" /> does not scale with Specialization. Swiftness also reduces <Skill name="Aria" />'s cooldown. Spec Bard also dramatically reduces your defensive utility due to increased cooldowns and the requirement to use WomWom, forcing your team to take a lot more damage and play scared when they would normally DPS. Spec Bard can only function in raids where the damage output of the team is so far above the requirements of the raid, that it wouldn't matter anyway.
+
+If you have absurdly high investment (Level 9+ Gems on every skill, Relic <Engraving name="Magick Stream" />), play perfectly in cycling your AP Buffs, and have a party that can play perfectly in <Skill name="Sonic Vibration" />, then Spec Bard is the max ceiling for Bard as your <Skill name="Serenade of Courage" /> and <Skill name="Major Chord" /> hit absurd scaling, potentially outscaling AP Buffs. Nothing that Spec Bard provides can make up the difference in the weak defensive utility.
+
+Be aware that full Spec Bard has terrible party mana regeneration due to lower casts on <Skill name="Heavenly Tune" />.
+
+**New and inexperienced players should always play with max Swiftness.**
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>How do Swiftness and Specialization affect me?</FaqQuestion>
+<FaqAnswer>
+
+Veteran Bards can consider running additional Specialization instead of the standard 10/30 split. Depending on your personal skill, gem investment, and party strength, lowering your Swift as low as a 20/20 split is possible without significant issue, and further is possible with tight AP buff windows and clean defensive play. If you are chasing maximum ceiling damage buffs, consider running various Specialization heavy stat splits.
+
+Every 50 points of Specialization provides:
+
+- ATK Speed +0.85%
+- Move Speed +0.85%
+- Skill Cooldown -1.07%
+- <Skill name="Serenade of Courage" /> efficiency +2.5%
+- Serenade Meter gain +2%
+
+Pet Bonus 160 points on Specialization provides:
+
+- ATK Speed +2.74%
+- Move Speed +2.74%
+- Skill Cooldown -3.43%
+- <Skill name="Serenade of Courage" /> efficiency +8.01%
+- Serenade Meter gain +6.40%
+
+You need at least 1550 Swiftness to cap at 140% ATK/Move Speed with Ark Passive Buff and 5% ATK/Move Speed Feast.
+
+If running higher spec, it is highly recommended you eat ATK/Move Speed Feast. You may also consider using Evolution Tree Node Advance. If you do not have enough ATK/Move Speed even after Feast, use <Engraving name="Spirit Absorption" /> engraving as your flex engraving.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>
+
+<Section id="attack-buff-calculation" title="Attack Buff Calculation">
+Brand adds a debuff to the enemy that multiplies damage taken by 10% + Brand Power. The formula goes as:
+
+`10% * (100% + Brand Power)`
+
+Brand Power = Evolution Tree + Enlightenment Tree + Karma + Ark Passive + Necklace + Ark Grid
+
+<Skill name="Heavenly Tune" /> adds 22% of Bard's base Attack Power. The formula goes as:
+
+`22% * (100% + Ally ATK Power Enhancement) * SUP Base AP + DPS AP`
+
+Ally ATK Power Enhancement = Evolution Tree + Gem + Rings + Bracelet + Ark Grid
+
+22% is derived from the base effect and relevant tripods of <Skill name="Heavenly Tune" /> and <Skill name="Sonic Vibration" />. This buff increases with Base AP % increases from Tier 4 Gems or T4 Stones. This buff does not increase with any flat AP increases from accessories, AP engravings, or flat AP from any other source.
+
+<Skill name="Serenade of Courage" /> is a base 5/10/15% DMG buff for the party, and the efficiency of the <Skill name="Serenade of Courage" /> buff applied to party members is multiplicative with Spec Scaling, T4 DMG Gem and any "Ally Damage Enhancement" from accessories. Bard's Spec Scalar is 0.0501% per 1 point of Spec, or 2.505% for 50pts of Spec.
+
+<Skill name="Major Chord" /> is a 10/15/20% scalar off of the base value of the amount of bars used for a Serenade. The formula goes as:
+
+`(Base% DMG buff) * (100% * Spec Scaling) * (100% + Gem + Ally Damage Enhancement) + (Major Chord * Base%) * (100% * Spec Scaling) * (100% + Gem + Ally Damage Enhancement)`
+
+Ally Damage Enhancement = Gem + Rings + Bracelet + Ark Grid
+
+Base % DMG Buff = 5/10/15% for 1/2/3 Bubbles used respectively.
+
+<Skill name="Aria" /> is a base 10% DMG buff for the party, and this amount is multiplicative with any "Ally Damage Enhancement" from accessories. The formula goes as:
+
+`10% * (100% + Ally Damage Enhancement)`
+
+Ally Damage Enhancement = Rings + Bracelet + Ark Grid
+</Section>
+
+<Section id="useful-links" title="Useful Links">
+- [Lost Ark Support Buff Calculator](https://docs.google.com/spreadsheets/d/1JIyfV2OhMUfbEAkdmTQ6LPuj7mWnu3hVNtNLwFaeMzs/edit?gid=1139370057#gid=1139370057&range=B24): Tool to compare support accessories and bracelets, from Bebok.
+- [Bard Meter Generation Calculator](https://docs.google.com/spreadsheets/d/1XAWtDK9w947e3s9r2xzWE8wWWKAlY14cJy3vzBtio3U/edit?usp=sharing): Tool to compare Bard meter generated from different skill setups, from Ness.
+- [Bard Stagger Contribution](https://docs.google.com/spreadsheets/d/1wTQksF5X7007f2Qn24GByAGrxMzrMyMqoiob-RDoIA0/edit?gid=366865141#gid=366865141): Sheet to compare Bard stagger values, from Ness.
 </Section>

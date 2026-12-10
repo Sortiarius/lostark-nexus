@@ -10,12 +10,320 @@ ratings:
     popularity: 2
 order: 1
 description: Press Z.
-lastUpdated: May 20, 2026
+lastUpdated: October 18, 2026
 # HTML tags are allowed in `note`
 note: >-
   This guide is created specifically for the pigs in bard chat.
 ---
 
+
 <Section id="overview" title="Overview">
-    This build guide is being written.
+This build is Solo Raid viable.
+
+<Sub id="serenade-of-courage" title="Serenade of Courage (Z)">
+Upon use, grants yourself a 5/10/15% damage buff for 8/12/16 seconds based on the number of bars consumed. Unlocks the usage of the following skill.
+</Sub>
+
+<Sub id="tempest" title="Tempest">
+Upon use, Bard will wind up and fire an extremely powerful skill. This high damage skill is the crux of the True Courage build.
+</Sub>
+</Section>
+
+{/* ─── SKILL CODES ─── */}
+
+<SkillCodes>
+  <SkillCode
+    title="DPS Standard Build"
+    skill="Harp of Rhythm"
+    code="503886CA3BCB3148BFEB18AB17CFB47715A490E2AE36631F75672B77F9CEB3A98AB89ADC342654F34F2E9C5150BBEA3BDB6DC6964434D589B19E99CAB80D16B9"
+  />
+
+Skill Codes load preset Skill loadouts, Engravings, Gems, and Ark Passives for your own character. Find the setting in the "Combat Skills" (K) menu under the "Skill Code" button.
+
+*Adjust your skill hotbars, Tripods, Ark Passives, Runes to preference.*
+
+*For gems, if you are NOT using bound gems, you will need to manually set your gems:*
+
+- Damage Gem on <Skill name="Tempest" />, <Skill name="Harp of Rhythm" />, <Skill name="Sonic Vibration" />. Cooldown Gems on all equipped skills.
+
+*For Ark Grid:*
+
+- Set "Focus Fire" tripod 2 for <Skill name="Soundholic" /> if you are using the "Sound Blitz" Star Core.
+- Set "Agile Rapid Fire" tripod 1 for <Skill name="Harp of Rhythm" /> if you are using the "Sonic Enhancement" Star Core.
+
+*Thanks to Raxiyeen for assistance in validating the codes.*
+</SkillCodes>
+
+<Section id="gameplay" title="Gameplay Overview">
+The gameplay loop is simple for DPS Bard:
+
+- Upkeep your damage synergy.
+- Generate meter/cast spells.
+- Use <Skill name="Tempest" /> at 2 or 3 bars of meter under <Skill name="Heavenly Tune" />.
+- Use <Skill name="Vivace" /> under <Skill name="Heavenly Tune" /> & <Skill name="Serenade of Courage" />.
+
+<Sub id="damage-synergy" title="Damage Synergy">
+Your damage synergy (-12% Defense Down) is applied by the skill <Skill name="Sonatina" /> for a total of 10 seconds. <Skill name="Serenade of Courage" /> will also apply your synergy for 6 seconds in a 24m radius if you choose to use <ArkPassive name="Serenade of Branding" />.
+</Sub>
+
+<Sub id="meter-generation" title="Meter Generation">
+Your meter generation is a priority system:
+
+1. <Skill name="Wind of Music" />
+2. <Skill name="Soundholic" />
+3. <Skill name="Prelude of Storm" />
+4. <Skill name="Rhythm Buckshot" label="Buckshot" />
+5. <Skill name="Sonatina" />
+6. <Skill name="Stigma" /> (if applicable)
+7. Harp (if applicable)
+
+While not a large meter generator, you should still continue to cast <Skill name="Heavenly Tune" />, <Skill name="Sonic Vibration" />, and <Skill name="Note Bundle" /> (if applicable) during this time, as they deal reasonable damage.
+</Sub>
+
+<Sub id="tempest-rotation" title="Tempest">
+Before you cast <Skill name="Tempest" />, make sure of the following:
+
+- You will have <Skill name="Heavenly Tune" /> up (either before or immediately after your cast of <Skill name="Serenade of Courage" />)
+- Your damage synergy is up on the boss.
+- You have at least 2 bars of meter.
+- You will have a clear shot at the boss. Missing this skill is REALLY BAD.
+
+Once you've prepared, your <Skill name="Tempest" /> rotation will follow one of these short sequences:
+
+- <Skill name="Heavenly Tune" />, <Skill name="Serenade of Courage" /> (Z), <Skill name="Tempest" /> (Z)
+- <Skill name="Serenade of Courage" /> (Z), <Skill name="Heavenly Tune" />, <Skill name="Tempest" /> (Z)
+
+Try to always use <Skill name="Tempest" /> inside of all your support's buffs. Because <Skill name="Tempest" /> is efficient at either 2 or 3 bar of use, you may delay your use slightly to align with your Support's Identity buff.
+</Sub>
+
+<Sub id="vivace" title="Vivace">
+You can follow up any <Skill name="Tempest" /> sequence with <Skill name="Vivace" />. Again, ensure that you cast this spell under <Skill name="Heavenly Tune" /> and <Skill name="Serenade of Courage" />.
+
+As before, once you're prepared, your <Skill name="Tempest" /> and <Skill name="Vivace" /> rotation will follow one of these short sequences:
+
+- <Skill name="Heavenly Tune" />, <Skill name="Serenade of Courage" /> (Z), <Skill name="Tempest" /> (Z), <Skill name="Vivace" />
+- <Skill name="Serenade of Courage" /> (Z), <Skill name="Heavenly Tune" />, <Skill name="Tempest" /> (Z), <Skill name="Vivace" />
+
+</Sub>
+
+*Remember to tell Mysaki/Yagami, the Slayer Mentor, to EAT IT! But don't say it was this guide that told you to do it.*
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="20/30" />
+      <ArkItem label="Swiftness" value="20/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="True Courage" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Hymn: Tempest" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Maestro" value="3/3" />
+      <ArkItem label="Hymn of Combat" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Stormfield" value="2/3" />
+      <ArkItem label="Mad Dash" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" value="5/5" />
+      <ArkItem label="Release Potential" value="4/5" />
+      <ArkItem label="Instant Spell" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ostinato" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Put a point into <ArkPassive name="Serenade of Branding" /> instead of <ArkPassive name="Mad Dash" /> if you need help applying your damage synergy.
+- Swap points from <ArkPassive name="Limit Break" /> into <ArkPassive name="Boundless MP" /> as needed.
+- <ArkPassive name="Stormfield" /> can be put to 3/3 at a very slight DPS loss for comfort against mobile bosses. Use <ArkPassive name="Mad Dash" /> 2/5 in this case.
+- Adjust your crit rate to aim for 100% crit rate on <Skill name="Tempest" />. Use the Character Sheet Crit Rate (Character Profile -> Details -> Full Effect Info): Full Effect Info -> Character Sheet Crit Rate + Adrenaline + 20% = Your Crit Rate.
+</Section>
+
+<Section id="engravings" title="Engravings">
+{/* Engraving icons in the source could not be matched to engraving names, so the engraving row is not ported yet. */}
+
+- Eat ATK Speed Feast with <Engraving name="Mass Increase" /> and adjust your <ArkPassive name="Swiftness" /> to mitigate the <Engraving name="Mass Increase" /> penalty.
+- If using <Engraving name="Raid Captain" />, allocate 22-23 points into <ArkPassive name="Swiftness" /> and eat ATK Speed Feast and Wine. This option is available if you are able to ensure you stay at 100% crit rate with Adrenaline/Accessories/Master/Bracelet.
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Heavenly Tune" level="Lvl 10" tripods="1-1-2">
+
+Self Buff, Crit Rate Buff, Mana Regen.
+
+- True Courage changes this skill to buff your Attack Power by 25% for 8s and your crit rate by 20% for 20s.
+- Make sure you have this skill up before you use your main damage skills.
+
+</SkillCard>
+
+<SkillCard name="Sonatina" level="Lvl 14" tripods="1-3-2">
+
+Damage Synergy, Weak Point Lv. 1, Meter Generation.
+
+- Applies 12% Defense Down Synergy.
+- If you run <Skill name="Note Bundle" /> or <Skill name="Harp of Rhythm" />, take off the DMG gem from this skill.
+
+</SkillCard>
+
+<SkillCard name="Sonic Vibration" level="Lvl 14" tripods="1-3-2">
+
+Damage skill, Weak Point Lv. 2 x 2.
+
+</SkillCard>
+
+<SkillCard name="Wind of Music" level="Lvl 10" tripods="2-1-1">
+
+Highest Meter Generator, Paralysis Immune.
+
+</SkillCard>
+
+<SkillCard name="Rhythm Buckshot" level="Lvl 10" tripods="1-2-1">
+
+Meter Generator, Counter, Push Immune.
+
+</SkillCard>
+
+<SkillCard name="Soundholic" level="Lvl 14" tripods="1-1-1">
+
+Meter Generator, Paralysis Immune.
+
+- Don't waste time trying to Back Attack.
+
+</SkillCard>
+
+<SkillCard name="Prelude of Storm" level="Lvl 10" tripods="2-2-1">
+
+Meter Generator, Counter.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="pick-one" title="Pick One">
+<SkillGrid>
+<SkillCard name="Harp of Rhythm" level="Lvl 14" tripods="1-3-2">
+
+Damage Skill, Meter Generator. Recommended Skill.
+
+- Take the damage gem off of <Skill name="Sonatina" /> and use the <Skill name="Harp of Rhythm" /> damage gem instead.
+- Passively generates meter while it's deployed. Keep it up when the boss cannot be targeted.
+
+</SkillCard>
+
+<SkillCard name="Note Bundle" level="Lvl 14" tripods="3-3-2">
+
+Damage Skill.
+
+- Take the damage gem off of <Skill name="Sonatina" /> and use the <Skill name="Note Bundle" /> damage gem instead.
+- <Tripod skill="Note Bundle" name="Ruthless Release" /> is extremely powerful in Behemoth & Mordum G3; the damage share of this tripod rivals <Skill name="Vivace" /> in damage.
+
+</SkillCard>
+
+<SkillCard name="Stigma" level="Lvl 10" tripods="3-3-2">
+
+Meter Generator.
+
+- Can animation cancel into <Skill name="Sonic Vibration" /> to cut down on casting time. Requires "Skills Instant Cast" to be turned off in the Settings > Gameplay > Control Settings.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="main-event" title="The Main Event">
+<SkillGrid>
+<SkillCard name="Tempest">
+
+Damage Skill, Push Immune, Mana Regen.
+
+- When you have 1, 2, or 3 bars of Identity, pressing <Skill name="Serenade of Courage" /> will buff yourself and unlock this skill. A second press of Z will cast this skill.
+- DO NOT MISS THIS SKILL. You have 5s of time to position and aim this skill once you press Z. Missing even once is catastrophic to your entire build.
+- Upon hit, leaves a puddle on the floor that deals damage 4 times and restores your mana.
+- It is efficient to use this skill at either 2 or 3 bar. Never cast this skill at 1 bar.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="Awakening">
+<SkillGrid>
+<SkillCard name="Vivace" level="T Skill" tags={[{ label: 'Damage', type: 'damage' }]}>
+
+Use this after your <Skill name="Heavenly Tune" /> and <Skill name="Serenade of Courage" /> buff.
+
+</SkillCard>
+
+<SkillCard name="Oratorio" level="Awakening / Hyper Awakening: Concerto" tags={[{ label: 'Damage', type: 'damage' }]}>
+
+Pick whichever awakening you prefer. <Skill name="Oratorio" /> is better in fights with fast, burst phases.
+
+</SkillCard>
+
+<SkillCard name="Symphonia" level="Awakening / Hyper Awakening: Symphony Melody" tags={[{ label: 'Shield', type: 'utility' }, { label: 'Damage Reduction', type: 'utility' }]}>
+
+Pick whichever awakening you prefer.
+
+- <Skill name="Symphonia" /> is better in fights with constant uptime.
+- You still provide the shield and damage reduction with this awakening, so it can be used for defensive utility.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Tempest', 'Note Bundle', 'Harp of Rhythm', 'Sonic Vibration', 'Sonatina']}>
+
+Prioritize maxing out the <Skill name="Tempest" /> Damage Gem over anything else. <Skill name="Note Bundle" /> is optional.
+
+</GemRow>
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Heavenly Tune', 'Sonatina', 'Wind of Music', 'Rhythm Buckshot', 'Prelude of Storm', 'Soundholic', 'Stigma', 'Sonic Vibration']} />
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Serenade of Fortitude' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Pious Serenade' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Sonic Enhancement' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+  <NoteBox>
+    Star: <Core name="Sonic Enhancement" /> or <Core name="Sound Blitz" />.
+
+    - If you run <Core name="Sonic Enhancement" />: use the <Tripod skill="Harp of Rhythm" name="Agile Rapid Fire" /> Tripod on <Skill name="Harp of Rhythm" />.
+    - If you run <Core name="Sound Blitz" />: take the damage gem off of <Skill name="Sonatina" />/Harp of Rhythm and put it on <Skill name="Soundholic" />. Use the <Tripod skill="Soundholic" name="Focus Fire" /> Tripod on <Skill name="Soundholic" />.
+  </NoteBox>
+</ArkCores>
 </Section>
