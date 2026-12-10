@@ -1,26 +1,28 @@
 ---
 import InlineChip from './InlineChip.astro';
-import { resolveArkGridCore, coreTip } from '../../lib/arkgrid';
+import { resolveArkGridCore, coreTip, type ArkGridGrade } from '../../lib/arkgrid';
 
 interface Props {
   /** Core name as written in the game, e.g. "Soul Core". */
   name: string;
   /** Explicit ark grid entry id — for names shared by several cores. */
   id?: string;
+  /** Core grade to show. Defaults to Ancient. */
+  grade?: ArkGridGrade;
 }
 
-const { name, id } = Astro.props;
+const { name, id, grade = 'ancient' } = Astro.props;
 
-const match = resolveArkGridCore({ label: name, id });
+const match = resolveArkGridCore({ label: name, id, grade });
 if (match.warning) console.warn(`[Core] ${match.warning}`);
 
-const tip = match.id && match.entry ? coreTip(match.entry) : undefined;
+const tip = match.key && match.entry ? coreTip(match.entry) : undefined;
 ---
 
 <InlineChip
   kind="core"
-  tipId={tip ? match.id : undefined}
+  tipId={tip ? match.key : undefined}
   src={tip?.image}
   label={name}
-  payload={tip && match.id ? { [match.id]: tip } : undefined}
+  payload={tip && match.key ? { [match.key]: tip } : undefined}
 />

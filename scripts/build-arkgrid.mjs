@@ -5,10 +5,11 @@
  *
  * For every Ark Grid core (all 30 classes + the class-agnostic Chaos cores)
  * it emits one entry with the core name, category/type and the effect text
- * unlocked at each point threshold (10p, 14p, 17p, 18p, 19p, 20p), taken from
- * the Ancient (grade 3) row — the highest grade, which carries the full
- * six-step effect list. It also writes src/data/arkgrid-sets.json: the six
- * Sun/Moon/Star sets of every class, split into its two specs.
+ * unlocked at each point threshold (10p, 14p, 17p, 18p, 19p, 20p). Two grades
+ * are emitted under the same core id: `cores` from the Ancient (grade 3) rows
+ * and `relicCores` from the Relic (grade 2) rows. It also writes
+ * src/data/arkgrid-sets.json: the six Sun/Moon/Star sets of every class, split
+ * into its two specs. The sets hold ids shared by both grades.
  *
  * Usage: node scripts/build-arkgrid.mjs
  */
@@ -25,7 +26,7 @@ const OUT = join(ROOT, 'src', 'data', 'arkgrid-cores.json');
 const SETS_OUT = join(ROOT, 'src', 'data', 'arkgrid-sets.json');
 
 const GRADE_LABELS = ['Epic', 'Legendary', 'Relic', 'Ancient'];
-const GRADE_USED = 3; // Ancient — full 10/14/17/18/19/20p effect list
+const GRADE_ROWS = { ancient: 3, relic: 2 }; // both carry the full 10/14/17/18/19/20p list
 const POINT_ORDER = [10, 14, 17, 18, 19, 20];
 
 const open = (file) => new DatabaseSync(join(GAME, file), { readOnly: true });
@@ -104,7 +105,6 @@ const { renderEffect } = createRenderer({
 const className = createClassNameResolver({ dbMsg, dbPC, onWarning: (w) => warnings.push(w) });
 
 // ── build ────────────────────────────────────────────────────────────────────
-const cores = {};
 const classes = {};
 
 function groupFor(pcClass) {
@@ -113,59 +113,68 @@ function groupFor(pcClass) {
   return classes[id];
 }
 
-const gradeRows = dbCore
-  .prepare(
-    `SELECT PrimaryKey, CoreBookString, CoreBookCategoryString, CoreType, PCClass, Grade,
-            Option1, ReqOptionPoint1, Option2, ReqOptionPoint2, Option3, ReqOptionPoint3,
-            Option4, ReqOptionPoint4, Option5, ReqOptionPoint5, Option6, ReqOptionPoint6
-       FROM ArkGridCore WHERE Grade = ? ORDER BY PCClass, CoreType, PrimaryKey`
-  )
-  .all(GRADE_USED);
+function buildGrade(gradeRow) {
+  const out = {};
+  const rows = dbCore
+    .prepare(
+      `SELECT PrimaryKey, CoreBookString, CoreBookCategoryString, CoreType, PCClass, Grade,
+              Option1, ReqOptionPoint1, Option2, ReqOptionPoint2, Option3, ReqOptionPoint3,
+              Option4, ReqOptionPoint4, Option5, ReqOptionPoint5, Option6, ReqOptionPoint6
+         FROM ArkGridCore WHERE Grade = ? ORDER BY PCClass, CoreType, PrimaryKey`
+    )
+    .all(gradeRow);
 
-for (const row of gradeRows) {
-  const id = row.CoreBookString.replace('tip.name.core_', '');
-  const category = stripTags(local(row.CoreBookCategoryString) || row.CoreBookCategoryString);
-  const type = (category.split(/\s+/).pop() || '').toLowerCase();
+  for (const row of rows) {
+    const id = row.CoreBookString.replace('tip.name.core_', '');
+    const category = stripTags(local(row.CoreBookCategoryString) || row.CoreBookCategoryString);
+    const type = (category.split(/\s+/).pop() || '').toLowerCase();
 
-  const found = [];
-  for (let i = 1; i <= 6; i++) {
-    const point = row[`ReqOptionPoint${i}`];
-    const optionId = row[`Option${i}`];
-    if (!point || !optionId) continue;
-    const option = dbOption.prepare('SELECT Desc FROM ArkGridCoreOption WHERE PrimaryKey = ?').get(optionId);
-    if (!option) {
-      warnings.push(`no ArkGridCoreOption row for ${optionId} (core ${id})`);
-      continue;
+    const found = [];
+    for (let i = 1; i <= 6; i++) {
+      const point = row[`ReqOptionPoint${i}`];
+      const optionId = row[`Option${i}`];
+      if (!point || !optionId) continue;
+      const option = dbOption.prepare('SELECT Desc FROM ArkGridCoreOption WHERE PrimaryKey = ?').get(optionId);
+      if (!option) {
+        warnings.push(`no ArkGridCoreOption row for ${optionId} (core ${id})`);
+        continue;
+      }
+      const msg = local(option.Desc);
+      if (msg === undefined) {
+        warnings.push(`missing description key: ${option.Desc}`);
+        continue;
+      }
+      const { plain, html } = renderEffect(msg, option.Desc);
+      found.push({ point, plain, html });
     }
-    const msg = local(option.Desc);
-    if (msg === undefined) {
-      warnings.push(`missing description key: ${option.Desc}`);
-      continue;
-    }
-    const { plain, html } = renderEffect(msg, option.Desc);
-    found.push({ point, plain, html });
+
+    const points = POINT_ORDER.filter((p) => found.some((f) => f.point === p));
+    const byPoint = Object.fromEntries(found.map((f) => [f.point, f]));
+
+    out[id] = {
+      name: cleanName(row.CoreBookString),
+      category,
+      type,
+      class: row.PCClass,
+      grade: GRADE_LABELS[row.Grade],
+      points,
+      effects: Object.fromEntries(points.map((p) => [String(p), byPoint[p].plain])),
+      effectsHtml: Object.fromEntries(points.map((p) => [String(p), byPoint[p].html])),
+    };
+    if (gradeRow === GRADE_ROWS.ancient) groupFor(row.PCClass).cores.push(id);
   }
-
-  const points = POINT_ORDER.filter((p) => found.some((f) => f.point === p));
-  const byPoint = Object.fromEntries(found.map((f) => [f.point, f]));
-
-  cores[id] = {
-    name: cleanName(row.CoreBookString),
-    category,
-    type,
-    class: row.PCClass,
-    grade: GRADE_LABELS[row.Grade],
-    points,
-    effects: Object.fromEntries(points.map((p) => [String(p), byPoint[p].plain])),
-    effectsHtml: Object.fromEntries(points.map((p) => [String(p), byPoint[p].html])),
-  };
-  groupFor(row.PCClass).cores.push(id);
+  return out;
 }
+
+const cores = buildGrade(GRADE_ROWS.ancient);
+const relicCores = buildGrade(GRADE_ROWS.relic);
 
 // ── validation ───────────────────────────────────────────────────────────────
 const problems = [];
 const entries = Object.values(cores);
+const relicEntries = Object.values(relicCores);
 if (entries.length !== 558) problems.push(`expected 558 cores, got ${entries.length}`);
+if (relicEntries.length !== 558) problems.push(`expected 558 relic cores, got ${relicEntries.length}`);
 const realClasses = Object.keys(classes).filter((id) => id !== '0');
 if (realClasses.length !== 30) problems.push(`expected 30 classes, got ${realClasses.length}`);
 if (!classes['0']) problems.push('missing Chaos (PCClass 0) group');
@@ -173,13 +182,18 @@ for (const [id, core] of Object.entries(cores)) {
   if (core.points.join(',') !== POINT_ORDER.join(',')) {
     problems.push(`core ${id} (${core.name}) points: ${core.points.join(',')}`);
   }
+  const relic = relicCores[id];
+  if (!relic) problems.push(`core ${id} (${core.name}) has no relic row`);
+  else if (relic.points.join(',') !== POINT_ORDER.join(',')) {
+    problems.push(`relic core ${id} (${relic.name}) points: ${relic.points.join(',')}`);
+  }
 }
 // spot check: Berserker "Combination" Ancient core, 17p → +16.0% (maxroll: +14/16%)
 const combo = entries.find((c) => c.name === 'Combination');
 if (!combo || !/\b16\.0%/.test(combo.effects['17'] || '')) {
   problems.push(`Combination 17p sanity check failed: ${combo ? combo.effects['17'] : 'not found'}`);
 }
-for (const core of entries) {
+for (const core of [...entries, ...relicEntries]) {
   if (core.name.startsWith('tip.name.core_')) problems.push(`core ${core.name} name not localized`);
 }
 
@@ -230,7 +244,7 @@ const reflux = sets['sorceress/reflux']?.[0]?.map((c) => cores[c].name).join('|'
 if (reflux !== 'Bias|Current|Lightning Blaze') problems.push(`Sorceress reflux set 1 check failed: ${reflux}`);
 
 mkdirSync(dirname(OUT), { recursive: true });
-const payload = { classes, cores };
+const payload = { classes, cores, relicCores };
 writeFileSync(OUT, JSON.stringify(payload, null, 1) + '\n', 'utf8');
 writeFileSync(SETS_OUT, JSON.stringify(sets, null, 1) + '\n', 'utf8');
 

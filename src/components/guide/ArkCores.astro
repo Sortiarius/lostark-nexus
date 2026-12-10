@@ -1,6 +1,6 @@
 ---
 import { img } from '../../lib/skills';
-import { resolveArkGridCore, coreTip } from '../../lib/arkgrid';
+import { resolveArkGridCore, coreTip, type ArkGridGrade } from '../../lib/arkgrid';
 
 interface Core {
   icon: string;
@@ -14,18 +14,20 @@ interface Props {
   tabs?: string[];
   /** Cores rendered in the 3-column grid, in display order. */
   cores?: Core[];
+  /** Core grade to show for every core in the grid. Defaults to Ancient. */
+  grade?: ArkGridGrade;
 }
 
-const { tabs = [], cores = [] } = Astro.props;
+const { tabs = [], cores = [], grade = 'ancient' } = Astro.props;
 
 // Resolve the tooltip payload for the cores actually used on this page — only
 // those entries are serialized into the HTML, everything else stays out.
 const used: Record<string, ReturnType<typeof coreTip>> = {};
 const resolved = cores.map((core) => {
-  const match = resolveArkGridCore({ label: core.label, id: core.id });
+  const match = resolveArkGridCore({ label: core.label, id: core.id, grade });
   if (match.warning) console.warn(`[ArkCores] ${match.warning}`);
-  if (match.id && match.entry) used[match.id] = coreTip(match.entry);
-  return { ...core, tipId: match.id && match.entry ? match.id : undefined };
+  if (match.key && match.entry) used[match.key] = coreTip(match.entry);
+  return { ...core, tipId: match.key && match.entry ? match.key : undefined };
 });
 ---
 

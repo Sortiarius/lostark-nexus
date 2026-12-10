@@ -235,8 +235,9 @@ Add an anchor when a class is added; the script fails if an anchor is missing or
 both specs of a class land in the same half of the six sets.
 
 The script (`scripts/build-arkgrid.mjs`) resolves every one of the 558 cores —
-30 classes × 18 Order cores plus the 18 class-agnostic Chaos cores — from the
-Ancient (highest) grade row, localizes names and descriptions, evaluates the
+30 classes × 18 Order cores plus the 18 class-agnostic Chaos cores — in two grades:
+`cores` from the Ancient (highest) grade row and `relicCores` from the Relic row.
+Both share the same core ids, so `arkgrid-sets.json` covers both. It localizes names and descriptions, evaluates the
 game's `<$CALC …/>` / `<$TABLE_…/>` macros against `CombatEffect`, `SkillBuff`,
 etc., and prints a validation report (entry counts, unresolved keys, the few
 effects that depend on your character's stats and are kept as `[…]`). Re-run it
@@ -254,10 +255,18 @@ pinned explicitly:
 />
 ```
 
+Cores default to Ancient. Pass `grade="relic"` to `ArkCores` or `Core` to show
+the Relic version instead (`<Core name="Attack" grade="relic" />`).
+
 Only the cores a page actually uses are serialized into a
 `<script type="application/json" data-arktip="core">` block at build time
 (≈1 KB per core) — nothing is fetched at runtime, so the built site stays fully
-static and unused entries never ship.
+static and unused entries never ship. Tooltip keys are grade-qualified
+(`ancient:<id>`, `relic:<id>`), so both grades can share one page.
+
+`ArkSpecCores` (the class/spec picker) renders both grades and shows Relic by
+default. A Relic/Ancient toggle beside the picker switches between them and
+saves the choice in `localStorage` (`ark-core-grade`).
 
 ### Ark Passive tooltips
 

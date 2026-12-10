@@ -322,6 +322,7 @@ body::before {
   .nav-right { grid-column: 3; }
   .nav-back { min-height: 44px; }
   .nav-dropdown { position: static; }
+  .discord-btn { width: 40px; height: 40px; }
   .nav-dropdown summary {
     display: flex;
     align-items: center;
@@ -386,6 +387,19 @@ kbd {
 }
 .search-icon-btn:hover,
 .search-icon-btn:focus-visible { border-color: var(--gold-dim); color: var(--gold); }
+.discord-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #5865f2;
+  transition: border-color 0.15s, background 0.15s;
+}
+.discord-btn:hover,
+.discord-btn:focus-visible { border-color: #5865f2; background: rgba(88,101,242,0.12); }
 
 .site-search {
   width: min(600px, calc(100vw - 32px));
@@ -1172,7 +1186,38 @@ h3 {
 }
 
 /* ─── ARK SPEC CORES (class + specialization picker) ─── */
-.ark-spec-picker { position: relative; max-width: 360px; margin: 0 auto 16px; }
+.ark-spec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 16px;
+}
+.ark-spec-picker { position: relative; flex: 1 1 240px; max-width: 360px; min-width: 0; }
+.ark-grade-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  background: var(--bg4);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ark-grade-btn {
+  padding: 0 14px;
+  background: transparent;
+  border: 0;
+  color: var(--text-dim);
+  font-family: var(--font-display);
+  font-size: 15px;
+  cursor: pointer;
+}
+.ark-grade-btn + .ark-grade-btn { border-left: 1px solid var(--border-bright); }
+.ark-grade-btn[aria-pressed="true"] { color: var(--gold); background: var(--bg5, rgba(255, 255, 255, 0.06)); }
+.ark-grade-btn:hover { color: var(--text-bright); }
+.ark-grade-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+html:not([data-ark-core-grade="ancient"]) .ark-spec-grid[data-grade-grid="ancient"],
+html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { display: none; }
 .ark-spec-trigger {
   width: 100%;
   display: flex;
@@ -1274,6 +1319,8 @@ h3 {
   color: var(--text-dim);
 }
 .ark-spec-core img { width: 40px; height: 40px; object-fit: contain; }
+.ark-spec-core[data-core-grade="relic"] img { border-radius: 50%; box-shadow: inset 0 0 0 2px #FF6000, inset 0 0 0 3px #000; }
+.ark-spec-core[data-core-grade="ancient"] img { border-radius: 50%; box-shadow: inset 0 0 0 2px #E3C7A1, inset 0 0 0 3px #000; }
 @media (max-width: 480px) {
   .ark-spec-grid {
     grid-template-columns: 36px repeat(3, minmax(0, 1fr));

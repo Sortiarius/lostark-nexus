@@ -9,10 +9,14 @@
  *
  * Core sets come from `src/data/arkgrid-sets.json` (npm run data:arkgrid).
  * Hover a core for its 10–20p effects.
+ *
+ * Both Relic and Ancient cores are rendered; a Relic/Ancient toggle beside the
+ * picker shows one and the choice is saved in localStorage (`ark-core-grade`).
+ * The choice is applied to <html> by an inline script before first paint.
  */
 import { getCollection } from 'astro:content';
 import { img } from '../../lib/skills';
-import { arkGridCores, arkGridSets, coreTip } from '../../lib/arkgrid';
+import { arkGridEntry, arkGridSets, coreTip, coreTipKey, type ArkGridGrade } from '../../lib/arkgrid';
 import { baseClasses } from '../../lib/baseClasses';
 import type { ArkGridCoreTip } from '../../lib/arkTooltip';
 
@@ -39,13 +43,18 @@ const specOptions = classEntries
       }),
   }));
 
+const GRADES: ArkGridGrade[] = ['relic', 'ancient'];
+const GRADE_LABELS: Record<ArkGridGrade, string> = { relic: 'Relic', ancient: 'Ancient' };
+
 const used: Record<string, ArkGridCoreTip> = {};
 for (const group of specOptions) {
   for (const spec of group.specs) {
     for (const id of spec.sets.flat()) {
-      const entry = arkGridCores[id];
-      if (entry) used[id] = coreTip(entry);
-      else console.warn(`[ArkSpecCores] no ark grid core "${id}"`);
+      for (const grade of GRADES) {
+        const entry = arkGridEntry(id, grade);
+        if (entry) used[coreTipKey(id, grade)] = coreTip(entry);
+        else console.warn(`[ArkSpecCores] no ${grade} ark grid core "${id}"`);
+      }
     }
   }
 }
@@ -57,72 +66,92 @@ const first = panels[0];
 const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
 ---
 
-<div class="ark-spec-cores" data-ark-spec-cores>
-  <div class="ark-spec-picker" data-ark-spec-picker>
-    <button type="button" class="ark-spec-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="ark-spec-menu">
-      {first.icon && <img src={img(first.icon)} alt="" width="24" height="24" />}
-      <span class="ark-spec-trigger-text">{`${first.title} – ${first.label}`}</span>
-      <svg class="ark-spec-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="6 9 12 15 18 9" />
-      </svg>
-    </button>
+<script is:inline>
+  try {
+    document.documentElement.dataset.arkCoreGrade = localStorage.getItem('ark-core-grade') === 'ancient' ? 'ancient' : 'relic';
+  } catch {
+    document.documentElement.dataset.arkCoreGrade = 'relic';
+  }
+</script>
 
-    <div class="ark-spec-menu" id="ark-spec-menu" role="listbox" aria-label="Class and specialization" hidden>
-      <div class="ark-spec-search">
-        <input type="search" class="ark-spec-search-input" placeholder="Search class or spec" aria-label="Search classes and specializations" autocomplete="off" />
-      </div>
-      {
-        specOptions.map((group) => (
-          <div role="group" aria-labelledby={`ark-spec-class-${group.id}`}>
-            <div class="ark-spec-class" id={`ark-spec-class-${group.id}`}>
-              {group.icon && <img src={img(group.icon)} alt="" width="24" height="24" loading="lazy" />}
-              <span>{group.title}</span>
-            </div>
-            {group.specs.map((spec) => (
-              <div
-                role="option"
-                class="ark-spec-option"
-                tabindex="-1"
-                aria-selected={spec.value === first.value ? 'true' : 'false'}
-                data-value={spec.value}
-                data-label={`${group.title} – ${spec.label}`}
-                data-spec={spec.label}
-                data-icon={group.icon ? img(group.icon) : ''}
-              >
-                {spec.label}
+<div class="ark-spec-cores" data-ark-spec-cores>
+  <div class="ark-spec-bar">
+    <div class="ark-spec-picker" data-ark-spec-picker>
+      <button type="button" class="ark-spec-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="ark-spec-menu">
+        {first.icon && <img src={img(first.icon)} alt="" width="24" height="24" />}
+        <span class="ark-spec-trigger-text">{`${first.title} – ${first.label}`}</span>
+        <svg class="ark-spec-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      <div class="ark-spec-menu" id="ark-spec-menu" role="listbox" aria-label="Class and specialization" hidden>
+        <div class="ark-spec-search">
+          <input type="search" class="ark-spec-search-input" placeholder="Search class or spec" aria-label="Search classes and specializations" autocomplete="off" />
+        </div>
+        {
+          specOptions.map((group) => (
+            <div role="group" aria-labelledby={`ark-spec-class-${group.id}`}>
+              <div class="ark-spec-class" id={`ark-spec-class-${group.id}`}>
+                {group.icon && <img src={img(group.icon)} alt="" width="24" height="24" loading="lazy" />}
+                <span>{group.title}</span>
               </div>
-            ))}
-          </div>
-        ))
-      }
-      <div class="ark-spec-empty" hidden>No matches</div>
+              {group.specs.map((spec) => (
+                <div
+                  role="option"
+                  class="ark-spec-option"
+                  tabindex="-1"
+                  aria-selected={spec.value === first.value ? 'true' : 'false'}
+                  data-value={spec.value}
+                  data-label={`${group.title} – ${spec.label}`}
+                  data-spec={spec.label}
+                  data-icon={group.icon ? img(group.icon) : ''}
+                >
+                  {spec.label}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+        <div class="ark-spec-empty" hidden>No matches</div>
+      </div>
+    </div>
+
+    <div class="ark-grade-toggle" role="group" aria-label="Core grade">
+      {GRADES.map((grade) => (
+        <button type="button" class="ark-grade-btn" data-grade={grade} aria-pressed={grade === 'relic' ? 'true' : 'false'}>
+          {GRADE_LABELS[grade]}
+        </button>
+      ))}
     </div>
   </div>
 
   {
     panels.map((spec, i) => (
       <div class="ark-spec-panel" data-spec-panel={spec.value} hidden={i > 0}>
-        <div class="ark-spec-grid">
-          <span />
-          {TYPE_LABELS.map((label) => (
-            <span class="ark-spec-head">{label}</span>
-          ))}
-          {spec.sets.map((set, n) => (
-            <>
-              <span class="ark-spec-row">Set {n + 1}</span>
-              {set.map((id) =>
-                used[id] ? (
-                  <div class="ark-spec-core" data-arktip-id={id} data-arktip-kind="core" tabindex="0">
-                    <img src={used[id].image} alt="" loading="lazy" />
-                    <span>{used[id].name}</span>
-                  </div>
-                ) : (
-                  <div class="ark-spec-core" />
-                )
-              )}
-            </>
-          ))}
-        </div>
+        {GRADES.map((grade) => (
+          <div class="ark-spec-grid" data-grade-grid={grade}>
+            <span />
+            {TYPE_LABELS.map((label) => (
+              <span class="ark-spec-head">{label}</span>
+            ))}
+            {spec.sets.map((set, n) => (
+              <>
+                <span class="ark-spec-row">Set {n + 1}</span>
+                {set.map((id) =>
+                  used[coreTipKey(id, grade)] ? (
+                    <div class="ark-spec-core" data-core-grade={grade} data-arktip-id={coreTipKey(id, grade)} data-arktip-kind="core" tabindex="0">
+                      <img src={used[coreTipKey(id, grade)].image} alt="" loading="lazy" />
+                      <span>{used[coreTipKey(id, grade)].name}</span>
+                    </div>
+                  ) : (
+                    <div class="ark-spec-core" />
+                  )
+                )}
+              </>
+            ))}
+          </div>
+        ))}
       </div>
     ))
   }
@@ -172,7 +201,8 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
       const panel = root.querySelector<HTMLElement>('[data-spec-panel]:not([hidden])');
       if (!panel || !phone.matches) return;
 
-      const spans = Array.from(panel.querySelectorAll<HTMLElement>('.ark-spec-core > span'));
+      const grade = document.documentElement.dataset.arkCoreGrade === 'ancient' ? 'ancient' : 'relic';
+      const spans = Array.from(panel.querySelectorAll<HTMLElement>(`[data-grade-grid="${grade}"] .ark-spec-core > span`));
       let size = BASE_PX;
       for (const span of spans) {
         let px = BASE_PX;
@@ -256,6 +286,20 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
     search.addEventListener('input', () => filter(search.value));
 
     options.forEach((option) => option.addEventListener('click', () => choose(option)));
+
+    const gradeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('.ark-grade-btn'));
+    const setGrade = (grade: string) => {
+      document.documentElement.dataset.arkCoreGrade = grade;
+      gradeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.grade === grade)));
+      try {
+        localStorage.setItem('ark-core-grade', grade);
+      } catch {
+        /* storage unavailable: the choice still applies to this page */
+      }
+      fitText();
+    };
+    gradeButtons.forEach((button) => button.addEventListener('click', () => setGrade(button.dataset.grade ?? 'relic')));
+    setGrade(document.documentElement.dataset.arkCoreGrade === 'ancient' ? 'ancient' : 'relic');
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     phone.addEventListener('change', fitText);
