@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "data:arkgrid": "node scripts/build-arkgrid.mjs",
+    "data:astrogem": "node scripts/build-astrogem.mjs",
     "data:arkpassive": "node scripts/build-arkpassive.mjs",
     "data:engravings": "node scripts/build-engravings.mjs",
     "data:items": "node scripts/build-items.mjs",

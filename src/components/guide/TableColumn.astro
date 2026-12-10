@@ -1,4 +1,13 @@
-<!-- Header cell of a Table column. Accepts any MDX as its content. -->
-<div class="table-column" role="columnheader" data-table-column>
+---
+/** Header cell of a Table column. Accepts any MDX as its content. */
+interface Props {
+  /** Column width: a length like `200px` or `25%`, a fraction like `2fr`, or `auto`. Unset columns share the remaining space equally. */
+  width?: string;
+}
+
+const { width } = Astro.props;
+---
+
+<div class="table-column" role="columnheader" data-table-column data-table-width={width}>
   <slot />
 </div>

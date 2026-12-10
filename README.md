@@ -204,7 +204,8 @@ the matching component:
 | `[[tripod:Skill/Tripod]]` | `Tripod` | `[[tripod:Death Yard/Cry of the Dead]]` or `[[tripod:Death Yard/2.2]]` (tier.option) |
 
 The chips don't navigate when they sit inside a card link. The same references
-work in a spec's `label`, which is shown on its class card and hero title.
+work in a spec's `label`, which is shown on its class card and hero title, and in
+a `TableRow` `label`.
 
 Skill references accept a short id (`'astaros'`), a path
 (`'skills/astaros.webp'`) or an object `{ icon, label }`. Short ids live in
@@ -225,6 +226,13 @@ database dumps in `gamedata/` (opened read-only):
 ```sh
 npm run data:arkgrid
 ```
+
+It also writes `src/data/arkgrid-sets.json`, which `ArkSpecCores` uses: the three
+Sun/Moon/Star core sets of every spec. The game data does not say which spec a
+core belongs to, so each spec is anchored to one of its Sun cores in
+`scripts/data/arkgrid-spec-anchors.json` (from the Maxroll Ark Grid overview).
+Add an anchor when a class is added; the script fails if an anchor is missing or
+both specs of a class land in the same half of the six sets.
 
 The script (`scripts/build-arkgrid.mjs`) resolves every one of the 558 cores —
 30 classes × 18 Order cores plus the 18 class-agnostic Chaos cores — from the
@@ -446,7 +454,8 @@ rank.
 
 Hovering opens a card with the icon, the name in its grade colour, the grade
 label, the description and, for astrogems, the processing attempts at that rank
-(Uncommon 5, Rare 7, Epic 9 for Stability). Gear stat rolls are not included yet.
+(Uncommon 5, Rare 7, Epic 9 for Stability) and the required willpower. Gear stat
+rolls are not included yet.
 
 Items are never added to the header search — they are only reachable through
 references on a page.

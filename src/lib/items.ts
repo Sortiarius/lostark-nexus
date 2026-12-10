@@ -22,6 +22,8 @@ export interface ItemEntry {
   description: string;
   /** Astrogem processing attempts at this rarity; absent for other items. */
   attempts?: number;
+  /** Required Willpower of the astrogem; absent for other items. */
+  willpower?: number;
 }
 
 interface IndexEntry {
@@ -181,6 +183,7 @@ export function itemTip(id: string, item: ItemEntry): { key: string; tip: ArkIte
       image: item.cdn,
       effect: item.description,
       attempts: item.attempts,
+      willpower: item.willpower,
     },
   };
 }

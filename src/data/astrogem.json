@@ -1,0 +1,321 @@
+{
+ "basePoints": 4,
+ "processCost": 900,
+ "costAddendMin": -1,
+ "costAddendMax": 1,
+ "minRequiredProcesses": 1,
+ "minProcessesForReroll": 1,
+ "rerollsPerTicket": 1,
+ "resets": 1,
+ "minProcessesForReset": 1,
+ "sideSlots": 2,
+ "levels": {
+  "min": 1,
+  "max": 5
+ },
+ "rarities": [
+  {
+   "id": "uncommon",
+   "label": "Uncommon",
+   "processes": 5,
+   "rerolls": 0
+  },
+  {
+   "id": "rare",
+   "label": "Rare",
+   "processes": 7,
+   "rerolls": 1
+  },
+  {
+   "id": "epic",
+   "label": "Epic",
+   "processes": 9,
+   "rerolls": 2
+  }
+ ],
+ "options": {
+  "2001": {
+   "name": "Attack Power"
+  },
+  "2002": {
+   "name": "Additional Damage"
+  },
+  "2003": {
+   "name": "Boss Damage"
+  },
+  "2011": {
+   "name": "Ally Damage Enh."
+  },
+  "2012": {
+   "name": "Brand Power"
+  },
+  "2013": {
+   "name": "Ally Attack Power Enh."
+  }
+ },
+ "gems": [
+  {
+   "id": "chaos-corrosion",
+   "attr": "chaos",
+   "subtype": "corrosion",
+   "name": "Chaos Astrogem: Corrosion",
+   "baseCost": 8,
+   "startEfficiency": 1,
+   "startPoints": 1,
+   "sideOptions": [
+    2001,
+    2002,
+    2011,
+    2012
+   ]
+  },
+  {
+   "id": "chaos-distortion",
+   "attr": "chaos",
+   "subtype": "distortion",
+   "name": "Chaos Astrogem: Distortion",
+   "baseCost": 9,
+   "startEfficiency": 1,
+   "startPoints": 1,
+   "sideOptions": [
+    2001,
+    2003,
+    2011,
+    2013
+   ]
+  },
+  {
+   "id": "chaos-destruction",
+   "attr": "chaos",
+   "subtype": "destruction",
+   "name": "Chaos Astrogem: Destruction",
+   "baseCost": 10,
+   "startEfficiency": 1,
+   "startPoints": 1,
+   "sideOptions": [
+    2002,
+    2003,
+    2012,
+    2013
+   ]
+  },
+  {
+   "id": "order-stability",
+   "attr": "order",
+   "subtype": "stability",
+   "name": "Order Astrogem: Stability",
+   "baseCost": 8,
+   "startEfficiency": 1,
+   "startPoints": 1,
+   "sideOptions": [
+    2001,
+    2002,
+    2011,
+    2012
+   ]
+  },
+  {
+   "id": "order-solidity",
+   "attr": "order",
+   "subtype": "solidity",
+   "name": "Order Astrogem: Solidity",
+   "baseCost": 9,
+   "startEfficiency": 1,
+   "startPoints": 1,
+   "sideOptions": [
+    2001,
+    2003,
+    2011,
+    2013
+   ]
+  },
+  {
+   "id": "order-immutability",
+   "attr": "order",
+   "subtype": "immutability",
+   "name": "Order Astrogem: Immutability",
+   "baseCost": 10,
+   "startEfficiency": 1,
+   "startPoints": 1,
+   "sideOptions": [
+    2002,
+    2003,
+    2012,
+    2013
+   ]
+  }
+ ],
+ "pool": [
+  {
+   "id": 3001,
+   "kind": "efficiency",
+   "weight": 1165,
+   "delta": 1
+  },
+  {
+   "id": 3002,
+   "kind": "efficiency",
+   "weight": 440,
+   "delta": 2
+  },
+  {
+   "id": 3003,
+   "kind": "efficiency",
+   "weight": 175,
+   "delta": 3
+  },
+  {
+   "id": 3004,
+   "kind": "efficiency",
+   "weight": 45,
+   "delta": 4
+  },
+  {
+   "id": 3005,
+   "kind": "efficiency",
+   "weight": 300,
+   "delta": -1
+  },
+  {
+   "id": 3009,
+   "kind": "points",
+   "weight": 1165,
+   "delta": 1
+  },
+  {
+   "id": 3010,
+   "kind": "points",
+   "weight": 440,
+   "delta": 2
+  },
+  {
+   "id": 3011,
+   "kind": "points",
+   "weight": 175,
+   "delta": 3
+  },
+  {
+   "id": 3012,
+   "kind": "points",
+   "weight": 45,
+   "delta": 4
+  },
+  {
+   "id": 3013,
+   "kind": "points",
+   "weight": 300,
+   "delta": -1
+  },
+  {
+   "id": 3017,
+   "kind": "option",
+   "weight": 1165,
+   "slot": 0,
+   "delta": 1
+  },
+  {
+   "id": 3018,
+   "kind": "option",
+   "weight": 440,
+   "slot": 0,
+   "delta": 2
+  },
+  {
+   "id": 3019,
+   "kind": "option",
+   "weight": 175,
+   "slot": 0,
+   "delta": 3
+  },
+  {
+   "id": 3020,
+   "kind": "option",
+   "weight": 45,
+   "slot": 0,
+   "delta": 4
+  },
+  {
+   "id": 3021,
+   "kind": "option",
+   "weight": 300,
+   "slot": 0,
+   "delta": -1
+  },
+  {
+   "id": 3025,
+   "kind": "option",
+   "weight": 1165,
+   "slot": 1,
+   "delta": 1
+  },
+  {
+   "id": 3026,
+   "kind": "option",
+   "weight": 440,
+   "slot": 1,
+   "delta": 2
+  },
+  {
+   "id": 3027,
+   "kind": "option",
+   "weight": 175,
+   "slot": 1,
+   "delta": 3
+  },
+  {
+   "id": 3028,
+   "kind": "option",
+   "weight": 45,
+   "slot": 1,
+   "delta": 4
+  },
+  {
+   "id": 3029,
+   "kind": "option",
+   "weight": 300,
+   "slot": 1,
+   "delta": -1
+  },
+  {
+   "id": 3033,
+   "kind": "change",
+   "weight": 325,
+   "slot": 0
+  },
+  {
+   "id": 3034,
+   "kind": "change",
+   "weight": 325,
+   "slot": 1
+  },
+  {
+   "id": 3036,
+   "kind": "cost",
+   "weight": 175,
+   "ratio": 1
+  },
+  {
+   "id": 3038,
+   "kind": "cost",
+   "weight": 175,
+   "ratio": -1
+  },
+  {
+   "id": 3039,
+   "kind": "none",
+   "weight": 175
+  },
+  {
+   "id": 3041,
+   "kind": "rerolls",
+   "weight": 250,
+   "amount": 1
+  },
+  {
+   "id": 3042,
+   "kind": "rerolls",
+   "weight": 75,
+   "amount": 2
+  }
+ ]
+}

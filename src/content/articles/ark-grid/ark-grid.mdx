@@ -12,6 +12,18 @@ tags:
   - beginner
 ---
 
+<NoteBox>
+    This article is part of our new player series. It covers the basics of the game. Check out the other articles if you haven't already!
+
+    1. <ArticleLink path="ark-grid" />
+    2. <ArticleLink path="ark-grid" />
+    3. <ArticleLink path="ark-grid" />
+    4. <ArticleLink path="ark-grid" />
+    5. <ArticleLink path="ark-grid" />
+
+    If you're a more advanced player looking for details on how to optimize your Ark Grid, we recommend using the [Ark Grid Calculator](https://www.loseii.com/loa-astrogem-calc/), which lets you put in your character name and gives you precise information on the best strategy to take.
+</NoteBox>
+
 <Section id="introduction" title="Introduction">
     Ark Grid is a progression system introduced alongside the Kazeros raid in late 2025.
     It is an extremely long-term progression system that greatly increases your damage and combat power.
@@ -26,10 +38,193 @@ tags:
     Ark Grid can be accessed in game with the [,] key. When you open the Ark Grid overview, you will be presented with this screen:
 
     ![Ark Grid Overview](./assets/overview.png)
+
+    While this initially can look extremely complex, Ark Grid is actually a fairly simple system. There's only two parts to it: <Item name={"Order Sun Core"} label={"Cores"} id="60002480"/> and <Item label="Astrogems "name={"Order Astrogem: Stability"} grade={"Epic"} />.
+
+    The best way to get started is to go into game and play around with it for a bit. The rest of this guide goes into more detail on the best strategies for progression.
 </Section>
 
 <Section id="cores" title="Cores">
-  <NoteBox>
-    Sample note.
-  </NoteBox>
+
+    Cores are the main focus of the Ark Grid system. You have six core slots, which are initially empty. You can select one of the slots to equip a core into it.
+
+    ![Ark Grid Core Selection](./assets/placecores.png)
+
+    There are six types of cores. You can only have one core of each type equipped at a time.
+    <Reveal title={"Types of Cores"} variant={"note"}>
+    - <Item name={"Order Sun Core"} /> - Consumes Destiny Buff
+    - <Item name={"Order Moon Core"} /> - Activates Destiny Buff
+    - <Item name={"Order Star Core"} /> - Skill Specialization
+    - <Item name={"Chaos Sun Core"} /> - Generic Stats
+    - <Item name={"Chaos Moon Core"} /> - Generic Stats
+    - <Item name={"Chaos Star Core"} /> - Generic Stats
+    </Reveal>
+
+    *All cores are bound to your character, you can't share or trade them.*
+
+    <Sub id="willpower" title="Willpower and Rarity">
+        Cores do nothing until they are activated. In order to activate them, you need to use [Astrogems](#ark-grid--astrogems).
+        <br />
+        Astrogems consume **Willpower** from the core. Each core has a set amount, scaling up with rarity. You can equip up to four different Astrogems in each core.
+        <br />
+        In return, each Astrogem grants 1-5 **Power** to the core. Cores have effects at 10p, 14p, 17p, 18p, 19p, and 20p. **The most important effects always happen at 14p and 17p**. The last 3 give a tiny amount of power relative to their cost and are there only for min-maxing. Higher tier cores give more damage at each activated effect level.
+        <br />
+        - <Item name={"Chaos Sun Core: Fortitude Enhancement"} grade={"Epic"} label={"Epic Cores"}/> have 9 **Willpower**.
+        - <Item name={"Chaos Sun Core: Fortitude Enhancement"} grade={"Legendary"} label={"Legendary Cores"}/> have 12 **Willpower**. This is usually enough to activate the 14p effect.
+        - <Item name={"Chaos Sun Core: Fortitude Enhancement"} grade={"Relic"} label={"Relic Cores"}/> have 15 **Willpower**. These will be your main cores for quite some time, allowing you to easily activate the 17p effect.
+        - <Item name={"Chaos Sun Core: Fortitude Enhancement"} grade={"Ancient"} label={"Ancient Cores"}/> have 17 **Willpower**. These are extremely rare and an extremely long term progression system. See [Ancient Cores](#ark-grid--ancient-cores) for more details.
+
+
+    </Sub>
+
+    <Sub id="order" title="Order Cores">
+        <Item name={"Order Sun Core"} label={"Order"} /> cores are unique to your class. They are the foundation of your Ark Grid.
+
+        When talking about Ark Grid builds, we use three numbers - for example "113 Blue Gunlancer" or "231 Predator". These simply correspond to their position in the in game menu.
+        <Sub id="destiny" title="Destiny">
+            Your <Item name={"Order Sun Core"} /> and <Item name={"Order Moon Core"} /> work together based on a buff called **Destiny.**
+
+            - <Item name={"Order Moon Core"} /> activates **Destiny** based on certain conditions.
+            - <Item name="Order Sun Core" /> either gives you a buff when **Destiny** is activated, or can consume the **Destiny** buff to activate an even more powerful effect.
+        </Sub>
+
+        The <Item name={"Order Star Core"} /> is a bit of a wildcard - it can have massive effects, or just provide you with more damage.
+
+        You can use the tool below to explore all the Ark Grid options for your class. For the most common build options, check out our Guides section.
+
+        <Sub id="classes" title="Class Database">
+            <ArkSpecCores />
+        </Sub>
+    </Sub>
+
+    <Sub id="chaos" title="Chaos Cores">
+        <Item name={"Chaos Sun Core"} label={"Chaos"} /> cores are shared among all classes. These cores provide generic stats that increase your damage slightly.
+
+        There are a lot of "filler" Chaos cores; your choices are pretty much fixed on both support and DPS.
+
+        <Reveal title={"DPS Chaos Cores"} variant={"note"}>
+            - <Item name={"Chaos Sun Core"} /> - <Core name={"Flashy Attack"} />. Certain classes can use <Core name={"Swift Attack"} /> or <Core name={"Stable Attack"} /> instead. Check your class guide for details.
+            - <Item name={"Chaos Moon Core"} /> - <Core name={"Smoldering Strike"} />. <Core name={"Absorbing Strike"} /> can be used if it's ancient.
+            - <Item name={"Chaos Star Core"} /> - <Core name={"Attack"} /> (Relic <Core name={"Attack"} /> is better than Ancient <Core name={"Weapon"} />)
+        </Reveal>
+
+        <Reveal title={"Support Chaos Cores"} variant={"note"}>
+        - <Item name={"Chaos Sun Core"} /> - <Core name={"Faith Enhancement"} />. <Class name={"Paladin"} /> can use <Core name={"Flowing Magick"} /> instead, though it's a bit worse.
+        - <Item name={"Chaos Moon Core"} /> - <Core name={"Echoing Brand"} />.
+        - <Item name={"Chaos Star Core"} /> - <Core name={"Weapon"} />
+        </Reveal>
+    </Sub>
+
+    <Sub id="getting-cores" title="Getting Cores">
+        The primary source of <Item name={"Order Sun Core"} label={"Cores"}/> is from raids. Endgame **Shadow Raids** and **Abyssal Dungeons** drop a variable number of cores between 2 and 4. Buying the extra reward boxes is recommended if your character is behind on Ark Grid, as they double the number of cores your receive per raid.
+        <br />
+        Raids drop fully random cores, so you might not get the cores you want for your build, or even usable cores at all! To counteract this, there is a pity system: <Item name={"Core Essence"} />. Every Core you drop gives you up to 50 <Item name={"Core Essence"} /> based on its rarity. You can exchange these at the **Ark Grid Expert** vendor to get a guaranteed **Relic** Core of your choice.
+
+        ![Core Pity](./assets/core-pity.png)
+
+        You can also purchase a one-time <Item name={"Relic Core Selection Chest"} /> from the **Abyssal Dungeon Craft Workshop** for <Item name="gold" label={"50,000 Gold"}/>.
+    </Sub>
+
+    <Sub id="ancient-cores" title="Ancient Cores">
+        Ancient Cores are extremely rare. They have an extremely low drop chance, but are required for the later stages of Ark Grid progression.
+        <br />
+        If you are a new player, don't worry about them for now!
+        <br />
+        <Reveal title={"Getting Ancient Cores"} variant={"faq"}>
+            There are two main ways to get Ancient Cores.
+
+            #### Pity Timer
+            Endgame raids like **Shadow Raid: Belgardin** have a pity timer on Ancient Cores. If you do not drop one for a certain number of rolls, you are guaranteed to get an Ancient core the next time the raid gives you rewards. As with regular core drops, this is completely random; there is no guarantee you will get the core for your build.
+
+            #### Abyssal Dungeon: Horizon Cathedral
+            After receiving <Item name="Graced Shard" /> from this raid, you can use them to purchase chests at the **Abyssal Craft Dungeon Workshop**. You can purchase one <Item name={"Ancient Core Selection Chest"} /> for <Item name="gold" label={"200,000 Gold"}/> (Limit of 1 per Character), or to gamble with <Item name={"Ancient Order Sun Core Random Chest"} label={"Random Chests"}/>.
+            The random chests guarantee you a random core of that type.
+            - **DPS:** It's recommended to roll for <Core name={"Flashy Attack"} /> and <Core name={"Smoldering Strike"} /> first, since other options like <Core name={"Absorbing Strike"} /> and <Core name={"Swift Attack"} /> are usually usable.
+            - **Support:** Buy the <Item name={"Ancient Order Sun Core Random Chest"} label={"Order Sun"} /> and <Item name={"Ancient Order Moon Core Random Chest"} label={"Order Moon"} /> cores first. Since all 3 support options are usable, this is effectively a 50% roll.
+
+            #### Selector Strategy
+            It's usually recommended to save the <Item name={"Ancient Core Selection Chest"} /> until you have 5 other ancient cores, so you can avoid getting screwed by RNG. However, if you want to use them early, the cores that give you the most damage are:
+            - **DPS:** Depends on class. Check your guide for more information.
+            - **Support:** <Core name={"Echoing Brand"} /> > <Core name={"Faith Enhancement"} /> > <Core name={"Weapon"} />. Do not use your selector on an Order core.
+        </Reveal>
+    </Sub>
+</Section>
+
+<Section id="astrogems" title="Astrogems">
+
+    You can equip up to four different Astrogems in a single core. Each gem consumes **Willpower** from the core and grants it power.
+
+    There are six different types of Astrogems. Since Astrogems can only be equipped in the matching core type, there's really only three main types.
+
+    The main differences between the types of Astrogems is their **Willpower Cost** and their sidenodes. At the start, you can just ignore sidenodes entirely.
+
+    - <Item name="Order Astrogem: Stability" grade={"Epic"} /> and <Item name="Chaos Astrogem: Corrosion" grade={"Epic"} /> - 8 Willpower Cost
+    - <Item name="Order Astrogem: Solidity" grade={"Epic"} /> and <Item name="Chaos Astrogem: Distortion" grade={"Epic"} /> - 9 Willpower Cost
+    - <Item name="Order Astrogem: Immutability" grade={"Epic"} /> and <Item name="Chaos Astrogem: Destruction" grade={"Epic"} /> - 10 Willpower Cost
+
+    Astrogems also have a rarity. This affects the number of times you can process them.
+    - <Item name="Order Astrogem: Stability" grade={"Uncommon"} label="Uncommon Astrogems" /> can be processed 5 times.
+    - <Item name="Order Astrogem: Stability" grade={"Rare"} label="Rare Astrogems" /> can be processed 7 times.
+    - <Item name="Order Astrogem: Stability" grade={"Epic"} label="Epic Astrogems" /> can be processed 9 times.
+
+    When you acquire an Astrogem, you won't be able to equip it immediately. You'll first need to process it.
+
+    <Sub id="cutting" title="Cutting Astrogems">
+
+        Astrogem Processing happens at the **Ark Grid Expert**.
+
+        ![Astrogem Processing](./assets/processing.png)
+
+        Each Astrogem has four different values attached to it, each going from 1-5. For the time being, we can ignore the ones on the left and right, which will be discussed later in the [Sidenodes](#ark-grid--sidenodes) section.
+
+        - **Willpower Efficiency** is the discount applied to your gem's base cost. For example, <Item name="Order Astrogem: Stability" grade={"Epic"} /> has an initial cost of 8, so with 3 points of Willpower Efficiency, it would cost 5 points to equip in your Ark Grid.
+        - **Order/Chaos Points** are the amount of power they give to a core when equipped. We're aiming to have 17p on all our cores. So you'll need at minimum three 4p and one 5p gems.
+
+        Your goal is typically to get 4+ nodes on both **Willpower Efficiency** and **Order/Chaos Points**.
+
+        When cutting Astrogems, there's a couple different actions you can take:
+        - **Process**. Randomly pick one of the four displayed effects, and apply it to the gem.
+        - **Reroll**. Reroll the four displayed effects. Each gem starts with a different amount of rerolls based on its rarity, and you can use <Item name="Astrogem Processing Option Refresh Ticket" /> or <Item name="Chest of 20 Crystals" label="Blue Crystals" /> to add extra rerolls.
+        - **Reset**. Completely resets the processing attempt for the gem. Each gem can be reset once.
+        - **Complete**. Finalizes the gem. Use this if you're already happy with your gem and the next process has a chance to ruin it.
+
+        If this sounds confusing to you, use the simulator below to cut a few gems. It makes a lot more sense once you've done it once or twice!
+
+        <br />
+
+        <AstrogemCutter />
+
+        <Reveal title={"Cutting Strategy"} variant={"note"}>
+            At the start, you should focus on getting 4/5 and 5/5 gems. Reroll any options that give you negatives towards either **Willpower Efficiency** or **Order/Chaos Points**.
+            <br />
+            Once you're ready to push the system further, you can use the [Ark Grid Calculator](https://www.loseii.com/loa-astrogem-calc/). It automatically reads your screen and tells you what to do for each step of the process.
+        </Reveal>
+    </Sub>
+
+    <Sub id="activation" title="Activating Cores">
+    </Sub>
+
+    <Sub id="sidenodes" title="Sidenodes">
+    </Sub>
+
+    <Sub id="getting-astrogems" title="Getting Astrogems">
+        Dailies drop <Item label="Astrogems"name={"Order Astrogem: Stability"} grade={"Epic"} />. You will get them from running your Guardian Raid and Chaos Rift over time.
+
+        There are also a lot of other Astrogem sources you can use to get started with the system.
+        - **The Growth Boost Shop** offers a one time <Item name="Ark Grid Supplies Chest" /> for <Item name="gold" label={"40,000 Gold"}/> that gives you <Item name="Epic Astrogem Selection Chest" label="3x Epic Astrogem Selection Chest"/>.
+        - The **Growth Boost Exchange** has a one time <Item name="Clear Medal" /> for <Item name="Epic Astrogem Selection Chest" />
+        - You can exchange <Item name="Graced Shard" /> for <Item name="Epic Astrogem Selection Chest" /> or <Item name="Astrogem Random Chest" /> at the **Abyssal Dungeon Craft Workshop** Vendor.
+        - You can exchange <Item name="Agony Thorn" /> for <Item name="Astrogem Random Chest" /> at the **Shadow Raid Workshop** Vendor.
+        - Astrogem chests are a possible reward from Paradise (Hell).
+        - You can purchase Astrogems from the **Ark Grid Expert**. Each week, you can buy an <Item name="Epic Astrogem Chest" /> for <Item name="gold" label={"43,000 Gold"}/> and up to ten <Item name="Uncommon - Epic Astrogem Chest" /> for <Item name="gold" label={"1,185 Gold"}/> each. The Epic Chest is whalebait and usually not worth the gold, but the other chests provide great value early on.
+        - Event Shops usually have multiple options to purchase Astrogems.
+
+        In order to
+    </Sub>
+
+    <Sub id="fusion" title="Astrogem Fusion">
+    </Sub>
+
+    <Sub id="astrogem-minmax" title="Min-Maxing">
+    </Sub>
 </Section>

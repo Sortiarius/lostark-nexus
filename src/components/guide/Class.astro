@@ -1,0 +1,108 @@
+---
+/**
+ * Class name inline with its icon. Links to the class guide unless the class
+ * is incomplete.
+ *
+ *   <Class name="Paladin" />
+ *   <Class name="Paladin" bold={false} />
+ */
+import { getCollection } from 'astro:content';
+import ClassIcon from './ClassIcon.astro';
+import { isPublished } from '../../lib/published';
+
+interface Props {
+  /** Class title or file id, e.g. "Paladin" or "guardianknight". Case-insensitive. */
+  name: string;
+  /** Bold the name. Defaults to true. */
+  bold?: boolean;
+}
+
+/**
+ * Extra space in px after each icon, so the visible gap to the name matches
+ * Slayer. The icon PNGs have different empty margins inside their 20px box.
+ */
+const iconOffset: Record<string, number> = {
+  aeromancer: 2.56,
+  arcanist: 1.04,
+  artillerist: 3.08,
+  artist: 2.98,
+  bard: 1.45,
+  berserker: 0.47,
+  breaker: 2.51,
+  deadeye: 1.89,
+  deathblade: 3.08,
+  destroyer: 3.08,
+  dimensionalist: 0.86,
+  glaivier: 1.78,
+  guardianknight: 2.24,
+  gunlancer: 3.08,
+  gunslinger: 3.07,
+  machinist: 2.67,
+  paladin: 3.08,
+  reaper: 2.46,
+  scrapper: 3.08,
+  shadowhunter: 3.08,
+  sharpshooter: 3.08,
+  slayer: 0,
+  sorceress: 1.15,
+  souleater: 1.64,
+  soulfist: 1.66,
+  striker: 3.0,
+  summoner: 2.38,
+  valkyrie: 2.41,
+  wardancer: 3.02,
+  wildsoul: 1.59,
+};
+
+const { name, bold = true } = Astro.props;
+const key = name.trim().toLowerCase();
+const cls = (await getCollection('classes')).find(
+  (entry) => entry.data.title.toLowerCase() === key || entry.id.toLowerCase() === key,
+);
+if (!cls) console.warn(`[Class] no class named "${name}"`);
+
+const label = cls?.data.title ?? name;
+const offset = cls ? (iconOffset[cls.id] ?? 0) : 0;
+---
+
+<span class:list={['class-name', !bold && 'class-name--regular']}>
+  {
+    cls?.data.icon && (
+      <span class="class-name-icon" style={`margin-right: calc(0.1em + ${offset}px)`}>
+        <ClassIcon icon={cls.data.icon} size={20} />
+      </span>
+    )
+  }
+  {
+    cls && isPublished(cls) ? (
+      <a href={`/guides/${cls.id}/`}>{label}</a>
+    ) : (
+      <span>{label}</span>
+    )
+  }
+</span>
+
+<style>
+  .class-name {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .class-name--regular {
+    font-weight: 400;
+  }
+  .class-name-icon {
+    display: inline-flex;
+    vertical-align: 0;
+  }
+  .class-name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    opacity: 0.9;
+  }
+  .class-name a:hover {
+    opacity: 1;
+  }
+</style>

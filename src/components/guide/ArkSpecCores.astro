@@ -1,0 +1,335 @@
+---
+/**
+ * Ark Grid cores for every class specialization, picked from one dropdown.
+ * Class names are headers and cannot be selected; their two specs sit beneath.
+ * Typing filters the list by class or spec name; typing on the closed trigger
+ * jumps to the first matching spec.
+ *
+ *   <ArkSpecCores />
+ *
+ * Core sets come from `src/data/arkgrid-sets.json` (npm run data:arkgrid).
+ * Hover a core for its 10–20p effects.
+ */
+import { getCollection } from 'astro:content';
+import { img } from '../../lib/skills';
+import { arkGridCores, arkGridSets, coreTip } from '../../lib/arkgrid';
+import { baseClasses } from '../../lib/baseClasses';
+import type { ArkGridCoreTip } from '../../lib/arkTooltip';
+
+const [classEntries, specEntries] = await Promise.all([getCollection('classes'), getCollection('specs')]);
+
+const specOptions = classEntries
+  .filter((cls) => specEntries.some((spec) => spec.data.class === cls.id))
+  .sort(
+    (a, b) =>
+      baseClasses.indexOf(a.data.baseClass) - baseClasses.indexOf(b.data.baseClass) ||
+      a.data.title.localeCompare(b.data.title)
+  )
+  .map((cls) => ({
+    id: cls.id,
+    title: cls.data.title,
+    icon: cls.data.icon,
+    specs: specEntries
+      .filter((spec) => spec.data.class === cls.id)
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((spec) => {
+        const sets = arkGridSets[spec.id];
+        if (!sets) console.warn(`[ArkSpecCores] no ark grid sets for spec "${spec.id}"`);
+        return { value: spec.id, label: spec.data.label, sets: sets ?? [] };
+      }),
+  }));
+
+const used: Record<string, ArkGridCoreTip> = {};
+for (const group of specOptions) {
+  for (const spec of group.specs) {
+    for (const id of spec.sets.flat()) {
+      const entry = arkGridCores[id];
+      if (entry) used[id] = coreTip(entry);
+      else console.warn(`[ArkSpecCores] no ark grid core "${id}"`);
+    }
+  }
+}
+
+const panels = specOptions.flatMap((group) =>
+  group.specs.map((spec) => ({ ...spec, title: group.title, icon: group.icon }))
+);
+const first = panels[0];
+const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
+---
+
+<div class="ark-spec-cores" data-ark-spec-cores>
+  <div class="ark-spec-picker" data-ark-spec-picker>
+    <button type="button" class="ark-spec-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="ark-spec-menu">
+      {first.icon && <img src={img(first.icon)} alt="" width="24" height="24" />}
+      <span class="ark-spec-trigger-text">{`${first.title} – ${first.label}`}</span>
+      <svg class="ark-spec-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </button>
+
+    <div class="ark-spec-menu" id="ark-spec-menu" role="listbox" aria-label="Class and specialization" hidden>
+      <div class="ark-spec-search">
+        <input type="search" class="ark-spec-search-input" placeholder="Search class or spec" aria-label="Search classes and specializations" autocomplete="off" />
+      </div>
+      {
+        specOptions.map((group) => (
+          <div role="group" aria-labelledby={`ark-spec-class-${group.id}`}>
+            <div class="ark-spec-class" id={`ark-spec-class-${group.id}`}>
+              {group.icon && <img src={img(group.icon)} alt="" width="24" height="24" loading="lazy" />}
+              <span>{group.title}</span>
+            </div>
+            {group.specs.map((spec) => (
+              <div
+                role="option"
+                class="ark-spec-option"
+                tabindex="-1"
+                aria-selected={spec.value === first.value ? 'true' : 'false'}
+                data-value={spec.value}
+                data-label={`${group.title} – ${spec.label}`}
+                data-spec={spec.label}
+                data-icon={group.icon ? img(group.icon) : ''}
+              >
+                {spec.label}
+              </div>
+            ))}
+          </div>
+        ))
+      }
+      <div class="ark-spec-empty" hidden>No matches</div>
+    </div>
+  </div>
+
+  {
+    panels.map((spec, i) => (
+      <div class="ark-spec-panel" data-spec-panel={spec.value} hidden={i > 0}>
+        <div class="ark-spec-grid">
+          <span />
+          {TYPE_LABELS.map((label) => (
+            <span class="ark-spec-head">{label}</span>
+          ))}
+          {spec.sets.map((set, n) => (
+            <>
+              <span class="ark-spec-row">Set {n + 1}</span>
+              {set.map((id) =>
+                used[id] ? (
+                  <div class="ark-spec-core" data-arktip-id={id} data-arktip-kind="core" tabindex="0">
+                    <img src={used[id].image} alt="" loading="lazy" />
+                    <span>{used[id].name}</span>
+                  </div>
+                ) : (
+                  <div class="ark-spec-core" />
+                )
+              )}
+            </>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="core" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+
+  document.querySelectorAll<HTMLElement>('[data-ark-spec-cores]').forEach((root) => {
+    const picker = root.querySelector<HTMLElement>('[data-ark-spec-picker]');
+    const trigger = root.querySelector<HTMLButtonElement>('.ark-spec-trigger');
+    const menu = root.querySelector<HTMLElement>('.ark-spec-menu');
+    const triggerText = root.querySelector<HTMLElement>('.ark-spec-trigger-text');
+    const search = root.querySelector<HTMLInputElement>('.ark-spec-search-input');
+    const empty = root.querySelector<HTMLElement>('.ark-spec-empty');
+    if (!picker || !trigger || !menu || !triggerText || !search || !empty) return;
+
+    const triggerIcon = trigger.querySelector<HTMLImageElement>('img');
+    const options = Array.from(menu.querySelectorAll<HTMLElement>('[role="option"]'));
+    const groups = Array.from(menu.querySelectorAll<HTMLElement>('[role="group"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-spec-panel]'));
+
+    const phone = window.matchMedia('(max-width: 480px)');
+    const BASE_PX = 13;
+    const MIN_PX = 9;
+    const LINE_HEIGHT = 1.2;
+
+    const fits = (span: HTMLElement, px: number) => {
+      span.style.fontSize = `${px}px`;
+      const height = span.getBoundingClientRect().height;
+      return span.scrollWidth <= span.clientWidth && height <= px * LINE_HEIGHT * 2 + 0.5;
+    };
+
+    // On phones, shrink the visible panel's core names so each fits in two lines.
+    // The panel uses the smallest size it needs, so all its names match.
+    const fitText = () => {
+      root.querySelectorAll<HTMLElement>('.ark-spec-core > span').forEach((span) => {
+        span.style.fontSize = '';
+      });
+      const panel = root.querySelector<HTMLElement>('[data-spec-panel]:not([hidden])');
+      if (!panel || !phone.matches) return;
+
+      const spans = Array.from(panel.querySelectorAll<HTMLElement>('.ark-spec-core > span'));
+      let size = BASE_PX;
+      for (const span of spans) {
+        let px = BASE_PX;
+        while (px > MIN_PX && !fits(span, px)) px -= 0.5;
+        size = Math.min(size, px);
+      }
+      spans.forEach((span) => {
+        span.style.fontSize = `${size}px`;
+      });
+    };
+    const visibleOptions = () => options.filter((option) => !option.hidden);
+
+    const filter = (query: string) => {
+      const needle = query.trim().toLowerCase();
+      for (const option of options) {
+        option.hidden = needle !== '' && !(option.dataset.label ?? '').toLowerCase().includes(needle);
+      }
+      for (const group of groups) {
+        group.hidden = !Array.from(group.querySelectorAll<HTMLElement>('[role="option"]')).some((o) => !o.hidden);
+      }
+      empty.hidden = visibleOptions().length > 0;
+    };
+
+    const openMenu = () => {
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      search.focus();
+    };
+
+    const closeMenu = (returnFocus: boolean) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      search.value = '';
+      filter('');
+      if (returnFocus) trigger.focus();
+    };
+
+    const choose = (option: HTMLElement) => {
+      options.forEach((o) => o.setAttribute('aria-selected', String(o === option)));
+      triggerText.textContent = option.dataset.label ?? '';
+      if (triggerIcon) triggerIcon.src = option.dataset.icon ?? '';
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.specPanel !== option.dataset.value;
+      });
+      fitText();
+      closeMenu(true);
+    };
+
+    let typed = '';
+    let typedTimer: ReturnType<typeof setTimeout> | undefined;
+
+    trigger.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu(true)));
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        openMenu();
+        return;
+      }
+      if (event.key.length !== 1 || !/\S/.test(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+
+      clearTimeout(typedTimer);
+      typedTimer = setTimeout(() => {
+        typed = '';
+      }, 800);
+      typed += event.key.toLowerCase();
+
+      // repeating one letter cycles through the specs starting with it, like a native select
+      const repeated = typed.length > 1 && [...typed].every((c) => c === typed[0]);
+      const needle = repeated ? typed[0] : typed;
+      const selected = options.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+      const from = repeated ? selected + 1 : 0;
+      const ordered = [...options.slice(from), ...options.slice(0, from)];
+      const match = ordered.find((o) =>
+        [o.dataset.label, o.dataset.spec].some((name) => (name ?? '').toLowerCase().startsWith(needle))
+      );
+      if (match) choose(match);
+    });
+
+    search.addEventListener('input', () => filter(search.value));
+
+    options.forEach((option) => option.addEventListener('click', () => choose(option)));
+
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    phone.addEventListener('change', fitText);
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fitText, 150);
+    });
+    document.fonts?.ready.then(fitText);
+    requestAnimationFrame(fitText);
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Tab') {
+        closeMenu(false);
+        return;
+      }
+
+      const visible = visibleOptions();
+      if (document.activeElement === search) {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          visible[0]?.focus();
+        } else if (event.key === 'Enter') {
+          event.preventDefault();
+          if (visible[0]) choose(visible[0]);
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          if (search.value) {
+            search.value = '';
+            filter('');
+          } else {
+            closeMenu(true);
+          }
+        }
+        return;
+      }
+
+      const index = visible.indexOf(document.activeElement as HTMLElement);
+      if (index < 0) return;
+      const focusAt = (next: number) => {
+        event.preventDefault();
+        visible[(next + visible.length) % visible.length].focus();
+      };
+      switch (event.key) {
+        case 'ArrowDown':
+          focusAt(index + 1);
+          break;
+        case 'ArrowUp':
+          if (index === 0) {
+            event.preventDefault();
+            search.focus();
+          } else {
+            focusAt(index - 1);
+          }
+          break;
+        case 'Home':
+          focusAt(0);
+          break;
+        case 'End':
+          focusAt(visible.length - 1);
+          break;
+        case 'Enter':
+        case ' ':
+          event.preventDefault();
+          choose(visible[index]);
+          break;
+        case 'Escape':
+          event.preventDefault();
+          closeMenu(true);
+          break;
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!picker.contains(event.target as Node)) closeMenu(false);
+    });
+  });
+</script>

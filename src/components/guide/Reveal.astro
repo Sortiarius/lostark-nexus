@@ -1,0 +1,18 @@
+---
+/** Collapsible box, hidden until its title is clicked. `variant` is "note" (NoteBox look) or "faq" (FAQ item look). */
+interface Props {
+  title: string;
+  variant?: 'note' | 'faq';
+  open?: boolean;
+  class?: string;
+}
+const { title, variant = 'note', open = false, class: className = '' } = Astro.props;
+if (!title) throw new Error('<Reveal> requires a title prop');
+---
+
+<details class:list={['reveal', `reveal--${variant}`, className]} open={open}>
+  <summary class="reveal-title">{title}</summary>
+  <div class="reveal-body">
+    <slot />
+  </div>
+</details>

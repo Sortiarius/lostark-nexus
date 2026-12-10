@@ -1,0 +1,264 @@
+---
+/**
+ * Astrogem processing simulator, laid out like the in-game Processing screen.
+ * Pick a gem and rarity, then press New Astrogem to start a run with two
+ * random side nodes. Process, reroll, use the reroll ticket, reset or
+ * complete it, using the same candidate pool and rules as the game.
+ * Runs entirely in the browser.
+ *
+ *   <AstrogemCutter />
+ *
+ * Data: src/data/astrogem.json (npm run data:astrogem).
+ * Rules and odds: src/lib/astrogem.ts.
+ */
+import data from '../../data/astrogem.json';
+
+const gemGroups = [
+  { attr: 'order', label: 'Order' },
+  { attr: 'chaos', label: 'Chaos' },
+].map((group) => ({
+  label: group.label,
+  gems: data.gems.filter((gem) => gem.attr === group.attr),
+}));
+const rarities = data.rarities;
+---
+
+<div class="astrogem" data-astrogem>
+  <div class="astrogem-setup">
+    <select class="astrogem-select" data-field="gem" aria-label="Astrogem">
+      {gemGroups.map((group) => (
+        <optgroup label={group.label}>
+          {group.gems.map((gem) => (
+            <option value={gem.id}>{gem.name}</option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
+    <select class="astrogem-select" data-field="rarity" aria-label="Rarity">
+      {rarities.map((rarity) => (
+        <option value={rarity.id} selected={rarity.id === 'epic'}>{rarity.label}</option>
+      ))}
+    </select>
+    <button type="button" class="astrogem-btn" data-action="new">New Astrogem</button>
+  </div>
+
+  <div class="astrogem-panel" data-panel aria-live="polite"></div>
+</div>
+
+<script>
+  import data from '../../data/astrogem.json';
+  import {
+    type AstrogemData,
+    type GemState,
+    type PoolEntry,
+    canComplete,
+    canProcess,
+    canReroll,
+    canReset,
+    canUseTicket,
+    complete,
+    process,
+    processCost,
+    reroll,
+    reset,
+    startGem,
+    useTicket,
+  } from '../../lib/astrogem';
+
+  const astrogem = data as unknown as AstrogemData;
+  const ATTR_LABEL: Record<string, string> = { order: 'Order', chaos: 'Chaos' };
+  const ATTR_COLOR: Record<string, string> = { order: '#c77dff', chaos: '#5ec8ff' };
+
+  const escape = (text: string) =>
+    text.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] ?? ch);
+
+  const optionName = (option: number) => astrogem.options[String(option)].name;
+
+  const ARROW: Record<string, string> = {
+    good: '<span class="astrogem-arrow" aria-hidden="true">&#9650;</span>',
+    bad: '<span class="astrogem-arrow" aria-hidden="true">&#9660;</span>',
+    neutral: '',
+  };
+
+  const toneOf = (name: string) => (name.includes('Ally') ? 'ally' : name === 'Brand Power' ? 'brand' : 'offense');
+
+  const diamondOf = (state: GemState, entry: PoolEntry): string => {
+    switch (entry.kind) {
+      case 'efficiency':
+        return 'efficiency';
+      case 'points':
+        return 'points';
+      case 'option':
+      case 'change':
+        return toneOf(optionName(state.sides[entry.slot ?? 0].option));
+      default:
+        return 'neutral';
+    }
+  };
+
+  const describe = (state: GemState, entry: PoolEntry): { text: string; tone: 'good' | 'bad' | 'neutral' } => {
+    const attr = ATTR_LABEL[state.gem.attr];
+    const signed = (n: number) => `${n > 0 ? '+' : ''}${n}`;
+    switch (entry.kind) {
+      case 'efficiency': {
+        const delta = entry.delta ?? 0;
+        return { text: `Willpower Efficiency ${signed(delta)}`, tone: delta > 0 ? 'good' : 'bad' };
+      }
+      case 'points': {
+        const delta = entry.delta ?? 0;
+        return { text: `${attr} Points ${signed(delta)}`, tone: delta > 0 ? 'good' : 'bad' };
+      }
+      case 'option': {
+        const side = state.sides[entry.slot ?? 0];
+        const delta = entry.delta ?? 0;
+        return { text: `${optionName(side.option)} Lv. ${side.level + delta}`, tone: delta > 0 ? 'good' : 'bad' };
+      }
+      case 'change': {
+        const side = state.sides[entry.slot ?? 0];
+        return { text: `${optionName(side.option)} Effect Changed`, tone: 'neutral' };
+      }
+      case 'cost': {
+        const ratio = entry.ratio ?? 0;
+        return { text: `Processing Cost ${signed(Math.round(ratio * 100))}%`, tone: ratio > 0 ? 'bad' : 'good' };
+      }
+      case 'rerolls':
+        return { text: `Extra Rerolls +${entry.amount ?? 0}`, tone: 'good' };
+      case 'none':
+        return { text: 'No Change', tone: 'neutral' };
+    }
+  };
+
+  const nodeFor = (entry: PoolEntry): string | null => {
+    switch (entry.kind) {
+      case 'efficiency':
+        return 'top';
+      case 'points':
+        return 'bottom';
+      case 'option':
+      case 'change':
+        return (entry.slot ?? 0) === 0 ? 'left' : 'right';
+      default:
+        return null;
+    }
+  };
+
+  const setup = (root: HTMLElement) => {
+    const gemSelect = root.querySelector<HTMLSelectElement>('[data-field="gem"]')!;
+    const raritySelect = root.querySelector<HTMLSelectElement>('[data-field="rarity"]')!;
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const rng = Math.random;
+    let state: GemState | null = null;
+    let fx: { card: number; node: string | null; tone: string } | null = null;
+
+    const hitClass = (position: string) =>
+      fx && fx.node === position ? ` astrogem-hit astrogem-hit--${fx.tone}` : '';
+
+    const node = (position: string, tone: string, label: string, value: string) => `
+      <div class="astrogem-node astrogem-node--${position}${hitClass(position)}">
+        <div class="astrogem-diamond astrogem-tone-${tone}"></div>
+        <div class="astrogem-node-text">
+          <span class="astrogem-node-label">${escape(label)}</span>
+          <span class="astrogem-node-value">${escape(value)}</span>
+        </div>
+      </div>`;
+
+    const render = () => {
+      if (!state) return;
+      const s = state;
+      const attr = ATTR_LABEL[s.gem.attr];
+      const [left, right] = s.sides;
+      const ring = `
+        <div class="astrogem-ring">
+          ${node('top', 'efficiency', 'Willpower Efficiency', String(s.efficiency))}
+          ${node('bottom', 'points', `${attr} Points`, String(s.points))}
+          ${node('left', toneOf(optionName(left.option)), optionName(left.option), `Lv. ${left.level}`)}
+          ${node('right', toneOf(optionName(right.option)), optionName(right.option), `Lv. ${right.level}`)}
+        </div>`;
+
+      const ticket = canUseTicket(astrogem, s);
+      const rerollControl = ticket
+        ? '<button type="button" class="astrogem-reroll astrogem-reroll--ticket" data-action="ticket">Use Reroll Ticket</button>'
+        : `<button type="button" class="astrogem-reroll" data-action="reroll" aria-label="Reroll, ${s.rerolls} left" ${canReroll(astrogem, s) ? '' : 'disabled'}>
+             <span aria-hidden="true">&#x21BB;</span> ${s.rerolls}
+           </button>`;
+
+      const candidates = s.completed
+        ? ''
+        : `<p class="astrogem-cand-label">One of the following is randomly applied.</p>
+           <div class="astrogem-cand-row">
+             <ul class="astrogem-candidates">${s.candidates
+               .map((c, i) => {
+                 const d = describe(s, c);
+                 const hit = fx && fx.card === i ? ` astrogem-hit astrogem-hit--${fx.tone}` : '';
+                 return `<li class="astrogem-candidate astrogem-card--${diamondOf(s, c)} astrogem-outcome--${d.tone}${hit}"><span class="astrogem-cand-text">${escape(d.text)}</span>${ARROW[d.tone]}</li>`;
+               })
+               .join('')}</ul>
+             ${rerollControl}
+           </div>`;
+
+      const hint = !canComplete(astrogem, s) && !s.completed
+        ? `<p class="astrogem-hint">Available after processing ${astrogem.minRequiredProcesses} time</p>`
+        : '';
+
+      panel.innerHTML = `
+        <div class="astrogem-head">
+          <div class="astrogem-title" style="color:${ATTR_COLOR[s.gem.attr]}">${escape(s.gem.name)}</div>
+          <div class="astrogem-points">${astrogem.basePoints} Astrogem Points</div>
+          <button type="button" class="astrogem-reset" data-action="reset" ${canReset(astrogem, s) ? '' : 'disabled'}>Reset (${s.resetsLeft}/${astrogem.resets})</button>
+        </div>
+        ${ring}
+        ${candidates}
+        ${s.completed ? '<p class="astrogem-cand-label">Processing finished.</p>' : ''}
+        <div class="astrogem-foot">
+          <div class="astrogem-cost"><span>Processing Cost</span><span><i class="astrogem-coin" aria-hidden="true"></i>${processCost(astrogem, s).toLocaleString()}</span></div>
+          ${hint}
+          <div class="astrogem-foot-buttons">
+            <button type="button" class="astrogem-btn" data-action="complete" ${canComplete(astrogem, s) ? '' : 'disabled'}>Processing Complete</button>
+            <button type="button" class="astrogem-btn astrogem-btn--primary" data-action="process" ${canProcess(s) ? '' : 'disabled'}>Process (${s.processesLeft}/${s.rarity.processes})</button>
+          </div>
+        </div>
+`;
+    };
+
+    const restart = () => {
+      state = startGem(astrogem, gemSelect.value, raritySelect.value, rng);
+      render();
+    };
+
+    root.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
+      if (!button || button.disabled || !state) return;
+      switch (button.dataset.action) {
+        case 'new':
+          restart();
+          break;
+        case 'process': {
+          const before = state.candidates.slice();
+          const chosen = process(astrogem, state, rng);
+          if (chosen) fx = { card: before.indexOf(chosen), node: nodeFor(chosen), tone: describe(state, chosen).tone };
+          break;
+        }
+        case 'reroll':
+          reroll(astrogem, state, rng);
+          break;
+        case 'ticket':
+          useTicket(astrogem, state);
+          break;
+        case 'reset':
+          reset(astrogem, state, rng);
+          break;
+        case 'complete':
+          complete(astrogem, state);
+          break;
+      }
+      if (button.dataset.action !== 'new') {
+        render();
+        fx = null;
+      }
+    });
+
+    restart();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-astrogem]').forEach(setup);
+</script>

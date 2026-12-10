@@ -1,7 +1,11 @@
 import arkgrid from '../data/arkgrid-cores.json';
+import arkgridSets from '../data/arkgrid-sets.json';
 import type { ArkGridCoreTip } from './arkTooltip';
 
 export const arkGridCores = arkgrid.cores as Record<string, Omit<ArkGridCoreTip, 'image'>>;
+
+/** Spec id ("sorceress/reflux") → its three sets, each a [Sun, Moon, Star] core id triple. */
+export const arkGridSets = arkgridSets as Record<string, string[][]>;
 
 export interface ArkGridCoreRefOptions {
   label: string;

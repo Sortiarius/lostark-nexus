@@ -165,11 +165,11 @@ const showRole = classHasRoles(classSpecs);
         {
           renderedBlocks.map((block) => (
             <guide.SpecBlock id={block.entry.id} label={block.entry.data.label}>
-              <block.Content components={{ ...guide }} />
+              <div class="prose"><block.Content components={{ ...guide }} /></div>
             </guide.SpecBlock>
           ))
         }
-        <Content components={{ ...guide }} />
+        <div class="prose"><Content components={{ ...guide }} /></div>
       </div>
     ))
   }

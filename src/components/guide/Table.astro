@@ -1,22 +1,30 @@
 ---
 /**
  * Generic grid: TableColumn headers, then TableRow rows. With `labelColumn`, an
- * extra leading column holds each row's `label`. Anything else (e.g. a NoteBox)
- * spans the full width at the bottom.
+ * extra leading column holds each row's `label`. `title` adds a bar across the
+ * top of the whole table. Anything else (e.g. a NoteBox) spans the full width at the bottom.
  */
+import RichText from './RichText.astro';
+
 interface Props {
   /** Adds a leading column for row labels. Every TableRow should then have a `label`. */
   labelColumn?: boolean;
+  /** Width of the label column. Same format as TableColumn `width`. Defaults to 120px–180px. */
+  labelWidth?: string;
+  /** Title bar across the top of the whole table. */
+  title?: string;
 }
 
-const { labelColumn = false } = Astro.props;
+const { labelColumn = false, labelWidth, title } = Astro.props;
 const content = await Astro.slots.render('default');
 const parts = content.split('data-table-row');
 const headOf = (part: string) => part.slice(0, part.indexOf('>'));
 const isEqual = (part: string) => headOf(part).includes('data-table-equal');
 const cellCount = (part: string) => (part.match(/data-table-cell/g) ?? []).length;
 
-const headerCount = (content.match(/data-table-column/g) ?? []).length;
+const headerTags = content.match(/<div[^>]*data-table-column[^>]*>/g) ?? [];
+const headerCount = headerTags.length;
+const widths = headerTags.map((tag) => tag.match(/data-table-width="([^"]*)"/)?.[1]);
 const columnCount = Math.max(
   headerCount,
   ...parts
@@ -25,6 +33,15 @@ const columnCount = Math.max(
     .map(cellCount),
   0
 );
+
+const track = (width?: string) => {
+  if (!width) return 'minmax(0, 1fr)';
+  if (/^\d+(\.\d+)?$/.test(width)) return `${width}px`;
+  return `minmax(0, ${width})`;
+};
+const labelTrack = labelWidth ? track(labelWidth) : 'minmax(120px, 180px)';
+const columnTracks = Array.from({ length: columnCount }, (_, index) => track(widths[index]));
+const tracks = [...(labelColumn ? [labelTrack] : []), ...columnTracks].join(' ') || 'minmax(0, 1fr)';
 
 // Rows are rewritten at build time: equal rows get their cell count, and the
 // expanding cell of a grid row gets the span that fills the remaining columns.
@@ -47,10 +64,11 @@ const rendered = parts
 
 <div class="table-scroll">
   <div
-    class:list={['table-grid', labelColumn && 'table-grid--labeled']}
+    class:list={['table-grid']}
     role="table"
-    style={`--table-cols:${columnCount}`}
+    style={`--table-tracks:${tracks};--table-label-width:${labelTrack}`}
   >
+    {title && <div class="table-title" role="presentation"><RichText text={title} /></div>}
     {labelColumn && headerCount > 0 && <div class="table-corner" role="presentation"></div>}
     <Fragment set:html={rendered} />
   </div>

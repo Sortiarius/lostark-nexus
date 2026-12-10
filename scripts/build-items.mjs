@@ -43,6 +43,7 @@ const open = (file) => new DatabaseSync(join(GAME, file), { readOnly: true });
 const dbItem = open('EFTable_Item.db');
 const dbMsg = open('EFTable_GameMsg.db');
 const dbArkGemProcess = open('EFTable_ArkGridGemProcess.db');
+const dbArkGem = open('EFTable_ArkGridGem.db');
 const dbSkillBuff = open('EFTable_SkillBuff.db');
 
 /** $TABLE_<NAME> tokens → [database, table] */
@@ -93,7 +94,7 @@ function bucketOf(name) {
 // ── build ───────────────────────────────────────────────────────────────────
 const rows = dbItem
   .prepare(
-    `SELECT PrimaryKey, Name, "Desc", Icon, IconIndex, Grade
+    `SELECT PrimaryKey, Name, "Desc", Icon, IconIndex, Grade, ArkGridGemId
        FROM Item
       WHERE Name <> '' AND Icon <> ''
       ORDER BY PrimaryKey`
@@ -107,6 +108,15 @@ const processAttempts = new Map(
     .prepare('SELECT PrimaryKey, ProcessCount FROM ArkGridGemProcess WHERE ProcessCount > 0')
     .all()
     .map((row) => [row.PrimaryKey, row.ProcessCount])
+);
+
+// Astrogem willpower cost: Item.ArkGridGemId points at the gem's ArkGridGem row,
+// whose BaseGemPoint is the Required Willpower shown in the game.
+const gemWillpower = new Map(
+  dbArkGem
+    .prepare('SELECT PrimaryKey, BaseGemPoint FROM ArkGridGem WHERE BaseGemPoint > 0')
+    .all()
+    .map((row) => [row.PrimaryKey, row.BaseGemPoint])
 );
 
 const groups = new Map();
@@ -131,7 +141,8 @@ for (const row of rows) {
   }
 
   const attempts = processAttempts.get(row.PrimaryKey);
-  const key = [name, slug, row.Grade, description, attempts ?? ''].join('\u0001');
+  const willpower = gemWillpower.get(row.ArkGridGemId);
+  const key = [name, slug, row.Grade, description, attempts ?? '', willpower ?? ''].join('\u0001');
   if (groups.has(key)) continue;
   groups.set(key, {
     id: String(row.PrimaryKey),
@@ -141,6 +152,7 @@ for (const row of rows) {
     cdn: `${ICON_CDN}/${slug}.png`,
     description,
     ...(attempts ? { attempts } : {}),
+    ...(willpower ? { willpower } : {}),
   });
 }
 
@@ -156,6 +168,7 @@ for (const entry of groups.values()) {
     cdn: entry.cdn,
     description: entry.description,
     ...(entry.attempts ? { attempts: entry.attempts } : {}),
+    ...(entry.willpower ? { willpower: entry.willpower } : {}),
   };
   if (!names[entry.name]) names[entry.name] = { bucket, ids: [] };
   names[entry.name].ids.push(entry.id);

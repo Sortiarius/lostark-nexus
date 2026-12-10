@@ -79,6 +79,8 @@ export interface ArkItemTip {
   effect: string;
   /** Astrogem processing attempts at this rarity; absent for other items. */
   attempts?: number;
+  /** Required Willpower of the astrogem; absent for other items. */
+  willpower?: number;
 }
 
 export interface ArkArticleTip {
@@ -200,17 +202,21 @@ function renderItem(item: ArkItemTip): string {
   const body = item.effect
     ? `<div class="ark-tip-body">${item.effect}</div>`
     : `<div class="ark-tip-body ark-tip-empty">No description available</div>`;
-  const attempts =
-    item.attempts !== undefined
-      ? `<div class="ark-tip-details"><div class="ark-tip-detail ark-tip-detail--plain">Processing attempts: ${item.attempts}</div></div>`
-      : '';
+  const details = [
+    item.attempts !== undefined ? `Processing attempts: ${item.attempts}` : '',
+    item.willpower !== undefined ? `Required willpower: ${item.willpower}` : '',
+  ]
+    .filter(Boolean)
+    .map((line) => `<div class="ark-tip-detail ark-tip-detail--plain">${line}</div>`)
+    .join('');
+  const detailBlock = details ? `<div class="ark-tip-details">${details}</div>` : '';
 
   return (
     `<div class="ark-tip-head">` +
     `<img class="ark-tip-icon ark-tip-icon--item" src="${esc(item.image)}" alt="" />` +
     `<div><div class="ark-tip-name" style="color: ${esc(item.gradeColor)}">${esc(item.name)}</div>${cat}</div></div>` +
     body +
-    attempts
+    detailBlock
   );
 }
 

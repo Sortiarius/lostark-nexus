@@ -7,12 +7,13 @@
  * it emits one entry with the core name, category/type and the effect text
  * unlocked at each point threshold (10p, 14p, 17p, 18p, 19p, 20p), taken from
  * the Ancient (grade 3) row — the highest grade, which carries the full
- * six-step effect list.
+ * six-step effect list. It also writes src/data/arkgrid-sets.json: the six
+ * Sun/Moon/Star sets of every class, split into its two specs.
  *
  * Usage: node scripts/build-arkgrid.mjs
  */
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRenderer, stripTags } from './lib/render-game-text.mjs';
@@ -21,6 +22,7 @@ import { createClassNameResolver } from './lib/class-names.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GAME = join(ROOT, 'gamedata');
 const OUT = join(ROOT, 'src', 'data', 'arkgrid-cores.json');
+const SETS_OUT = join(ROOT, 'src', 'data', 'arkgrid-sets.json');
 
 const GRADE_LABELS = ['Epic', 'Legendary', 'Relic', 'Ancient'];
 const GRADE_USED = 3; // Ancient — full 10/14/17/18/19/20p effect list
@@ -181,9 +183,56 @@ for (const core of entries) {
   if (core.name.startsWith('tip.name.core_')) problems.push(`core ${core.name} name not localized`);
 }
 
+// ── sets: which three sets belong to each spec ──────────────────────────────
+// Within each class and type the cores are ordered by id, so position i gives
+// the same set across types: six Sun/Moon/Star triples per class. The game
+// data has no spec field, so each spec is anchored to one of its Sun cores
+// (scripts/data/arkgrid-spec-anchors.json). The anchor's set half is the
+// spec's half; the class's other spec gets the other half.
+const TYPES = ['sun', 'moon', 'star'];
+const ANCHORS = JSON.parse(readFileSync(join(ROOT, 'scripts', 'data', 'arkgrid-spec-anchors.json'), 'utf8'));
+const slugOf = (name) => name.toLowerCase().replace(/\s+/g, '');
+const classSets = {};
+for (const [id, group] of Object.entries(classes)) {
+  if (id === '0') continue;
+  const byType = Object.fromEntries(TYPES.map((t) => [t, group.cores.filter((c) => cores[c].type === t)]));
+  const counts = TYPES.map((t) => byType[t].length);
+  if (counts.some((n) => n !== 6)) {
+    problems.push(`${group.name}: expected 6 cores per type, got ${counts.join('/')}`);
+    continue;
+  }
+  classSets[slugOf(group.name)] = Array.from({ length: 6 }, (_, i) => TYPES.map((t) => byType[t][i]));
+}
+
+const sets = {};
+for (const slug of Object.keys(classSets)) {
+  const specIds = Object.keys(ANCHORS).filter((id) => id.split('/')[0] === slug);
+  if (specIds.length !== 2) {
+    problems.push(`${slug}: expected 2 anchors in arkgrid-spec-anchors.json, got ${specIds.length}`);
+    continue;
+  }
+  const halves = specIds.map((id) => {
+    const at = classSets[slug].findIndex((triple) => cores[triple[0]].name === ANCHORS[id]);
+    if (at < 0) problems.push(`${id}: anchor "${ANCHORS[id]}" is not a ${slug} Sun core`);
+    return at;
+  });
+  if (halves.some((at) => at < 0) || Math.floor(halves[0] / 3) === Math.floor(halves[1] / 3)) {
+    problems.push(`${slug}: both specs anchor to the same half of the sets (${halves.join(', ')})`);
+    continue;
+  }
+  specIds.forEach((id, i) => {
+    const first = Math.floor(halves[i] / 3) * 3;
+    sets[id] = classSets[slug].slice(first, first + 3);
+  });
+}
+for (const id of Object.keys(ANCHORS)) if (!sets[id]) problems.push(`no sets for ${id}`);
+const reflux = sets['sorceress/reflux']?.[0]?.map((c) => cores[c].name).join('|');
+if (reflux !== 'Bias|Current|Lightning Blaze') problems.push(`Sorceress reflux set 1 check failed: ${reflux}`);
+
 mkdirSync(dirname(OUT), { recursive: true });
 const payload = { classes, cores };
 writeFileSync(OUT, JSON.stringify(payload, null, 1) + '\n', 'utf8');
+writeFileSync(SETS_OUT, JSON.stringify(sets, null, 1) + '\n', 'utf8');
 
 console.log(`wrote ${OUT} (${(JSON.stringify(payload).length / 1024).toFixed(1)} KB)`);
 console.log(`cores: ${entries.length}  classes: ${realClasses.length}  chaos: ${classes['0']?.cores.length ?? 0}`);

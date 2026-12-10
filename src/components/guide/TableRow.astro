@@ -1,5 +1,7 @@
 ---
 /** One row of a Table: an optional label followed by one TableCell per column. */
+import RichText from './RichText.astro';
+
 interface Props {
   /** Row heading. Shown in the label column when the Table has `labelColumn`. */
   label?: string;
@@ -16,6 +18,6 @@ const { label, equal = false } = Astro.props;
   data-table-row
   data-table-equal={equal ? '' : undefined}
 >
-  {label !== undefined && <div class="table-label" role="rowheader">{label}</div>}
+  {label !== undefined && <div class="table-label" role="rowheader"><RichText text={label} /></div>}
   <slot />
 </div>
