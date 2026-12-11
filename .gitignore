@@ -26,3 +26,9 @@ pnpm-debug.log*
 gamedata/
 .wrangler/
 .vscode/
+
+# tier list generated data (raw API caches and workbooks)
+data/tierlist/
+# python cache for tier list scripts
+scripts/tierlist/__pycache__/
+scripts/tierlist/

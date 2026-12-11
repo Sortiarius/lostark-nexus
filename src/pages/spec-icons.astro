@@ -1,0 +1,136 @@
+---
+/**
+ * Example page: every specialization next to its icon, grouped by base class.
+ * Icons come from each spec's `arkPassive` node name (see src/lib/specIcon.ts).
+ */
+import { getCollection } from 'astro:content';
+import GuideLayout from '../layouts/GuideLayout.astro';
+import * as guide from '../components/guide';
+import { baseClasses } from '../lib/baseClasses';
+import { arkPassiveIconSrc } from '../lib/specIcon';
+import { img } from '../lib/skills';
+import { leafIdOf } from '../lib/builds';
+
+const [classes, specs] = await Promise.all([getCollection('classes'), getCollection('specs')]);
+const classById = new Map(classes.map((entry) => [entry.id, entry]));
+
+const groups = baseClasses.map((base) => ({
+  base,
+  specs: specs
+    .filter((spec) => classById.get(spec.data.class)?.data.baseClass === base)
+    .sort((a, b) => {
+      const byClass = a.data.class.localeCompare(b.data.class);
+      return byClass !== 0 ? byClass : a.data.order - b.data.order;
+    })
+    .map((spec) => {
+      const cls = classById.get(spec.data.class);
+      return {
+        id: spec.id,
+        label: spec.data.label,
+        icon: arkPassiveIconSrc(spec.data.arkPassive, cls?.data.title),
+        classTitle: cls?.data.title ?? spec.data.class,
+        classIcon: cls?.data.icon,
+        leaf: leafIdOf(spec),
+      };
+    }),
+}));
+
+const total = groups.reduce((sum, group) => sum + group.specs.length, 0);
+const missing = groups.reduce((sum, group) => sum + group.specs.filter((spec) => !spec.icon).length, 0);
+---
+
+<GuideLayout title="Spec Icons" description="Every specialization next to its icon." parent={{ href: '/', label: 'Home' }}>
+  <guide.Section id="intro" title="Spec Icons">
+    {total} specializations, {missing} without an icon.
+  </guide.Section>
+
+  {
+    groups.map((group) => (
+      <guide.Section id={group.base.toLowerCase().replace(/\s+/g, '-')} title={group.base}>
+        <div class="spec-icon-grid">
+          {group.specs.map((spec) => (
+            <div class:list={['spec-icon-tile', !spec.icon && 'spec-icon-tile--missing']}>
+              <div class="spec-icon-art">
+                {spec.icon ? (
+                  <img src={spec.icon} alt="" width="48" height="48" loading="lazy" />
+                ) : (
+                  <span aria-hidden="true">?</span>
+                )}
+              </div>
+              <div class="spec-icon-text">
+                <strong>{spec.label}</strong>
+                <span class="spec-icon-class">
+                  {spec.classIcon && <img src={img(spec.classIcon)} alt="" width="14" height="14" loading="lazy" />}
+                  {spec.classTitle}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </guide.Section>
+    ))
+  }
+</GuideLayout>
+
+<style>
+  .spec-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .spec-icon-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .spec-icon-tile:hover {
+    border-color: var(--gold-dim);
+  }
+  .spec-icon-art {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg4);
+    border-radius: 6px;
+  }
+  .spec-icon-art img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .spec-icon-art span {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text-dim);
+  }
+  .spec-icon-tile--missing {
+    opacity: 0.7;
+  }
+  .spec-icon-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .spec-icon-text strong {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--text-bright);
+  }
+  .spec-icon-class {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+</style>

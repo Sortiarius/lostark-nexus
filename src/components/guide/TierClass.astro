@@ -1,0 +1,338 @@
+---
+/**
+ * One class card inside a <Tier>. The class artwork, icon and name come from the
+ * class entry; the spec icon, name and ratings come from the spec's recommended
+ * build. Every value can be overridden. The slot holds the placement notes, which
+ * the tier moves into its shared accordion.
+ *
+ *   <TierClass name="Arcanist" spec="Emperor">Notes</TierClass>
+ *   <TierClass name="Arcanist" spec="Emperor" specName="Emperor" specIcon="Astaros" difficulty={6} ceiling={8} />
+ */
+import { getCollection } from 'astro:content';
+import ClassIcon from './ClassIcon.astro';
+import BuildRatings from './BuildRatings.astro';
+import { img, skillIcon } from '../../lib/skills';
+import { leafIdOf } from '../../lib/builds';
+import { isPublished } from '../../lib/published';
+import { arkPassiveIconSrc } from '../../lib/specIcon';
+
+interface Props {
+  /** Class title or file id, e.g. "Arcanist". Case-insensitive. */
+  name: string;
+  /** Spec title, file id, or the end of its title, e.g. "Emperor" for "Order of the Emperor". */
+  spec?: string;
+  /** Overrides the class icon. Path under public/, e.g. "images/ClassIcons/Mage/Mage_Arcana.png". */
+  icon?: string;
+  /** Overrides the class artwork. Path under public/, e.g. "images/ClassBackgrounds/Mage/BG_Arcanist.png". */
+  background?: string;
+  /** Overrides the spec name. */
+  specName?: string;
+  /** Overrides the spec icon: a skill name, registry id, or image path. */
+  specIcon?: string;
+  /** Overrides the difficulty of the recommended build, 0–10. */
+  difficulty?: number;
+  /** Overrides the ceiling of the recommended build, 0–10. */
+  ceiling?: number;
+}
+
+const { name, spec, icon, background, specName, specIcon, difficulty, ceiling } = Astro.props;
+const key = name.trim().toLowerCase();
+const specKey = spec?.trim().toLowerCase();
+
+const [classes, specs, builds] = await Promise.all([
+  getCollection('classes'),
+  getCollection('specs'),
+  getCollection('builds'),
+]);
+
+const cls = classes.find(
+  (entry) => entry.data.title.toLowerCase() === key || entry.id.toLowerCase() === key,
+);
+/** Whole-word match: "Emperor" finds "Order of the Emperor", "Full Moon" finds "Full Moon Harvester". */
+const wordsOf = (text: string) => ` ${text.toLowerCase().split(/\s+/).filter(Boolean).join(' ')} `;
+const classSpecs = cls ? specs.filter((entry) => entry.data.class === cls.id) : [];
+const sp =
+  specKey && cls
+    ? (classSpecs.find(
+        (entry) => entry.data.label.toLowerCase() === specKey || leafIdOf(entry).toLowerCase() === specKey,
+      ) ?? classSpecs.find((entry) => wordsOf(entry.data.label).includes(wordsOf(specKey))))
+    : undefined;
+
+if (!cls) console.warn(`[TierClass] no class named "${name}"`);
+if (cls && spec && !sp && !specName) console.warn(`[TierClass] no spec "${spec}" in ${cls.id}`);
+
+/** The spec's recommended build: defaultBuild, else the first build by order. Same rule as the class page. */
+const specBuilds = sp
+  ? builds.filter((build) => build.data.spec === sp.id).sort((a, b) => a.data.order - b.data.order)
+  : [];
+const recommended = sp
+  ? (specBuilds.find((build) => leafIdOf(build) === sp.data.defaultBuild) ?? specBuilds[0])
+  : undefined;
+
+const classLabel = cls?.data.title ?? name;
+const classIcon = icon ?? cls?.data.icon;
+const artwork = background ?? cls?.data.background;
+const specLabel = specName ?? sp?.data.label ?? spec;
+// Spec icon: the override, else the spec's Ark Passive node, else the recommended build's icon.
+const specIconSrc = specIcon
+  ? skillIcon(specIcon)
+  : (arkPassiveIconSrc(sp?.data.arkPassive, cls?.data.title) ??
+    (recommended?.data.icon ? skillIcon(recommended.data.icon) : undefined));
+// Difficulty and ceiling only; each prop overrides the recommended build's value on its own.
+const baseRatings = recommended?.data.ratings;
+const ratingValues = {
+  difficulty: difficulty !== undefined ? Number(difficulty) : baseRatings?.difficulty,
+  ceiling: ceiling !== undefined ? Number(ceiling) : baseRatings?.ceiling,
+};
+
+const classHref = cls && isPublished(cls) ? `/guides/${cls.id}/` : undefined;
+const specHref =
+  cls && sp && isPublished(cls) && isPublished(sp) ? `/guides/${cls.id}/${leafIdOf(sp)}/` : undefined;
+const hasNotes = Astro.slots.has('default');
+---
+
+<article class:list={['tier-class', hasNotes && 'tier-class--expandable']}>
+  {
+    classIcon && (
+      <img class="tier-class-watermark" src={img(classIcon)} alt="" loading="lazy" aria-hidden="true" />
+    )
+  }
+  {artwork && <img class="tier-class-art" src={img(artwork)} alt="" loading="lazy" />}
+  <span class="tier-class-shade" aria-hidden="true" />
+  <div class="tier-class-body">
+    <div class="tier-class-tile">
+      <span class="tier-class-tile-icon">
+        {specIconSrc && <img src={specIconSrc} alt="" width="48" height="48" loading="lazy" />}
+      </span>
+      <div class="tier-class-tile-text">
+        <strong class="tier-class-tile-name">
+          {specHref ? <a href={specHref}>{specLabel ?? classLabel}</a> : <span>{specLabel ?? classLabel}</span>}
+        </strong>
+        {
+          specLabel && (
+            <span class="tier-class-tile-class">
+              {classIcon && <ClassIcon icon={classIcon} size={20} />}
+              {classHref ? <a href={classHref}>{classLabel}</a> : <span>{classLabel}</span>}
+            </span>
+          )
+        }
+      </div>
+    </div>
+    <BuildRatings ratings={ratingValues} />
+  </div>
+  {
+    hasNotes && (
+      <>
+        <span class="tier-class-hint" aria-hidden="true"></span>
+        {/* Copied into the tier's notes panel when the card is clicked. */}
+        <template class="tier-class-notes-src">
+          <slot />
+        </template>
+      </>
+    )
+  }
+</article>
+
+<script>
+  // Clicking a card shows its placement notes in the full-width panel under the tier row.
+  // Clicking the same card again, or the close button, hides them. Links are left alone.
+  document.querySelectorAll<HTMLElement>('.tier').forEach((tier) => {
+    const panel = tier.querySelector<HTMLElement>('.tier-notes-panel');
+    if (!panel) return;
+    let active: HTMLElement | null = null;
+
+    /** Moves the panel to just after the last card in the clicked card's row, so it opens under that row. */
+    const placePanel = (card: HTMLElement) => {
+      const grid = card.parentElement;
+      if (!grid) return;
+      const row = Array.from(grid.children).filter(
+        (el): el is HTMLElement =>
+          el instanceof HTMLElement && el.classList.contains('tier-class') && el.offsetTop === card.offsetTop,
+      );
+      (row[row.length - 1] ?? card).after(panel);
+    };
+
+    const close = () => {
+      active?.classList.remove('is-open');
+      active = null;
+      panel.hidden = true;
+      panel.replaceChildren();
+    };
+
+    tier.querySelectorAll<HTMLElement>('.tier-class--expandable').forEach((card) => {
+      card.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) return;
+        if (active === card) return close();
+        close();
+
+        const source = card.querySelector<HTMLTemplateElement>('template.tier-class-notes-src');
+        // Heading: a copy of the card's spec row, so the spec icon and name match the card.
+        const heading = document.createElement('div');
+        heading.className = 'tier-notes-heading';
+        const specRow = card.querySelector('.tier-class-tile');
+        if (specRow) heading.append(specRow.cloneNode(true));
+        const body = document.createElement('div');
+        body.className = 'tier-notes-body';
+        if (source) body.append(source.content.cloneNode(true));
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'tier-notes-close';
+        closeButton.textContent = 'Close';
+        closeButton.addEventListener('click', close);
+
+        panel.append(heading, body, closeButton);
+        placePanel(card);
+        panel.hidden = false;
+        card.classList.add('is-open');
+        active = card;
+      });
+    });
+  });
+</script>
+
+<style>
+  .tier-class {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 150px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .tier-class:hover {
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 18px var(--gold-glow);
+  }
+  /* Character art sits on the right, smaller than the card, fading out on its left edge. */
+  .tier-class-art {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 60%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0.9;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  }
+  .tier-class-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(22, 24, 32, 0.1) 0%, var(--bg3) 85%);
+    pointer-events: none;
+  }
+  .tier-class-body {
+    position: relative;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 14px 12px;
+  }
+  .tier-class-watermark {
+    position: absolute;
+    top: 50%;
+    right: -18px;
+    width: 120px;
+    height: 120px;
+    transform: translateY(-50%);
+    object-fit: contain;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .tier-class--expandable {
+    cursor: pointer;
+  }
+  /* Down-facing chevron: shows the card can be clicked to open its notes. */
+  .tier-class-hint {
+    /* Positioned so it paints above the absolutely positioned artwork and shade. */
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: 4px 14px 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--gold-dim);
+  }
+  .tier-class-hint::after {
+    content: '▾';
+  }
+  .tier-class--expandable.is-open .tier-class-hint,
+  .tier-class--expandable:hover .tier-class-hint {
+    color: var(--gold);
+  }
+  .tier-class--expandable.is-open {
+    border-color: var(--gold);
+  }
+  /* Label tile: square spec icon, spec name in bold, class icon and name below. */
+  .tier-class-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .tier-class-tile-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg4);
+    border-radius: 6px;
+  }
+  .tier-class-tile-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .tier-class-tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .tier-class-tile-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-bright);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  }
+  .tier-class-tile-name a,
+  .tier-class-tile-class a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .tier-class-tile-name a:hover,
+  .tier-class-tile-class a:hover {
+    color: var(--gold);
+  }
+  .tier-class-tile-class {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-dim);
+  }
+  /* Smaller rating bars so three cards fit in a row. BuildRatings is shared, so style it from here. */
+  .tier-class :global(.build-ratings) {
+    gap: 4px;
+    padding-top: 8px;
+  }
+  .tier-class :global(.build-rating) {
+    grid-template-columns: 74px 1fr 32px;
+    font-size: 11px;
+  }
+  .tier-class :global(.build-rating-track) {
+    height: 5px;
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+/**
+ * One row of a tier list: a letter chip and the <TierClass> cards. Each card
+ * holds its own placement notes, hidden until that card is clicked.
+ *
+ *   <Tier name="S"><TierClass name="Arcanist" spec="Emperor">Notes</TierClass></Tier>
+ */
+interface Props {
+  /** Tier label shown in the chip, e.g. "S". */
+  name: string;
+  /** Accent colour of the chip. Defaults by name: S+ and S gold, A+ and A purple, B+ and B cyan, C green, D red. */
+  color?: string;
+}
+
+const TIER_COLORS: Record<string, string> = {
+  'S+': 'var(--gold)',
+  S: 'var(--gold)',
+  'A+': 'var(--purple-bright)',
+  A: 'var(--purple-bright)',
+  'B+': 'var(--cyan)',
+  B: 'var(--cyan)',
+  C: 'var(--green-light)',
+  D: 'var(--red-bright)',
+};
+
+const { name, color } = Astro.props;
+const accent = color ?? TIER_COLORS[name.trim().toUpperCase()] ?? 'var(--gold-dim)';
+---
+
+<section class="tier" style={`--tier-accent: ${accent}`}>
+  <div class="tier-label">{name}</div>
+  <div class="tier-main">
+    <div class="tier-cards">
+      <slot />
+      <div class="tier-notes-panel" hidden></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tier {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .tier-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--tier-accent) 14%, var(--bg3));
+    border-right: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--tier-accent);
+  }
+  .tier-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .tier-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    align-items: start;
+    gap: 12px;
+    padding: 12px;
+  }
+  /* Full-width panel inside the card grid. The script in TierClass.astro moves it under the row of the opened card. */
+  .tier-notes-panel {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 18px;
+    background: var(--bg3);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+  }
+  .tier-notes-panel[hidden] {
+    display: none;
+  }
+  .tier-notes-panel :global(.tier-notes-heading) {
+    display: flex;
+    align-items: center;
+  }
+  .tier-notes-panel :global(.tier-notes-body) {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .tier-notes-panel :global(.tier-notes-close) {
+    align-self: flex-end;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: none;
+    border: 1px solid var(--border-bright);
+    border-radius: 3px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .tier-notes-panel :global(.tier-notes-close:hover) {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+  }
+  @media (max-width: 600px) {
+    .tier {
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
+    .tier-label {
+      font-size: 24px;
+    }
+    .tier-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
