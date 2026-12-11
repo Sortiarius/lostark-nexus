@@ -25,6 +25,8 @@ interface BuildLink {
 interface SpecCard {
   href: string;
   label: string;
+  /** Spec icon URL, shown before the name. */
+  icon?: string;
   tagline?: string;
   traits: string[];
   role: Role;
@@ -54,6 +56,7 @@ const { specs, showRoles = false } = Astro.props;
       <article class:list={['spec-card', showRoles && `spec-card-${spec.role}`]}>
         <div class="spec-card-head">
           <a class="spec-card-title" href={spec.href}>
+            {spec.icon && <img class="spec-card-icon" src={spec.icon} alt="" width="52" height="52" loading="lazy" />}
             <RichText text={spec.label} />
           </a>
           {showRoles && <SpecRole role={spec.role} />}
@@ -164,6 +167,9 @@ const { specs, showRoles = false } = Astro.props;
     gap: 8px 12px;
   }
   .spec-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-display);
     font-size: 24px;
     font-weight: 700;
@@ -173,6 +179,16 @@ const { specs, showRoles = false } = Astro.props;
   }
   .spec-card-title:hover {
     color: var(--gold);
+  }
+  .spec-card-icon {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding: 3px;
+    background: var(--bg4);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
   }
   .spec-tagline {
     color: var(--text-dim);

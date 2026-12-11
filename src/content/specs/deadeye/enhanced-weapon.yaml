@@ -8,3 +8,5 @@ traits:
 order: 1
 defaultBuild: placeholder
 incomplete: true
+
+arkPassive: "Tactical Bullet"

@@ -19,6 +19,8 @@ const classes = defineCollection({
     heroImage: z.string().optional(),
     /** Class icon shown next to the class name, e.g. "images/ClassIcons/Assassin/Assassin_Souleater.png". */
     icon: z.string().optional(),
+    /** Official class artwork shown on tier list cards, e.g. "images/ClassBackgrounds/Mage/BG_Arcanist.png". */
+    background: z.string().optional(),
     lastUpdated: z.string().optional(),
     editors: z.string().optional(),
     /** Italic note under the hero. HTML tags are allowed. */
@@ -55,6 +57,8 @@ const specs = defineCollection({
     editors: z.string().optional(),
     /** Marks a support build. Omitted or false means DPS. On classes with a support spec, specs are labelled DPS or Support. */
     support: z.boolean().default(false),
+    /** Name of the Ark Passive node whose icon is the spec icon, e.g. "Order of the Emperor" for Arcanist. */
+    arkPassive: z.string().optional(),
     /** Hides the spec and its pages from the site until set to false. */
     incomplete: z.boolean().default(false),
   }),

@@ -1,0 +1,22 @@
+---
+/**
+ * Tier list: a stack of <Tier> rows, best tier first.
+ *
+ *   <TierList>
+ *     <Tier name="S"><TierClass name="Arcanist" spec="Emperor">Notes</TierClass></Tier>
+ *   </TierList>
+ */
+---
+
+<div class="tier-list">
+  <slot />
+</div>
+
+<style>
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+  }
+</style>

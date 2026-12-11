@@ -12,6 +12,7 @@ import {
   getPublishedSpecs,
 } from '../../../lib/published';
 import { classHasRoles, roleOf } from '../../../lib/specRoles';
+import { arkPassiveIconSrc } from '../../../lib/specIcon';
 
 export async function getStaticPaths() {
   const classes = await getPublishedClasses();
@@ -53,6 +54,7 @@ const cards = classSpecs.map((spec) => {
   return {
     href,
     label: spec.data.label,
+    icon: arkPassiveIconSrc(spec.data.arkPassive, entry.data.title),
     tagline: spec.data.tagline,
     traits: spec.data.traits,
     role: roleOf(spec),
