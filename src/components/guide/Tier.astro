@@ -114,10 +114,14 @@ const accent = color ?? TIER_COLORS[name.trim().toUpperCase()] ?? 'var(--gold-di
   }
   @media (max-width: 600px) {
     .tier {
-      grid-template-columns: 52px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
     }
     .tier-label {
-      font-size: 24px;
+      justify-content: flex-start;
+      padding: 6px 12px;
+      font-size: 22px;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
     }
     .tier-cards {
       grid-template-columns: 1fr;

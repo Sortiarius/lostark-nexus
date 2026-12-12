@@ -33,9 +33,11 @@ interface Props {
   difficulty?: number;
   /** Overrides the ceiling of the recommended build, 0–10. */
   ceiling?: number;
+  /** Overrides the popularity of the recommended build, 0–10. */
+  popularity?: number;
 }
 
-const { name, spec, icon, background, specName, specIcon, difficulty, ceiling } = Astro.props;
+const { name, spec, icon, background, specName, specIcon, difficulty, ceiling, popularity } = Astro.props;
 const key = name.trim().toLowerCase();
 const specKey = spec?.trim().toLowerCase();
 
@@ -78,11 +80,12 @@ const specIconSrc = specIcon
   ? skillIcon(specIcon)
   : (arkPassiveIconSrc(sp?.data.arkPassive, cls?.data.title) ??
     (recommended?.data.icon ? skillIcon(recommended.data.icon) : undefined));
-// Difficulty and ceiling only; each prop overrides the recommended build's value on its own.
+// Difficulty, ceiling and popularity; each prop overrides the recommended build's value on its own.
 const baseRatings = recommended?.data.ratings;
 const ratingValues = {
   difficulty: difficulty !== undefined ? Number(difficulty) : baseRatings?.difficulty,
   ceiling: ceiling !== undefined ? Number(ceiling) : baseRatings?.ceiling,
+  popularity: popularity !== undefined ? Number(popularity) : baseRatings?.popularity,
 };
 
 const classHref = cls && isPublished(cls) ? `/guides/${cls.id}/` : undefined;

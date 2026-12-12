@@ -10,96 +10,122 @@ tags:
   - tier-list
 ---
 
-<Section id="intro" title="Introduction">
-  This tier list ranks classes and specializations by a composite score built from three measures: ceiling, difficulty and popularity. Each card shows the class, its spec, and the difficulty and ceiling values that set its place. Its composite score appears in the notes, which open in a panel below the tier when the card is clicked.
-</Section>
-
-<Section id="method" title="Methodology">
-  Each spec gets a 0–10 score for three measures, taken from the raid statistics spreadsheet (lostark.bible, patch nov26, Belgardin, Serca and Horizon Cathedral, weighted by raid and difficulty).
-
-  - **Ceiling**: the upper whisker over the median. How high a spec goes with strong play.
-  - **Difficulty**: how much results depend on execution, from the spread and the floor gap. Higher means the spec is harder to play well, which lowers its score.
-  - **Popularity**: the raid-weighted share of all logs.
-
-  Composite = 0.60 × Ceiling + 0.25 × (10 − Difficulty) + 0.15 × Popularity
-
-  Ceiling carries the most weight, difficulty the next most, and popularity the least, so play rates shape the order without deciding it. Difficulty counts for less than ceiling, so a hard spec with a high ceiling still ranks well. A high-ceiling spec that is easy to play outranks one with the same ceiling that is hard to play. The cutoffs were set so the tiers hold 4, 6, 8, 10, 10, 8, 6 and 4 classes from top to bottom. A class goes in the highest tier whose cutoff its composite reaches: **S+** at least 7.38, **S** at least 6.86, **A+** at least 6.09, **A** at least 4.90, **B+** at least 4.10, **B** at least 2.97, **C** at least 1.80, and **D** below 1.80. Within a tier, cards are listed by composite, highest first.
-</Section>
+<NoteBox>
+  This tier list ranks classes and specializations.
+    <br />
+    It's important to note that **in Lost Ark, every class can clear all content**, regardless of how strong that class is.
+    **A well played D-Tier class will almost always outdamage a poorly played S-Tier class.**
+    <br />
+    You should pick your class based on playstyle and looks. There are frequent balance changes that frequently buff or nerf classes, so a class that's strong today isn't guaranteed to still be strong tomorrow!
+    <br />
+    For more information, see our Class Selection Guide (WIP).
+</NoteBox>
 
 <Section id="tiers" title="Tiers">
   <TierList>
     <Tier name="S+">
-      <TierClass name="Souleater" spec="Full Moon Harvester" difficulty={7} ceiling={10}>Composite 8.1. Popularity 9.0.</TierClass>
-      <TierClass name="Slayer" spec="Predator" difficulty={5.5} ceiling={8.5}>Composite 7.7. Popularity 10.0.</TierClass>
-      <TierClass name="Arcanist" spec="Order of the Emperor" difficulty={9} ceiling={10}>Composite 7.5. Popularity 8.5.</TierClass>
-      <TierClass name="Dimensionalist" spec="Time Wielder" difficulty={6.5} ceiling={9.5}>Composite 7.4. Popularity 5.5.</TierClass>
+      <TierClass name="Souleater" spec="Full Moon Harvester" difficulty={7} ceiling={10} popularity={9}>Composite 8.1.</TierClass>
+      <TierClass name="Arcanist" spec="Order of the Emperor" difficulty={9} ceiling={10} popularity={8.5}>Composite 7.5.</TierClass>
+      <TierClass name="Dimensionalist" spec="Time Wielder" difficulty={6.5} ceiling={9.5} popularity={5.5}>Composite 7.4.</TierClass>
+      <TierClass name="Slayer" spec="Predator" difficulty={5.5} ceiling={8.5} popularity={10}>Composite 7.4.</TierClass>
     </Tier>
     <Tier name="S">
-      <TierClass name="Deathblade" spec="Surge" difficulty={5.5} ceiling={8.5}>Composite 7.3. Popularity 7.5.</TierClass>
-      <TierClass name="Breaker" spec="Brawl King Storm" difficulty={4.5} ceiling={7.5}>Composite 7.1. Popularity 8.0.</TierClass>
-      <TierClass name="Sorceress" spec="Igniter" difficulty={3} ceiling={6.5}>Composite 7.1. Popularity 9.5.</TierClass>
-      <TierClass name="Guardian Knight" spec="Hellfire Successor" difficulty={6} ceiling={8}>Composite 7.1. Popularity 8.5.</TierClass>
-      <TierClass name="Deathblade" spec="Remaining Energy" difficulty={6.5} ceiling={8.5}>Composite 6.9. Popularity 6.5.</TierClass>
-      <TierClass name="Arcanist" spec="Grace of the Empress" difficulty={6.5} ceiling={9.5}>Composite 6.9. Popularity 2.0.</TierClass>
+      <TierClass name="Deathblade" spec="Surge" difficulty={5.5} ceiling={8.5} popularity={7.5}>Composite 7.3.</TierClass>
+      <TierClass name="Breaker" spec="Brawl King Storm" difficulty={4.5} ceiling={7.5} popularity={8}>Composite 7.1.</TierClass>
+      <TierClass name="Sorceress" spec="Igniter" difficulty={3} ceiling={6.5} popularity={9.5}>Composite 7.1.</TierClass>
+      <TierClass name="Guardian Knight" spec="Hellfire Successor" difficulty={6} ceiling={8} popularity={8.5}>Composite 7.1.</TierClass>
+      <TierClass name="Deathblade" spec="Remaining Energy" difficulty={6.5} ceiling={8.5} popularity={6.5}>Composite 6.9.</TierClass>
+      <TierClass name="Arcanist" spec="Grace of the Empress" difficulty={6.5} ceiling={9.5} popularity={2}>Composite 6.9.</TierClass>
     </Tier>
     <Tier name="A+">
-      <TierClass name="Gunlancer" spec="Lone Knight" difficulty={3} ceiling={6}>Composite 6.8. Popularity 10.0.</TierClass>
-      <TierClass name="Breaker" spec="Asura's Path" difficulty={3.5} ceiling={7}>Composite 6.8. Popularity 6.5.</TierClass>
-      <TierClass name="Souleater" spec="Night's Edge" difficulty={4} ceiling={6.5}>Composite 6.8. Popularity 9.0.</TierClass>
-      <TierClass name="Gunlancer" spec="Combat Readiness" difficulty={3.5} ceiling={6.5}>Composite 6.7. Popularity 7.5.</TierClass>
-      <TierClass name="Striker" spec="Deathblow" difficulty={5.5} ceiling={8.5}>Composite 6.6. Popularity 2.5.</TierClass>
-      <TierClass name="Scrapper" spec="Ultimate Skill: Taijutsu" difficulty={4.5} ceiling={6.5}>Composite 6.3. Popularity 7.0.</TierClass>
-      <TierClass name="Shadowhunter" spec="Demonic Impulse" difficulty={2.5} ceiling={5}>Composite 6.3. Popularity 9.5.</TierClass>
-      <TierClass name="Destroyer" spec="Gravity Training" difficulty={10} ceiling={10}>Composite 6.2. Popularity 1.0.</TierClass>
+      <TierClass name="Gunlancer" spec="Lone Knight" difficulty={3} ceiling={6} popularity={10}>Composite 6.8.</TierClass>
+      <TierClass name="Breaker" spec="Asura's Path" difficulty={3.5} ceiling={7} popularity={6.5}>Composite 6.8.</TierClass>
+      <TierClass name="Souleater" spec="Night's Edge" difficulty={4} ceiling={6.5} popularity={9}>Composite 6.8.</TierClass>
+      <TierClass name="Gunlancer" spec="Combat Readiness" difficulty={3.5} ceiling={6.5} popularity={7.5}>Composite 6.7.</TierClass>
+      <TierClass name="Striker" spec="Deathblow" difficulty={5.5} ceiling={8.5} popularity={2.5}>Composite 6.6.</TierClass>
+      <TierClass name="Scrapper" spec="Ultimate Skill: Taijutsu" difficulty={4.5} ceiling={6.5} popularity={7}>Composite 6.3.</TierClass>
+      <TierClass name="Shadowhunter" spec="Demonic Impulse" difficulty={2.5} ceiling={5} popularity={9.5}>Composite 6.3.</TierClass>
+      <TierClass name="Destroyer" spec="Gravity Training" difficulty={10} ceiling={10} popularity={1}>Composite 6.2.</TierClass>
     </Tier>
     <Tier name="A">
-      <TierClass name="Destroyer" spec="Rage Hammer" difficulty={4.5} ceiling={6.5}>Composite 6.0. Popularity 5.0.</TierClass>
-      <TierClass name="Guardian Knight" spec="Dreadful Roar" difficulty={1.5} ceiling={4.5}>Composite 6.0. Popularity 8.0.</TierClass>
-      <TierClass name="Berserker" spec="Mayhem" difficulty={0} ceiling={3}>Composite 5.8. Popularity 10.0.</TierClass>
-      <TierClass name="Sharpshooter" spec="Loyal Companion" difficulty={4.5} ceiling={6}>Composite 5.6. Popularity 4.5.</TierClass>
-      <TierClass name="Aeromancer" spec="Wind Fury" difficulty={1} ceiling={3}>Composite 5.5. Popularity 10.0.</TierClass>
-      <TierClass name="Wardancer" spec="First Intention" difficulty={0.5} ceiling={3.5}>Composite 5.5. Popularity 7.0.</TierClass>
-      <TierClass name="Dimensionalist" spec="Space Wielder" difficulty={2.5} ceiling={5}>Composite 5.4. Popularity 3.5.</TierClass>
-      <TierClass name="Valkyrie" spec="Shining Knight" difficulty={2.5} ceiling={3.5}>Composite 5.2. Popularity 8.5.</TierClass>
-      <TierClass name="Reaper" spec="Lunar Voice" difficulty={7} ceiling={6}>Composite 4.9. Popularity 4.0.</TierClass>
-      <TierClass name="Wildsoul" spec="Ferality" difficulty={0} ceiling={1.5}>Composite 4.9. Popularity 10.0.</TierClass>
+      <TierClass name="Destroyer" spec="Rage Hammer" difficulty={4.5} ceiling={6.5} popularity={5}>Composite 6.0.</TierClass>
+      <TierClass name="Guardian Knight" spec="Dreadful Roar" difficulty={1.5} ceiling={4.5} popularity={8}>Composite 6.0.</TierClass>
+      <TierClass name="Berserker" spec="Mayhem" difficulty={0} ceiling={3} popularity={10}>Composite 5.8.</TierClass>
+      <TierClass name="Sharpshooter" spec="Loyal Companion" difficulty={4.5} ceiling={6} popularity={4.5}>Composite 5.6.</TierClass>
+      <TierClass name="Aeromancer" spec="Wind Fury" difficulty={1} ceiling={3} popularity={10}>Composite 5.5.</TierClass>
+      <TierClass name="Wardancer" spec="First Intention" difficulty={0.5} ceiling={3.5} popularity={7}>Composite 5.5.</TierClass>
+      <TierClass name="Dimensionalist" spec="Space Wielder" difficulty={2.5} ceiling={5} popularity={3.5}>Composite 5.4.</TierClass>
+      <TierClass name="Valkyrie" spec="Shining Knight" difficulty={2.5} ceiling={3.5} popularity={8.5}>Composite 5.2.</TierClass>
+      <TierClass name="Reaper" spec="Lunar Voice" difficulty={7} ceiling={6} popularity={4}>Composite 4.9.</TierClass>
+      <TierClass name="Wildsoul" spec="Ferality" difficulty={0} ceiling={1.5} popularity={10}>Composite 4.9.</TierClass>
     </Tier>
     <Tier name="B+">
-      <TierClass name="Glaivier" spec="Control" difficulty={0} ceiling={3}>Composite 4.9. Popularity 4.0.</TierClass>
-      <TierClass name="Sorceress" spec="Reflux" difficulty={3} ceiling={3}>Composite 4.7. Popularity 7.5.</TierClass>
-      <TierClass name="Glaivier" spec="Pinnacle" difficulty={0} ceiling={2.5}>Composite 4.5. Popularity 3.5.</TierClass>
-      <TierClass name="Soulfist" spec="Supreme Art" difficulty={1.5} ceiling={2.5}>Composite 4.5. Popularity 6.0.</TierClass>
-      <TierClass name="Gunslinger" spec="Peacemaker" difficulty={3} ceiling={3}>Composite 4.4. Popularity 5.5.</TierClass>
-      <TierClass name="Aeromancer" spec="Drizzle" difficulty={0.5} ceiling={2}>Composite 4.3. Popularity 5.0.</TierClass>
-      <TierClass name="Artillerist" spec="Firepower Enhancement" difficulty={0.5} ceiling={3}>Composite 4.3. Popularity 1.0.</TierClass>
-      <TierClass name="Reaper" spec="Hunger" difficulty={3} ceiling={3.5}>Composite 4.2. Popularity 2.5.</TierClass>
-      <TierClass name="Gunslinger" spec="Time to Hunt" difficulty={3} ceiling={2.5}>Composite 4.2. Popularity 6.5.</TierClass>
-      <TierClass name="Sharpshooter" spec="Death Strike" difficulty={2} ceiling={2.5}>Composite 4.2. Popularity 4.5.</TierClass>
+      <TierClass name="Glaivier" spec="Control" difficulty={0} ceiling={3} popularity={4}>Composite 4.9.</TierClass>
+      <TierClass name="Sorceress" spec="Reflux" difficulty={3} ceiling={3} popularity={7.5}>Composite 4.7.</TierClass>
+      <TierClass name="Glaivier" spec="Pinnacle" difficulty={0} ceiling={2.5} popularity={3.5}>Composite 4.5.</TierClass>
+      <TierClass name="Soulfist" spec="Supreme Art" difficulty={1.5} ceiling={2.5} popularity={6}>Composite 4.5.</TierClass>
+      <TierClass name="Gunslinger" spec="Peacemaker" difficulty={3} ceiling={3} popularity={5.5}>Composite 4.4.</TierClass>
+      <TierClass name="Aeromancer" spec="Drizzle" difficulty={0.5} ceiling={2} popularity={5}>Composite 4.3.</TierClass>
+      <TierClass name="Artillerist" spec="Firepower Enhancement" difficulty={0.5} ceiling={3} popularity={1}>Composite 4.3.</TierClass>
+      <TierClass name="Reaper" spec="Hunger" difficulty={3} ceiling={3.5} popularity={2.5}>Composite 4.2.</TierClass>
+      <TierClass name="Gunslinger" spec="Time to Hunt" difficulty={3} ceiling={2.5} popularity={6.5}>Composite 4.2.</TierClass>
+      <TierClass name="Sharpshooter" spec="Death Strike" difficulty={2} ceiling={2.5} popularity={4.5}>Composite 4.2.</TierClass>
     </Tier>
     <Tier name="B">
-      <TierClass name="Summoner" spec="Master Summoner" difficulty={2} ceiling={2}>Composite 4.0. Popularity 5.5.</TierClass>
-      <TierClass name="Slayer" spec="Punisher" difficulty={4} ceiling={3.5}>Composite 3.8. Popularity 1.5.</TierClass>
-      <TierClass name="Artillerist" spec="Barrage Enhancement" difficulty={1.5} ceiling={1}>Composite 3.6. Popularity 6.0.</TierClass>
-      <TierClass name="Wardancer" spec="Esoteric Skill Enhancement" difficulty={3} ceiling={2.5}>Composite 3.6. Popularity 2.5.</TierClass>
-      <TierClass name="Striker" spec="Esoteric Flurry" difficulty={1.5} ceiling={1.5}>Composite 3.5. Popularity 3.5.</TierClass>
-      <TierClass name="Machinist" spec="Evolutionary Legacy" difficulty={0} ceiling={1}>Composite 3.5. Popularity 3.0.</TierClass>
-      <TierClass name="Soulfist" spec="Robust Spirit" difficulty={0.5} ceiling={1}>Composite 3.2. Popularity 1.5.</TierClass>
-      <TierClass name="Deadeye" spec="Enhanced Weapon" difficulty={2.5} ceiling={1}>Composite 3.1. Popularity 4.5.</TierClass>
+      <TierClass name="Summoner" spec="Master Summoner" difficulty={2} ceiling={2} popularity={5.5}>Composite 4.0.</TierClass>
+      <TierClass name="Slayer" spec="Punisher" difficulty={4} ceiling={3.5} popularity={1.5}>Composite 3.8.</TierClass>
+      <TierClass name="Artillerist" spec="Barrage Enhancement" difficulty={1.5} ceiling={1} popularity={6}>Composite 3.6.</TierClass>
+      <TierClass name="Wardancer" spec="Esoteric Skill Enhancement" difficulty={3} ceiling={2.5} popularity={2.5}>Composite 3.6.</TierClass>
+      <TierClass name="Striker" spec="Esoteric Flurry" difficulty={1.5} ceiling={1.5} popularity={3.5}>Composite 3.5.</TierClass>
+      <TierClass name="Machinist" spec="Evolutionary Legacy" difficulty={0} ceiling={1} popularity={3}>Composite 3.5.</TierClass>
+      <TierClass name="Soulfist" spec="Robust Spirit" difficulty={0.5} ceiling={1} popularity={1.5}>Composite 3.2.</TierClass>
+      <TierClass name="Deadeye" spec="Enhanced Weapon" difficulty={2.5} ceiling={1} popularity={4.5}>Composite 3.1.</TierClass>
     </Tier>
     <Tier name="C">
-      <TierClass name="Wildsoul" spec="Phantom Beast Awakening" difficulty={0} ceiling={0}>Composite 2.8. Popularity 2.0.</TierClass>
-      <TierClass name="Summoner" spec="Communication Overflow" difficulty={0.5} ceiling={0.5}>Composite 2.8. Popularity 0.5.</TierClass>
-      <TierClass name="Berserker" spec="Berserker's Technique" difficulty={2.5} ceiling={1}>Composite 2.7. Popularity 1.5.</TierClass>
-      <TierClass name="Paladin" spec="Judgment" difficulty={5.5} ceiling={2.5}>Composite 2.7. Popularity 0.5.</TierClass>
-      <TierClass name="Deadeye" spec="Pistoleer" difficulty={1} ceiling={0}>Composite 2.7. Popularity 3.0.</TierClass>
-      <TierClass name="Scrapper" spec="Shock Training" difficulty={4} ceiling={1.5}>Composite 2.4. Popularity 0.0.</TierClass>
+      <TierClass name="Wildsoul" spec="Phantom Beast Awakening" difficulty={0} ceiling={0} popularity={2}>Composite 2.8.</TierClass>
+      <TierClass name="Summoner" spec="Communication Overflow" difficulty={0.5} ceiling={0.5} popularity={0.5}>Composite 2.8.</TierClass>
+      <TierClass name="Berserker" spec="Berserker's Technique" difficulty={2.5} ceiling={1} popularity={1.5}>Composite 2.7.</TierClass>
+      <TierClass name="Paladin" spec="Judgment" difficulty={5.5} ceiling={2.5} popularity={0.5}>Composite 2.7.</TierClass>
+      <TierClass name="Deadeye" spec="Pistoleer" difficulty={1} ceiling={0} popularity={3}>Composite 2.7.</TierClass>
+      <TierClass name="Scrapper" spec="Shock Training" difficulty={4} ceiling={1.5} popularity={0}>Composite 2.4.</TierClass>
     </Tier>
     <Tier name="D">
-      <TierClass name="Artist" spec="Recurrence" difficulty={10} ceiling={2}>Composite 1.2. Popularity 0.0.</TierClass>
-      <TierClass name="Machinist" spec="Arthetinean Skill" difficulty={5.5} ceiling={0}>Composite 1.1. Popularity 0.0.</TierClass>
-      <TierClass name="Shadowhunter" spec="Perfect Suppression" difficulty={6} ceiling={0}>Composite 1.0. Popularity 0.0.</TierClass>
-      <TierClass name="Bard" spec="True Courage" difficulty={10} ceiling={1}>Composite 0.6. Popularity 0.0.</TierClass>
+      <TierClass name="Artist" spec="Recurrence" difficulty={10} ceiling={2} popularity={0}>Composite 1.2.</TierClass>
+      <TierClass name="Machinist" spec="Arthetinean Skill" difficulty={5.5} ceiling={0} popularity={0}>Composite 1.1.</TierClass>
+      <TierClass name="Shadowhunter" spec="Perfect Suppression" difficulty={6} ceiling={0} popularity={0}>Composite 1.0.</TierClass>
+      <TierClass name="Bard" spec="True Courage" difficulty={10} ceiling={1} popularity={0}>Composite 0.6.</TierClass>
     </Tier>
 
   </TierList>
 </Section>
+
+<Reveal title={"Tier List Methodology"} variant={"faq"}>
+
+## Weighting
+The tier list is based on real raid performance, manually collected from [https://lostark.bible](https://lostark.bible/stats/raids).
+
+
+### 1. Ceiling
+
+Compares the rDPS (damage per second without any party buffs) of builds at the same item level, for the last three endgame raids (both Hard and Nightmare). This is the most important metric and is weighted extremely heavily.
+
+### 2. Difficulty
+
+How hard a build is to play. It's based off two major factors:
+    1. Floor: The lowest logs of a build. How easy is it to completely fuck up?
+    2. The difference from the worst parses to the best. The larger the gap, the more difficult it is to pilot.
+
+Difficulty is weighted less heavily than Ceiling, but more than Popularity. When two builds have the same ceiling, the one with a lower difficulty will be scored higher.
+
+### 3. Popularity
+
+The number of people who play the build. Once again, there's two major factors:
+    1. The absolute number of players of the class, compared to the overall population of the game.
+    2. The number of people within the class who play that build. For example, 90% of people play Predator Slayer instead of Punisher.
+
+    This is the least important metric, but it's still important to consider.
+
+    <br />
+## Manual Changes
+While data is an excellent way to back up arguments, it can be misleading without context. The tier list is constantly voted on by players in our discord to make sure that the tiers accurately represents the state of the game. [Editor's Note: This is planned, for now it's just based off the numbers.]
+</Reveal>
