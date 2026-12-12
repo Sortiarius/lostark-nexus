@@ -1,0 +1,171 @@
+---
+/**
+ * Sub-builds of one spec with the details of the selected one, and the link to
+ * its guide. Specs without a published guide show a short note instead.
+ */
+import BuildRatings from '../guide/BuildRatings.astro';
+import RichText from '../guide/RichText.astro';
+import type { ShowcaseSpec } from '../../lib/showcase';
+
+interface Props {
+  spec: ShowcaseSpec;
+}
+
+const { spec } = Astro.props;
+const current = spec.builds.find((build) => build.recommended);
+---
+
+{
+  current ? (
+    <div class="builds">
+      <div class="build-list" role="group" aria-label={`${spec.label} builds`}>
+        {spec.builds.map((build) => (
+          <button
+            type="button"
+            class:list={['build-btn', build.recommended && 'recommended']}
+            aria-pressed={build === current ? 'true' : 'false'}
+            data-build-btn={build.id}
+          >
+            <span class="build-btn-inner">
+              {build.icon && <img src={build.icon} alt="" width="28" height="28" loading="lazy" />}
+              <span>{build.label}</span>
+              {build.recommended && <span class="build-star" title="Recommended">★</span>}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div class="build-row">
+        {spec.builds.map((build) => (
+          <div class="build-detail" data-build-detail={build.id} hidden={build !== current}>
+            {build.summary && (
+              <p class="build-summary">
+                <RichText text={build.summary} />
+              </p>
+            )}
+            <BuildRatings ratings={build.ratings} />
+          </div>
+        ))}
+        <a class="guide-link" href={current.href} data-guide-link>
+          <span>View guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  ) : (
+    <p class="coming-soon">Guide coming soon</p>
+  )
+}
+
+<style>
+  .builds {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .build-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 5px;
+  }
+  .build-btn {
+    min-height: 44px;
+    padding: 6px 16px;
+    background: rgba(10, 11, 15, 0.62);
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transform: skewX(var(--slant));
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .build-btn-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: skewX(calc(var(--slant) * -1));
+  }
+  .build-btn img {
+    border-radius: 4px;
+  }
+  .build-btn:hover {
+    border-color: var(--accent);
+    color: var(--white);
+  }
+  .build-btn[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--accent) 24%, rgba(10, 11, 15, 0.7));
+    border-color: var(--accent);
+    color: var(--white);
+  }
+  .build-star {
+    color: var(--gold);
+  }
+  .build-btn:focus-visible,
+  .guide-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .build-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 28px;
+  }
+  .build-detail {
+    flex: 1 1 280px;
+    max-width: 400px;
+  }
+  .build-summary {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .build-detail :global(.build-ratings) {
+    margin-top: 0;
+    padding-top: 8px;
+    border-top: 0;
+  }
+  .build-detail :global(.build-rating-label) {
+    color: var(--text);
+  }
+  .build-detail :global(.build-rating-track) {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .guide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    margin: 4px 5px 0;
+    padding: 0 28px;
+    background: var(--gold);
+    color: #14110a;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    transform: skewX(var(--slant));
+    transition: background 0.15s, box-shadow 0.2s;
+  }
+  .guide-link > * {
+    transform: skewX(calc(var(--slant) * -1));
+    transition: transform 0.2s;
+  }
+  .guide-link:hover {
+    background: #dcc08a;
+    box-shadow: 0 0 28px rgba(200, 169, 110, 0.4);
+  }
+  .guide-link:hover > :last-child {
+    transform: skewX(calc(var(--slant) * -1)) translateX(5px);
+  }
+  .coming-soon {
+    align-self: flex-start;
+    padding: 10px 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(10, 11, 15, 0.55);
+    color: var(--text);
+    font-size: 15px;
+  }
+</style>

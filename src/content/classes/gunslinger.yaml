@@ -5,4 +5,10 @@ description: Gunslinger guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Gunner/Gunner_Gunslinger.png
 heroImage: images/background/Gunslinger.webp
 incomplete: true
-background: images/ClassBackgrounds/Gunner/BG_Gunslinger.png
+background: images/ClassBackgrounds/Gunner/BG_Gunslinger.webp
+showcase:
+  accent: "#e2415a"
+  fantasy: "Never misses, and never apologizes."
+  particles: petals
+  portrait: { x: 0.51, y: 0.35, size: 0.2 }
+  signatureSkills: ["Target Down", "Focused Shot", "Peace Keeper", "Bullet Rain"]

@@ -5,4 +5,10 @@ description: Paladin guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Warrior/Warrior_Paladin.png
 heroImage: images/background/Paladin.webp
 incomplete: true
-background: images/ClassBackgrounds/Warrior/BG_Paladin.png
+background: images/ClassBackgrounds/Warrior/BG_Paladin.webp
+showcase:
+  accent: "#f2c14e"
+  fantasy: "Faith in one hand, judgment in the other."
+  particles: motes
+  portrait: { x: 0.54, y: 0.35, size: 0.18 }
+  signatureSkills: ["Holy Sword", "Wrath of God", "Holy Explosion", "Executioner's Sword"]

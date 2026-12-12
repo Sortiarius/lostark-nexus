@@ -1,0 +1,137 @@
+---
+/**
+ * Spec selector of one class: one slanted window per spec, with a highlight
+ * that slides to the selected one. Works as a tab list.
+ */
+import type { ShowcaseSpec } from '../../lib/showcase';
+
+interface Props {
+  classId: string;
+  classTitle: string;
+  specs: ShowcaseSpec[];
+}
+
+const { classId, classTitle, specs } = Astro.props;
+---
+
+<div class="spec-switch" style={`--count:${specs.length}`}>
+  <button type="button" class="spec-step" data-spec-step="-1" aria-label="Previous spec">‹</button>
+  <div class="spec-track" role="tablist" aria-label={`${classTitle} specs`}>
+    <span class="spec-thumb" aria-hidden="true"></span>
+    {
+      specs.map((spec, index) => (
+        <button
+          type="button"
+          role="tab"
+          class="spec-tab"
+          id={`tab-${classId}-${spec.id}`}
+          aria-controls={`panel-${classId}-${spec.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          data-spec-tab={spec.id}
+        >
+          {spec.icon && <img src={spec.icon} alt="" width="36" height="36" loading="lazy" />}
+          <span>{spec.label}</span>
+        </button>
+      ))
+    }
+  </div>
+  <button type="button" class="spec-step" data-spec-step="1" aria-label="Next spec">›</button>
+</div>
+
+<style>
+  .spec-switch {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-left: -6px;
+  }
+  .spec-track {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    transform: skewX(var(--slant));
+    background: rgba(10, 11, 15, 0.62);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+  .spec-thumb {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% / var(--count));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 46%, transparent), color-mix(in srgb, var(--accent) 18%, transparent));
+    border-bottom: 3px solid var(--accent);
+    transform: translateX(calc(var(--spec-index, 0) * 100%));
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .spec-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 8px 16px;
+    background: none;
+    border: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .spec-tab > * {
+    transform: skewX(calc(var(--slant) * -1));
+  }
+  .spec-tab img {
+    flex-shrink: 0;
+    border-radius: 4px;
+    filter: grayscale(0.7) brightness(0.8);
+    transition: filter 0.2s;
+  }
+  .spec-tab:hover,
+  .spec-tab[aria-selected='true'] {
+    color: var(--white);
+  }
+  .spec-tab:hover img,
+  .spec-tab[aria-selected='true'] img {
+    filter: none;
+  }
+  .spec-tab:focus-visible,
+  .spec-step:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .spec-step {
+    width: 28px;
+    background: none;
+    border: 0;
+    color: var(--text);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .spec-step:hover {
+    color: var(--white);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spec-thumb {
+      transition: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .spec-switch {
+      margin-left: 0;
+    }
+    .spec-step {
+      display: none;
+    }
+    .spec-tab {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+  }
+</style>

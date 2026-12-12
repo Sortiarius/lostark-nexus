@@ -3,6 +3,15 @@ import { glob } from 'astro/loaders';
 import { baseClasses } from './lib/baseClasses';
 import { ARTICLE_PATH_PATTERN } from './lib/articlePaths';
 
+/** Base name of a showcase clip under the media root, without extension, e.g. "souleater/full-moon". */
+const showcaseVideo = z
+  .string()
+  .regex(/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/, 'Use a base name without extension, e.g. "souleater/full-moon"')
+  .optional();
+
+/** Skill names shown as icons on the showcase, e.g. ["Astaros", "Gluttony"]. */
+const signatureSkills = z.array(z.string()).default([]);
+
 /**
  * Class landing pages (`/guides/<class>/`). One YAML file per class in
  * `src/content/classes`, e.g. `souleater.yaml`.
@@ -25,6 +34,39 @@ const classes = defineCollection({
     editors: z.string().optional(),
     /** Italic note under the hero. HTML tags are allowed. */
     note: z.string().optional(),
+    /** How the class looks on the showcase page (`/classes/`). Regenerate portraits with `npm run data:showcase` after changing `portrait`. */
+    showcase: z
+      .object({
+        /** Class colour: backdrop tint, glow, emblem and particles. */
+        accent: z
+          .string()
+          .regex(/^#[0-9a-f]{6}$/i, 'Use a six-digit hex colour, e.g. "#af37cd"')
+          .optional(),
+        /** One-line hook under the class name. */
+        fantasy: z.string().optional(),
+        /** Ambient particle effect. */
+        particles: z.enum(['embers', 'petals', 'sparks', 'motes']).default('motes'),
+        /** Centre of the face in the `background` artwork, as fractions of its width and height. Places the character on the stage. */
+        portrait: z
+          .object({
+            x: z.number().min(0).max(1),
+            y: z.number().min(0).max(1),
+            /** Width of the roster crop, as a fraction of the artwork width. */
+            size: z.number().min(0.05).max(1).default(0.2),
+          })
+          .default({ x: 0.5, y: 0.33, size: 0.2 }),
+        /** Fine-tuning on the stage: offsets in % of the artwork size, and zoom. */
+        art: z
+          .object({
+            x: z.number().default(0),
+            y: z.number().default(0),
+            scale: z.number().min(0.5).max(2).default(1),
+          })
+          .default({ x: 0, y: 0, scale: 1 }),
+        /** Used by specs that do not list their own. */
+        signatureSkills,
+      })
+      .optional(),
     /** Hides the class and its pages from the site until set to false. */
     incomplete: z.boolean().default(false),
   }),
@@ -59,6 +101,8 @@ const specs = defineCollection({
     support: z.boolean().default(false),
     /** Name of the Ark Passive node whose icon is the spec icon, e.g. "Order of the Emperor" for Arcanist. */
     arkPassive: z.string().optional(),
+    /** Extras for the showcase page (`/classes/`). */
+    showcase: z.object({ video: showcaseVideo, signatureSkills }).optional(),
     /** Hides the spec and its pages from the site until set to false. */
     incomplete: z.boolean().default(false),
   }),
@@ -105,6 +149,8 @@ const builds = defineCollection({
     editors: z.string().optional(),
     /** Italic note under the hero. HTML tags are allowed. */
     note: z.string().optional(),
+    /** Clip for the showcase page (`/classes/`). Falls back to the spec's. */
+    showcase: z.object({ video: showcaseVideo }).optional(),
     /** Hides the build from the site until set to false. */
     incomplete: z.boolean().default(false),
   }),

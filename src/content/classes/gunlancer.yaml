@@ -5,4 +5,10 @@ description: Gunlancer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Warrior/Warrior_Gunlancer.png
 heroImage: images/background/Gunlancer.webp
 incomplete: true
-background: images/ClassBackgrounds/Warrior/BG_Gunlancer.png
+background: images/ClassBackgrounds/Warrior/BG_Gunlancer.webp
+showcase:
+  accent: "#d9a93f"
+  fantasy: "The wall that hits back."
+  particles: sparks
+  portrait: { x: 0.52, y: 0.32, size: 0.18 }
+  signatureSkills: ["Charged Stinger", "Surge Cannon", "Shield Bash", "Counter Gunlance"]

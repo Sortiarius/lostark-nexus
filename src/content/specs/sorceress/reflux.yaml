@@ -9,3 +9,4 @@ order: 2
 defaultBuild: placeholder
 incomplete: true
 arkPassive: "Reflux"
+tagline: "Skips the burst for shorter cooldowns and nonstop casting."

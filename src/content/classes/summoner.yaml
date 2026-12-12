@@ -5,4 +5,10 @@ description: Summoner guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Mage/Mage_Summoner.png
 heroImage: images/background/Summoner.webp
 incomplete: true
-background: images/ClassBackgrounds/Mage/BG_Summoner.png
+background: images/ClassBackgrounds/Mage/BG_Summoner.webp
+showcase:
+  accent: "#a58bf2"
+  fantasy: "Never fights alone."
+  particles: motes
+  portrait: { x: 0.6, y: 0.29, size: 0.2 }
+  signatureSkills: ["Ancient Spear", "Maririn", "Shurdi", "Pauru"]

@@ -1,0 +1,157 @@
+---
+/** Text column of one class: hook, spec switch, and one panel per spec. */
+import Skill from '../guide/Skill.astro';
+import SpecRole from '../guide/SpecRole.astro';
+import RichText from '../guide/RichText.astro';
+import BuildPicker from './BuildPicker.astro';
+import SpecSwitch from './SpecSwitch.astro';
+import type { ShowcaseClass } from '../../lib/showcase';
+
+interface Props {
+  cls: ShowcaseClass;
+  active: boolean;
+}
+
+const { cls, active } = Astro.props;
+---
+
+<section class="stage-info" data-class-panel={cls.id} aria-labelledby={`name-${cls.id}`} hidden={!active}>
+  <p class="info-group" data-enter>
+    <span class="info-emblem" style={`--emblem:url(${cls.emblem})`} aria-hidden="true"></span>
+    {cls.baseClass}
+  </p>
+  {/* The visible name is the large one on the stage, behind the character. */}
+  <h2 class="info-name" id={`name-${cls.id}`}>{cls.title}</h2>
+  {cls.fantasy && <p class="info-fantasy" data-enter>{cls.fantasy}</p>}
+  <div data-enter>
+    <SpecSwitch classId={cls.id} classTitle={cls.title} specs={cls.specs} />
+  </div>
+  {
+    cls.specs.map((spec, index) => (
+      <div
+        class="spec-panel"
+        role="tabpanel"
+        id={`panel-${cls.id}-${spec.id}`}
+        aria-labelledby={`tab-${cls.id}-${spec.id}`}
+        data-spec-panel={spec.id}
+        data-enter
+        hidden={index !== 0}
+      >
+        {spec.tagline && (
+          <p class="spec-tagline">
+            <RichText text={spec.tagline} />
+          </p>
+        )}
+        <div class="spec-facts">
+          {spec.skills.length > 0 && (
+            <div class="spec-skills" role="group" aria-label="Signature skills">
+              {spec.skills.map((name) => (
+                <Skill name={name} />
+              ))}
+            </div>
+          )}
+          <p class="spec-traits">
+            {spec.role && <SpecRole role={spec.role} />}
+            {spec.traits.map((trait) => (
+              <span>{trait}</span>
+            ))}
+          </p>
+        </div>
+        <BuildPicker spec={spec} />
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .stage-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .info-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 28px;
+    color: color-mix(in srgb, var(--accent) 62%, white);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .info-emblem {
+    width: 28px;
+    height: 28px;
+    background: currentColor;
+    -webkit-mask: var(--emblem) center / contain no-repeat;
+    mask: var(--emblem) center / contain no-repeat;
+  }
+  /* Holds the space of the nameplate; readable by screen readers only. */
+  .info-name {
+    height: var(--name-size);
+    margin: -8px 0 0;
+    overflow: hidden;
+    color: transparent;
+    font-size: 16px;
+    user-select: none;
+  }
+  .info-name::after {
+    content: none;
+  }
+  .info-fantasy {
+    max-width: 30em;
+    color: var(--white);
+    font-size: 18px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .spec-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .spec-tagline {
+    max-width: 34em;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .spec-facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+  }
+  .spec-traits {
+    flex: 1 1 200px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    font-size: 13px;
+    color: color-mix(in srgb, var(--accent) 35%, var(--text));
+  }
+  .spec-skills {
+    display: flex;
+    gap: 8px;
+  }
+  /* Skill chips as plain icons: the name stays for screen readers, the hover card shows it. */
+  .spec-skills :global(.inline-chip img) {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border-bright));
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .spec-skills :global(.inline-chip:hover img) {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+  .spec-skills :global(.inline-chip b) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+</style>

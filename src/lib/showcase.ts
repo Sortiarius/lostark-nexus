@@ -1,0 +1,144 @@
+/**
+ * Data for the class showcase (`/classes/`). Unlike the guide pages, the
+ * showcase lists every class, including those marked `incomplete`; those only
+ * lose their links, so nothing points at a page that is not published.
+ */
+import { getCollection } from 'astro:content';
+import { baseClasses } from './baseClasses';
+import { buildHref, leafIdOf, recommendedBuild } from './builds';
+import { isPublished } from './published';
+import type { Ratings } from './ratings';
+import { plainText } from './richText';
+import { img, skillIcon } from './skills';
+import { arkPassiveIconSrc } from './specIcon';
+import { classHasRoles, roleOf, type SpecRole } from './specRoles';
+
+export interface ShowcaseBuild {
+  id: string;
+  label: string;
+  summary?: string;
+  icon?: string;
+  ratings?: Ratings;
+  recommended: boolean;
+  href: string;
+  /** Base URL of the clip, without extension. Falls back to the spec's clip. */
+  video?: string;
+}
+
+export interface ShowcaseSpec {
+  id: string;
+  label: string;
+  icon?: string;
+  tagline?: string;
+  traits: string[];
+  /** Set only on classes that have a support spec. */
+  role?: SpecRole;
+  skills: string[];
+  video?: string;
+  /** Guide page; undefined until the class and spec are published. */
+  href?: string;
+  builds: ShowcaseBuild[];
+  defaultBuild?: string;
+}
+
+export interface ShowcaseClass {
+  id: string;
+  title: string;
+  baseClass: string;
+  fantasy?: string;
+  accent: string;
+  particles: string;
+  art?: string;
+  /** Small portrait and emblem made by `npm run data:showcase`. */
+  portrait: string;
+  emblem: string;
+  focus: { x: number; y: number };
+  adjust: { x: number; y: number; scale: number };
+  specs: ShowcaseSpec[];
+}
+
+export interface ShowcaseGroup {
+  label: string;
+  classes: ShowcaseClass[];
+}
+
+/** --purple-bright, for classes without their own accent. */
+const DEFAULT_ACCENT = '#a37dd4';
+
+/** Where the clips are served from: a bucket in production, `public/media` by default. */
+const MEDIA_BASE = (import.meta.env.PUBLIC_MEDIA_BASE ?? '/media').replace(/\/+$/, '');
+
+function mediaUrl(name?: string): string | undefined {
+  return name ? `${MEDIA_BASE}/showcase/${name}` : undefined;
+}
+
+export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
+  const [classes, specs, builds] = await Promise.all([
+    getCollection('classes'),
+    getCollection('specs'),
+    getCollection('builds'),
+  ]);
+
+  const entries = classes
+    .sort((a, b) => a.data.title.localeCompare(b.data.title))
+    .map((cls): ShowcaseClass => {
+      const look = cls.data.showcase;
+      const classSpecs = specs
+        .filter((spec) => spec.data.class === cls.id)
+        .sort((a, b) => a.data.order - b.data.order);
+      const showRoles = classHasRoles(classSpecs);
+
+      return {
+        id: cls.id,
+        title: cls.data.title,
+        baseClass: cls.data.baseClass,
+        fantasy: look?.fantasy,
+        accent: look?.accent ?? DEFAULT_ACCENT,
+        particles: look?.particles ?? 'motes',
+        art: cls.data.background ? img(cls.data.background) : undefined,
+        portrait: `/images/showcase/portraits/${cls.id}.webp`,
+        emblem: `/images/showcase/emblems/${cls.id}.webp`,
+        focus: { x: look?.portrait.x ?? 0.5, y: look?.portrait.y ?? 0.33 },
+        adjust: look?.art ?? { x: 0, y: 0, scale: 1 },
+        specs: classSpecs.map((spec): ShowcaseSpec => {
+          const href =
+            isPublished(cls) && isPublished(spec) ? `/guides/${cls.id}/${leafIdOf(spec)}/` : undefined;
+          const specVideo = mediaUrl(spec.data.showcase?.video);
+          const specBuilds = href
+            ? builds
+                .filter((build) => build.data.spec === spec.id && isPublished(build))
+                .sort((a, b) => a.data.order - b.data.order)
+            : [];
+          const recommended = recommendedBuild(spec, specBuilds);
+          const ownSkills = spec.data.showcase?.signatureSkills ?? [];
+
+          return {
+            id: leafIdOf(spec),
+            label: plainText(spec.data.label),
+            icon: arkPassiveIconSrc(spec.data.arkPassive, cls.data.title),
+            tagline: spec.data.tagline,
+            traits: spec.data.traits,
+            role: showRoles ? roleOf(spec) : undefined,
+            skills: ownSkills.length > 0 ? ownSkills : (look?.signatureSkills ?? []),
+            video: specVideo,
+            href,
+            builds: specBuilds.map((build) => ({
+              id: leafIdOf(build),
+              label: build.data.label,
+              summary: build.data.summary,
+              icon: build.data.icon ? skillIcon(build.data.icon) : undefined,
+              ratings: build.data.ratings,
+              recommended: build === recommended,
+              href: buildHref(href ?? '', leafIdOf(build)),
+              video: mediaUrl(build.data.showcase?.video) ?? specVideo,
+            })),
+            defaultBuild: recommended ? leafIdOf(recommended) : undefined,
+          };
+        }),
+      };
+    });
+
+  return baseClasses
+    .map((label) => ({ label, classes: entries.filter((cls) => cls.baseClass === label) }))
+    .filter((group) => group.classes.length > 0);
+}

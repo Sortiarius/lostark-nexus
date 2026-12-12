@@ -5,4 +5,10 @@ description: Reaper guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Assassin/Assassin_Reaper.png
 heroImage: images/background/Reaper.webp
 incomplete: true
-background: images/ClassBackgrounds/Assassin/BG_Reaper.png
+background: images/ClassBackgrounds/Assassin/BG_Reaper.webp
+showcase:
+  accent: "#d4213d"
+  fantasy: "By the time you see the dagger, it is already over."
+  particles: embers
+  portrait: { x: 0.605, y: 0.33, size: 0.2 }
+  signatureSkills: ["Rage Spear", "Dance of Fury", "Silent Rage", "Call of the Knife"]

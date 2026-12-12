@@ -12,7 +12,7 @@ import { getCollection } from 'astro:content';
 import ClassIcon from './ClassIcon.astro';
 import BuildRatings from './BuildRatings.astro';
 import { img, skillIcon } from '../../lib/skills';
-import { leafIdOf } from '../../lib/builds';
+import { leafIdOf, recommendedBuild } from '../../lib/builds';
 import { isPublished } from '../../lib/published';
 import { arkPassiveIconSrc } from '../../lib/specIcon';
 
@@ -64,11 +64,11 @@ if (!cls) console.warn(`[TierClass] no class named "${name}"`);
 if (cls && spec && !sp && !specName) console.warn(`[TierClass] no spec "${spec}" in ${cls.id}`);
 
 /** The spec's recommended build: defaultBuild, else the first build by order. Same rule as the class page. */
-const specBuilds = sp
-  ? builds.filter((build) => build.data.spec === sp.id).sort((a, b) => a.data.order - b.data.order)
-  : [];
 const recommended = sp
-  ? (specBuilds.find((build) => leafIdOf(build) === sp.data.defaultBuild) ?? specBuilds[0])
+  ? recommendedBuild(
+      sp,
+      builds.filter((build) => build.data.spec === sp.id),
+    )
   : undefined;
 
 const classLabel = cls?.data.title ?? name;

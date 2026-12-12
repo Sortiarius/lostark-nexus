@@ -4,4 +4,10 @@ subtitle: Lost Ark Nexus Guide
 description: Destroyer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Warrior/Warrior_Destroyer.png
 incomplete: true
-background: images/ClassBackgrounds/Warrior/BG_Destroyer.png
+background: images/ClassBackgrounds/Warrior/BG_Destroyer.webp
+showcase:
+  accent: "#8f7bff"
+  fantasy: "Gravity bends around the hammer."
+  particles: sparks
+  portrait: { x: 0.545, y: 0.34, size: 0.19 }
+  signatureSkills: ["Full Swing", "Seismic Hammer", "Perfect Swing", "Gravity Compression"]

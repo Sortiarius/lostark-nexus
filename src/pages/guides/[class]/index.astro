@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import GuideLayout from '../../../layouts/GuideLayout.astro';
 import Hero from '../../../components/guide/Hero.astro';
 import * as guide from '../../../components/guide';
-import { buildHref, leafIdOf } from '../../../lib/builds';
+import { buildHref, leafIdOf, recommendedBuild } from '../../../lib/builds';
 import { skillIcon } from '../../../lib/skills';
 import {
   getPublishedBuilds,
@@ -41,8 +41,7 @@ const cards = classSpecs.map((spec) => {
   const specEntries = builds
     .filter((build) => build.data.spec === spec.id)
     .sort((a, b) => a.data.order - b.data.order);
-  const defaultEntry =
-    specEntries.find((build) => leafIdOf(build) === spec.data.defaultBuild) ?? specEntries[0];
+  const defaultEntry = recommendedBuild(spec, specEntries);
   const specBuilds = specEntries.map((build) => ({
     label: build.data.label,
     href: buildHref(href, leafIdOf(build)),
@@ -78,6 +77,8 @@ const cards = classSpecs.map((spec) => {
     note={entry.data.note}
   />
 
+  <a class="showcase-link" href={`/classes/?class=${entry.id}`}>View {entry.data.title} in the class showcase →</a>
+
   <guide.Section id="specs" title="Specializations">
     <guide.ClassComparison specs={cards} showRoles={showRoles} />
   </guide.Section>
@@ -98,3 +99,16 @@ const cards = classSpecs.map((spec) => {
     )
   }
 </GuideLayout>
+
+<style>
+  .showcase-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--gold);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .showcase-link:hover {
+    text-decoration: underline;
+  }
+</style>

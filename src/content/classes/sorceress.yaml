@@ -5,4 +5,10 @@ description: Sorceress guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Mage/Mage_Sorceress.png
 heroImage: images/background/Sorceress.webp
 incomplete: true
-background: images/ClassBackgrounds/Mage/BG_Sorceress.png
+background: images/ClassBackgrounds/Mage/BG_Sorceress.webp
+showcase:
+  accent: "#3f8cff"
+  fantasy: "Fire, ice and lightning, all before breakfast."
+  particles: motes
+  portrait: { x: 0.6, y: 0.41, size: 0.24 }
+  signatureSkills: ["Doomsday", "Inferno", "Seraphic Hail", "Reverse Gravity"]

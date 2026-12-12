@@ -5,4 +5,10 @@ description: Striker guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Fighter/Fighter_Striker.png
 heroImage: images/background/Striker.webp
 incomplete: true
-background: images/ClassBackgrounds/Fighter/BG_Striker.png
+background: images/ClassBackgrounds/Fighter/BG_Striker.webp
+showcase:
+  accent: "#f0b03c"
+  fantasy: "Lightning in the fists, a tiger in the heart."
+  particles: sparks
+  portrait: { x: 0.435, y: 0.36, size: 0.18 }
+  signatureSkills: ["Esoteric Skill: Lightning Tiger Strike", "Esoteric Skill: Tiger Emerges", "Vicious Tiger Dance", "Lightning Whisper"]

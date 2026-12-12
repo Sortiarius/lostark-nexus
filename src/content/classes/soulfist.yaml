@@ -5,4 +5,10 @@ description: Soulfist guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Fighter/Fighter_Soulfist.png
 heroImage: images/background/Soulfist.webp
 incomplete: true
-background: images/ClassBackgrounds/Fighter/BG_Soulfist.png
+background: images/ClassBackgrounds/Fighter/BG_Soulfist.webp
+showcase:
+  accent: "#ff9540"
+  fantasy: "Turns pure spirit into a shockwave."
+  particles: sparks
+  portrait: { x: 0.555, y: 0.32, size: 0.2 }
+  signatureSkills: ["Energy Blast", "Pulverizing Palm", "Force Orb", "Heavenly Spiral Palm"]

@@ -5,4 +5,10 @@ description: Berserker guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Warrior/Warrior_Berserker.png
 heroImage: images/background/Berserker.webp
 incomplete: true
-background: images/ClassBackgrounds/Warrior/BG_Berserker.png
+background: images/ClassBackgrounds/Warrior/BG_Berserker.webp
+showcase:
+  accent: "#e0552f"
+  fantasy: "A greatsword, a bad temper and no reverse gear."
+  particles: embers
+  portrait: { x: 0.5, y: 0.35, size: 0.2 }
+  signatureSkills: ["Red Dust", "Hell Blade", "Finish Strike", "Tempest Slash"]

@@ -1,0 +1,169 @@
+---
+/** Class picker along the bottom of the stage: one slanted portrait per class, grouped by base class. */
+import type { ShowcaseGroup } from '../../lib/showcase';
+
+interface Props {
+  groups: ShowcaseGroup[];
+  activeId: string;
+}
+
+const { groups, activeId } = Astro.props;
+---
+
+<div class="roster" role="radiogroup" aria-label="Choose a class" data-roster>
+  {
+    groups.map((group) => (
+      <div class="roster-group" style={`--tiles:${group.classes.length}`}>
+        {group.classes.map((cls) => (
+          <button
+            type="button"
+            role="radio"
+            class="roster-tile"
+            style={`--tile:${cls.accent}`}
+            aria-checked={cls.id === activeId ? 'true' : 'false'}
+            aria-label={cls.title}
+            tabindex={cls.id === activeId ? 0 : -1}
+            data-class={cls.id}
+          >
+            <span class="roster-frame">
+              <img src={cls.portrait} alt="" width="132" height="198" />
+            </span>
+            <span class="roster-name" aria-hidden="true">{cls.title}</span>
+          </button>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .roster {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+  .roster-group {
+    display: flex;
+    flex: var(--tiles) 1 0;
+    gap: 4px;
+    max-width: calc(var(--tiles) * 62px);
+  }
+  .roster-tile {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 78px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease-out;
+  }
+  .roster-frame {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    transform: skewX(var(--slant));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 22%, var(--bg3)), color-mix(in srgb, var(--tile) 55%, var(--bg3)));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: border-color 0.12s, box-shadow 0.2s;
+  }
+  .roster-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transform: skewX(calc(var(--slant) * -1)) scale(1.36);
+    filter: saturate(0.55) brightness(0.78);
+    transition: filter 0.15s;
+  }
+  .roster-name {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 2;
+    padding: 3px 10px;
+    transform: translate(-50%, 4px);
+    background: var(--bg);
+    border: 1px solid var(--tile);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s, transform 0.12s;
+  }
+  .roster-tile:hover,
+  .roster-tile:focus-visible,
+  .roster-tile[aria-checked='true'] {
+    z-index: 1;
+    transform: translateY(-8px);
+  }
+  .roster-tile:hover img,
+  .roster-tile:focus-visible img,
+  .roster-tile[aria-checked='true'] img {
+    filter: none;
+  }
+  .roster-tile:hover .roster-name,
+  .roster-tile:focus-visible .roster-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .roster-tile[aria-checked='true'] .roster-frame {
+    border: 2px solid var(--tile);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--tile) 65%, transparent);
+  }
+  .roster-tile:focus-visible {
+    outline: none;
+  }
+  .roster-tile:focus-visible .roster-frame {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  @media (max-width: 1199px) {
+    .roster-group {
+      flex: 0 0 auto;
+      max-width: none;
+    }
+    /* Two rows: the longer one holds 19 classes. */
+    .roster-tile {
+      flex: 0 0 min(48px, calc((100vw - 2 * var(--gutter) - 48px) / 19 - 4px));
+      height: 62px;
+    }
+  }
+  @media (max-height: 800px) and (min-width: 768px) {
+    .roster-tile {
+      height: 60px;
+    }
+  }
+  /* Phones: one strip that scrolls sideways. */
+  @media (max-width: 767px) {
+    .roster {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding: 12px 16px 10px;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+    .roster-tile {
+      flex-basis: 48px;
+      height: 64px;
+    }
+    .roster-tile[aria-checked='true'] {
+      transform: translateY(-4px);
+    }
+    .roster-name {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roster-tile,
+    .roster-name {
+      transition: none;
+    }
+  }
+</style>

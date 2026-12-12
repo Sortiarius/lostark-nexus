@@ -5,4 +5,10 @@ description: Wardancer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Fighter/Fighter_Wardancer.png
 heroImage: images/background/Wardancer.webp
 incomplete: true
-background: images/ClassBackgrounds/Fighter/BG_Wardancer.png
+background: images/ClassBackgrounds/Fighter/BG_Wardancer.webp
+showcase:
+  accent: "#ff7a45"
+  fantasy: "Strikes faster than the eye can count."
+  particles: sparks
+  portrait: { x: 0.555, y: 0.335, size: 0.2 }
+  signatureSkills: ["Esoteric Skill: Rising Fire Dragon", "Roar of Courage", "Wind's Whisper", "Esoteric skill: Azure Dragon Supreme Fist"]

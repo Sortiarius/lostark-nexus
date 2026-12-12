@@ -19,6 +19,8 @@ components. Styling, assets and behaviour are copied from the original
 | `npm run data:engravings` | Regenerate `src/data/engravings.json` + fetch any missing icons |
 | `npm run data:skills` | Regenerate `src/data/skills.json` (add `--check-cdn` to verify every icon URL) |
 | `npm run data:tripods` | Regenerate `src/data/tripods.json` + fetch any missing icons |
+| `npm run data:showcase` | Convert class artwork to WebP and regenerate the portraits and emblems of `/classes/` |
+| `npm run encode:showcase` | Encode a gameplay capture for `/classes/` (needs `ffmpeg`) |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
 ## 📁 Project structure
@@ -66,8 +68,48 @@ Routes:
 | URL | Source |
 | :-- | :----- |
 | `/` | every class in `src/content/classes` |
+| `/classes/` | class showcase; `?class=<id>&spec=<id>&build=<id>` opens a selection |
 | `/guides/<class>/` | class comparison page: one card per spec |
 | `/guides/<class>/<spec>/` | spec page; `?build=<id>` opens a specific build |
+
+## 🎬 Class showcase
+
+`/classes/` shows every class, including `incomplete` ones; those say "Guide coming
+soon" instead of linking to a guide. Its look is set in the class and spec files, and
+every field is optional:
+
+```yaml
+# src/content/classes/souleater.yaml
+showcase:
+  accent: "#b04be0"           # tint, glow, emblem and particles
+  fantasy: "One-line hook under the class name."
+  particles: embers           # embers, petals, sparks or motes
+  portrait: { x: 0.7, y: 0.28, size: 0.2 }  # centre of the face and crop width, 0–1
+  art: { x: 0, y: 0, scale: 1 }             # fine-tuning on the stage
+  signatureSkills: ["Astaros", "Gluttony"]
+
+# src/content/specs/souleater/full-moon.yaml
+showcase:
+  video: souleater/full-moon  # clip name, without extension
+  signatureSkills: ["Astaros"] # replaces the class list
+```
+
+Run `npm run data:showcase` after adding a class or changing its `background`, `icon`
+or `portrait`.
+
+**Gameplay clips.** Record 10–20 seconds at 1600×900 or larger, with the interface
+hidden and the action right of centre, because text covers the left side. Then encode
+it, giving the start and length in seconds:
+
+```sh
+npm run encode:showcase -- capture.mp4 souleater/full-moon 12 15
+```
+
+This writes `.webm`, `.mp4`, `-sm.mp4` (phones) and `.webp` (poster) to
+`public/media/showcase/`, which is not committed. For production, upload that folder
+to a bucket and set `PUBLIC_MEDIA_BASE` to its address when building, so that
+`$PUBLIC_MEDIA_BASE/showcase/souleater/full-moon.webm` works. A build can set its own
+`showcase.video` in its frontmatter. Specs without a clip show tinted artwork.
 
 ## ✍️ Adding a class, spec or build
 

@@ -1,0 +1,186 @@
+---
+/**
+ * The picture behind the text, back to front: backdrop (blurred art, poster,
+ * video), grade, emblem, class name, particles, character. Rendered here for
+ * the default class; `lib/showcase/transitions.ts` swaps the contents.
+ */
+import { cutoutStyle } from '../../lib/showcase/art';
+import type { ShowcaseClass } from '../../lib/showcase';
+
+interface Props {
+  cls: ShowcaseClass;
+}
+
+const { cls } = Astro.props;
+---
+
+<div class="stage" data-stage aria-hidden="true">
+  <div class="stage-backdrop" data-backdrop>
+    <div class="stage-layer">
+      <div class="stage-wash" style={`--art:url(${cls.art});--wash:${cls.accent}`}></div>
+    </div>
+  </div>
+  <div class="stage-grade"></div>
+  <div class="stage-emblem" data-emblem style={`--emblem:url(${cls.emblem})`}></div>
+  <div class="stage-name" data-name>{[...cls.title].map((letter) => <span>{letter}</span>)}</div>
+  <canvas class="stage-particles" data-particles></canvas>
+  <div class="stage-character" data-character>
+    {cls.art && <img class="showcase-cutout" src={cls.art} alt="" style={cutoutStyle(cls)} fetchpriority="high" />}
+  </div>
+  {/* Faint copy over the character, so wide artwork never hides the end of the name. */}
+  <div class="stage-name stage-name-ghost" data-name>{[...cls.title].map((letter) => <span>{letter}</span>)}</div>
+</div>
+
+{/* Global: the layers and cutouts are also created in the browser. */}
+<style is:global>
+  .stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .stage > * {
+    position: absolute;
+    inset: 0;
+  }
+
+  .stage-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .stage-layer > video,
+  .stage-layer > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stage-layer > video {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .stage-layer > video.is-playing {
+    opacity: 1;
+  }
+  /* Blurred at a quarter of the size and scaled up, which is far cheaper than a full-size blur. */
+  .stage-wash {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 25%;
+    height: 25%;
+    transform: scale(4);
+    transform-origin: 0 0;
+  }
+  .stage-wash::before,
+  .stage-wash::after {
+    content: '';
+    position: absolute;
+    inset: -12%;
+  }
+  .stage-wash::before {
+    background: var(--art) 62% 30% / 135% auto no-repeat;
+    filter: blur(5px) saturate(1.5) brightness(0.9);
+    animation: stage-drift 24s ease-in-out infinite alternate;
+  }
+  .stage-wash::after {
+    background:
+      radial-gradient(ellipse 46% 62% at var(--stage-cx) 42%, color-mix(in srgb, var(--wash) 72%, transparent), transparent 100%),
+      linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--wash) 26%, transparent));
+  }
+  @keyframes stage-drift {
+    from { transform: translate(-3%, 1%) scale(1); }
+    to { transform: translate(3%, -2%) scale(1.1); }
+  }
+
+  /* Darkens the footage, tints it, and keeps the text side readable. */
+  .stage-grade {
+    background:
+      linear-gradient(0deg, var(--bg) 4%, rgba(10, 11, 15, 0.72) 20%, transparent 46%),
+      linear-gradient(90deg, rgba(10, 11, 15, 0.94) 0%, rgba(10, 11, 15, 0.8) 34%, rgba(10, 11, 15, 0.12) 66%, rgba(10, 11, 15, 0.4) 100%),
+      color-mix(in srgb, var(--accent) 14%, rgba(10, 11, 15, 0.3));
+  }
+
+  .stage-emblem {
+    inset: auto;
+    left: var(--stage-cx);
+    top: var(--stage-cy);
+    width: min(92vh, 62vw);
+    aspect-ratio: 1;
+    translate: calc(-50% + var(--px, 0) * -8px) calc(-50% + var(--py, 0) * -6px);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent) 60%, transparent 96%);
+    opacity: 0.3;
+    -webkit-mask: var(--emblem) center / contain no-repeat;
+    mask: var(--emblem) center / contain no-repeat;
+  }
+
+  .stage-name {
+    inset: var(--name-top) auto auto var(--gutter);
+    margin-left: -0.04em;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: var(--name-size);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-shadow: 0 0 60px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .stage-name span {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .stage-name-ghost {
+    opacity: 0.4;
+    text-shadow: none;
+  }
+
+  .stage-particles {
+    width: 100%;
+    height: 100%;
+  }
+
+  .stage-character {
+    translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 6px);
+    transform-origin: var(--stage-cx) 100%;
+    animation: stage-breathe 6s ease-in-out infinite alternate;
+  }
+  @keyframes stage-breathe {
+    from { transform: scale(1); }
+    to { transform: scale(1.012) translateY(-2px); }
+  }
+  /* The face lands on --stage-cx whatever the framing of the artwork. */
+  .showcase-cutout {
+    position: absolute;
+    left: var(--stage-cx);
+    bottom: var(--art-bottom);
+    width: auto;
+    max-width: none;
+    height: calc(var(--art-height) * var(--zoom));
+    translate: calc(var(--fx) * -100%) var(--fy);
+    filter: drop-shadow(0 0 22px color-mix(in srgb, var(--rim) 60%, transparent));
+    /* Some artwork is cut off at its edges, so all of them fade out. */
+    -webkit-mask:
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(0deg, transparent, #000 24%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(0deg, transparent, #000 24%, #000 90%, transparent);
+    mask-composite: intersect;
+  }
+
+  .showcase[data-motion='off'] .stage-wash::before,
+  .showcase[data-motion='off'] .stage-character {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage-layer > video {
+      transition: none;
+    }
+  }
+</style>

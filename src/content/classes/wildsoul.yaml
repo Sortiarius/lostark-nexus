@@ -5,4 +5,10 @@ description: Wildsoul guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Specialist/Specialist_Wildsoul.png
 heroImage: images/background/Wildsoul.webp
 incomplete: true
-background: images/ClassBackgrounds/Specialist/BG_Wildsoul.png
+background: images/ClassBackgrounds/Specialist/BG_Wildsoul.webp
+showcase:
+  accent: "#f06a6a"
+  fantasy: "Bear, fox, crow. Pick your beast."
+  particles: petals
+  portrait: { x: 0.65, y: 0.24, size: 0.22 }
+  signatureSkills: ["Ursine Windup", "Growling Bear", "Crow Parade", "Vulpine Velocity"]

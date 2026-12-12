@@ -10,3 +10,4 @@ defaultBuild: placeholder
 incomplete: true
 
 arkPassive: "Tactical Bullet"
+tagline: "Switches between all three guns, loading Tactical Bullets with every stance change."

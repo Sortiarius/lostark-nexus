@@ -5,4 +5,10 @@ description: Machinist guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Gunner/Gunner_Scouter.png
 heroImage: images/background/Machinist.webp
 incomplete: true
-background: images/ClassBackgrounds/Gunner/BG_Scouter.png
+background: images/ClassBackgrounds/Gunner/BG_Scouter.webp
+showcase:
+  accent: "#ff6a3d"
+  fantasy: "Suit up, sync in, light up the sky."
+  particles: sparks
+  portrait: { x: 0.545, y: 0.36, size: 0.2 }
+  signatureSkills: ["Avalanche", "Energy Buster", "Pulse Fire", "Command: Raid Missile"]

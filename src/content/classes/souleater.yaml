@@ -8,4 +8,10 @@ editors: Claude, Dmitri & Edelgard
 note: >-
   This is a description of what the class does. It should make the character sound interesting to play. Lorem Ipsum dolor sit aquat
   with <code>?build=&lt;id&gt;</code>.
-background: images/ClassBackgrounds/Assassin/BG_Souleater.png
+background: images/ClassBackgrounds/Assassin/BG_Souleater.webp
+showcase:
+  accent: "#b04be0"
+  fantasy: "Borrows power from the dead, and never gives it back."
+  particles: embers
+  portrait: { x: 0.7, y: 0.28, size: 0.2 }
+  signatureSkills: ["Astaros", "Gluttony", "Guillotine Swing", "Death Order"]

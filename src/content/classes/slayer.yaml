@@ -5,4 +5,10 @@ description: Slayer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Warrior/Warrior_Slayer.png
 heroImage: images/background/Slayer.webp
 incomplete: true
-background: images/ClassBackgrounds/Warrior/BG_Slayer.png
+background: images/ClassBackgrounds/Warrior/BG_Slayer.webp
+showcase:
+  accent: "#ef3b4c"
+  fantasy: "Rage with a blade the size of a door."
+  particles: embers
+  portrait: { x: 0.63, y: 0.39, size: 0.2 }
+  signatureSkills: ["Volcanic Eruption", "Fatal Sword", "Furious Claw", "Brutal Impact"]

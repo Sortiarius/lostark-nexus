@@ -5,4 +5,10 @@ description: Artillerist guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Gunner/Gunner_Artillerist.png
 heroImage: images/background/Artillerist.webp
 incomplete: true
-background: images/ClassBackgrounds/Gunner/BG_Artillerist.png
+background: images/ClassBackgrounds/Gunner/BG_Artillerist.webp
+showcase:
+  accent: "#4aa3d8"
+  fantasy: "Brings a siege cannon to a sword fight."
+  particles: embers
+  portrait: { x: 0.7, y: 0.29, size: 0.2 }
+  signatureSkills: ["Gatling Gun", "Napalm Shot", "Plasma Storm", "Homing Barrage"]

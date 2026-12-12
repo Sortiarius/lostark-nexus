@@ -8,4 +8,10 @@ editors: Claude, Dimitri, and Edelgard
 note: >-
   This is a description of what the class does. It should make the character sound interesting to play. Lorem Ipsum dolor sit aquat
   with <code>?build=&lt;id&gt;</code>.
-background: images/ClassBackgrounds/Fighter/BG_Scrapper.png
+background: images/ClassBackgrounds/Fighter/BG_Scrapper.webp
+showcase:
+  accent: "#ff5a36"
+  fantasy: "Heavy gauntlets, heavier consequences."
+  particles: embers
+  portrait: { x: 0.375, y: 0.35, size: 0.2 }
+  signatureSkills: ["Iron Cannon Blow", "Chain Destruction Fist", "Death Rattle", "Battering Fists"]

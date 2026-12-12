@@ -5,4 +5,10 @@ heroImage: images/background/Valkyrie.webp
 subtitle: Lost Ark Nexus Guide
 description: Valkyrie guides for every specialization and Ark Grid build.
 incomplete: true
-background: images/ClassBackgrounds/Warrior/BG_Valkyrie.png
+background: images/ClassBackgrounds/Warrior/BG_Valkyrie.webp
+showcase:
+  accent: "#ff8a96"
+  fantasy: "A blade of light, raised for everyone behind her."
+  particles: motes
+  portrait: { x: 0.725, y: 0.375, size: 0.2 }
+  signatureSkills: ["Requiem Storm", "Sword of Revelation", "Circle of Truth", "Seraphic Leap"]

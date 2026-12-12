@@ -5,4 +5,10 @@ description: Artist guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Specialist/Specialist_Artist.png
 heroImage: images/background/Artist.webp
 incomplete: true
-background: images/ClassBackgrounds/Specialist/BG_Artist.png
+background: images/ClassBackgrounds/Specialist/BG_Artist.webp
+showcase:
+  accent: "#e0574f"
+  fantasy: "Paints the battlefield, and the battlefield obeys."
+  particles: petals
+  portrait: { x: 0.51, y: 0.33, size: 0.2 }
+  signatureSkills: ["Paint: Pouncing Tiger", "Paint: Crane Wing", "Paint: Sun Well", "Paint: Starry Night"]

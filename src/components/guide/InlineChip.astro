@@ -27,7 +27,7 @@ const { kind, tipId, src, label, payload, color } = Astro.props;
       data-arktip-kind={kind}
       tabindex="0"
     >
-      <img src={src} alt="" />
+      <img src={src} alt="" loading="lazy" />
       <b>{label}</b>
     </span>
   ) : (

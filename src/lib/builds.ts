@@ -46,3 +46,17 @@ export function buildContents(buildId: string, label: string, sections: BuildSec
 export function buildHref(specHref: string, buildId: string): string {
   return `${specHref}?build=${encodeURIComponent(buildId)}`;
 }
+
+interface RecommendableBuild {
+  id: string;
+  data: { order: number };
+}
+
+/** The spec's recommended build: `defaultBuild` when it exists, else the first build by order. */
+export function recommendedBuild<T extends RecommendableBuild>(
+  spec: { data: { defaultBuild?: string } },
+  specBuilds: T[],
+): T | undefined {
+  const sorted = [...specBuilds].sort((a, b) => a.data.order - b.data.order);
+  return sorted.find((build) => leafIdOf(build) === spec.data.defaultBuild) ?? sorted[0];
+}

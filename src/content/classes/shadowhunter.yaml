@@ -5,4 +5,10 @@ description: Shadowhunter guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Assassin/Assassin_Shadowhunter.png
 heroImage: images/background/Shadowhunter.webp
 incomplete: true
-background: images/ClassBackgrounds/Assassin/BG_Shadowhunter.png
+background: images/ClassBackgrounds/Assassin/BG_Shadowhunter.webp
+showcase:
+  accent: "#d32f45"
+  fantasy: "Lets the demon out, and points it at you."
+  particles: embers
+  portrait: { x: 0.49, y: 0.29, size: 0.2 }
+  signatureSkills: ["Demon Vision", "Decimate", "Cruel Cutter", "Brutal Cross"]

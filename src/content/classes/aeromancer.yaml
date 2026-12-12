@@ -5,4 +5,10 @@ description: Aeromancer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Specialist/Specialist_Aeromancer.png
 heroImage: images/background/Aeromancer.webp
 incomplete: true
-background: images/ClassBackgrounds/Specialist/BG_Aeromancer.png
+background: images/ClassBackgrounds/Specialist/BG_Aeromancer.webp
+showcase:
+  accent: "#ff8fb8"
+  fantasy: "Dances with the weather, parasol in hand."
+  particles: petals
+  portrait: { x: 0.64, y: 0.33, size: 0.22 }
+  signatureSkills: ["Scorching Sun", "Wiping Wind", "Rainstorm", "Wind Gimlet"]

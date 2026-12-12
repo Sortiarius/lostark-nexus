@@ -215,6 +215,23 @@ body::before {
 .nav-switch-link:hover { color: var(--gold); }
 .nav-switch-link.active { color: var(--gold); background: var(--gold-glow); }
 
+.nav-classes {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: var(--text-bright);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-classes:hover { border-color: var(--gold-dim); color: var(--gold); }
+/* on narrow screens the link moves into the Guides menu */
+.nav-panel-class.nav-classes-mobile { display: none; }
+@media (max-width: 1120px) {
+  .nav-classes { display: none; }
+  .nav-panel-class.nav-classes-mobile { display: flex; }
+}
+
 .nav-dropdown { position: relative; }
 .nav-dropdown summary {
   list-style: none;

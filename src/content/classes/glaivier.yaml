@@ -5,4 +5,10 @@ description: Glaivier guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Fighter/Fighter_Glaivier.png
 heroImage: images/background/Glaivier.webp
 incomplete: true
-background: images/ClassBackgrounds/Fighter/BG_Glaivier.png
+background: images/ClassBackgrounds/Fighter/BG_Glaivier.webp
+showcase:
+  accent: "#9a6cf0"
+  fantasy: "One spear, two stances, a hundred openings."
+  particles: sparks
+  portrait: { x: 0.46, y: 0.39, size: 0.2 }
+  signatureSkills: ["Blue Dragon's Claw", "Red Dragon's Horn", "Starfall Pounce", "Spiraling Spear"]
