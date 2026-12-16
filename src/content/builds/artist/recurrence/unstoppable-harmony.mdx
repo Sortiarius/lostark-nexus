@@ -1,0 +1,222 @@
+---
+spec: artist/recurrence
+label: Unstoppable Harmony
+title: Recurrence Artist Guide
+subtitle: Artist
+icon: "Paint: Pouncing Tiger"
+summary: "Ark Grid build with [[core:Unstoppable Force]], [[core:Perfect Harmony]] and [[core:Endless Shattering Strike]]."
+order: 2
+description: Unstoppable Harmony Recurrence Artist guide with ark grid, engravings, skills, gems and FAQ.
+lastUpdated: April 17, 2026
+---
+
+<Section id="overview" title="Overview">
+
+Unstoppable Harmony is the second Ark Grid build for Recurrence. Its main damage skills are <Skill name="Paint: Pouncing Tiger" />, <Skill name="Stroke: One Stroke" /> and <Skill name="Paint: Crane Wing" />.
+
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Ink Brand"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Paint: Drawing Orchids', name: 'Paint: Drawing Orchids', duration: '12s' },
+  ]}
+>
+Enemy Defense **-12%** with <Tripod skill="Paint: Drawing Orchids" name="Ink Brand" />. This is your main party synergy applicator, so upkeep it at all times.
+</SynergyBox>
+
+<SynergyBox
+  label="Attack Power Buff"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Paint: Sunsketch', name: 'Paint: Sunsketch', duration: '16s' },
+  ]}
+>
+Your self Attack Power buff lasts 16s and is locked to **+20%** by the Recurrence node. The Attack Speed and Damage Reduction buffs on the party last 8s.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+{/* TODO (editor): the old guide has no Ark Passive rows for Unstoppable Harmony. Add them here once an Artist editor confirms them. Recurrence passives in the Single Calligrapher build are the closest reference. */}
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Raid Captain', 'Adrenaline', 'Cursed Doll']} />
+
+### Pick One
+
+<Engraving name="Mass Increase" /> is recommended. It is interchangeable with <Engraving name="Keen Blunt Weapon" />.
+
+<Engravings engravings={['Mass Increase', 'Keen Blunt Weapon', 'Stabilized Status']} />
+
+- <Engraving name="Cursed Doll" /> and <Engraving name="Stabilized Status" /> give the same damage gain. Pick whichever you can handle the negative effects of, or have relic books for.
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Paint: Drawing Orchids" level="Lvl 7" tripods="2-3" runes={['Wealth@Rare', 'Poison@Legendary']}>
+
+Brand/Synergy, Weak Point, Stagger.
+
+- <Tripod skill="Paint: Drawing Orchids" name="Ink Brand" /> now decreases the foe's Defense by -12%. This is your main party synergy applicator, so upkeep it at all times.
+</SkillCard>
+
+<SkillCard name="Paint: Sunsketch" level="Lvl 10" tripods="2-1-2" runes={['Galewind@Legendary']}>
+
+Main self buff, Damage Reduction, Attack Speed.
+
+- <Tripod skill="Paint: Sunsketch" name="Tenacity" /> can be used for Push Immunity for new players unfamiliar with patterns, but it makes the skill noticeably slower. Be careful not to let this skill get cancelled, as it is detrimental if it isn't applied before Shattering Strike.
+- <Tripod skill="Paint: Sunsketch" name="Agile Strokes" /> is used to increase self and party Attack Speed, but <Tripod skill="Paint: Sunsketch" name="Robust Protection" /> can be taken for more Damage Reduction. Both the AtkS and DR buffs only last 8s, which means only ~50% uptime, due to the skill's cooldown being ~15s.
+- Sunsketch's cooldown should always be kept around 15s, because the self AP buff lasts 16s. Move points around Swiftness or CDR nodes to maintain this. The self buff is applied when the skill animation ends, not upon cast, but the cooldown starts counting down on skill press.
+- Does not need to be leveled up to 14. The Recurrence node locks the self AP buff to +20%.
+- This is the superior self buff skill over Sun Well.
+</SkillCard>
+
+<SkillCard name="Paint: Pouncing Tiger" level="Lvl 14" tripods="2-1-2" runes={['Wealth@Epic']}>
+
+Main damage skill, Meter Gain, Weak Point, Stagger.
+
+- <Tripod skill="Paint: Pouncing Tiger" name="Stagger Enhancement" /> can be taken for slightly less damage, but a lot more (80 points) stagger.
+- <Tripod skill="Paint: Pouncing Tiger" name="Two Tigers" /> can be used for more Weak Point. Not recommended, as missing a Tiger hit can halve your meter generation.
+</SkillCard>
+
+<SkillCard name="Stroke: One Stroke" level="Lvl 14" tripods="3-2-1" runes={['Galewind@Legendary', 'Wealth@Epic']}>
+
+Main damage skill, Counter, Meter Gain, Stagger.
+
+- Use Wealth (Epic) with the <Tripod skill="Stroke: One Stroke" name="Swift Fingers" /> tripod (less meter, more AtkS). Use Galewind (Legendary) with the <Tripod skill="Stroke: One Stroke" name="Energy Enhancement" /> tripod (more meter, less AtkS, recommended). Use both Wealth (Epic) and Energy Enhancement if you hate your life.
+- <Tripod skill="Stroke: One Stroke" name="Giant Brush" /> is more damage. <Tripod skill="Stroke: One Stroke" name="Consecutive Strokes" /> is more meter gain, with the corresponding meter tripod and/or rune.
+- <Tripod skill="Stroke: One Stroke" name="Artist's Scroll Creation" /> is usable in raids where the boss is stationary (Mordum G3).
+</SkillCard>
+
+<SkillCard name="Paint: Ink Well" level="Lvl 14" tripods="2-1-1" runes={['Wealth@Legendary']}>
+
+Main damage skill, Meter Gain, Weak Point, Stagger.
+
+- <Tripod skill="Paint: Ink Well" name="Carp King Emergence" /> is more damage but harder to land. It can be taken in Mordum G3.
+</SkillCard>
+
+<SkillCard name="Paint: Crane Wing" level="Lvl 14" tripods="1-2-1" runes={['Wealth@Rare']}>
+
+Main damage skill, Stagger.
+
+- <Tripod skill="Paint: Crane Wing" name="Swift Fingers" /> is flexible. It can be replaced with <Tripod skill="Paint: Crane Wing" name="Mind Enhancement" /> to help with mana issues, or <Tripod skill="Paint: Crane Wing" name="Stagger Enhancement" /> for more stagger.
+</SkillCard>
+
+<SkillCard name="Stroke: Upward Stroke" level="Lvl 14" tripods="2-3-1" runes={['Wealth@Rare']}>
+
+Secondary damage skill, Counter, Weak Point, Meter Gain.
+
+- <Tripod skill="Stroke: Upward Stroke" name="Spiral" /> or <Tripod skill="Stroke: Upward Stroke" name="Aerial Rotation" /> can be taken for slightly more damage over the Push Immunity from <Tripod skill="Stroke: Upward Stroke" name="Tenacity" />. Between the two, Aerial Rotation is slightly less damage, less range, and has one less frame of animation. Choose whether you want to beyblade or become Sonic.
+</SkillCard>
+
+<SkillCard name="Paint: Illusion Door" level="Lvl 11" tripods="2-2-2" runes={['Quick Recharge@Legendary']}>
+
+Meter Gain, Party Shield, Cleanse.
+
+- Easy meter gain for a low cost of mana due to the <Tripod skill="Paint: Illusion Door" name="Mind Enhancement" /> tripod. <Tripod skill="Paint: Illusion Door" name="Brutal Honesty" /> can be taken if there are no mana issues.
+</SkillCard>
+
+<SkillCard name="Rising Moon" runes={[]}>
+
+Damage skill, Meter Gain, Push Immunity.
+
+Make sure to always use this skill off cooldown. It is a huge meter generator and free to cast. It is not always worth holding it for the Push Immunity.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Paint: Cattle Drive" level="T Skill">
+
+Summon a herd of cattle drawn in ink. 15 cattle rush in sequence, each inflicting Damage to foes.
+
+This skill's cooldown can be reduced by Quick Recharge runes and the Judgment buff.
+</SkillCard>
+
+<SkillCard name="Masterwork: Spectacle" level="Awakening">
+
+Summon an 8-meter-wide Artist's Scroll and start drawing to inflict Damage 5 times, then lift foes into the air with Damage. Move Speed -60% for hit foes for 6s.
+
+This is your main Awakening for damage. It does a lot. It no longer provides Crit Rate shred.
+</SkillCard>
+
+<SkillCard name="Holy Beast Summon: Phoenix" level="Hyper Awakening">
+
+CAW CAW
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Paint: Pouncing Tiger', 'Stroke: One Stroke', 'Paint: Crane Wing', 'Paint: Ink Well', 'Rising Moon']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Paint: Illusion Door', 'Rising Moon', 'Paint: Ink Well', 'Paint: Pouncing Tiger', 'Stroke: One Stroke', 'Paint: Crane Wing']} />
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Unstoppable Force' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Perfect Harmony' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Endless Shattering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+/>
+
+{/* TODO (editor): the old guide's DPS distribution images for this build are lost. Add them here once an Artist editor confirms them. */}
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What Accessory/Bracelet effects do I want?</FaqQuestion>
+<FaqAnswer>
+
+Swiftness and Specialization are important, but if you have multiple hybrid lines on a bracelet, you may forgo one of the primary stats. If you are unsure of a bracelet's potency, or cannot decide between accessories, use the community Support Buff Calculator.
+
+**Necklace.** Mandatory: Brand Power %, Harmony Meter Gain %. Optional: Flat Weapon Power, Max HP.
+
+**Earring.** Mandatory: Weapon Power %. Optional: Shield for Party Members %, Recovery for Party Members %, Flat Weapon Power, Max HP.
+
+**Ring.** Mandatory: Ally Damage Enhancement %, Ally Atk. Power Enhancement %. Optional: Flat Weapon Power, Max HP.
+
+**Bracelet.** Mandatory: Swiftness, Specialization. Optional: on successful hit, enemy critical hit resistance -x% (applies once per party, Attack Power buff efficiency +x%); on successful hit, enemy crit resistance -x% (same); on successful hit, enemy defense -x% (same); upon granting allies a Shield, HP Regen or Incoming Damage Reduction effect, they gain Damage +x% (Attack Power buff efficiency +x%); Identity buff efficiency on party members +x%; Attack Power buff efficiency +x%; Weapon Power; Intelligence.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>What order should I do Karma in?</FaqQuestion>
+<FaqAnswer>
+
+Leap 1 -> Enlightenment 5 or 6 (enough for 100 points) -> Leap 6 -> Evolution 6.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Is it viable to put some points into Spec in Tier 4?</FaqQuestion>
+<FaqAnswer>
+
+The T skill (Cattle Drive) is affected by cooldown reduction, not Spec, so Spec points are worth less in Tier 4, but they can still be viable with high CDR gems (lv. 10s) and maxed out Magick Stream books. If you are extremely confident in a short phase-to-phase gate, or in a scenario with high CDR buffs (Thaemine Extreme), you can go anywhere from 12/28 to 15/25 split.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I keep losing track of my buffs, how can I improve their visibility?</FaqQuestion>
+<FaqAnswer>
+
+To change your buff icon priorities: Settings -> Gameplay -> Combat Related Settings -> scroll to the bottom.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>

@@ -11,3 +11,5 @@ order: 1
 defaultBuild: 111 - 8 Yellow Skills
 arkPassive: "Ultimate Skill: Taijutsu"
 tagline: "Puts Shock skills aside for a fast, constant stream of Stamina skills."
+showcase:
+  video: scrapper/ultimate-skill-taijutsu

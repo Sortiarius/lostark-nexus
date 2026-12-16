@@ -4,11 +4,10 @@ subtitle: Lost Ark Nexus Guide
 description: Arcanist guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Mage/Mage_Arcana.png
 heroImage: images/background/Arcanist.webp
-incomplete: true
+incomplete: false
 background: images/ClassBackgrounds/Mage/BG_Arcanist.webp
 showcase:
   accent: "#c2483a"
-  fantasy: "Every fight is a hand of cards, and the deck is stacked."
   particles: sparks
   portrait: { x: 0.465, y: 0.27, size: 0.2 }
   signatureSkills: ["Celestial Rain", "Serendipity", "Secret Garden", "Four of a Kind"]

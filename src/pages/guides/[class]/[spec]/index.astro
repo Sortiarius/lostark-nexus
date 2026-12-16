@@ -87,7 +87,6 @@ const defaultId = rendered.some((build) => build.id === spec.data.defaultBuild)
   : rendered[0]?.id;
 const defaultBuild = rendered.find((build) => build.id === defaultId);
 
-const contents = rendered.map((build) => buildContents(build.id, build.entry.data.label, build.sections));
 const picker = rendered.map((build) => ({
   id: build.id,
   label: build.entry.data.label,
@@ -95,6 +94,9 @@ const picker = rendered.map((build) => ({
   icon: build.entry.data.icon ? skillIcon(build.entry.data.icon) : undefined,
   ratings: build.entry.data.ratings,
 }));
+const contents = rendered.map((build, i) =>
+  buildContents(build.id, build.entry.data.label, build.sections, picker[i].icon),
+);
 const pageTitle = `${plainText(spec.data.label)} | ${cls.data.title}`;
 
 const classSpecs = (await getPublishedSpecs())

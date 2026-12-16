@@ -3,8 +3,9 @@
  * Build picker. Each build is a compact card. Clicking one shows that build's
  * panel in place and writes `?build=<id>` into the URL, so the current build
  * can be linked. All builds of a spec are rendered; this only toggles which one
- * is visible. The same switch is used by the table of contents
- * (`data-build-target` buttons). Rating bars sit behind a "Details" toggle.
+ * is visible. The same switch is used by the side nav's `data-build-target`
+ * buttons; those with `data-build-keep-section` keep the reader at the same section
+ * of the new build. Rating bars sit behind a "Details" toggle.
  *
  *   <BuildBadges builds={[{ id: '333-possession', label: '333 Possession' }]} defaultId="333-possession" />
  */
@@ -90,6 +91,9 @@ const { builds, defaultId, activeId = defaultId } = Astro.props;
 </style>
 
 <script>
+  import { BUILD_SCOPE_SEPARATOR, equivalentSectionId, scopedSectionId } from '../../lib/builds';
+  import { activeSectionLinks, currentSectionLink } from '../../lib/currentSection';
+
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-build-panel]'));
   const targets = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-build-target]'));
   const sectionGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-build-sections]'));
@@ -97,6 +101,7 @@ const { builds, defaultId, activeId = defaultId } = Astro.props;
 
   if (panels.length > 0 && defaultId) {
     const ids = panels.map((panel) => panel.dataset.buildPanel);
+    let shown: string | undefined;
 
     function activate(requested: string | null) {
       const active = requested && ids.includes(requested) ? requested : defaultId!;
@@ -108,18 +113,63 @@ const { builds, defaultId, activeId = defaultId } = Astro.props;
         group.hidden = group.dataset.buildSections !== active;
       });
       targets.forEach((target) => {
-        target.classList.toggle('active', target.dataset.buildTarget === active);
+        const isActive = target.dataset.buildTarget === active;
+        target.classList.toggle('active', isActive);
+        target.setAttribute('aria-pressed', String(isActive));
       });
 
       const url = new URL(window.location.href);
       url.searchParams.set('build', active);
+      // An anchor into the build being left would point at a hidden panel.
+      if (shown && shown !== active && url.hash.startsWith(`#${encodeURI(shown)}${BUILD_SCOPE_SEPARATOR}`)) {
+        url.hash = '';
+      }
+      shown = active;
       history.replaceState(history.state, '', url);
       document.dispatchEvent(new CustomEvent('build:change', { detail: { id: active } }));
       return active;
     }
 
+    /** Scrolls now and again next frame, as a smooth scroll still running can add one last step. */
+    function jump(scroll: () => void) {
+      scroll();
+      requestAnimationFrame(scroll);
+    }
+
+    /** Switches build and shows the section the reader was at, or the build's top if it has none. */
+    function activateKeepingSection(requested: string | null) {
+      if (requested === shown) return;
+
+      // Read the position before the current panel is hidden.
+      const scrollY = window.scrollY;
+      const links = activeSectionLinks();
+      const currentId = currentSectionLink(links)?.dataset.sectionId;
+      const sections = links.map((link) => ({
+        id: link.dataset.sectionId!,
+        level: Number(link.dataset.sectionLevel),
+      }));
+
+      const active = activate(requested);
+      if (!currentId) {
+        // Still above the first section: stay put.
+        jump(() => window.scrollTo({ top: scrollY, behavior: 'instant' }));
+        return;
+      }
+
+      const targetIds = activeSectionLinks().map((link) => link.dataset.sectionId!);
+      const match = equivalentSectionId(sections, currentId, targetIds);
+      const destination = match
+        ? document.getElementById(scopedSectionId(active, match))
+        : document.querySelector<HTMLElement>(`[data-build-panel="${active}"]`);
+      jump(() => destination?.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    }
+
     targets.forEach((target) => {
       target.addEventListener('click', () => {
+        if (target.hasAttribute('data-build-keep-section')) {
+          activateKeepingSection(target.dataset.buildTarget ?? null);
+          return;
+        }
         const active = activate(target.dataset.buildTarget ?? null);
         if (target.hasAttribute('data-build-jump')) {
           document

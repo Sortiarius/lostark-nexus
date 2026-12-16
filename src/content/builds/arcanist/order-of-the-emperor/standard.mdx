@@ -1,0 +1,206 @@
+---
+spec: arcanist/order-of-the-emperor
+label: Standard
+title: Order of the Emperor Arcanist Guide
+subtitle: Arcanist
+icon: "Dark Resurrection"
+summary: "Ranged card-cycling build. [[arcana:Emperor]] and [[arcana:Sovereign]] power the big hits. Best in slot before Spineflower cores."
+order: 2
+description: Standard Order of the Emperor Arcanist guide with ark grid, ark passives, engravings, skills, gems and FAQ.
+lastUpdated: December 15, 2026
+showcase:
+  signatureSkills: ["Emperor", "The Sun", "Dark Resurrection", "Evoke"]
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Weakness Exposure"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Return', name: 'Return', duration: '5s' },
+  ]}
+>
+Return's Exposed Darkness buff grants the party +10% crit. Keep all of your damage inside this buff window.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Critical" value="10/30" />
+      <ArkItem label="Swiftness" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Boundless MP" value="2/2" />
+      <ArkItem label="Optimized Training" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+      <ArkItem label="Blunt Thorn" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Order of the Emperor" class="Arcanist" value="3/3" />
+      <ArkItem label="Gift of the Emperor" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Feast of the Emperor" value="3/3" />
+      <ArkItem label="Another Emperor" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Knight of the Empress" value="1/5" />
+      <ArkItem label="Mercy of the Emperor" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Arcanist" value="5/5" />
+      <ArkItem label="Release Potential" class="Arcanist" value="4/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Instant Spell" class="Arcanist" value="2/3" />
+      <ArkItem label="False Deal" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Hidden Card" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+<NoteBox>
+- Blunt Thorn is not efficient at level 1. Run Standing Striker (1/2) until you have enough points for Blunt Thorn (2/2).
+- Enlightenment: put points into Another Emperor first. Leftover points go into Knight of the Empress and Mercy of the Emperor.
+- Leap: invest into Unleashed Power and Release Potential until you have enough leap points for False Deal (2/3). At max leap points (70), switch to Hidden Card (3/3).
+- In shorter fights, Transcendent Power is likely better than Release Potential, since you cannot use its cooldown reduction much. Release Potential is better for longer fights, especially with Hidden Card (3/3).
+- Hidden Card outperforms False Deal at level 3, because it draws cards at a 100% rate and can proc Another Emperor. Before level 3, False Deal is recommended because Hidden Card's draw rate is not 100%.
+</NoteBox>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Raid Captain']} />
+
+### Pick One
+<Engravings engravings={['Hit Master', 'Mass Increase', 'Cursed Doll', 'Stabilized Status']} />
+
+<NoteBox>
+- Hit Master, Mass Increase and Cursed Doll are the recommended picks. Stabilized Status is not recommended.
+</NoteBox>
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Call of Destiny" level="Lvl 10" tripods="3-1-2" runes={['Quick Recharge@Legendary', 'Purify@Legendary']}>
+
+Card draw. Used for card draw from Quick Draw. Fake Flip changes it into a stacking skill that generates two stacks for Celestial Rain. It is an excellent candidate for Purify when needed. It can be used to draw cards even on invulnerable targets.
+</SkillCard>
+
+<SkillCard name="Unlimited Shuffle" level="Lvl 14" tripods="2-2-2" runes={['Galewind@Legendary']}>
+
+Third strongest skill. Applies weak point and stagger, and draws cards. It has high damage but a long animation lock, which Galewind helps with. You can cancel out of its animation with Spacebar before or after your character lifts into the air. Quick Prep lets you use Unlimited Shuffle every rotation. Quick Draw has less consistent damage, but the chance to draw a card only procs on the final hit.
+</SkillCard>
+
+<SkillCard name="Return" level="Lvl 10" tripods="1-3-2" runes={['Quick Recharge@Epic']}>
+
+Synergy, buff and counter. Weakness Exposure gives your party +10% crit. Exposed Darkness grants the buff window, boosting your Crit Damage by +77.5% for 5 seconds after hitting Return. At level 5 cooldown gems, this skill is near 100% uptime. Return is a combo skill, but you should only tap it once when other skills are available. Only the first hit is a counter.
+</SkillCard>
+
+<SkillCard name="Dark Resurrection" level="Lvl 14" tripods="2-3-1" runes={['Wealth@Epic']}>
+
+Main damage skill, with card draw. Its damage is delayed by roughly 0.7 seconds, which is just enough time to follow it up with Return. Wealth is preferred because Dark Resurrection is one of your best meter generators. Fear of Death is taken for its fast animation and the damage boost from the Dark Collection core. With this tripod, Wheel of Fortune is not efficient on this skill because the bleed ticks do not stack.
+</SkillCard>
+
+<SkillCard name="Evoke" level="Lvl 14" tripods="1-1-1" runes={['Wealth@Legendary']}>
+
+Second strongest skill, with stagger and card draw. Quick Prep drastically reduces its long base cooldown, which makes it your highest DPS skill on a scarecrow. Legendary Wealth is used because this is your highest meter generator.
+</SkillCard>
+
+<SkillCard name="Lightstream" level="Lvl 10" tripods="1-3-2" runes={['Poison@Legendary', 'Bleed@Legendary']}>
+
+Stacking skill and buff. Dark Edge gives +27.6% crit chance on hit, which lets you use your high base crit damage. The buff refreshes on every Lightstream tick and lasts 3 seconds after the last tick.
+</SkillCard>
+
+<SkillCard name="Celestial Rain" level="Lvl 10" tripods="2-3-2" runes={['Bleed@Legendary', 'Poison@Legendary']}>
+
+Stack detonation, fourth strongest skill, with stagger. Only detonate at 4 stacks for maximum damage. For a stagger check, it can be cast at any non-zero stack count.
+</SkillCard>
+
+<SkillCard name="Mysterious Stampede" level="Lvl 14" tripods="3-2-1" runes={['Quick Recharge@Rare', 'Focus@Legendary']}>
+
+Utility and filler, with card draw, stagger and weak point. Quick Draw is mandatory, since it is your best source of card draw apart from generating meter. It can be used to draw cards on invulnerable targets. Focus can be slotted in if you have mana issues.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="The Sun" level="T Skill">
+
+Emperor's signature T Skill. It is considered a normal skill and scales with the Emperor ark passive. Preferably used with strong cards.
+</SkillCard>
+
+<SkillCard name="Prismatic Mirror" level="Awakening">
+
+Provides insignificant damage. It draws 2 cards at the end of its animation. The animation can be cancelled with Spacebar.
+</SkillCard>
+
+<SkillCard name="The Tower" level="Hyper Awakening">
+
+A powerful nuke skill used once per gate. It provides invincibility during the cast, but it does not protect you from true raid wipe mechanics. Players using Prismatic Mirror are paired with The Tower, which also draws 2 cards.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Dark Resurrection', 'Evoke', 'Unlimited Shuffle', 'Celestial Rain']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Evoke', 'Dark Resurrection', 'Lightstream', 'Celestial Rain', 'Unlimited Shuffle', 'Return']} />
+
+<NoteBox>
+- Gem upgrade order prioritises damage gems over cooldown gems. Keep your damage gems one level above your cooldown gems.
+- {/* TODO (editor): the old guide's first damage gem uses an icon we could not name (icon dc1c89be). Add it as the first damage gem step. */}
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- Use Lightstream at the start for extra crit chance on your damage skills.
+- Mysterious Stampede is mainly used for card draw.
+- Use Celestial Rain only at 4 stacks from Lightstream and/or Call of Destiny.
+- After the opening rotation, use skills off cooldown by priority, keeping the Lightstream and Return buffs up as much as possible. The skills have different cooldowns, so they do not line up for a clean rotation every time.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation image for this build is kept at images/37b08827-8d14-495e-984f-e86ca6c0dff6.webp in the archive port folder. Write the sequence as RotationCards. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Impact Check' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: "Emperor's Heart" },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Dark Collection' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- This is the best in slot build for standard Emperor before you get the Spineflower cores. In the Sun slot, all listed cores are viable: Impact Check, Normal Enhancement and High Tempo.
+- In the Moon slot, Stack Hold is a good side grade for procing Destiny, but it loses damage because of the Emperor card damage loss from Emperor's Heart.
+- In the Star slot, Dark Collection is the only viable core in this build right now.
+- The chaos cores are shown as chains in the guide: Flashy, then Stable, then Swift; Smoldering, then Absorbing; and Attack, then Weapon. The labels above use the base core names. {/* TODO (editor): confirm the chaos core chain for this build. */}
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="faq" title="FAQ">
+{/* TODO (editor): the old guide's FAQ table for this class was not ported. Its cells were lost in the port. */}
+</Section>

@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import GuideLayout from '../../../layouts/GuideLayout.astro';
 import Hero from '../../../components/guide/Hero.astro';
 import * as guide from '../../../components/guide';
@@ -30,6 +30,9 @@ const [specs, builds, chaosBuilds] = await Promise.all([
 
 const chaosEntry = chaosBuilds.find((item) => item.id === entry.id);
 const chaos = chaosEntry ? await render(chaosEntry) : undefined;
+
+const identityEntry = (await getCollection('identity')).find((item) => item.id === entry.id);
+const identity = identityEntry ? await render(identityEntry) : undefined;
 
 const classSpecs = specs
   .filter((spec) => spec.data.class === entry.id)
@@ -75,9 +78,24 @@ const cards = classSpecs.map((spec) => {
     lastUpdated={entry.data.lastUpdated}
     editors={entry.data.editors}
     note={entry.data.note}
-  />
+  >
+    <a slot="actions" class="showcase-link" href={`/?class=${entry.id}`}>View {entry.data.title} in the class showcase →</a>
+  </Hero>
 
-  <a class="showcase-link" href={`/classes/?class=${entry.id}`}>View {entry.data.title} in the class showcase →</a>
+  {
+    identityEntry && identity && !identityEntry.data.hidden && (
+      <guide.Section id="identity" title={identityEntry.data.label}>
+        {identityEntry.data.summary && (
+          <p class="identity-summary">
+            <guide.RichText text={identityEntry.data.summary} />
+          </p>
+        )}
+        <div class="prose">
+          <identity.Content components={{ ...guide }} />
+        </div>
+      </guide.Section>
+    )
+  }
 
   <guide.Section id="specs" title="Specializations">
     <guide.ClassComparison specs={cards} showRoles={showRoles} />
@@ -101,14 +119,8 @@ const cards = classSpecs.map((spec) => {
 </GuideLayout>
 
 <style>
-  .showcase-link {
-    display: inline-block;
-    margin-top: 16px;
-    color: var(--gold);
-    font-size: 14px;
-    text-decoration: none;
-  }
-  .showcase-link:hover {
-    text-decoration: underline;
+  .identity-summary {
+    margin: 0 0 16px;
+    color: var(--text-dim);
   }
 </style>

@@ -1,11 +1,11 @@
 ---
-/** Text column of one class: hook, spec switch, and one panel per spec. */
+/** Text column of one class: emblem, spec switch, and one panel per spec. */
 import Skill from '../guide/Skill.astro';
 import SpecRole from '../guide/SpecRole.astro';
 import RichText from '../guide/RichText.astro';
 import BuildPicker from './BuildPicker.astro';
 import SpecSwitch from './SpecSwitch.astro';
-import type { ShowcaseClass } from '../../lib/showcase';
+import type { ShowcaseClass, ShowcaseSpec } from '../../lib/showcase';
 
 interface Props {
   cls: ShowcaseClass;
@@ -13,16 +13,32 @@ interface Props {
 }
 
 const { cls, active } = Astro.props;
+
+/** One icon row per build, swapped with the build; one for the spec when it has no builds. */
+function skillSets(spec: ShowcaseSpec) {
+  if (spec.builds.length === 0) return spec.skills.length ? [{ build: undefined, skills: spec.skills, hidden: false }] : [];
+  return spec.builds
+    .filter((build) => build.skills.length)
+    .map((build) => ({ build: build.id, skills: build.skills, hidden: !build.recommended }));
+}
 ---
 
 <section class="stage-info" data-class-panel={cls.id} aria-labelledby={`name-${cls.id}`} hidden={!active}>
-  <p class="info-group" data-enter>
-    <span class="info-emblem" style={`--emblem:url(${cls.emblem})`} aria-hidden="true"></span>
-    {cls.baseClass}
-  </p>
-  {/* The visible name is the large one on the stage, behind the character. */}
-  <h2 class="info-name" id={`name-${cls.id}`}>{cls.title}</h2>
-  {cls.fantasy && <p class="info-fantasy" data-enter>{cls.fantasy}</p>}
+  <div class="info-top" data-enter>
+    <p class="info-group">{cls.baseClass}</p>
+    {/* Links the whole class; the button further down opens the guide of the chosen spec. */}
+    {cls.href && (
+      <a class="class-link" href={cls.href} aria-label={`Class overview: ${cls.title}`}>
+        <span>Class overview</span>
+        <span class="class-link-arrow" aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+  {/* The visible name is the large one on the stage, behind the character; the emblem sits in front of it. */}
+  <div class="info-title">
+    <span class="info-emblem" style={`--emblem:url(${cls.emblem})`} aria-hidden="true" data-enter></span>
+    <h2 class="info-name" id={`name-${cls.id}`}>{cls.title}</h2>
+  </div>
   <div data-enter>
     <SpecSwitch classId={cls.id} classTitle={cls.title} specs={cls.specs} />
   </div>
@@ -43,13 +59,13 @@ const { cls, active } = Astro.props;
           </p>
         )}
         <div class="spec-facts">
-          {spec.skills.length > 0 && (
-            <div class="spec-skills" role="group" aria-label="Signature skills">
-              {spec.skills.map((name) => (
+          {skillSets(spec).map((set) => (
+            <div class="spec-skills" role="group" aria-label="Signature skills" data-build-skills={set.build} hidden={set.hidden}>
+              {set.skills.map((name) => (
                 <Skill name={name} />
               ))}
             </div>
-          )}
+          ))}
           <p class="spec-traits">
             {spec.role && <SpecRole role={spec.role} />}
             {spec.traits.map((trait) => (
@@ -69,27 +85,78 @@ const { cls, active } = Astro.props;
     flex-direction: column;
     gap: 16px;
   }
-  .info-group {
+  .info-top {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
+  }
+  .info-group {
     height: 28px;
+    line-height: 28px;
+    text-shadow: 0 1px 8px var(--bg), 0 0 2px var(--bg);
     color: color-mix(in srgb, var(--accent) 62%, white);
     font-family: var(--font-display);
     font-size: 16px;
     font-weight: 600;
   }
+  .class-link {
+    position: relative;
+    display: inline-flex;
+    gap: 6px;
+    padding-left: 14px;
+    border-left: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border-bright));
+    color: var(--text-bright);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px;
+    text-decoration: none;
+    text-shadow: 0 1px 8px var(--bg), 0 0 2px var(--bg);
+    transition: color 0.15s;
+  }
+  /* Larger area to tap than the text. */
+  .class-link::after {
+    content: '';
+    position: absolute;
+    inset: -13px -10px -13px 0;
+  }
+  .class-link-arrow {
+    transition: transform 0.2s;
+  }
+  .class-link:hover {
+    color: var(--gold);
+  }
+  .class-link:hover .class-link-arrow {
+    transform: translateX(4px);
+  }
+  .class-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+  }
+  .info-title {
+    position: relative;
+    margin-top: -4px;
+  }
   .info-emblem {
-    width: 28px;
-    height: 28px;
-    background: currentColor;
+    position: absolute;
+    top: calc(var(--name-size) * 0.04);
+    left: 0;
+    width: var(--mark);
+    height: var(--mark);
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 80%, transparent)) drop-shadow(0 0 16px var(--accent));
+  }
+  /* The shape is masked on an inner box, because a mask would also cut off the glow. */
+  .info-emblem::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
     -webkit-mask: var(--emblem) center / contain no-repeat;
     mask: var(--emblem) center / contain no-repeat;
   }
   /* Holds the space of the nameplate; readable by screen readers only. */
   .info-name {
     height: var(--name-size);
-    margin: -8px 0 0;
+    margin: 0;
     overflow: hidden;
     color: transparent;
     font-size: 16px;
@@ -97,13 +164,6 @@ const { cls, active } = Astro.props;
   }
   .info-name::after {
     content: none;
-  }
-  .info-fantasy {
-    max-width: 30em;
-    color: var(--white);
-    font-size: 18px;
-    line-height: 1.45;
-    text-wrap: balance;
   }
   .spec-panel {
     display: flex;
@@ -130,6 +190,9 @@ const { cls, active } = Astro.props;
     gap: 4px 14px;
     font-size: 13px;
     color: color-mix(in srgb, var(--accent) 35%, var(--text));
+  }
+  .spec-skills[hidden] {
+    display: none;
   }
   .spec-skills {
     display: flex;

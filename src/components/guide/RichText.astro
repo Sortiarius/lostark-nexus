@@ -7,6 +7,8 @@ import ArkPassive from './ArkPassive.astro';
 import Tripod from './Tripod.astro';
 import Item from './Item.astro';
 import ArticleLink from './ArticleLink.astro';
+import Icon from './Icon.astro';
+import ArcanaCard from './ArcanaCard.astro';
 import { richSegments } from '../../lib/richText';
 
 interface Props {
@@ -27,6 +29,8 @@ const segments = richSegments(text);
     if (segment.type === 'passive') return <ArkPassive name={segment.name} value={segment.value} id={segment.id} />;
     if (segment.type === 'item') return <Item name={segment.name} id={segment.id} grade={segment.grade} />;
     if (segment.type === 'article') return <ArticleLink path={segment.path} preview={segment.preview} />;
+    if (segment.type === 'icon') return <Icon id={segment.id} label={segment.label} />;
+    if (segment.type === 'arcana') return <ArcanaCard name={segment.name} inline />;
     return <Tripod skill={segment.skill} name={segment.name} tier={segment.tier} option={segment.option} />;
   })
 }

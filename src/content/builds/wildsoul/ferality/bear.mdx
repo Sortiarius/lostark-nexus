@@ -1,0 +1,240 @@
+---
+spec: wildsoul/ferality
+label: Bear
+title: Ferality Wildsoul Guide
+subtitle: Wildsoul
+icon: "Boulder Bear"
+summary: "Bear-To-Be with [[core:Strong Bear]] and [[core:Deadly Bear]]. Builds Bear Energy to use the enhanced Z skill."
+order: 2
+description: Bear Ferality Wildsoul guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: June 11, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Armor Destruction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Rolling Wheel', name: 'Rolling Wheel', duration: '12s' },
+  ]}
+>
+On hit, foe Defense -12.0% for 12 seconds.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Specialization" value="30/30" />
+      <ArkItem label="Crit" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Boundless MP" value="2/2" />
+      <ArkItem label="Keen Sense" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Ferality" class="Wildsoul" value="3/3" />
+      <ArkItem label="Awakened Potential" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Bestial Resonance" value="1/5" />
+      <ArkItem label="Wild Impulse" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Swiftness" value="1/5" />
+      <ArkItem label="Hunter Instinct" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Wildsoul" value="5/5" />
+      <ArkItem label="Release Potential" class="Wildsoul" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ancient Strength" class="Wildsoul" value="X/3" />
+      <ArkItem label="Nimble Movement" value="X/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Your crit rate will be lacking quite a bit with this build. It is a damage loss to take Zealous Smite over Unlimited Magick. To make up the crit rate, put points into Keen Sense. If you are sitting around 90% crit rate without Master, you can drop <ArkPassive name="Master" /> and swap to <ArkPassive name="Critical" /> instead.
+- The reason for putting one point into each of Bestial Resonance and Swiftness is that the damage gained from one point in each is slightly (0.1%) higher than putting both points into Swiftness. If you think an extra point in Swiftness will save you, put it there.
+- Ancient Strength and Nimble Movement are both viable options. They roughly equal out by the time the raid ends, unless there are good atro windows (such as the rumble during Serca), where Ancient Strength gains much more damage. With Nimble Movement, keep it on cooldown consistently, as it is one of your higher meter generators. Choose whichever you are more comfortable with.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Adrenaline', 'Grudge', 'Keen Blunt Weapon', 'Cursed Doll']} />
+
+### Pick One
+
+<Engraving name="Mass Increase" /> is recommended.
+
+<Engravings engravings={['Mass Increase', 'Hit Master', 'Raid Captain']} />
+
+- Do not try to force <Engraving name="MP Efficiency Increase" />. Your Z skills for bear and fox do not use mana. If you are really running out of mana, invest in mana food.
+- Raid Captain can be used for Bear under certain circumstances, when you are playing with a Valkyrie, Artist, Spirit Sword, Death Blow, Striker or Wind Dancer. A Valkyrie is a guarantee for good Raid Captain efficiency, while the rest depends on how the other player plays their class. You can drop Cursed Doll for Raid Captain for slightly higher damage. If you have a 6% move speed bracelet, you can also play Raid Captain.
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Forbidden Sorcery: Ripping Bear">
+
+Z skill, unlocked when the Bear meter is full. You must already be in bear form. Claws at the enemy and finishes with a large final slash, dealing massive damage.
+</SkillCard>
+
+<SkillCard name="Boulder Bear" level="Lvl 14" tripods="1-2-1" runes={['Galewind@Legendary']}>
+
+Weak Point Lv. 1, Mid Stagger, Push Immunity.
+
+- Magick Control: Reduces MP cost.
+- Enhanced Strike: Increases damage.
+- Ancient Strength: Increases attack range, grants push immunity, and increases damage.
+</SkillCard>
+
+<SkillCard name="Swish Bear" level="Lvl 14" tripods="1-2-1" runes={['Vision@Legendary']}>
+
+Mid-High Stagger, Paralysis Immunity.
+
+- Energy Concentration: On hit, gain 45% more bear energy.
+- Ancient Strength: Increases attack range, changes the skill to normal mode, and increases damage.
+- Iron Shell: Increases damage to push-immune enemies.
+</SkillCard>
+
+<SkillCard name="Digger Bear" level="Lvl 14" tripods="3-3-2" runes={['Wealth@Epic']}>
+
+Mid Stagger, Push Immunity.
+
+- Energy Concentration: On hit, increases bear energy.
+- Ancient Strength: Gain push immunity and attack range. Increases damage.
+- Ground Shock: Slams down onto the ground 5m ahead. Increases damage.
+</SkillCard>
+
+<SkillCard name="Growling Bear" level="Lvl 14" tripods="1-1-1" runes={['Wealth@Legendary']}>
+
+Mid Stagger, Push Immunity. Set up Destiny before entering the raid by pressing this skill.
+
+- Bear Energy: Increases Bear Energy on skill use.
+- Ancient Strength: Increases AoE radius, increases damage, and increases Bear Energy on skill use.
+- Enhanced Roar: Grants push immunity and a larger shield.
+</SkillCard>
+
+<SkillCard name="Ursine Windup" level="Lvl 14" tripods="3-3-2" runes={['Galewind@Legendary']}>
+
+Weak Point Lv. 1, Max Stagger, Paralysis Immunity.
+
+- Concussion: Increases Stagger.
+- Unstoppable Power: Lessens cast time and lunges the character forward a short distance.
+- Flame Punch: Creates a flame explosion on hit and leaves burning damage over time on the enemy hit.
+</SkillCard>
+
+<SkillCard name="Rolling Wheel" level="Lvl 14" tripods="2-1-1" runes={['Galewind@Epic']}>
+
+Mid Stagger, Paralysis Immunity. Synergy.
+
+- Armor Destruction: Decreases the foe's defense.
+- Dive Bomb: Changes to point mode. Jumps into the air and lands on the target, dealing increased damage.
+- Ironclad: Increases damage.
+</SkillCard>
+
+<SkillCard name="Claw" level="Lvl 7" tripods="1-2" runes={['Quick Recharge@Epic']}>
+
+Weak Point Lv. 1, Counter, Paralysis Immunity.
+
+- Brutal Honesty: Gain paralysis immunity.
+- Charge: Dash 4 meters and gain crit damage.
+</SkillCard>
+
+<SkillCard name="Vulpine Velocity" level="Lvl 7" tripods="1-1" runes={['Quick Recharge@Legendary']}>
+
+Synergy, Paralysis Immunity.
+
+- Brutal Honesty: Gain paralysis immunity.
+- Revitalize Illusion: Stacks the skill up to 2 times. Increases damage.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="One-Hit Bear" level="T Skill">
+
+High Stagger, Paralysis Immunity. Hyper Awakening skill (T Skill). Classified as a Bear skill, so it contributes towards a stack of Hunter Instinct.
+</SkillCard>
+
+<SkillCard name="Earthquake Pound" level="Awakening">
+
+Max Stagger, Push Immunity, and Status Immunity. The player jumps into the air, transforms into a bear, and lands on the target, dealing massive damage and refilling Phantom Beast Energy to 100%.
+</SkillCard>
+
+<SkillCard name="Smack Smite" level="Hyper Awakening">
+
+Functions exactly the same as Earthquake Pound.
+</SkillCard>
+
+<SkillCard name="Chaos Brawl" level="Awakening">
+
+Summons illusions to jump into the foe, inflicting massive damage.
+</SkillCard>
+
+<SkillCard name="Fox Fire Dance" level="Hyper Awakening">
+
+Summons a large red fox to dive-bomb your foe, inflicting massive damage. Use this one for the Bear build.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Forbidden Sorcery: Ripping Bear', 'Boulder Bear', 'Swish Bear', 'Digger Bear', 'Ursine Windup']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Boulder Bear', 'Growling Bear', 'Digger Bear', 'Swish Bear', 'Ursine Windup', 'Rolling Wheel']} />
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- There is no need to stim. You can get full bear meter by just pressing skills.
+- Make sure to activate Destiny before going into the raid. This is done by pressing Growling Bear.
+- At the beginning, you can build Adrenaline using any skills you want. Vulpine Velocity, Claw, Vulpine Velocity is a matter of preference. With this, you have to drop the paralysis immune Vulpine Velocity for the synergy Vulpine Velocity. If you run the paralysis immune Vulpine Velocity instead, you have to roll to apply synergy before using Awakening and Swish Bear.
+- To maximise your damage, press atropine whenever you press Z. You will not be able to fit all three Zs into the opener. {/* TODO (editor): "atropine" is in the old guide text as written. Check that this is the right item name. */}
+- Once the opener is over, Ferality goes by a "press the button that makes the most sense" priority system. Never sit on two charges of any of your skills.
+- The cores already enhance your Z. There is no need to stack up to 3 Hunter Instinct charges before using Z.
+</NoteBox>
+
+{/* TODO (editor): the old guide's opener image for this build is lost. Write the sequence as RotationCards. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Bear Frenzy' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Strong Bear' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Deadly Bear' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- The main premise of this build is to build Bear Energy to use your enhanced Z skill.
+- The Bear cores were reworked in a balance patch. With the changes, these cores are equal to, if not stronger than, the previous fox build.
+- The pros of this build are that you never run out of human meter (Phantom Beast Energy), and you are very tanky. The core changes also made bear skills faster, so you are less prone to animation locks. The stagger on bear skills is much higher than on fox skills.
+- If you are missing crit sources, consider swapping Smoldering Strike for Crushing to gain a little bit more crit rate. {/* TODO (editor): the old guide says "crushing" without naming the core. Confirm which one it means. */}
+</NoteBox>
+</ArkCores>
+</Section>

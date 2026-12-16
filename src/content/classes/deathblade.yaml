@@ -8,7 +8,6 @@ incomplete: true
 background: images/ClassBackgrounds/Assassin/BG_Deathblade.webp
 showcase:
   accent: "#5b8dff"
-  fantasy: "Three blades, gone before the first wound opens."
   particles: sparks
   portrait: { x: 0.41, y: 0.31, size: 0.2 }
   signatureSkills: ["Soul Absorber", "Moonlight Sonic", "Blitz Rush", "Turning Slash"]

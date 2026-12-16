@@ -74,7 +74,27 @@ const artwork = heroImage ? img(heroImage) : undefined;
           note && <p class="hero-note" set:html={note}></p>
         )
       }
+      {Astro.slots.has('actions') && (
+        <div class="hero-actions">
+          <slot name="actions" />
+        </div>
+      )}
     </div>
   </div>
   <div class="ornament">✦ ✦ ✦</div>
 </div>
+
+<style>
+  .hero-actions {
+    margin-top: 12px;
+  }
+  .hero-actions :global(.showcase-link) {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .hero-actions :global(.showcase-link:hover) {
+    text-decoration: underline;
+  }
+</style>

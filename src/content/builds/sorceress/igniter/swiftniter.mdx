@@ -1,0 +1,278 @@
+---
+spec: sorceress/igniter
+label: Swiftniter
+title: Igniter Sorceress Guide
+subtitle: Sorceress
+icon: "Doomsday"
+summary: "Swiftness-based Igniter with [[core:Incomplete Combustion]], [[core:Burn Acceleration]] and [[core:Triple Wave]]. Moon core is the priority."
+order: 2
+description: Swiftniter Igniter Sorceress guide with ark grid, ark passives, engravings, skills, gems, rotation and FAQ.
+lastUpdated: July 9, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Damage Amplification"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Blaze', name: 'Blaze', duration: '8s' },
+  ]}
+>
+Applies **+6%** damage to foes for the party. If running Bleed, Blaze ticks reapply the effect for 5 seconds.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="20-25/30" />
+      <ArkItem label="Specialization" value="0-5/30" />
+      <ArkItem label="Swiftness" value="15-20/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Boundless MP" value="2/2" />
+      <ArkItem label="Illicit Spell" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="MP Furnace" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Igniter" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Igniter's Ember" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ignite" value="3/3" />
+      <ArkItem label="Firepower Charge" value="1/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Magick Cycle" value="3/3" />
+      <ArkItem label="Blink Explosion" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Sorceress" value="5/5" />
+      <ArkItem label="Release Potential" class="Sorceress" value="4/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Instant Spell" class="Sorceress" value="2/3" />
+      <ArkItem label="Great Explosion" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- The enlightenment tree is exactly the same as the Triple Doomsday build.
+- **Crit:** the Sun core disables the first three nodes on your Enlightenment tree, in exchange for damage on your three casting skills and 10% Crit Rate when Igniting. Aim for 87-90% total Crit Rate.
+- **Specialization:** no Specialization points are required to build enough gauge in one cycle. If you have an existing bracelet with Specialization, it is still usable, as it still provides damage scaling during Ignite. You can put some points into Specialization for quick phasing raids, where the CDR from Swiftness is not as valuable.
+- **Swiftness:** put as much Swiftness as you can while maintaining good Crit Rate, as mentioned above.
+- **Row 2 options:** <ArkPassive name="Boundless MP" /> 2 is highly recommended, as CDR scales incredibly due to our Moon core providing flat reduction. Illicit Spell is the default choice for Evolution damage and more MP reduction. You can take Keen Sense if you are lacking Crit Rate from bracelet or accessories, or Optimized Training if you want additional CDR. Keep in mind your MP consumption will be higher with either of these options, since you lose the MP reduction.
+- Overall, the Evolution tree allows for near full customization, based on the raid.
+- **Elixir options** (assumes BL2 and IS1):
+  - Critical + Master > Pulverize + Master at more than 93% total Crit. This number includes Master and 10% from Ignite.
+  - Crit synergy: if you overcap with a synergy, you have two options. Play Critical + Pulverize if Master will overcap you. Or play Critical + Master and move points into Swiftness to speed up your cycle, or into Specialization to increase Ignite damage and have extra leeway for meter.
+  - If you have swapped IS for KS or OT, always keep Pulverize. Play Master if under the Crit cap, otherwise play Critical.
+- **Leap tree:** the T Skill doesn't do a huge amount of damage, so the nodes here are purely preference. You can also play HA Damage, or 5/5 Release Potential.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'All-Out Attack']} />
+
+### Pick One
+
+<Engravings engravings={['Hit Master', 'Mass Increase', 'Cursed Doll', 'MP Efficiency Increase', 'Keen Blunt Weapon', 'Raid Captain']} />
+
+<Engraving name="Hit Master" /> and <Engraving name="Mass Increase" /> are recommended.
+
+- <Engraving name="Mass Increase" /> debuff is not noticeable due to high Swiftness and the cast speed increase during ignition, so this build can recommend it.
+- <Engraving name="MP Efficiency Increase" /> is a much cheaper alternative to <Engraving name="Cursed Doll" /> and <Engraving name="Hit Master" />. It greatly alleviates mana issues, at the cost of a little bit of damage.
+
+**Alternative setups**
+
+- <Engraving name="Keen Blunt Weapon" /> is viable if you swap all final strike tripods on your casting skills to Magick Amplification. Slightly lower max hit on your big three casting skills, but T Skill damage share increases (tested in place of Mass Increase; if you swap out for Hit Master you may see better results). Slightly more resistant to runs without Crit synergies, due to less reliance on Crit damage. Ultimately you can play whichever build you have books for.
+- <Engraving name="Raid Captain" /> becomes a viable engraving in this build due to high Swiftness, if you are paired with a Valkyrie or Artist support (assumes AS/MS Feast and Yearning). DB/WD/Aero/SS (LC) synergies also work, but it may be easier to find one of the support options when forming a raid group. If you run meter, use logs to check MS synergy uptime and Raid Captain efficiency.
+- General Swiftness breakpoints for Raid Captain damage efficiency:
+  - Valkyrie: 8% MS buff at 100% uptime. 1048 Swiftness = 19.2% RC. 902 Swiftness = 18% RC.
+  - Artist: 10% MS buff at 70-90% uptime (highly dependent on the player). 932 Swiftness = 19.2% RC (average 18% with 75% uptime).
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Doomsday" level="Lvl 14" tripods="1-2-2" runes={['Galewind@Legendary']}>
+
+Main damage skill. First damage skill cast inside Ignite.
+
+- Swap Final Strike for Magick Amplification in row 3 if using the Keen Blunt Weapon engraving.
+</SkillCard>
+
+<SkillCard name="Punishing Strike" level="Lvl 14" tripods="2-2-2" runes={['Vision@Legendary']}>
+
+Main damage skill. Ideally the second damage skill cast inside Ignite (following Doomsday).
+
+- The Electric Discharge tripod on row 2 has a follow-up lightning strike that will not land inside Ignite if you end the burst cycle with Punishing Strike. Therefore, casting this skill second is recommended.
+- Due to the heavy mana consumption of this build, Mind Enhancement is highly recommended over Wide-Angle Attack in row 1.
+- Swap Final Strike for Magick Amplification in row 3 if using the Keen Blunt Weapon engraving.
+</SkillCard>
+
+<SkillCard name="Explosion" level="Lvl 14" tripods="1-3-2" runes={['Galewind@Legendary']}>
+
+Main damage skill. Ideally the third damage skill cast inside Ignite (following Punishing Strike).
+
+- Swap Final Strike for Magick Amplification in row 3 if using the Keen Blunt Weapon engraving.
+</SkillCard>
+
+<SkillCard name="Inferno" level="Lvl 14" tripods="2-1-2" runes={['Wealth@Epic']}>
+
+Meter generation.
+
+- Charge Flame can be taken in row 2 to cover missed meter gen skills. However, the flame area will generate more meter per individual cast.
+</SkillCard>
+
+<SkillCard name="Rime Arrow" level="Lvl 14" tripods="2-1-1" runes={['Wealth@Epic']}>
+
+Meter generation.
+
+- Quick Prep can be taken in row 1 to recover faster in case you miss any meter gen skills.
+- Tenacity can be taken in row 2 for quality of life, since Rime Arrow is less than 2% of your overall damage.
+</SkillCard>
+
+<SkillCard name="Frost's Call" level="Lvl 7" tripods="3-2" runes={['Wealth@Legendary']}>
+
+Highest meter generation. Try not to miss this.
+</SkillCard>
+
+<SkillCard name="Blaze" level="Lvl 11" tripods="2-1-1" runes={['Quick Recharge@Legendary', 'Bleed@Legendary']}>
+
+Synergy skill.
+
+- Damage Amplification applies +6% damage to foes for the party for 8 seconds.
+- If running Bleed, Blaze ticks reapply the effect for 5 seconds.
+- Casting Blaze during the meter build phase with Quick Recharge can speed up your next cycle.
+</SkillCard>
+
+<SkillCard name="Squall" level="Lvl 10" tripods="2-1-1" runes={['Quick Recharge@Epic', 'Purify@Legendary']}>
+
+Counter, mana regeneration.
+
+- MP Charge is mandatory, as mana consumption is extremely high in this build.
+- Highly recommended to cast during every meter build cycle, to upkeep mana.
+- Provides weak point on demand.
+- The rune slot is completely flexible.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Lava Blast" level="T Skill">
+
+Hyper Awakening Technique (T Skill). Used during Arcane Rupture every other burst rotation. Higher damage per cast. Scales with All-Out Attack.
+</SkillCard>
+
+<SkillCard name="Apocalypse Call" level="Awakening">
+
+Typically cast right before entering Arcane Rupture, to benefit from enhanced damage and additional Crit Rate.
+</SkillCard>
+
+<SkillCard name="Apocalypse" level="Hyper Awakening">
+
+A powerful nuke skill that can be used once per gate. Provides invincibility during cast (not immune to true raid wipe mechanics). Used outside of Arcane Rupture, typically during a large damage opening. Meteor has a delayed impact.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Doomsday', 'Explosion', 'Punishing Strike']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Doomsday', 'Explosion', 'Punishing Strike', 'Frost\'s Call', 'Rime Arrow', 'Inferno', 'Blaze', 'Squall']} />
+
+<NoteBox>
+- Get as high cooldown gems as you can afford on Doomsday, Explosion and Punishing Strike, but keep them equivalent, to avoid desyncing issues.
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- Swiftniter does not require a stimulant pre-fight, as our opening Adrenaline rotation will build enough gauge for our burst cycle.
+- If you have built excess gauge, remember to manually cancel Ignite after Explosion hits, to begin rebuilding for the next cycle. You can also use the extra time to reposition slightly if needed.
+- Never cast any other skills for damage inside Ignite, except for reapplying Blaze as needed.
+- Arcane Rupture (marked with *) triggers Destiny, increasing Crit Rate by 10% and giving Doomsday, Explosion and Punishing Strike a massive damage buff.
+- The 17P effect on our Moon core (Burn Acceleration) gives a secondary effect for our Destiny trigger, instantly decreasing the cooldowns of Doomsday, Explosion and Punishing Strike by 1.5/2 seconds (Relic/Ancient). This means you should ignite when you see 2-3 seconds (depending on Moon core rarity) remaining on the Doomsday cooldown timer.
+- This is also why we want to keep our cooldown gems equal for all three skills, since they share the same base cooldown (Star core 10P reduces Doomsday by 2 seconds to match Explosion and Punishing Strike).
+- For cycles where T is off cooldown before Doomsday, you can ignite earlier, starting with T and then chaining into Doomsday. If T comes up at the same time, you can use it as the last skill, just like in the opening rotation.
+- If you play stacking Inferno or QP Rime Arrow, you can prioritize them first in the gauge cycle, so that if you miss, you have access to another cast sooner.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation diagram for this build is lost. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Incomplete Combustion' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Burn Acceleration' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Triple Wave' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- Moon > Sun > Star core priority.
+- Technically playable at 14P, but with significant downtime (and probably even weaker than pre-grid). Highly recommend a Moon core relic as a bare minimum.
+- If committing Ancient Core selectors, highly recommend spending them on the Moon core (<Core name="Burn Acceleration" />).
+</NoteBox>
+</ArkCores>
+
+{/* TODO (editor): the old guide's DPS distribution image for this build is lost. */}
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What rock do I cut?</FaqQuestion>
+<FaqAnswer>
+
+Hit Master and Cursed Doll. Flexibility between builds and future-proofing: Adrenaline and Grudge.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Mass Increase (MI)?</FaqQuestion>
+<FaqAnswer>
+
+Yes, but it is not recommended for Palpatine.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Raid Captain (Relic RC)?</FaqQuestion>
+<FaqAnswer>
+
+If you have 1247+ Swiftness with Feast and Yearning, it is equal to a 17% damage engraving. Not recommended for Reflux, unless you have a specific setup (synergy, bracelet, preference, etc.) to justify the use of Raid Captain.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+
+**Tips**
+
+- Highly recommended to play with "Skill Instant Cast" (Settings -> Gameplay -> Control Settings).
+- Lower "Battle Effects Visibility (Self)" to make boss pattern recognition easier (Settings -> Gameplay -> Display Settings).
+- Learn how to "Ability Queue". This is a mechanic that allows you to input your next skill during the animation of your current skill, so you can rotate quickly even with high latency. See "How to do more damage in Lost Ark with Ability Queuing" by Averse on YouTube.
+</Section>

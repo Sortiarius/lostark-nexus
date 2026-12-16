@@ -1,12 +1,15 @@
 /**
- * The moving part of the stage. A class change opens the new backdrop through
- * the shape of the class emblem; a spec change wipes the backdrop only. Every
+ * The moving part of the stage. A class change fades to the new backdrop while
+ * the artwork and text enter; a spec change wipes the backdrop only. Every
  * transition can be interrupted: the next one first settles the stage.
+ *
+ * With a gameplay clip, the clip is the picture: `data-footage` hides the large
+ * emblem, and no character is added. The artwork only stands in without a clip.
  */
 import { cutoutStyle } from './art';
 import type { ClientClass } from './client';
 import { Particles } from './particles';
-import { LayerVideo } from './video';
+import { LayerVideo, posterOf } from './video';
 
 const OVERSHOOT = 'cubic-bezier(0.2, 1.25, 0.35, 1)';
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -64,8 +67,8 @@ export class StageView {
     this.trackPointer();
   }
 
-  preload(cls: ClientClass) {
-    void loadImage(cls.art);
+  preload(cls: ClientClass, video?: string) {
+    void loadImage(video ? posterOf(video) : cls.art);
     void loadImage(cls.emblem);
   }
 
@@ -86,14 +89,14 @@ export class StageView {
     const layer = this.layers[0];
     if (video) {
       layer.videoBase = video;
-      layer.video = new LayerVideo(layer.element, video, this.motion && this.visible);
+      layer.video = this.createVideo(layer, video, cls);
     }
   }
 
   async showClass(cls: ClientClass, video: string | undefined, panel: HTMLElement, animate = true) {
     const token = ++this.token;
     await Promise.race([
-      Promise.all([loadImage(cls.art), loadImage(cls.emblem)]),
+      Promise.all([loadImage(video ? posterOf(video) : cls.art), loadImage(cls.emblem)]),
       new Promise((resolve) => setTimeout(resolve, ART_WAIT_MS)),
     ]);
     // A newer selection was made while the artwork loaded.
@@ -107,10 +110,15 @@ export class StageView {
     this.particles.set(cls.particles, cls.accent);
     if (!this.motion) this.particles.clear();
 
+    // Artwork hidden behind a clip must not flash up on its way out.
+    if (this.root.dataset.footage === 'on') this.character.replaceChildren();
+
     const layer = this.addLayer(cls, video);
     const oldCutouts = Array.from(this.character.children);
-    const cutout = this.addCutout(cls);
-    this.emblem.style.setProperty('--emblem', `url(${cls.emblem})`);
+    const cutout = video ? undefined : this.addCutout(cls);
+    this.setFootage(Boolean(video));
+    // With a clip, the previous emblem fades out; swapping it first would flash the new one.
+    if (!video) this.setEmblem(cls);
     for (const name of this.names) {
       name.replaceChildren(
         ...[...cls.title].map((letter) => {
@@ -124,7 +132,7 @@ export class StageView {
     this.leaving.push(...oldCutouts);
     if (!animate) return this.settle();
     if (this.reduced.matches) {
-      this.fadeIn([layer.element, cutout], 200);
+      this.fadeIn(cutout ? [layer.element, cutout] : [layer.element], 200);
       return this.settleAfter(200, token);
     }
 
@@ -134,21 +142,23 @@ export class StageView {
         easing: 'ease-in',
       });
     }
-    this.openDoor(layer.element, cls.emblem);
-    this.play(
-      cutout,
-      [
-        { opacity: 0, transform: 'translateX(16%) scale(1.06)' },
-        { opacity: 1, offset: 0.45 },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 700, delay: 200, easing: OVERSHOOT },
-    );
-    this.play(this.emblem, [{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 0.3, transform: 'none' }], {
-      duration: 600,
-      delay: 320,
-      easing: EASE_OUT,
-    });
+    this.fadeIn([layer.element], 450);
+    if (cutout) {
+      this.play(
+        cutout,
+        [
+          { opacity: 0, transform: 'translateX(16%) scale(1.06)' },
+          { opacity: 1, offset: 0.45 },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 700, delay: 200, easing: OVERSHOOT },
+      );
+      this.play(this.emblem, [{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 0.3, transform: 'none' }], {
+        duration: 600,
+        delay: 320,
+        easing: EASE_OUT,
+      });
+    }
     for (const name of this.names) {
       Array.from(name.children).forEach((letter, index) => {
         this.play(
@@ -177,6 +187,8 @@ export class StageView {
     const token = ++this.token;
     this.settle();
     const layer = this.addLayer(cls, video);
+    if (video) this.setFootage(true);
+    else this.showArt(cls);
     if (this.reduced.matches) {
       this.fadeIn([layer.element], 200);
       return this.settleAfter(200, token);
@@ -203,37 +215,12 @@ export class StageView {
 
   // ── internals ────────────────────────────────────────────────────────────
 
-  private openDoor(layer: HTMLElement, emblem: string) {
-    const { width, height } = this.backdrop.getBoundingClientRect();
-    const styles = getComputedStyle(this.emblem);
-    const x = parseFloat(styles.left);
-    const y = parseFloat(styles.top);
-    const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-    const door = Math.min(width, height) * 0.7;
-
-    layer.style.maskImage = `url(${emblem}), radial-gradient(circle closest-side, #000 84%, transparent)`;
-    layer.style.maskRepeat = 'no-repeat';
-    layer.style.maskSize = 'var(--door) var(--door), var(--iris) var(--iris)';
-    layer.style.maskPosition = ['--door', '--iris']
-      .map((size) => `calc(${x}px - var(${size}) / 2) calc(${y}px - var(${size}) / 2)`)
-      .join(', ');
-    this.play(
-      layer,
-      [
-        { '--door': '0px', '--iris': '0px', easing: EASE_OUT },
-        { '--door': `${door}px`, '--iris': '0px', offset: 0.5, easing: 'cubic-bezier(0.7, 0, 0.6, 1)' },
-        { '--door': `${reach * 3}px`, '--iris': `${(reach * 2) / 0.8}px` },
-      ] as Keyframe[],
-      { duration: 820 },
-    );
-  }
-
   private addLayer(cls: ClientClass, video?: string): Layer {
     const element = document.createElement('div');
     element.className = 'stage-layer';
     const wash = document.createElement('div');
     wash.className = 'stage-wash';
-    if (cls.art) wash.style.setProperty('--art', `url(${cls.art})`);
+    if (cls.art && !video) wash.style.setProperty('--art', `url(${cls.art})`);
     wash.style.setProperty('--wash', cls.accent);
     element.append(wash);
     this.backdrop.append(element);
@@ -241,7 +228,7 @@ export class StageView {
     // Only the newest clip runs.
     this.layers.forEach((layer) => layer.video?.setPlaying(false));
     const layer: Layer = { element, videoBase: video };
-    if (video) layer.video = new LayerVideo(element, video, this.motion && this.visible);
+    if (video) layer.video = this.createVideo(layer, video, cls);
     this.layers.push(layer);
     return layer;
   }
@@ -271,7 +258,7 @@ export class StageView {
     }, ms + 60);
   }
 
-  /** Jumps to the end state: one layer, one cutout, no running animation. */
+  /** Jumps to the end state: one layer, at most one cutout, no running animation. */
   private settle() {
     this.running.forEach((animation) => animation.cancel());
     this.running.clear();
@@ -282,8 +269,33 @@ export class StageView {
       old.video?.dispose();
       old.element.remove();
     }
-    const current = this.layers[0].element.style;
-    for (const name of ['mask-image', 'mask-repeat', 'mask-size', 'mask-position']) current.removeProperty(name);
+  }
+
+  private createVideo(layer: Layer, base: string, cls: ClientClass) {
+    const current = () => layer === this.layers.at(-1);
+    return new LayerVideo(layer.element, base, this.motion && this.visible, {
+      onPlaying: () => current() && this.setFootage(true),
+      onMissing: () => {
+        if (!current()) return;
+        if (cls.art) layer.element.querySelector<HTMLElement>('.stage-wash')?.style.setProperty('--art', `url(${cls.art})`);
+        this.showArt(cls);
+      },
+    });
+  }
+
+  private setEmblem(cls: ClientClass) {
+    this.emblem.style.setProperty('--emblem', `url(${cls.emblem})`);
+  }
+
+  private setFootage(on: boolean) {
+    this.root.dataset.footage = on ? 'on' : 'off';
+  }
+
+  /** The stand-in for a class or spec without a clip, or whose files are missing. */
+  private showArt(cls: ClientClass) {
+    this.setFootage(false);
+    this.setEmblem(cls);
+    if (!this.character.childElementCount) this.addCutout(cls);
   }
 
   private applyMotion() {

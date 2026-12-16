@@ -6,7 +6,6 @@ traits:
   - Rage
   - Weakness Exposure
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: lightstream
 arkPassive: "Grace of the Empress"
 tagline: "Stack cards on the enemy, then detonate them with Ruin skills in a fast, flowing loop."

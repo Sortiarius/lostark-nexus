@@ -2,11 +2,38 @@
  * Selection on the class showcase: class, spec and build, kept in the URL as
  * `?class=…&spec=…&build=…`. All panels are already in the page; this only
  * switches them and tells the stage what to show.
+ *
+ * The first class comes from the URL, else from the last selection in this tab
+ * (so that coming back through any link shows it again), else it is random.
  */
-import type { ClientClass, ClientSpec } from './client';
+import { defaultVideo, type ClientClass, type ClientSpec } from './client';
 import { StageView } from './transitions';
 
 const MOTION_KEY = 'showcase-motion';
+/** Last selection, for this tab only: a new visit starts on a random class. */
+const SELECTION_KEY = 'showcase-selection';
+
+interface Selection {
+  class?: string;
+  spec?: string;
+  build?: string;
+}
+
+function readSelection(): Selection {
+  try {
+    return JSON.parse(sessionStorage.getItem(SELECTION_KEY) ?? '{}') as Selection;
+  } catch {
+    return {};
+  }
+}
+
+function saveSelection(selection: Selection) {
+  try {
+    sessionStorage.setItem(SELECTION_KEY, JSON.stringify(selection));
+  } catch {
+    // Not remembered when storage is blocked.
+  }
+}
 
 /** Next index for an arrow, Home or End key, or undefined for any other key. */
 function stepIndex(key: string, index: number, count: number): number | undefined {
@@ -36,7 +63,14 @@ export function initShowcase() {
   const classes = JSON.parse(data.textContent ?? '[]') as ClientClass[];
   const stage = new StageView(root);
   const roster = root.querySelector<HTMLElement>('[data-roster]')!;
-  const tiles = Array.from(roster.querySelectorAll<HTMLButtonElement>('[data-class]'));
+  const groups = Array.from(roster.querySelectorAll<HTMLElement>('[data-group]'), (element) => ({
+    element,
+    head: element.querySelector<HTMLButtonElement>('[data-group-head]')!,
+    body: element.querySelector<HTMLElement>('.group-body')!,
+    strip: element.querySelector<HTMLElement>('[data-tiles]')!,
+    tiles: Array.from(element.querySelectorAll<HTMLButtonElement>('[data-class]')),
+  }));
+  type Group = (typeof groups)[number];
   const announce = root.querySelector<HTMLElement>('[data-announce]')!;
   const toggle = root.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
 
@@ -56,6 +90,11 @@ export function initShowcase() {
       else url.searchParams.delete(key);
     }
     history.replaceState(history.state, '', url);
+    remember();
+  }
+
+  function remember() {
+    saveSelection({ class: cls.id, spec: spec?.id, build: buildId });
   }
 
   /** Shows the current spec and build inside the current class panel. */
@@ -88,6 +127,9 @@ export function initShowcase() {
     panel.querySelectorAll<HTMLElement>('[data-build-detail]').forEach((detail) => {
       detail.hidden = detail.dataset.buildDetail !== build.id;
     });
+    panel.querySelectorAll<HTMLElement>('[data-build-skills]').forEach((row) => {
+      row.hidden = row.dataset.buildSkills !== build.id;
+    });
     panel.querySelector<HTMLAnchorElement>('[data-guide-link]')?.setAttribute('href', build.href);
   }
 
@@ -101,23 +143,41 @@ export function initShowcase() {
     root!.querySelectorAll<HTMLElement>('[data-class-panel]').forEach((panel) => {
       panel.hidden = panel.dataset.classPanel !== cls.id;
     });
-    for (const tile of tiles) {
-      const on = tile.dataset.class === cls.id;
-      tile.setAttribute('aria-checked', String(on));
-      tile.tabIndex = on ? 0 : -1;
-      if (on) centerTile(tile, animate);
+    roster.style.setProperty('--accent', cls.accent);
+    for (const group of groups) {
+      const picked = group.tiles.find((tile) => tile.dataset.class === cls.id);
+      group.element.dataset.picked = String(Boolean(picked));
+      group.tiles.forEach((tile, index) => {
+        tile.setAttribute('aria-checked', String(tile === picked));
+        // Every group keeps one tile that Tab can reach.
+        tile.tabIndex = tile === picked || (!picked && index === 0) ? 0 : -1;
+      });
+      if (picked) {
+        openGroup(group);
+        centerTile(group.strip, picked, animate);
+      }
     }
     renderSpec();
     if (changed) void stage.showClass(cls, videoOf(), panelOf(cls.id), animate);
   }
 
+  /** Shows the classes of one base class. One group is always open, and opening it selects nothing. */
+  function openGroup(target: Group) {
+    for (const group of groups) {
+      const open = group === target;
+      group.element.dataset.open = String(open);
+      group.head.setAttribute('aria-expanded', String(open));
+      group.body.inert = !open;
+    }
+  }
+
   /** Keeps the selected tile in view on the phone strip, without moving the page. */
-  function centerTile(tile: HTMLElement, smooth: boolean) {
-    if (roster.scrollWidth <= roster.clientWidth) return;
-    const offset = tile.getBoundingClientRect().left - roster.getBoundingClientRect().left;
+  function centerTile(strip: HTMLElement, tile: HTMLElement, smooth: boolean) {
+    if (strip.scrollWidth <= strip.clientWidth) return;
+    const offset = tile.getBoundingClientRect().left - strip.getBoundingClientRect().left;
     const calm = !smooth || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    roster.scrollTo({
-      left: roster.scrollLeft + offset - (roster.clientWidth - tile.offsetWidth) / 2,
+    strip.scrollTo({
+      left: strip.scrollLeft + offset - (strip.clientWidth - tile.offsetWidth) / 2,
       behavior: calm ? 'instant' : 'smooth',
     });
   }
@@ -168,17 +228,25 @@ export function initShowcase() {
 
   // ── events ───────────────────────────────────────────────────────────────
 
-  tiles.forEach((tile, index) => {
-    const item = classes.find((entry) => entry.id === tile.dataset.class);
-    const preload = () => item && stage.preload(item);
-    tile.addEventListener('click', () => chooseClass(tile.dataset.class));
-    tile.addEventListener('pointerenter', preload);
-    tile.addEventListener('keydown', (event) => {
-      const next = stepIndex(event.key, index, tiles.length);
+  groups.forEach((group, position) => {
+    group.head.addEventListener('click', () => openGroup(group));
+    group.head.addEventListener('keydown', (event) => {
+      const next = stepIndex(event.key, position, groups.length);
       if (next === undefined) return;
       event.preventDefault();
-      tiles[next].focus({ preventScroll: true });
-      chooseClass(tiles[next].dataset.class);
+      groups[next].head.focus();
+    });
+    group.tiles.forEach((tile, index) => {
+      const item = classes.find((entry) => entry.id === tile.dataset.class);
+      tile.addEventListener('click', () => chooseClass(tile.dataset.class));
+      tile.addEventListener('pointerenter', () => item && stage.preload(item, defaultVideo(item.specs[0])));
+      tile.addEventListener('keydown', (event) => {
+        const next = stepIndex(event.key, index, group.tiles.length);
+        if (next === undefined) return;
+        event.preventDefault();
+        group.tiles[next].focus({ preventScroll: true });
+        chooseClass(group.tiles[next].dataset.class);
+      });
     });
   });
 
@@ -224,9 +292,18 @@ export function initShowcase() {
 
   setMotion(readMotionPreference());
   const params = new URLSearchParams(location.search);
-  const wanted = classes.find((item) => item.id === params.get('class')) ?? cls;
+  const linked = classes.find((item) => item.id === params.get('class'));
+  const saved = readSelection();
+  const remembered = classes.find((item) => item.id === saved.class);
+  const from: Selection = linked
+    ? { spec: params.get('spec') ?? undefined, build: params.get('build') ?? undefined }
+    : remembered
+      ? saved
+      : {};
+  const wanted = linked ?? remembered ?? classes[Math.floor(Math.random() * classes.length)];
   const moved = wanted !== cls;
-  select(wanted, params.get('spec') ?? undefined, params.get('build') ?? undefined, false);
+  select(wanted, from.spec, from.build, false);
   if (!moved) stage.start(cls, videoOf());
+  remember();
   delete document.documentElement.dataset.boot;
 }

@@ -1,448 +1,122 @@
 ---
+/**
+ * Home page: the class showcase fills the first screen; the new-player track,
+ * quick links and a searchable list of every article follow below.
+ */
 import TopNav from '../components/guide/TopNav.astro';
-import ClassIcon from '../components/guide/ClassIcon.astro';
-import { baseClasses } from '../lib/baseClasses';
-import { getPublishedArticles, getPublishedClasses } from '../lib/published';
-import { articleHref, formatArticleDate } from '../lib/articles';
-import { plainText } from '../lib/richText';
-import { img } from '../lib/skills';
-import { getShowcaseGroups } from '../lib/showcase';
+import Showcase from '../components/showcase/Showcase.astro';
+import SectionHead from '../components/home/SectionHead.astro';
+import QuickLinks from '../components/home/QuickLinks.astro';
+import ArticleBrowser from '../components/home/ArticleBrowser.astro';
+import StartHere from '../components/home/StartHere.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import { QUICK_LINKS, START_HERE, getHomeData } from '../lib/home';
 
-const classes = (await getPublishedClasses()).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
-
-const groups = baseClasses
-  .map((baseClass) => ({
-    label: baseClass,
-    classes: classes.filter((cls) => cls.data.baseClass === baseClass),
-  }))
-  .filter((group) => group.classes.length > 0);
-
-/** Classes pictured on the showcase banner, left to right. */
-const BANNER_CLASSES = ['slayer', 'bard', 'souleater', 'guardianknight', 'sorceress', 'striker'];
-const showcase = (await getShowcaseGroups()).flatMap((group) => group.classes);
-const bannerClasses = BANNER_CLASSES.flatMap((id) => showcase.find((cls) => cls.id === id) ?? []);
-
-const articles = (await getPublishedArticles()).map((article) => {
-  const title = article.data.title;
-  const summary = plainText(article.data.summary ?? article.data.description ?? '');
-  const tags = article.data.tags;
-  return {
-    href: articleHref(article),
-    title,
-    summary,
-    image: article.data.heroImage ? img(article.data.heroImage) : undefined,
-    tags,
-    date: formatArticleDate(article.data.date),
-    searchText: [title, summary, ...tags].join(' '),
-  };
-});
-const articleTags = [...new Set(articles.flatMap((article) => article.tags))].sort((a, b) =>
-  a.localeCompare(b),
-);
+const { articles, classes } = await getHomeData();
+/** The new-player track is hidden for now; set to true to bring it back. */
+const SHOW_START_HERE = false;
+const description = `Community-driven Lost Ark guides for all ${classes.length} classes: playstyles, builds, rotations and more.`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <title>Lost Ark Guides</title>
+    <meta name="description" content={description} />
+    <title>Lost Ark Nexus</title>
     <link rel="stylesheet" href="/css/style.css" />
-    <style>
-      .guide-index {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 48px 24px;
-      }
-      .showcase-banner {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        height: 168px;
-        margin-bottom: 40px;
-        padding-left: 32px;
-        overflow: hidden;
-        background: linear-gradient(100deg, var(--bg3) 30%, var(--bg4));
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        color: var(--text);
-        text-decoration: none;
-        transition: border-color 0.15s;
-      }
-      .showcase-banner:hover {
-        border-color: var(--gold-dim);
-      }
-      .showcase-banner-title {
-        display: block;
-        font-family: var(--font-display);
-        font-size: 30px;
-        font-style: italic;
-        font-weight: 900;
-        line-height: 1.15;
-        color: var(--white);
-      }
-      .showcase-banner-text {
-        display: block;
-        margin-top: 6px;
-        font-size: 15px;
-      }
-      .showcase-banner-strip {
-        display: flex;
-        flex-shrink: 0;
-        gap: 6px;
-        height: 100%;
-        margin-right: -14px;
-      }
-      .showcase-banner-tile {
-        width: 84px;
-        overflow: hidden;
-        transform: skewX(-10deg);
-        background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 20%, var(--bg3)), color-mix(in srgb, var(--tile) 60%, var(--bg3)));
-      }
-      .showcase-banner-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transform: skewX(10deg) scale(1.4);
-        transition: transform 0.3s ease-out;
-      }
-      .showcase-banner:hover .showcase-banner-tile img {
-        transform: skewX(10deg) scale(1.5);
-      }
-      @media (max-width: 900px) {
-        .showcase-banner-tile:nth-child(n + 4) {
-          display: none;
-        }
-      }
-      @media (max-width: 640px) {
-        .showcase-banner {
-          height: 140px;
-          padding-left: 18px;
-          gap: 14px;
-        }
-        .showcase-banner-title {
-          font-size: 22px;
-        }
-        .showcase-banner-tile {
-          width: 58px;
-        }
-        .showcase-banner-tile:nth-child(n + 3) {
-          display: none;
-        }
-      }
-      .guide-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        list-style: none;
-        padding: 0;
-      }
-      .guide-list a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 16px 20px;
-        color: var(--text-bright);
-        text-decoration: none;
-        transition: border-color 0.15s;
-      }
-      .guide-list a:hover {
-        border-color: var(--gold-dim);
-      }
-      .guide-group {
-        margin-top: 32px;
-      }
-      .guide-group-title {
-        font-family: var(--font-display);
-        font-size: 14px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--gold);
-        margin: 0 0 12px;
-      }
-      .guide-list-name {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .guide-list .updated {
-        font-family: var(--font-mono);
-        font-size: 13px;
-        color: var(--text-dim);
-      }
-      .article-filters {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px 16px;
-        margin-bottom: 16px;
-      }
-      .article-search {
-        flex: 0 1 260px;
-        width: 260px;
-        max-width: 100%;
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 7px 12px;
-        color: var(--text-bright);
-        font: inherit;
-        font-size: 14px;
-      }
-      @media (max-width: 640px) {
-        .article-search {
-          flex-basis: 100%;
-          width: 100%;
-        }
-      }
-      .article-search:focus {
-        outline: none;
-        border-color: var(--gold-dim);
-      }
-      .article-tags {
-        display: flex;
-        flex: 1 1 0;
-        flex-wrap: wrap;
-        gap: 6px;
-        min-width: 0;
-      }
-      .article-tag-filter,
-      .article-tag-chip {
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 3px 10px;
-        color: var(--text-dim);
-        font: inherit;
-        font-size: 13px;
-      }
-      .article-tag-filter {
-        cursor: pointer;
-      }
-      .article-tag-filter.active {
-        border-color: var(--gold);
-        color: var(--gold);
-      }
-      .article-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        list-style: none;
-        padding: 0;
-      }
-      .article-item[hidden],
-      .article-empty[hidden] {
-        display: none;
-      }
-      .article-item-link {
-        display: flex;
-        align-items: stretch;
-        background: var(--bg3);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        overflow: hidden;
-        color: var(--text-bright);
-        text-decoration: none;
-        transition: border-color 0.15s;
-      }
-      .article-item-media {
-        position: relative;
-        display: block;
-        width: 280px;
-        flex-shrink: 0;
-        overflow: hidden;
-        background: var(--bg4);
-      }
-      .article-item-thumb {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.3s ease;
-      }
-      .article-item-link:hover .article-item-thumb {
-        transform: scale(1.05);
-      }
-      .article-item-text {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 4px;
-        min-width: 0;
-        padding: 16px 20px;
-      }
-      @media (max-width: 640px) {
-        .article-item-media {
-          width: 120px;
-        }
-        .article-item-text {
-          padding: 12px 14px;
-        }
-      }
-      .article-item-link:hover {
-        border-color: var(--gold-dim);
-      }
-      .article-item-title {
-        font-family: var(--font-display);
-        color: var(--gold);
-        font-size: 16px;
-      }
-      .article-item-summary {
-        color: var(--text-dim);
-        font-size: 14px;
-      }
-      .article-item-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        align-items: center;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--text-dim);
-      }
-      .article-empty {
-        color: var(--text-dim);
-      }
-    </style>
   </head>
   <body>
     <TopNav />
-    <div class="guide-index">
-      <a class="showcase-banner" href="/classes/">
-        <span>
-          <span class="showcase-banner-title">Find your class</span>
-          <span class="showcase-banner-text">Meet all {showcase.length} classes, their specs and builds.</span>
-        </span>
-        <span class="showcase-banner-strip" aria-hidden="true">
-          {bannerClasses.map((cls) => (
-            <span class="showcase-banner-tile" style={`--tile:${cls.accent}`}>
-              <img src={cls.portrait} alt="" width="132" height="198" />
-            </span>
-          ))}
-        </span>
-      </a>
-      <h2>Guides</h2>
+    <Showcase
+      scrollCue={SHOW_START_HERE ? { href: '#start', label: 'New player? Start here' } : { href: '#quick-links', label: 'Quick links & articles' }}
+    />
+
+    <div class="home">
+      <section class="intro" aria-label="About Lost Ark Nexus">
+        <p class="intro-kicker">Lost Ark Nexus</p>
+        <p class="intro-text">
+          Community-driven guides for all {classes.length} classes, hand-crafted and maintained by class mentors,
+          theorycrafters and veterans.
+        </p>
+      </section>
+
       {
-        groups.map((group) => (
-          <section class="guide-group">
-            <h3 class="guide-group-title">{group.label}</h3>
-            <ul class="guide-list">
-              {group.classes.map((cls) => (
-                <li>
-                  <a href={`/guides/${cls.id}/`}>
-                    <span class="guide-list-name">
-                      <ClassIcon icon={cls.data.icon} size={32} />
-                      <span>{cls.data.title}</span>
-                    </span>
-                    {cls.data.lastUpdated && (
-                      <span class="updated">Updated {cls.data.lastUpdated}</span>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        SHOW_START_HERE && (
+          <section class="home-section" id="start" aria-labelledby="start-title">
+            <StartHere steps={START_HERE} titleId="start-title" />
           </section>
-        ))
+        )
       }
+
+      <section class="home-section" id="quick-links" aria-labelledby="tools">
+        <SectionHead kicker="Tools & hubs" title="Quick links" id="tools" />
+        <QuickLinks links={QUICK_LINKS} />
+      </section>
+
       {
         articles.length > 0 && (
-          <section class="guide-group" data-article-index>
-            <h3 class="guide-group-title">Articles</h3>
-            <div class="article-filters">
-              <input
-                type="search"
-                class="article-search"
-                placeholder="Search articles"
-                aria-label="Search articles"
-                data-article-search
-              />
-              <div class="article-tags" role="group" aria-label="Filter by tag">
-                {articleTags.map((tag) => (
-                  <button type="button" class="article-tag-filter" aria-pressed="false" data-article-tag={tag}>
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <ul class="article-list">
-              {articles.map((article) => (
-                <li class="article-item" data-article-item data-article-search={article.searchText} data-article-tags={JSON.stringify(article.tags)}>
-                  <a class="article-item-link" href={article.href}>
-                    {
-                      article.image && (
-                        <span class="article-item-media">
-                          <img class="article-item-thumb" src={article.image} alt="" loading="lazy" />
-                        </span>
-                      )
-                    }
-                    <span class="article-item-text">
-                      <span class="article-item-title">{article.title}</span>
-                      {article.summary && <span class="article-item-summary">{article.summary}</span>}
-                      <span class="article-item-meta">
-                        <time datetime={article.date}>{article.date}</time>
-                        {article.tags.map((tag) => <span class="article-tag-chip">{tag}</span>)}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p class="article-empty" data-article-empty hidden>No articles match your search.</p>
+          <section class="home-section" id="articles" aria-labelledby="articles-title">
+            <SectionHead kicker="Articles" title="Guides & articles" id="articles-title" />
+            <ArticleBrowser articles={articles} />
           </section>
         )
       }
     </div>
-    <script>
-      import { normalize } from '../lib/search';
 
-      const section = document.querySelector<HTMLElement>('[data-article-index]');
-      if (section) {
-        const search = section.querySelector<HTMLInputElement>('[data-article-search]')!;
-        const tagButtons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-article-tag]'));
-        const items = Array.from(section.querySelectorAll<HTMLElement>('[data-article-item]'));
-        const empty = section.querySelector<HTMLElement>('[data-article-empty]')!;
-        const selectedTags = new Set<string>();
-
-        function apply() {
-          const tokens = normalize(search.value).split(' ').filter(Boolean);
-          let visible = 0;
-          for (const item of items) {
-            const haystack = normalize(item.dataset.articleSearch ?? '');
-            const tags = JSON.parse(item.dataset.articleTags ?? '[]') as string[];
-            const matches =
-              tokens.every((token) => haystack.includes(token)) &&
-              [...selectedTags].every((tag) => tags.includes(tag));
-            item.hidden = !matches;
-            if (matches) visible++;
-          }
-          empty.hidden = visible > 0;
-        }
-
-        search.addEventListener('input', apply);
-
-        for (const button of tagButtons) {
-          button.addEventListener('click', () => {
-            const tag = button.dataset.articleTag ?? '';
-            const on = !selectedTags.has(tag);
-            if (on) selectedTags.add(tag);
-            else selectedTags.delete(tag);
-            button.setAttribute('aria-pressed', String(on));
-            button.classList.toggle('active', on);
-            apply();
-          });
-        }
-      }
-    </script>
+    <SiteFooter />
   </body>
 </html>
+
+<style>
+  .home {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .intro {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 40px 0 0;
+  }
+  .intro-kicker {
+    flex-shrink: 0;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .intro-text {
+    max-width: 680px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .home-section {
+    margin-top: 72px;
+    scroll-margin-top: 90px;
+  }
+
+  @media (max-width: 640px) {
+    .home {
+      padding: 0 16px;
+    }
+    .intro {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .home-section {
+      margin-top: 56px;
+    }
+  }
+</style>

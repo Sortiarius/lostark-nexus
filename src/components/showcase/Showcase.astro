@@ -1,0 +1,316 @@
+---
+/**
+ * Class showcase: pick a base class and a class, then a spec and a build.
+ * The first screen of the home page. A link such as
+ * `/?class=souleater&spec=full-moon&build=333-possession` opens a selection.
+ */
+import Roster from './Roster.astro';
+import Stage from './Stage.astro';
+import StageInfo from './StageInfo.astro';
+import { getShowcaseGroups } from '../../lib/showcase';
+import { defaultVideo, toClientClass } from '../../lib/showcase/client';
+
+interface Props {
+  /** Class in the HTML. The script replaces it with the last or a random one; without scripts it stays. */
+  defaultClass?: string;
+  /** Link along the bottom edge that points at the content below, e.g. on the home page. */
+  scrollCue?: { href: string; label: string };
+}
+
+const { defaultClass = 'scrapper', scrollCue } = Astro.props;
+
+const groups = await getShowcaseGroups();
+const classes = groups.flatMap((group) => group.classes);
+const initial = classes.find((cls) => cls.id === defaultClass) ?? classes[0];
+const video = defaultVideo(initial.specs[0]);
+const payload = JSON.stringify(classes.map(toClientClass)).replace(/</g, '\\u003c');
+---
+
+<script is:inline>
+  // Hides the class in the HTML while the script picks the linked, last or a random one.
+  document.documentElement.dataset.boot = '';
+  setTimeout(() => delete document.documentElement.dataset.boot, 3000);
+</script>
+<main
+  class="showcase"
+  data-showcase
+  data-class={initial.id}
+  data-motion="on"
+  data-footage={video ? 'on' : 'off'}
+  style={`--accent:${initial.accent};--letters:${initial.title.length}`}
+>
+  <h1 class="visually-hidden">Class showcase</h1>
+  <Stage cls={initial} video={video} />
+  <div class="showcase-info">
+    {classes.map((cls) => <StageInfo cls={cls} active={cls === initial} />)}
+  </div>
+  <button type="button" class="motion-toggle" data-motion-toggle aria-label="Pause motion">
+    <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+    </svg>
+    <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7 4l13 8-13 8z"></path>
+    </svg>
+  </button>
+  <div class="showcase-roster">
+    <Roster groups={groups} activeId={initial.id} />
+  </div>
+  {
+    scrollCue && (
+      <a class="showcase-scroll" href={scrollCue.href}>
+        {scrollCue.label}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    )
+  }
+  <p class="visually-hidden" aria-live="polite" data-announce></p>
+</main>
+<script type="application/json" data-showcase-data set:html={payload} />
+<script>
+  import { initShowcase } from '../../lib/showcase/controller';
+  initShowcase();
+</script>
+
+<style is:global>
+  /* Registered so that the class colour can be animated. */
+  @property --accent {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #a37dd4;
+  }
+
+  .showcase {
+    --slant: -10deg;
+    /* Marks support specs, and the classes that have one. */
+    --support: #4be36a;
+    --nav-h: 65px;
+    --gutter: clamp(20px, 4vw, 72px);
+    /* Room the picker takes at the bottom edge: none while it is a column. */
+    --roster-h: 40px;
+    --picker-w: clamp(290px, 23vw, 350px);
+    --head-h: 46px;
+    --tile-h: 82px;
+    --stage-h: max(720px, calc(100svh - var(--nav-h)));
+    --stage-cx: 59%;
+    --stage-cy: 42%;
+    --art-bottom: calc(var(--roster-h) - 46px);
+    --art-height: calc((var(--stage-h) - var(--roster-h)) * 1.02);
+    --name-top: 66px;
+    /* Long names shrink so that they and the emblem stay within the text column. */
+    --name-size: min(10svh, 5.4vw, 88px, calc(42vw / (var(--letters) * 0.62 + 1.2)));
+    /* The emblem left of the name. */
+    --mark: calc(var(--name-size) * 0.92);
+    position: relative;
+    z-index: 1;
+    min-height: var(--stage-h);
+    overflow: hidden;
+    isolation: isolate;
+    transition: --accent 0.6s ease;
+  }
+  .showcase-info {
+    position: relative;
+    z-index: 1;
+    width: min(560px, 46vw);
+    padding: 26px 0 calc(var(--roster-h) + 20px) var(--gutter);
+    box-sizing: content-box;
+  }
+  .showcase-roster {
+    position: absolute;
+    top: 20px;
+    right: var(--gutter);
+    z-index: 2;
+    width: var(--picker-w);
+  }
+  .motion-toggle {
+    position: absolute;
+    top: 20px;
+    right: var(--gutter);
+    /* Above the picker, whose heading row runs underneath. */
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(10, 11, 15, 0.6);
+    border: 1px solid var(--border-bright);
+    border-radius: 50%;
+    color: var(--text-bright);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .motion-toggle:hover {
+    border-color: var(--accent);
+  }
+  .motion-toggle:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .showcase[data-motion='on'] .icon-play,
+  .showcase[data-motion='off'] .icon-pause {
+    display: none;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html[data-boot] .stage,
+  html[data-boot] .showcase-info {
+    visibility: hidden;
+  }
+
+  @media (max-width: 1199px) {
+    .showcase {
+      --roster-h: 182px;
+      --head-h: 48px;
+      --stage-cx: 77%;
+      --art-height: min(calc((var(--stage-h) - var(--roster-h)) * 1.02), 82vw);
+      --stage-h: max(780px, calc(100svh - var(--nav-h)));
+      --name-size: min(10svh, 7vw, calc(56vw / (var(--letters) * 0.62 + 1.2)));
+    }
+    .showcase-info {
+      width: 50vw;
+    }
+    /* Upright screens show part of the clip; this part puts the action beside the text. */
+    .stage-layer > video,
+    .stage-layer > img {
+      object-position: 36% 50%;
+    }
+    .showcase-roster {
+      inset: auto 0 0;
+      width: auto;
+      padding: 0 var(--gutter) 16px;
+    }
+  }
+
+  /* Laptop heights: tighter, so that the roster stays on the first screen. */
+  @media (max-height: 800px) and (min-width: 768px) {
+    .showcase {
+      --roster-h: 24px;
+      --head-h: 38px;
+      --tile-h: 66px;
+      --stage-h: max(590px, calc(100svh - var(--nav-h)));
+      --name-top: 48px;
+      --name-size: min(10svh, 5vw, calc(42vw / (var(--letters) * 0.62 + 1.2)));
+    }
+    .showcase-info {
+      padding-top: 14px;
+      padding-bottom: calc(var(--roster-h) + 8px);
+    }
+    .showcase-info .stage-info {
+      gap: 10px;
+    }
+    .showcase-info .spec-panel {
+      gap: 9px;
+    }
+    .showcase-info .spec-tab {
+      min-height: 48px;
+      padding-block: 5px;
+    }
+  }
+  @media (max-height: 800px) and (min-width: 768px) and (max-width: 1199px) {
+    .showcase {
+      --roster-h: 150px;
+    }
+  }
+
+  /* Phones: the character on top, text below, roster fixed to the bottom edge. */
+  @media (max-width: 767px) {
+    .showcase {
+      --nav-h: 53px;
+      --roster-h: 142px;
+      --head-h: 44px;
+      --tile-h: 64px;
+      --stage-cx: 54%;
+      --stage-cy: 165px;
+      --art-height: 315px;
+      --art-bottom: auto;
+      --name-top: 248px;
+      --name-size: min(13vw, calc(86vw / (var(--letters) * 0.62 + 1.2)));
+      overflow: clip;
+    }
+    .stage > .stage-name {
+      z-index: 1;
+    }
+    .showcase-cutout {
+      top: 0;
+    }
+    .stage-grade::before {
+      background:
+        linear-gradient(180deg, transparent 130px, rgba(10, 11, 15, 0.86) 270px, var(--bg) 410px),
+        color-mix(in srgb, var(--accent) 12%, rgba(10, 11, 15, 0.25));
+    }
+    .stage-grade::after {
+      background:
+        linear-gradient(180deg, transparent 150px, rgba(10, 11, 15, 0.8) 262px, var(--bg) 328px),
+        color-mix(in srgb, var(--accent) 5%, transparent);
+    }
+    .stage-emblem {
+      width: 290px;
+    }
+    /* The clip fills the top, not the whole page height, which would enlarge it far too much. */
+    .stage-layer > video,
+    .stage-layer > img {
+      height: 330px;
+      object-position: 60% 50%;
+    }
+    .showcase-info {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 208px var(--gutter) 28px;
+    }
+    .showcase-roster {
+      position: sticky;
+      bottom: 0;
+      padding: 0;
+      background: linear-gradient(0deg, var(--bg) 90%, transparent);
+    }
+    .motion-toggle {
+      top: 12px;
+    }
+  }
+
+  /* Points at the content under the showcase. Only where the bottom edge is free of the picker. */
+  .showcase-scroll {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 18px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .showcase-scroll:hover {
+    color: var(--gold);
+  }
+  .showcase-scroll svg {
+    animation: showcase-nudge 1.8s ease-in-out infinite;
+  }
+  @keyframes showcase-nudge {
+    50% { transform: translateY(3px); }
+  }
+  .showcase[data-motion='off'] .showcase-scroll svg {
+    animation: none;
+  }
+  @media (max-width: 1199px), (prefers-reduced-motion: reduce) {
+    .showcase-scroll svg {
+      animation: none;
+    }
+  }
+  @media (max-width: 1199px) {
+    .showcase-scroll {
+      display: none;
+    }
+  }
+</style>

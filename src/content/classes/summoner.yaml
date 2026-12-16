@@ -4,11 +4,14 @@ subtitle: Lost Ark Nexus Guide
 description: Summoner guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Mage/Mage_Summoner.png
 heroImage: images/background/Summoner.webp
-incomplete: true
+editors: Delay
+note: >-
+  Community-compiled class information. This is not meant as a new player guide, if you are a new player we suggest reading
+  <a href="https://maxroll.gg/lost-ark/category/build-guides" target="_blank">Maxroll's Build Guides</a> instead.
+  If you have any feedback or want to help with class discussions, join our <a href="https://discord.gg/loanexus" target="_blank">Discord</a>!
 background: images/ClassBackgrounds/Mage/BG_Summoner.webp
 showcase:
   accent: "#a58bf2"
-  fantasy: "Never fights alone."
   particles: motes
   portrait: { x: 0.6, y: 0.29, size: 0.2 }
   signatureSkills: ["Ancient Spear", "Maririn", "Shurdi", "Pauru"]

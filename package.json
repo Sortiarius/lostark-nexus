@@ -16,8 +16,10 @@
     "data:arkpassive": "node scripts/build-arkpassive.mjs",
     "data:engravings": "node scripts/build-engravings.mjs",
     "data:items": "node scripts/build-items.mjs",
+    "data:map-icons": "node scripts/build-map-icons.mjs",
     "data:skills": "node scripts/build-skills.mjs",
     "data:showcase": "node scripts/build-showcase-art.mjs",
+    "data:signature-skills": "node scripts/build-signature-skills.mjs",
     "data:tripods": "node scripts/build-tripods.mjs",
     "encode:showcase": "node scripts/encode-showcase.mjs"
   },

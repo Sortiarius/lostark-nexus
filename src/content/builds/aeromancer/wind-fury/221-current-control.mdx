@@ -1,0 +1,628 @@
+---
+spec: aeromancer/wind-fury
+label: 221 Current Control
+title: Wind Fury Aeromancer Guide
+subtitle: Aeromancer
+icon: Space Cleave
+summary: "Keep your shield up for bonus damage and mana regeneration. [[core:Current Control]], [[core:Upward Current]] and [[core:Driving Hit]]."
+order: 1
+description: 221 Current Control Wind Fury Aeromancer guide with ark grid, ark passives, engravings, skills, gems, rotation and FAQ.
+lastUpdated: April 7, 2026
+---
+
+<Section id="overview" title="Overview">
+Recommended core after [End of the Abyss balance patch](https://www.playlostark.com/en-us/game/releases/ends-of-the-abyss). Other cores remain competitive if the play style doesn't feel right.
+
+Current Control cores are focused on boosting your damage while you have a shield. As an additional bonus, activating the Destiny effect increases your Mana regeneration which, in turn, makes the build less reliant on support for Mana.
+
+The setup has the highest ceiling in Trixion and is performing better than Wind Blade in homework raids due to a more condensed rotation.
+
+The downside of the core is needing to maintain your shield, which reduces the opportunities to push immune certain patterns without support care.
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_99.png"
+  label="Critical Rate"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Tornado', name: 'Tornado', duration: '12s' },
+    { icon: 'Spread', name: 'Spread', duration: '8s' },
+    { icon: 'Thick Fog', name: 'Thick Fog', duration: '12s' },
+  ]}
+>
+
+On hit, Critical Rate of all party members against the foe **+10%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_11.png"
+  label="Attack & Movement Speed"
+  type="Identity Synergy"
+  skills={[
+    { icon: 'Sun Shower', name: 'Sun Shower', duration: '8s' },
+  ]}
+>
+
+Attack and Movement Speed of allies **+12%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_46.png"
+  label="Party Protection"
+  type="Situational Synergy"
+  skills={[
+    { icon: 'Face to Face', name: 'Face to Face' },
+    { icon: 'Rainstorm', name: 'Rainstorm' },
+    { icon: 'Spring Breeze', name: 'Spring Breeze', duration: '3s' },
+  ]}
+>
+
+- Face to Face: damage taken by party members inside the skill effect **-50%**
+- Rainstorm: foe Attack Power **-25%**
+- Spring Breeze: allies inside the skill effect gain a shield of **25%** of your max HP, refreshed periodically
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Tornado" />: Best tripod option on row 1.
+- <Skill name="Spread" />: Conflicts with Builder tripod. Not viable before Ark Grid.
+- <Skill name="Thick Fog" />: Skill is less reliable than <Skill name="Tornado" />. Viable with Drizzle.
+- <Skill name="Sun Shower" />: Synergy automatically active when skill is active.
+- <Skill name="Face to Face" />: Skill itself is not considered before Ark Grid due to low damage and high cooldown. Niche tripod option post Ark Grid as it is a damage loss.
+- <Skill name="Rainstorm" />: Tripod conflicts with identity generation tripod so not taken.
+- <Skill name="Spring Breeze" />: Skill does close to 0 damage. Skill is potentially taken after Ark Grid on some builds. Effect comes from tripod.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<Box class="ark-passives-box">
+<Tabs
+  variant="pills"
+  tabs={[
+    { id: 'cc-standard', label: 'Standard', active: true },
+    { id: 'cc-high-swift', label: 'High Swift' },
+  ]}
+>
+<Panel id="cc-standard" active>
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="16/30" />
+      <ArkItem label="Swiftness" value="24/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="1/2" />
+      <ArkItem label="Unlimited Magick" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Master" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Wind Fury" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ventilation" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Swiftness" class="Aeromancer" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Space Cleave" value="3/3" />
+      <ArkItem label="Path of the Wind" value="2/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Aeromancer" value="5/5" />
+      <ArkItem label="Release Potential" class="Aeromancer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Aeromancer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Trained Cleave" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Standard build with no requirements for bracelet. Assumes ~6% Critical Rate from 10x <Engraving name="Adrenaline" /> books + Rings.
+
+Build can be adjusted depending on situation. Adjustments should maintain ~95% Critical Rate or above. Consult the table below for simple modifications:
+
+<Table>
+  <TableColumn width="1fr">Situation</TableColumn>
+  <TableColumn width="0.7fr">Stat spread</TableColumn>
+  <TableColumn width="1.5fr">Node changes</TableColumn>
+  <TableColumn width="1.7fr">Explanation</TableColumn>
+  <TableRow>
+<TableCell>Second crit syn</TableCell>
+<TableCell>29 Swift / 11 Crit</TableCell>
+<TableCell><ArkPassive name="Limit Break" /> 3, <ArkPassive name="Supersonic Breakthrough" /> 2</TableCell>
+<TableCell>We can drop some sources of Critical Rate for higher Evolution Damage and more CDR.</TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell>🐋 Max <Engraving name="Adrenaline" />, 2x Legendary Crit Rate rings</TableCell>
+<TableCell>24 Swift / 16 Crit</TableCell>
+<TableCell><ArkPassive name="Limit Break" /> 2, <ArkPassive name="Keen Sense" /> 1, <ArkPassive name="Master" /> to <ArkPassive name="Pulverize" /></TableCell>
+<TableCell>With extra Crit Rate there are 2 options: either swap <ArkPassive name="Master" /> to <ArkPassive name="Pulverize" /> for more damage per cast, or go higher Swift to cast more. Performance in raid is roughly the same and comes down to personal preference.</TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell>🐋 Max <Engraving name="Adrenaline" />, 2x Legendary Crit Rate rings (prefer faster gameplay)</TableCell>
+<TableCell>26 Swift / 14 Crit</TableCell>
+<TableCell><ArkPassive name="Limit Break" /> 3, <ArkPassive name="Supersonic Breakthrough" /> 2</TableCell>
+<TableCell>Instead of grabbing <ArkPassive name="Pulverize" />, we invest more into the Swift stat and grab some Evo damage from <ArkPassive name="Supersonic Breakthrough" />.</TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell>🐀 Allergic to Feast and Books</TableCell>
+<TableCell>27 Swift / 13 Crit</TableCell>
+<TableCell><ArkPassive name="Zealous Smite" /> 2, <ArkPassive name="Master" /> to <ArkPassive name="Pulverize" /></TableCell>
+<TableCell>The lack of Attack and Movement Speed from Feast means no <ArkPassive name="Supersonic Breakthrough" />. <ArkPassive name="Pulverize" /> is chosen to trade Crit Rate for Evolution damage.</TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell>Attack Speed + Movement Speed bracelet</TableCell>
+<TableCell>24 Swift / 16 Crit</TableCell>
+<TableCell><ArkPassive name="Supersonic Breakthrough" /></TableCell>
+<TableCell>Extra Attack Speed + Movement Speed from the bracelet is enough to make <ArkPassive name="Supersonic Breakthrough" /> give more Evolution damage than <ArkPassive name="Standing Striker" />.</TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell>I don't mind Feast but I don't have books or rings</TableCell>
+<TableCell>27 Swift / 13 Crit</TableCell>
+<TableCell><ArkPassive name="Zealous Smite" /> 2, <ArkPassive name="Supersonic Breakthrough" /></TableCell>
+<TableCell>The lack of Critical Rate severely limits options, but at least you can run <ArkPassive name="Supersonic Breakthrough" />.</TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell>My situation is not listed</TableCell>
+<TableCell>-</TableCell>
+<TableCell>-</TableCell>
+<TableCell>[Consult the Drunk Calculator](https://docs.google.com/spreadsheets/d/1RuvqTt8sTsLkqjJ6rxYjFsV58HOCWvWZBeJQk4LE1KE)</TableCell>
+  </TableRow>
+</Table>
+</Panel>
+
+<Panel id="cc-high-swift">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="13/30" />
+      <ArkItem label="Swiftness" value="27/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Supersonic Breakthrough" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Wind Fury" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ventilation" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Swiftness" class="Aeromancer" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Space Cleave" value="3/3" />
+      <ArkItem label="Path of the Wind" value="2/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Aeromancer" value="5/5" />
+      <ArkItem label="Release Potential" class="Aeromancer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Aeromancer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Trained Cleave" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+High Swift setup drops <ArkPassive name="Unlimited Magick" /> 1 and gets Critical Rate from <ArkPassive name="Zealous Smite" /> 2 instead. This allows running <ArkPassive name="Supersonic Breakthrough" /> and <ArkPassive name="Pulverize" /> to compensate for lost Evolution damage.
+
+Main benefit of the build is simplified setup: the only adjustment needed is <ArkPassive name="Swiftness" /> and <ArkPassive name="Crit" /> stats to get 95%+ Critical Rate. Cooldowns for mana costing skills end up slightly higher (around 2%) while cooldown for X is lower (around 5%), shifting the damage distribution slightly.
+
+Run <Skill name="Whirlpool" /> instead of <Skill name="Wiping Wind" /> if you have mana issues.
+</Panel>
+</Tabs>
+</Box>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Raid Captain']} />
+
+### Pick Two
+
+<Engraving name="Mass Increase" /> and <Engraving name="Barricade" /> are recommended.
+
+<Engravings engravings={['Mass Increase', 'Barricade', 'Cursed Doll', 'Hit Master']} />
+
+- <Engraving name="Mass Increase" /> is always preferred if you can maintain max attack speed.
+- <Engraving name="Barricade" /> is viable because we need to maintain self-shield for all skills and we don't run Reversal tripods consuming the shield.
+- <Engraving name="Cursed Doll" /> has healing negative but has higher multiplier than <Engraving name="Hit Master" />.
+- <Engraving name="Hit Master" /> is weaker but has no demerits.
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Piercing Wind" level="Lvl 14" tripods="2-2-1" runes={['Galewind@Legendary']}>
+
+Umbrella Skill, Main damage skill, Weak Point 2, Paralysis Immunity.
+
+- Reversal tripod is replaced with <Tripod skill="Piercing Wind" name="Cutting" /> at no damage loss thanks to the <Core name="Current Control" /> core.
+- All of the row 1 tripods have the same damage increase; which one to use is a matter of personal preference.
+- <Tripod skill="Piercing Wind" name="Stormblade" /> - The skill now dashes through enemies.
+- <Tripod skill="Piercing Wind" name="Giant Squall" /> - The skill is now ranged.
+- <Tripod skill="Piercing Wind" name="Exquisite Movement" /> - The skill is now a 360 slash around you.
+- **Stagger:** 150 units
+
+</SkillCard>
+
+<SkillCard name="Wind Gimlet" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Legendary']}>
+
+Umbrella Skill, Main damage skill, Paralysis Immunity.
+
+- Reversal tripod is replaced with <Tripod skill="Wind Gimlet" name="Piercing" />, which is a few percentage damage loss even with the <Core name="Current Control" /> core. This damage loss is covered by damage gain in <Skill name="Thunderwind" /> and <Skill name="Space Cleave" />.
+- **Stagger:** 266 units
+
+</SkillCard>
+
+<SkillCard name="Rage" level="Lvl 14" tripods="3-3-1" runes={['Vision@Legendary']}>
+
+Umbrella Skill, Main/Secondary damage skill, Paralysis Immunity.
+
+- <Tripod skill="Rage" name="Swift Fingers" /> gives more stagger, speeds up rotation and does more damage if you can keep up with casts.
+- <Tripod skill="Rage" name="Soul and Might" /> makes the skill slower but has higher average per cast.
+- 30% of damage comes from the first slash.
+- 70% of damage comes from the Footwork followup.
+- Tripods which specify "Footwork damage" only apply to the second hit, which is why generic "Outgoing damage" and "Crit damage" tripods are taken.
+- Moves you back very slightly when used, sometimes causing you to get hit. Cast it while looking to the side of the boss if needed.
+- **Stagger:** 172 units
+
+</SkillCard>
+
+<SkillCard name="Tornado Dance" level="Lvl 14" tripods="3-1-2" runes={['Quick Recharge@Legendary', 'Poison@Legendary', 'Bleed@Legendary']}>
+
+Umbrella Skill, Main/Secondary damage skill, Paralysis Immunity.
+
+- Reversal tripod is replaced with <Tripod skill="Tornado Dance" name="Keen Strike" />, which is a damage gain with the <Core name="Current Control" /> core.
+- <Tripod skill="Tornado Dance" name="Wide Hit" /> - Is used to make it easier to land all of the hits. <Tripod skill="Tornado Dance" name="Swift Fingers" /> can also be used but it's mostly redundant due to increased cast speed from the <Core name="Driving Hit" /> core.
+- For optimal damage, this skill should be cast point-blank when possible for all of the ticks to land.
+- **Stagger:** 143 units
+
+</SkillCard>
+
+<SkillCard name="Tornado" level="Lvl 10" tripods="3-3-1" runes={['Conviction@Legendary']}>
+
+Umbrella Skill, Synergy, NO IMMUNITY.
+
+- Reduces foes' Crit Resistance by 10% for 12.0s.
+- Practically, the synergy lasts longer due to the <Tripod skill="Tornado" name="Boomerang Umbrella" /> tripod; synergy is reapplied as the umbrella returns to us.
+- Cast in sync with your chosen Weather skill to keep <Item name="Conviction" grade="Legendary" /> + <Item name="Judgment" grade="Legendary" /> lined up.
+- **Stagger:** 80 units
+
+</SkillCard>
+
+<SkillCard name="Wiping Wind" level="Lvl 10" tripods="2-1-1" runes={['Judgment@Legendary']}>
+
+Weather Skill, Weak Point 1, Paralysis Immunity.
+
+- Lines up with Crit Synergy expiration extremely well when cast in sync with <Skill name="Tornado" />; the Crit Synergy will be close to expiring when <Skill name="Wiping Wind" /> comes back up.
+- **Stagger:** 408 units
+
+</SkillCard>
+
+<SkillCard name="Spread" level="Lvl 10" tripods="1-3-1" runes={['Poison@Legendary', 'Bleed@Legendary', 'Quick Recharge@Legendary']}>
+
+Umbrella Skill, Counter, Builder, Paralysis Immunity, Back Attack.
+
+- Main builder for Current Control. Use to refresh the shield if lost or every 8 seconds before the shield expires.
+- **Stagger:** 77 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="flex-skill" title="Flex Skill (Pick One)">
+<SkillGrid>
+<SkillCard name="Scorching Sun" level="Lvl 10" tripods="1-1-1" runes={['Vision@Epic']}>
+
+Weather Skill, Paralysis Immunity.
+
+- Relatively smooth to use and stylish with decent stagger.
+- Damage is back loaded and uses a lot of mana.
+- **Stagger:** 280 units
+
+</SkillCard>
+
+<SkillCard name="Face to Face" level="Lvl 10" tripods="2-1-1" runes={['Quick Recharge@Legendary', 'Purify@Legendary', 'Bleed@Legendary', 'Poison@Legendary']}>
+
+Umbrella Skill, Push Immunity, Status Immunity.
+
+- <Tripod skill="Face to Face" name="Undying Will" /> can be taken for disgusting -75% damage taken at the cost of losing Status Immunity. This makes you disgustingly tanky: (140% max HP shield + 100% normal HP), multiplied by 4 (because of -75% damage taken) gives you 960% effective HP before accounting for support shields. Note: Getting grabbed and thrown off arena is still lethal.
+- **Stagger:** 107 units
+
+</SkillCard>
+
+<SkillCard name="Spring Breeze" level="Lvl 10" tripods="2-3-2" runes={['Galewind@Epic']}>
+
+Weather Skill, Push Immunity.
+
+- Utility skill at the cost of personal damage.
+- Creates a lingering puddle on the floor that gives (and refreshes) team wide shields for 25% of your max HP. The shield lasts for 3 seconds, the puddle lasts for 5 seconds => maximum of 8 seconds of shields per cast.
+- Helps in maintaining your own <Tripod skill="Spread" name="Current Occurrence" /> shield when taking multiple small hits or damage over time.
+- **Stagger:** 67 units
+
+</SkillCard>
+
+<SkillCard name="Whirlpool" level="Lvl 10" tripods="1-1-2" runes={['Overwhelm@Legendary']}>
+
+Weather Skill, Weak Point 2, NO IMMUNITY.
+
+- Extra stagger option.
+- **Stagger:** 268 units (before tripod)
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="identity" title="Identity">
+<SkillGrid>
+<SkillCard name="Sun Shower" level="Identity (Z)">
+
+Umbrella Skill, Builder, Push Immunity.
+
+- Secondary way to get the <Tripod skill="Spread" name="Current Occurrence" /> shield with the <Core name="Current Control" /> core.
+- Activates Destiny on use.
+- Only available after Identity is full.
+- Gives +12% Attack and Move Speed to Allies except Self while active.
+- Gives +12% Attack and Move Speed to Self for 30s after using.
+- Entering a fight with full identity to use <Skill name="Sun Shower" /> is more important for Current Control than other builds. Luckily, identity can be stacked by spamming Umbrella Skills before entering the boss.
+- **Stagger:** 0 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="space-cleave" title="Space Cleave (X Skill)">
+<SkillGrid>
+<SkillCard name="Space Cleave" level="X Skill">
+
+Umbrella Skill, Main damage skill, Push Immunity.
+
+- Gains roughly 20% damage with the <Core name="Current Control" /> core, which makes up for the damage lost elsewhere.
+- **Stagger:** 175 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Thunderwind" level="T Skill">
+
+- You do not need to use a builder skill before T Skill, as it does not have a Reversal tripod.
+- Converted to a Normal Skill when <ArkPassive name="Trained Cleave" /> is taken.
+- Before taking <ArkPassive name="Trained Cleave" />, holding it for only 0.25 seconds will deal full damage. Holding longer will not increase the damage.
+
+</SkillCard>
+
+<SkillCard name="Storm's Approach" level="Awakening">
+
+- This awakening deals a marginal amount of damage but has relatively little animation lock with back-loaded damage.
+- It will apply and refresh Critical Synergy for the entire duration.
+
+</SkillCard>
+
+<SkillCard name="Akasha's Wave" level="Hyper Awakening">
+
+- Summon a wave and surf on it. Aeromancer cannot be targeted while this skill is active, which can be used to cheese some patterns.
+- This will do the same thing as a Time Stop Potion and will not save you from wipe mechanics or certain special patterns.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Tornado Dance', 'Piercing Wind', 'Wind Gimlet', 'Rage', 'Wiping Wind', 'Face to Face', 'Scorching Sun', 'Whirlpool', 'Spring Breeze']}>
+
+The gems on <Skill name="Wiping Wind" /> and your flex skill are optional.
+
+</GemRow>
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Tornado Dance', { skill: 'Piercing Wind', sep: '>' }, { skill: 'Wind Gimlet', sep: '>' }, { skill: 'Rage', sep: '>' }, { skill: 'Scorching Sun', sep: '>' }, { skill: 'Face to Face', sep: '>' }, { skill: 'Whirlpool', sep: '>' }, { skill: 'Spring Breeze', sep: '>' }]}>
+
+The gem on your flex skill is optional.
+
+Both Wind Wielder and Current Control prioritize <Skill name="Tornado Dance" /> as it should be cast 3rd in priority after T and X skills with the <Core name="Driving Hit" /> core. In these setups the skill does less damage per cast but more damage per second due to its low cooldown.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Current Control' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Upward Current' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Driving Hit' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+  <NoteBox>
+
+**Skills using a Reversal tripod will NOT get the damage boost.** Reversal tripods are swapped to generic damage because Reversal spends the shield *before* applying the damage boosts you would get from having a <Core name="Current Control" /> shield.
+
+Skills wise, this build allows dropping <Skill name="Downward Strike" /> and swapping it to <Skill name="Scorching Sun" /> for stagger or <Skill name="Face to Face" /> for utility. Both of the options are close in damage.
+
+  </NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="rotation" title="Rotation">
+{/* TODO (editor): the old guide showed the skill priority order in an image that the archive lost. Add it here as a RotationCard once an Aeromancer editor confirms the order. The DPS distribution chart was lost too; the old guide had already marked it as outdated. */}
+
+Rotation is priority based.
+
+1. Fish for <Item name="Conviction" grade="Legendary" /> + <Item name="Judgment" grade="Legendary" /> proc by casting <Skill name="Tornado" /> and <Skill name="Wiping Wind" /> in sync. This also refreshes crit synergy.
+2. Activate the Destiny buff and refresh the Attack Speed + Move Speed buff with <Skill name="Sun Shower" />.
+3. Use <Skill name="Spread" /> to refresh the shield when needed.
+4. Continue using your other skills. With the <Core name="Driving Hit" /> core, <Skill name="Tornado Dance" /> comes 3rd in priority, after your T and X skills.
+5. Maintain buffs and keep using skills.
+
+If you are running the <Tripod skill="Rage" name="Soul and Might" /> tripod on <Skill name="Rage" />, then prioritize both <Skill name="Wind Gimlet" /> and <Skill name="Piercing Wind" /> over <Skill name="Rage" />.
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>I want to customize the build according to my gear</FaqQuestion>
+<FaqAnswer>
+
+Use the calculator available at: [Aero Drunk Calculator](https://docs.google.com/spreadsheets/d/1RuvqTt8sTsLkqjJ6rxYjFsV58HOCWvWZBeJQk4LE1KE)
+
+Pay attention to these values: Crit Rate of 95% or better, as high average multiplier as you can, and as low X/T cooldown as you can.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Blunt Thorn?</FaqQuestion>
+<FaqAnswer>
+
+No. It is a forbidden tech.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>But I really want to run Blunt Thorn?</FaqQuestion>
+<FaqAnswer>
+
+Use the calculator above and compare it to your other build options. <ArkPassive name="Blunt Thorn" /> is basically always weaker than other build options because Wind Fury Aeromancer does not have enough innate sources of Crit Rate, while gaining extra Crit Damage. There are certain edge cases (such as very fast homework raids) where <ArkPassive name="Blunt Thorn" /> can be used for parsing, but prepare to restart often as 50%+ of our damage comes from single/double hit skills.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Bracelet Tech?</FaqQuestion>
+<FaqAnswer>
+
+Bracelets can grant Attack and Movement Speed as a Fixed Effect that does not need to be rolled. This makes it possible to buy pre-rolled Swift/Crit + Attack/Movement Speed 2 liner and roll the missing stat. Attack and Movement Speed are valuable to Wind Fury due to <ArkPassive name="Supersonic Breakthrough" /> requirements.
+
+The value of an Attack and Movement Speed roll is (2.3/3/3.6) Evolution damage, which is roughly (1.3%/1.6%/1.9%) damage on a typical build. This is weaker than most damage lines but can be easier to get.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Crit Rate or Crit Damage rings?</FaqQuestion>
+<FaqAnswer>
+
+Crit Rate rings are recommended because they make adjusting the build more flexible. However, either can be used as the damage difference is within 0.10%.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Dominion Timing instead of Unlimited Magick?</FaqQuestion>
+<FaqAnswer>
+
+Yes. This can be used instead of <ArkPassive name="Unlimited Magick" />. This will effectively result in a slightly lower cooldown for X with increased mana usage.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Optimized Training?</FaqQuestion>
+<FaqAnswer>
+
+Yes, but it's a damage loss compared to <ArkPassive name="Limit Break" /> because extra CDR does not make up for the loss of Evolution damage.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Unlimited Magick 2 or Dominion Timing 2?</FaqQuestion>
+<FaqAnswer>
+
+Not really, only if you have extreme amounts of Crit Rate from Bracelet + Crit synergies in party. Wind Fury Aeromancer is starved for Critical Rate, and the opportunity cost of getting more (e.g. Keen nodes, giving up generic 6% damage synergy) is not worth it. Another downside is that skills tend to be available at the same time too often, meaning the extra Cooldown Reduction is not particularly effective.
+
+If you end up going this route, do not mix <ArkPassive name="Dominion Timing" /> 1 with <ArkPassive name="Unlimited Magick" /> 1 because cooldown reductions go to different buckets and end up being worse than using either node maxed.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I heard about Spring Breeze being used?</FaqQuestion>
+<FaqAnswer>
+
+This skill can be used instead of <Skill name="Wiping Wind" /> or <Skill name="Whirlpool" /> at the cost of approximately 5% damage. In return you will get near permanent party wide shields and an extra push immunity skill. The tripods taken are <Tripod skill="Spring Breeze" name="Quick Prep" />, <Tripod skill="Spring Breeze" name="Tenacity" />/<Tripod skill="Spring Breeze" name="Wide-Angle Attack" /> and <Tripod skill="Spring Breeze" name="Northeasterly Wind" />. Do not take <Tripod skill="Spring Breeze" name="Southern Wind" />, as the main reason to take this skill is party wide shielding.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I heard about Face to Face being used?</FaqQuestion>
+<FaqAnswer>
+
+Can be used in both Current Control (221) and Wind Wielder (111) builds as they have a flexible skill slot.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I am going OOM, why?</FaqQuestion>
+<FaqAnswer>
+
+- Support is not using their Mana regeneration skills often enough.
+- You are in a high uptime fight with no breaks in-between.
+- You are not running anything to mitigate Mana usage.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>What can I do about going OOM?</FaqQuestion>
+<FaqAnswer>
+
+- Use <Item name="Focus" grade="Legendary" /> rune on <Skill name="Tornado Dance" />.
+- Use <Skill name="Whirlpool" /> instead of <Skill name="Wiping Wind" />.
+- Use Mana food.
+- Use <Skill name="Spread" /> more sparingly.
+- Skip using weather skill if <Item name="Conviction" grade="Legendary" /> + <Item name="Judgment" grade="Legendary" /> combo is on cooldown.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I want to look for Korean videos. What keywords should I use?</FaqQuestion>
+<FaqAnswer>
+
+- 기상술사 - Aeromancer
+- 질풍노도 - Windfury
+- 이슬비 - Drizzle
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>
+
+<Section id="useful-links" title="Useful Links">
+- [Aero Drunk Calculator](https://docs.google.com/spreadsheets/d/1RuvqTt8sTsLkqjJ6rxYjFsV58HOCWvWZBeJQk4LE1KE): Customize the build according to your gear.
+</Section>

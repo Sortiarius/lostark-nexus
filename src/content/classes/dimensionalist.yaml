@@ -7,7 +7,6 @@ incomplete: true
 background: images/ClassBackgrounds/Specialist/BG_Dimensionalist.webp
 showcase:
   accent: "#2fc4ae"
-  fantasy: "Cuts through space and rewinds the clock."
   particles: motes
   portrait: { x: 0.54, y: 0.42, size: 0.2 }
   signatureSkills: ["Spatial Slash", "Temporal Crush", "Boundary Break", "Pinpoint Strike"]

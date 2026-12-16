@@ -7,7 +7,6 @@ traits:
   - Purify
   - Attack Boost
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: single-calligrapher
 arkPassive: "Recurrence"
 tagline: "Trades party buffs for personal power, turning the brush into a weapon."

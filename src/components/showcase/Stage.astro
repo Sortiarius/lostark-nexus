@@ -9,15 +9,18 @@ import type { ShowcaseClass } from '../../lib/showcase';
 
 interface Props {
   cls: ShowcaseClass;
+  /** Clip of the default spec. With one, the artwork is left out. */
+  video?: string;
 }
 
-const { cls } = Astro.props;
+const { cls, video } = Astro.props;
+const art = video ? undefined : cls.art;
 ---
 
 <div class="stage" data-stage aria-hidden="true">
   <div class="stage-backdrop" data-backdrop>
     <div class="stage-layer">
-      <div class="stage-wash" style={`--art:url(${cls.art});--wash:${cls.accent}`}></div>
+      <div class="stage-wash" style={`${art ? `--art:url(${art});` : ''}--wash:${cls.accent}`}></div>
     </div>
   </div>
   <div class="stage-grade"></div>
@@ -25,7 +28,7 @@ const { cls } = Astro.props;
   <div class="stage-name" data-name>{[...cls.title].map((letter) => <span>{letter}</span>)}</div>
   <canvas class="stage-particles" data-particles></canvas>
   <div class="stage-character" data-character>
-    {cls.art && <img class="showcase-cutout" src={cls.art} alt="" style={cutoutStyle(cls)} fetchpriority="high" />}
+    {art && <img class="showcase-cutout" src={art} alt="" style={cutoutStyle(cls)} fetchpriority="high" />}
   </div>
   {/* Faint copy over the character, so wide artwork never hides the end of the name. */}
   <div class="stage-name stage-name-ghost" data-name>{[...cls.title].map((letter) => <span>{letter}</span>)}</div>
@@ -96,11 +99,48 @@ const { cls } = Astro.props;
   }
 
   /* Darkens the footage, tints it, and keeps the text side readable. */
-  .stage-grade {
+  .stage-grade::before,
+  .stage-grade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.8s;
+  }
+  .stage-grade::before {
     background:
       linear-gradient(0deg, var(--bg) 4%, rgba(10, 11, 15, 0.72) 20%, transparent 46%),
-      linear-gradient(90deg, rgba(10, 11, 15, 0.94) 0%, rgba(10, 11, 15, 0.8) 34%, rgba(10, 11, 15, 0.12) 66%, rgba(10, 11, 15, 0.4) 100%),
+      linear-gradient(90deg, rgba(10, 11, 15, 0.94) 0%, rgba(10, 11, 15, 0.8) 34%, rgba(10, 11, 15, 0.12) 60%, rgba(10, 11, 15, 0.62) 92%),
       color-mix(in srgb, var(--accent) 14%, rgba(10, 11, 15, 0.3));
+  }
+  /* Lighter, for a running clip: dark only behind the text and along the bottom. */
+  .stage-grade::after {
+    --text-end: 34%;
+    opacity: 0;
+    background:
+      linear-gradient(0deg, var(--bg), rgba(10, 11, 15, 0.5) 12%, transparent 30%),
+      linear-gradient(90deg, rgba(10, 11, 15, 0.94), rgba(10, 11, 15, 0.8) var(--text-end), transparent calc(var(--text-end) + 18%), transparent 76%, rgba(10, 11, 15, 0.4)),
+      color-mix(in srgb, var(--accent) 5%, transparent);
+  }
+  @media (max-width: 1199px) {
+    .stage-grade::after {
+      --text-end: 44%;
+    }
+  }
+
+  /* With a clip, the artwork is hidden and the stage gets lighter. */
+  .stage-character,
+  .stage-emblem {
+    transition: opacity 0.4s;
+  }
+  .showcase[data-footage='on'] .stage-grade::before {
+    opacity: 0;
+  }
+  .showcase[data-footage='on'] .stage-grade::after {
+    opacity: 1;
+  }
+  .showcase[data-footage='on'] .stage-character,
+  .showcase[data-footage='on'] .stage-emblem {
+    opacity: 0;
   }
 
   .stage-emblem {
@@ -117,8 +157,7 @@ const { cls } = Astro.props;
   }
 
   .stage-name {
-    inset: var(--name-top) auto auto var(--gutter);
-    margin-left: -0.04em;
+    inset: var(--name-top) auto auto calc(var(--gutter) + var(--mark) + 0.22em);
     color: var(--white);
     font-family: var(--font-display);
     font-size: var(--name-size);
@@ -148,6 +187,31 @@ const { cls } = Astro.props;
     translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 6px);
     transform-origin: var(--stage-cx) 100%;
     animation: stage-breathe 6s ease-in-out infinite alternate;
+  }
+  /*
+   * Shades the artwork behind the text (below the class name) and behind the
+   * picker column. Static layers on top: masking the character itself makes
+   * every frame of a class change redraw it.
+   */
+  @media (min-width: 1200px) {
+    .stage::before,
+    .stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .stage::before {
+      right: 50%;
+      background: linear-gradient(90deg, rgba(10, 11, 15, 0.76) 48%, transparent);
+      --shade-top: calc(var(--name-top) + var(--name-size));
+      -webkit-mask: linear-gradient(180deg, transparent calc(var(--shade-top) - 20px), #000 calc(var(--shade-top) + 60px));
+      mask: linear-gradient(180deg, transparent calc(var(--shade-top) - 20px), #000 calc(var(--shade-top) + 60px));
+    }
+    .stage::after {
+      left: 70%;
+      background: linear-gradient(90deg, transparent, rgba(10, 11, 15, 0.66) 48%);
+    }
   }
   @keyframes stage-breathe {
     from { transform: scale(1); }

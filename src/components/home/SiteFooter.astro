@@ -1,0 +1,71 @@
+---
+import { DISCORD_URL } from '../../lib/home';
+---
+
+<footer class="home-footer">
+  <div class="home-footer-inner">
+    <a href="/" class="home-footer-logo" aria-label="Lost Ark Nexus home">
+      <img src="/images/nexus_trimmed.png" alt="Lost Ark Nexus" />
+    </a>
+    <nav class="home-footer-links" aria-label="Footer">
+      <a href="/">Classes</a>
+      <a href="/tier-list/">Tier List</a>
+      <a href="/ark-grid/">Ark Grid</a>
+      <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
+    </nav>
+    <p class="home-footer-note">
+      © {new Date().getFullYear()} Lost Ark Nexus. A fan-made site, not affiliated with or endorsed by Lost Ark,
+      Smilegate or Amazon Games.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .home-footer {
+    margin-top: 96px;
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .home-footer-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+  .home-footer-logo img {
+    display: block;
+    height: 28px;
+    width: auto;
+  }
+  .home-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 24px;
+  }
+  .home-footer-links a {
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .home-footer-links a:hover {
+    color: var(--gold);
+  }
+  .home-footer-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    .home-footer-inner {
+      grid-template-columns: 1fr;
+    }
+    .home-footer-links {
+      justify-content: flex-start;
+    }
+  }
+</style>

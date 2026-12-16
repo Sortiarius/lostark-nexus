@@ -8,7 +8,6 @@ incomplete: true
 background: images/ClassBackgrounds/Fighter/BG_Breaker.webp
 showcase:
   accent: "#e2342b"
-  fantasy: "Breaks mountains with bare fists."
   particles: embers
   portrait: { x: 0.56, y: 0.33, size: 0.18 }
   signatureSkills: ["Hundred Fists", "Adamantine Assault", "Zaffre Nova", "Haymaker"]

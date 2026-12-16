@@ -1,0 +1,201 @@
+---
+spec: arcanist/grace-of-the-empress
+label: "Lightstream"
+title: Grace of the Empress Arcanist Guide
+subtitle: Arcanist
+icon: "Celestial Rain"
+summary: "Stack Ruin on the boss and detonate at 4 stacks. Edge Combo and Lightstream are the recommended ark grid. [[arcana:Emperor]] and [[arcana:Sovereign]] drive the big hits."
+order: 1
+description: Grace of the Empress Arcanist guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: December 15, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Weakness Exposure"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Scratch Dealer', name: 'Scratch Dealer', duration: '10s' },
+    { icon: 'Return', name: 'Return', duration: '5s' },
+  ]}
+>
+Scratch Dealer reduces foes' Crit Resistance by 10% for 10 seconds. Return's Exposed Darkness buff grants the party +10% crit.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="1-10/30" />
+      <ArkItem label="Specialization" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Swiftness" value="1-10/30" />
+      <ArkItem label="Boundless MP" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+      <ArkItem label="Optimized Training" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Blunt Thorn" value="2/2" />
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Grace of the Empress" class="Arcanist" value="3/3" />
+      <ArkItem label="Scheme of the Empress" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Avarice of the Empress" value="1/5" />
+      <ArkItem label="Banquet of the Empress" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Mercy of the Emperor" value="1/5" />
+      <ArkItem label="Whispers of the Empress" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Arcanist" value="5/5" />
+      <ArkItem label="Release Potential" class="Arcanist" value="4/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Instant Spell" class="Arcanist" value="2/3" />
+      <ArkItem label="Quads" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+<NoteBox>
+- A good baseline is to cap your main Ruin skills (Celestial Rain, Secret Garden and Four of a Kind) against Blunt Thorn. Take into account the Adrenaline engraving (14% to 20%), Stream of Edge (26.7%), and crit rate on your rings and bracelet. Adjust for preference and party composition after that.
+- With the Infinity Deck ark grid core, you can put 2 points into Mercy of the Emperor for a small damage gain.
+- The guide marks the second Critical node (1/1) as a separate entry. Confirm this is the same node before editing the passive list. {/* TODO (editor): confirm the duplicate Critical entries in the old guide. */}
+</NoteBox>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Raid Captain', 'Adrenaline']} />
+
+### Pick One
+<Engravings engravings={['Mass Increase', 'Cursed Doll', 'MP Efficiency Increase']} />
+
+<NoteBox>
+- Mass Increase and Cursed Doll are the recommended picks.
+</NoteBox>
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Celestial Rain" level="Lvl 14" tripods="2-3-2" runes={['Bleed@Legendary', 'Quick Recharge@Rare']}>
+
+Damage skill with low stagger. Highest Ruin damage and third in Identity generation. Only detonate at 4 stacks for maximum damage. For a stagger check, it can be cast at any non-zero stack count.
+</SkillCard>
+
+<SkillCard name="Secret Garden" level="Lvl 14" tripods="3-1-1" runes={['Quick Recharge@Epic']}>
+
+Damage skill with low stagger. Second highest in Ruin damage but the lowest in Identity generation, so Wealth gives little value here. Quick Recharge suits its low cooldown. A good candidate for Purify if needed.
+</SkillCard>
+
+<SkillCard name="Four of a Kind" level="Lvl 14" tripods="1-3-1" runes={['Wealth@Legendary', 'Galewind@Legendary']}>
+
+Damage skill with the highest meter generation (mid-high damage). Put your highest-rarity Wealth on this skill. With the Ruin Minor Set core, it hits harder than Secret Garden. Straight is an option over Card Enhancement if you accept less damage for push immunity.
+</SkillCard>
+
+<SkillCard name="Serendipity" level="Lvl 14" tripods="1-1-1" runes={['Wealth@Epic', 'Galewind@Epic']}>
+
+Damage, counter, paralysis immunity and mid stagger. Second highest meter generation, or highest during Judgment. Its all-or-nothing damage is less valued, but with the right cards it surpasses the other Ruin skills. Endless Darkness turns it into a three-hit combo.
+</SkillCard>
+
+<SkillCard name="Scratch Dealer" level="Lvl 10" tripods="2-3-2" runes={['Galewind@Legendary']}>
+
+Synergy, self buff, stacking skill and paralysis immunity. Weakness Exposure reduces foes' Crit Resistance by 10% for 10 seconds. Safety Device gives you +19.2% Attack and +30% Move Speed for 5 seconds. You do not need the third part of the combo for stacks or buffs. It is only a backstep for dodging boss patterns.
+</SkillCard>
+
+<SkillCard name="Spiral Edge" level="Lvl 10" tripods="2-2-2" runes={['Galewind@Legendary']}>
+
+Stacking skill, self buff and paralysis immunity. Ruthless Shot gives 2 stacks per backflip instead of 1. Quick Pace grants +40% Move Speed for 2 seconds on use.
+</SkillCard>
+
+<SkillCard name="Call of Destiny" level="Lvl 10" tripods="3-3-2" runes={['Quick Recharge@Legendary']}>
+
+Stacking skill, self buff and paralysis immunity. Dark Destiny gives a 5 second +77.5% Crit Damage self buff on hit. Fake Flip makes it a stacking skill that generates two stacks. Legendary Quick Recharge suits its low cooldown and frequent use.
+</SkillCard>
+
+<SkillCard name="Lightstream" level="Lvl 10" tripods="1-3-2" runes={['Poison@Legendary']}>
+
+Self buff and stacking skill. Card Draw adds 1 extra stack to Lightstream, which only matters for Balance and Three-Headed Snake. Dark Edge gives +27.6% Crit rate when fully stacked, and refreshes on every tick, lasting 3 seconds after the last tick.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="The Devil" level="T Skill">
+
+Empress's signature T Skill. It scales off Specialization and counts as a Ruin skill. Preferably used with Cull or Wheel of Fortune.
+</SkillCard>
+
+<SkillCard name="Deathbound" level="Awakening">
+
+Damage-focused awakening, often used with good cards. Prismatic Mirror is also an option: slightly less damage for 2 cards.
+</SkillCard>
+
+<SkillCard name="Death" level="Hyper Awakening">
+
+A powerful nuke skill used once per gate. It provides invincibility during the cast, but it does not protect you from true raid wipe mechanics or certain one-shot patterns. Players using Prismatic Mirror are paired with The Tower, which also draws 2 cards.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Celestial Rain', 'Secret Garden', 'Four of a Kind', 'Serendipity']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Spiral Edge', 'Lightstream', 'Scratch Dealer', 'Celestial Rain', 'Four of a Kind', 'Secret Garden', 'Call of Destiny']} />
+
+<NoteBox>
+- With the Ruin Minor Set core, the damage gems change to Celestial Rain, Four of a Kind, Secret Garden and Serendipity. Secret Garden and Four of a Kind are interchangeable in damage. The cooldown order also changes: Scratch Dealer comes first, then Lightstream, Celestial Rain, Four of a Kind, Spiral Edge, Call of Destiny and Secret Garden.
+- Upgrade order prioritises damage gems over cooldown gems. When upgrading, keep your damage gems one level above your cooldown gems.
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- The basic principle of Grace gameplay: build 4 stacks, keep your self buffs up, and use a Ruin skill to detonate the stacks.
+- Use Lightstream whenever it is up, but keep it for The Devil if needed.
+- Skills can desync between rotations or when you dodge patterns. Do not follow the rotation blindly. Adapt based on your cooldowns and practice in Trixion if needed.
+- Adding an auto attack here and there helps you recover the rotation if you missed part of your stacking skills.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation images for Core Rotation, Balance and Three-Headed Snake are only partly readable. Write the sequences as RotationCards. The Balance and Snake images are lost. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Infinity Deck' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Edge Combo' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Lightstream' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- Lightstream setup (recommended): Edge Combo and Lightstream win out on most fights as of the Serca patch. Edge Combo gives far more control over card draw timing, which can lead to strong 3-4 card combos with The Devil and helps prevent overcapping card meter. Lightstream gives higher uptime on its crit rate buff, which helps you reach the crit cap without Cull. The downside is that with lower gem investment on Spiral Edge you may feel bottlenecked by cooldowns.
+- Ruin Set setup: <Core name="Ruin Full Set" /> on the moon and <Core name="Ruin Minor Set" /> on the star. The Ruin Minor Set core gives a large amount of cooldown reduction on Spiral Edge, which is usually the bottleneck of the rotation. It feels the most natural to play, since nothing changes from the Empress you know. However, it overcaps meter often and needs good rolls on Judgment and Four of a Kind to compete.
+- Chaos cores in the guide are shown as chains: Flashy, then Stable, then Swift; Smoldering, then Absorbing; and Attack, then Weapon. The labels above use the base core names. {/* TODO (editor): confirm the exact chaos core chain for this build. */}
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="faq" title="FAQ">
+{/* TODO (editor): the old guide's FAQ table for this class was not ported. Its cells were lost in the port. */}
+</Section>

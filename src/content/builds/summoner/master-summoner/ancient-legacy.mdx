@@ -1,0 +1,255 @@
+---
+spec: summoner/master-summoner
+label: Ancient Legacy
+title: Master Summoner Guide
+subtitle: Summoner
+icon: Ancient Spear
+summary: "Ancient Spear becomes most of your damage and your main gauge outlet. [[core:Ancient Legacy]], [[core:Osh's Support]] and [[core:Power of Creation]]."
+order: 1
+description: Ancient Legacy Master Summoner guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: February 11, 2026
+---
+
+<SkillCodes>
+  <SkillCode
+    title="Ancient Legacy"
+    skill="Ancient Spear"
+    code="B19CF06B6607A35EEB7DA725DFE4D9E30B80F39D295C46B3C658AC9C336A2913502B23DCB3ABED2099B2586DACCCF5B9507C2002E527C763884CB9BAC0DF058F"
+  />
+
+*Double check your gems, as skill codes randomly allocate the gem levels.*
+</SkillCodes>
+
+<Section id="overview" title="Overview">
+Ancient Legacy is the strongest Ark Grid option for Master Summoner.
+
+This is the <Skill name="Ancient Spear" /> focused Ark Grid, a very powerful setup with a completely different playstyle than normal Master Summoner. Your <Skill name="Ancient Spear" /> becomes the large majority of your damage as well as most of your gauge outlet.
+
+You will have slightly extra gauge to spend on either <Skill name="Osh" /> or <Skill name="Alimaji" /> for some on-demand push immunity.
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_98.png"
+  label="Defense Reduction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Sticky Moss Swamp', name: 'Sticky Moss Swamp', duration: '16s' },
+  ]}
+>
+
+On hit, foe Defense **-12%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_3_79.png"
+  label="MP Recovery"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Shurdi', name: 'Shurdi' },
+  ]}
+>
+
+While Shurdi is summoned, MP Natural Recovery speed of all party members **+40%**
+
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="17/30" />
+      <ArkItem label="Swiftness" value="23/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Boundless MP" value="2/2" />
+      <ArkItem label="Optimized Training" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="MP Furnace" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Master Summoner" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Mind Concentration" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ancient Strength" class="Summoner" value="3/3" />
+      <ArkItem label="Ancient Wind" value="2/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ancient Blessing" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Transcendent Power" class="Summoner" value="5/5" />
+      <ArkItem label="Unleashed Power" class="Summoner" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Enlightenment" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Use a crit pet.
+
+- Your goal is to hit 1100+ Crit and 1300+ Swift. This forces a Crit/Swift bracelet. The stats are a bit flexible, so if you want a bit more crit chance or a bit more Swift, feel free to adjust your stats accordingly.
+- For a quick guide, try to aim for 90% crit chance. This leaves room for you to handle 1 crit synergy, and/or you can make use of flash orbs.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Raid Captain', 'Grudge', 'Keen Blunt Weapon', 'Adrenaline']} />
+
+### Pick One
+
+<Engraving name="Mass Increase" /> is recommended.
+
+<Engravings engravings={['Mass Increase', 'Cursed Doll']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Electric Storm" level="Lvl 14" tripods="2-1-1" runes={['Galewind@Legendary']} />
+
+<SkillCard name="Ancient Spear" level="Lvl 14" tripods="2-1-1" runes={['Galewind@Legendary']} />
+
+<SkillCard name="Steed Charge" level="Lvl 14" tripods="1-3-1" runes={['Overwhelm@Legendary']} />
+
+<SkillCard name="Earth Collapse" level="Lvl 14" tripods="1-2-1" runes={['Poison@Legendary', 'Quick Recharge@Epic']} />
+
+<SkillCard name="Shurdi" level="Lvl 10" tripods="3-3-2" runes={['Judgment@Legendary', 'Bleed@Legendary']} />
+
+<SkillCard name="Sticky Moss Swamp" level="Lvl 7" tripods="2-1" runes={['Conviction@Legendary']} />
+
+<SkillCard name="Released Will" level="Lvl 10" tripods="3-1-1" runes={['Quick Recharge@Legendary']}>
+
+Normal Skill, high utility, move speed buff, counter.
+
+- Offers good utility in mobility, a counter and still provides some gauge.
+- If you don't find the need for push immunity, you can run <Tripod skill="Released Will" name="Sand Wind" /> instead.
+- **Stagger:** 85 units
+
+</SkillCard>
+
+<SkillCard name="Fleeting Gale Bird" level="Lvl 14" tripods="3-3-2" runes={['Judgment@Legendary']} />
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Mariposa" level="T Skill">
+
+Summon the buds of Mariposa to the specified location. After a while, Mariposa flies out of the flower, freezing the enemies within range. Once fully bloomed, freezes all enemies within range.
+
+</SkillCard>
+
+<SkillCard name="Bagron's Wrath" level="Awakening">
+
+Summon quicksand. After some time, Bagron jumps out of the sand, dealing damage to foes at the center of the quicksand and launching them into the air. Bagron then bites the foes in the air, dealing damage and slamming them down onto the ground.
+
+**Bagron's Wrath is very important to maximize the burst this spec can do.**
+
+</SkillCard>
+
+<SkillCard name="Bagron's Frenzy" level="Hyper Awakening">
+
+Summons Bagron's Sand Nest. Bagron goes on a rampage dealing damage, and when she reveals herself, Bagron roars and deals damage again. The damage is centered around the caster.
+
+**Bagron's Frenzy is very important to maximize the burst this spec can do.**
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Ancient Spear', 'Electric Storm', 'Earth Collapse', 'Steed Charge', 'Fleeting Gale Bird']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Ancient Spear', 'Electric Storm', 'Earth Collapse', 'Fleeting Gale Bird', 'Steed Charge', 'Released Will']} />
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Ancient Legacy' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: "Osh's Support" },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Power of Creation' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** Sun 14, Moon 14, Star 17
+
+**Core priority:** Star > Sun > Moon
+
+Chaos core alternatives:
+
+- **Sun:** <Core name="Stable Attack" /> or <Core name="Swift Attack" />
+- **Moon:** <Core name="Absorbing Strike" /> or <Core name="Crushing Strike" />
+- **Star:** <Core name="Weapon" />
+
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="rotation" title="Rotation">
+{/* TODO (editor): the old guide's "Standard Rotation" and DPS distribution images are lost. Add them here once a Summoner editor confirms them. */}
+
+### Atropine Burst
+
+<Rotation>
+<RotationCard
+  phase="First spear"
+  desc="Use Atropine right before the spear lands. This is shortly after you have fully completed the spear channel."
+  steps={['Shurdi', 'Sticky Moss Swamp', 'Fleeting Gale Bird', 'Electric Storm', 'Ancient Spear', 'Earth Collapse']}
+/>
+
+<RotationCard
+  phase="Wait for Storm"
+  desc="Use any of these skills when they are up as you wait for the Electric Storm cooldown."
+  steps={['Mariposa', 'Sticky Moss Swamp', 'Steed Charge', 'Fleeting Gale Bird', 'Released Will']}
+/>
+
+<RotationCard
+  phase="Second spear"
+  steps={['Electric Storm', 'Ancient Spear', 'Earth Collapse']}
+/>
+</Rotation>
+
+<NoteBox>
+
+It's critical to get the <Item name="Atropine Potion" /> timing correct to be able to fit in the second spear. The <Item name="Conviction" grade="Legendary" /> + <Item name="Judgment" grade="Legendary" /> proc from <Skill name="Sticky Moss Swamp" /> into <Skill name="Fleeting Gale Bird" /> will make the timing much more lenient.
+
+</NoteBox>
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What Elixir should I use?</FaqQuestion>
+<FaqAnswer>
+
+Critical.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>

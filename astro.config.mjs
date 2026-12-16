@@ -10,4 +10,8 @@ export default defineConfig({
     processor: satteri({ mdastPlugins: [buildIdsPlugin] }),
   },
   integrations: [mdx()],
+  // The class showcase moved to the home page.
+  redirects: {
+    '/classes': '/',
+  },
 });

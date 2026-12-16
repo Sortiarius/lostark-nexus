@@ -1,0 +1,420 @@
+---
+spec: aeromancer/drizzle
+label: Standard Drizzle
+title: Drizzle Aeromancer Guide
+subtitle: Aeromancer
+icon: Scorching Sun
+summary: "Build meter with Weather Skills, then unleash big damage. [[core:Sun and Wind]] or [[core:Graupel]], [[core:Scorching Sun]] and [[core:Hearth and Hospitality]]."
+order: 1
+description: Drizzle Aeromancer guide with ark grid, ark passives, engravings, skills, gems, rotation and FAQ.
+lastUpdated: April 7, 2026
+---
+
+<Section id="overview" title="Overview">
+
+Focuses on Weather Skills, building Meter then unleashing big damage.
+
+<Table>
+  <TableColumn>Pros</TableColumn>
+  <TableColumn>Cons</TableColumn>
+  <TableRow>
+<TableCell>
+
+- Easy to Play
+- Burst/Consistent DPS Hybrid
+- Decent Range
+- Crit Synergy
+
+</TableCell>
+<TableCell>
+
+- Delayed Damage
+
+</TableCell>
+  </TableRow>
+</Table>
+
+<Sub id="identity-basics" title="How does my identity work?">
+
+<Skill name="Sun Shower" /> deals tick damage and enhances your Basic Attack and Movement Skill. Its effects vary depending on your Aeromancer build.
+
+- By default, <Skill name="Sun Shower" /> lasts for 12 seconds and reduces foes' Attack Power by 10%.
+- **Drizzle:** <Skill name="Sun Shower" /> lasts for 24 seconds and increases Weather Damage by 30%, and provides Allies with a 9% shield while still reducing foes' Attack Power by 10%.
+
+</Sub>
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_99.png"
+  label="Critical Rate"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Tornado', name: 'Tornado', duration: '12s' },
+    { icon: 'Spread', name: 'Spread', duration: '8s' },
+    { icon: 'Thick Fog', name: 'Thick Fog', duration: '12s' },
+  ]}
+>
+
+On hit, Critical Rate of all party members against the foe **+10%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_24.png"
+  label="Shield & Attack Power Reduction"
+  type="Identity Synergy"
+  skills={[
+    { icon: 'Sun Shower', name: 'Sun Shower', duration: '24s' },
+  ]}
+>
+
+Allies gain a **9%** shield, foe Attack Power **-10%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_46.png"
+  label="Party Protection"
+  type="Situational Synergy"
+  skills={[
+    { icon: 'Face to Face', name: 'Face to Face' },
+    { icon: 'Rainstorm', name: 'Rainstorm' },
+    { icon: 'Spring Breeze', name: 'Spring Breeze', duration: '3s' },
+  ]}
+>
+
+- Face to Face: damage taken by party members inside the skill effect **-50%**
+- Rainstorm: foe Attack Power **-25%**
+- Spring Breeze: allies inside the skill effect gain a shield of **25%** of your max HP, refreshed periodically
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Tornado" />: Best tripod option on row 1.
+- <Skill name="Spread" />: Conflicts with Builder tripod. Not viable before Ark Grid.
+- <Skill name="Thick Fog" />: Skill is less reliable than <Skill name="Tornado" />. Viable with Drizzle.
+- <Skill name="Sun Shower" />: Synergy automatically active when skill is active.
+- <Skill name="Face to Face" />: Skill itself is not considered before Ark Grid due to low damage and high cooldown. Niche tripod option post Ark Grid as it is a damage loss.
+- <Skill name="Rainstorm" />: Tripod conflicts with identity generation tripod so not taken.
+- <Skill name="Spring Breeze" />: Skill does close to 0 damage. Skill is potentially taken after Ark Grid on some builds. Effect comes from tripod.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="10/30" />
+      <ArkItem label="Specialization" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Drizzle" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Rain Shield" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Sunny Day" value="3/3" />
+      <ArkItem label="Training" class="Aeromancer" value="2/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Dazzling Days" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Transcendent Power" class="Aeromancer" value="4/5" />
+      <ArkItem label="Unleashed Power" class="Aeromancer" value="5/5" />
+      <ArkItem label="Instant Spell" class="Aeromancer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Sunshine's Embrace" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon', 'Cursed Doll']} />
+
+### Pick One
+
+<Engraving name="Hit Master" /> is recommended.
+
+<Engravings engravings={['Hit Master', 'MP Efficiency Increase']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Rainstorm" level="Lvl 14" tripods="1-2-1" runes={['Wealth@Legendary']}>
+
+Weather Skill, Main Meter Generator, Paralysis Immunity.
+
+- **Stagger:** 150 units
+
+</SkillCard>
+
+<SkillCard name="Strong Wind" level="Lvl 10" tripods="2-2-2" runes={['Wealth@Epic']}>
+
+Weather Skill, Main Meter Generator, NO IMMUNITY.
+
+- **ALTERNATIVE:** <Tripod skill="Strong Wind" name="Steam Control" /> - Damage increase in <Skill name="Sun Shower" />. Higher damage ceiling but more punishing if you miss ticks for meter gen. If you use this tripod, lower <Skill name="Tornado" /> to level 7 and increase <Skill name="Strong Wind" /> to level 14.
+- **Stagger:** 128 units
+
+</SkillCard>
+
+<SkillCard name="Tornado" level="Lvl 10" tripods="3-3-1" runes={['Conviction@Legendary']}>
+
+Umbrella Skill, Synergy, NO IMMUNITY.
+
+- Reduces foes' Crit Resistance by 10% for 12.0s.
+- Practically, the synergy lasts longer due to the <Tripod skill="Tornado" name="Boomerang Umbrella" /> tripod; synergy is reapplied as the umbrella returns to us.
+- Lower <Skill name="Tornado" /> to level 7 if you use <Tripod skill="Strong Wind" name="Steam Control" /> on <Skill name="Strong Wind" />.
+- **Stagger:** 80 units
+
+</SkillCard>
+
+<SkillCard name="Whirlpool" level="Lvl 14" tripods="3-1-2" runes={['Judgment@Legendary']}>
+
+Weather Skill, Weak Point 2, NO IMMUNITY.
+
+- **Stagger:** 268 units
+
+</SkillCard>
+
+<SkillCard name="Scorching Sun" level="Lvl 14" tripods="1-1-1" runes={['Galewind@Legendary', 'Vision@Epic']}>
+
+Weather Skill, Paralysis Immunity.
+
+- You must use <Tripod skill="Scorching Sun" name="Call of Light" /> with the <Core name="Hearth and Hospitality" /> core.
+- **Stagger:** 280 units
+
+</SkillCard>
+
+<SkillCard name="Wiping Wind" level="Lvl 14" tripods="2-1-1" runes={['Focus@Legendary', 'Quick Recharge@Epic']}>
+
+Weather Skill, Weak Point 1, Paralysis Immunity.
+
+- **Stagger:** 408 units
+
+</SkillCard>
+
+<SkillCard name="Fly" level="Lvl 14" tripods="2-1-2" runes={['Poison@Legendary']}>
+
+Weather Skill, Paralysis Immunity.
+
+- **Stagger:** 75 units (15 per tick)
+
+</SkillCard>
+
+<SkillCard name="Spread" level="Lvl 7" tripods="2-2" runes={['Quick Recharge@Legendary']}>
+
+Umbrella Skill, Counter, Synergy, Paralysis Immunity, Back Attack.
+
+- **Stagger:** 77 units
+
+</SkillCard>
+
+<SkillCard name="Thick Fog" level="Lvl 10" tripods="2-2-2" runes={['Conviction@Legendary']}>
+
+Weather Skill, Synergy, Paralysis Immunity.
+
+- Replace <Skill name="Tornado" /> if you want a 7th weather skill to abuse the cooldown decrease of the <Core name="Scorching Sun" /> Moon core.
+- Has backstep and shorter range than <Skill name="Tornado" />. You will have to practice with <Skill name="Thick Fog" /> to use it properly, but in theory it has a higher ceiling than <Skill name="Tornado" />.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="identity" title="Identity">
+<SkillGrid>
+<SkillCard name="Sun Shower" level="Identity (Z)">
+
+Weather Skill, Push Immunity.
+
+- **Stagger:** 0 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="dazzling-days" title="Dazzling Days (X Skill)">
+<SkillGrid>
+<SkillCard name="Dazzling Days" level="X Skill">
+
+Weather Skill, Push Immunity.
+
+- 1 cast per identity (base cooldown is 30 seconds, <Item name="Quick Recharge" grade="Legendary" /> runes work).
+- Generally use only after reaching max rainbow stacks (4).
+- <Skill name="Dazzling Days" /> itself counts as 1 stack, so if you cast at 3 stacks, <Skill name="Dazzling Days" /> will count as the 4th stack and give full damage.
+- Same AoE radius as <Skill name="Sun Shower" />.
+- **Stagger:** 210 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Summer Sunlight" level="T Skill">
+
+- Need to fully charge for full damage.
+- Need to be in identity for full damage.
+
+</SkillCard>
+
+<SkillCard name="Narr's Blade" level="Awakening / Hyper Awakening: Kahn's Territory">
+
+- More animation lock.
+- More damage.
+- Builds meter.
+
+</SkillCard>
+
+<SkillCard name="Storm's Approach" level="Awakening / Hyper Awakening: Akasha's Wave">
+
+- Less animation lock.
+- Lower damage.
+- Does not build meter.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Scorching Sun', 'Wiping Wind', 'Whirlpool', 'Rainstorm', 'Fly', 'Sun Shower']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Scorching Sun', 'Wiping Wind', 'Rainstorm', 'Strong Wind', 'Whirlpool']} />
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Sun and Wind' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Scorching Sun' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Hearth and Hospitality' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+  <NoteBox>
+
+Sun: <Core name="Sun and Wind" /> or <Core name="Graupel" />.
+
+Increases the damage of <Skill name="Scorching Sun" /> and <Skill name="Wiping Wind" />, making them do comparable damage to <ArkPassive name="Sunshine's Embrace" /> (T skill) and <Skill name="Dazzling Days" />. You must use the <Tripod skill="Scorching Sun" name="Call of Light" /> tripod on <Skill name="Scorching Sun" /> with <Core name="Hearth and Hospitality" />.
+
+Moon and Star core cooldown changes will effectively cancel each other out, making the rotation nearly the same as pre Ark Grid.
+
+<Core name="Sun and Wind" /> is higher burst and higher ceiling. <Core name="Graupel" /> is higher floor and can perform better in scenarios where the boss phases or becomes untargetable often. Both are viable options, pick whatever you prefer.
+
+Other Ark Grid options are not viable at the moment, waiting on balance patch to test the buffs.
+
+  </NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="rotation" title="Rotation">
+{/* The old rotation image was lost by the archive; the order below comes from its written version. */}
+
+<Rotation>
+<RotationCard
+  phase="Full Cycle"
+  desc="Then rebuild and repeat."
+  steps={['Rainstorm', 'Strong Wind', 'Tornado', 'Whirlpool', 'Sun Shower', 'Scorching Sun', 'Wiping Wind', 'Summer Sunlight', 'Fly', 'Rainstorm', 'Strong Wind', 'Tornado', 'Whirlpool', 'Scorching Sun', 'Wiping Wind', 'Fly']}
+/>
+</Rotation>
+
+- You generally always want to stay "on script" with your rotation. Casting skills out of order will lead to skills clogging and builder skills not being available when you run out of meter.
+- <Skill name="Fly" /> is the only skill that can be used out of order. Use it as a movement tool to reposition, damage the boss, and gain a <Skill name="Dazzling Days" /> stack whenever you see fit. Another good spot for it is after you cast <Skill name="Sun Shower" />, so your <Item name="Conviction" grade="Legendary" />/<Item name="Judgment" grade="Legendary" /> has time to proc before your main damage skills, but this can be more risky if the boss is mobile.
+- <Skill name="Dazzling Days" /> will almost always be available at the start of every identity cast, so you always need to make sure you will hit max stacks ASAP. (<Skill name="Dazzling Days" /> itself counts as 1 stack.)
+- Use your T Skill off cooldown whenever it is up during identity.
+- You can save <Skill name="Spread" /> to use as a movement tool, counter, <Item name="Quick Recharge" grade="Legendary" /> proc or however else you want, as it is not a part of your main rotation.
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>Should I always wait until 4 stacks to cast Dazzling Days?</FaqQuestion>
+<FaqAnswer>
+
+No, if you cast <Skill name="Dazzling Days" /> at 3 stacks it will count as the 4th stack and give you full damage. If you mess up your rotation horrifically and you are stuck at 2 stacks and your next weather skill cooldown comes back up in 6 seconds or over, it is fine to send it. If the boss is about to phase and you won't be able to attack for a while, it is also okay to send it early.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Do I have to fully charge my T skill?</FaqQuestion>
+<FaqAnswer>
+
+Yes.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Critical Damage or Critical Rate rings?</FaqQuestion>
+<FaqAnswer>
+
+Critical Damage is higher DPS but Critical Rate is higher damage/gold value. It is your choice based on your budget.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I am having mana issues, what do I do?</FaqQuestion>
+<FaqAnswer>
+
+You have a few choices. Mana food is the best solution for top damage, but if you really hate mana food then do these 1 by 1 until mana is not an issue anymore:
+
+1. Put a <Item name="Focus" grade="Legendary" /> rune on <Skill name="Wiping Wind" />.
+2. Put a <Item name="Focus" grade="Legendary" /> rune on <Skill name="Scorching Sun" />.
+3. Put the mana tripod (<Tripod skill="Whirlpool" name="Magick Control" />) on <Skill name="Whirlpool" />.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Thoughts on Thick Fog?</FaqQuestion>
+<FaqAnswer>
+
+It is technically viable, but I would not recommend it unless you are very experienced with Drizzle, want to reach the absolute ceiling and are fine with a few QoL nerfs to reach it. Main reasons why it isn't recommended:
+
+1. Forced backstep, meaning you always either have to move back to the boss every time you cast it if you want to hug the boss, or cast it backwards to not move away from the boss.
+2. Less consistent <Item name="Conviction" grade="Legendary" /> procs and synergy application.
+3. Can't precast as well as you can compared to <Skill name="Tornado" />.
+4. Have to be nearly in melee range when you cast it.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>I want to look for Korean videos. What keywords should I use?</FaqQuestion>
+<FaqAnswer>
+
+- 기상술사 - Aeromancer
+- 질풍노도 - Windfury
+- 이슬비 - Drizzle
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>

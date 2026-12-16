@@ -1,0 +1,327 @@
+---
+spec: summoner/communication-overflow
+label: Enhanced Burst
+title: Communication Overflow Summoner Guide
+subtitle: Summoner
+icon: Akir Burst
+summary: "Similar in power to the other setups, but with a very awkward playstyle. [[core:Enhanced Burst]], [[core:Burst Focus]] and [[core:Command Awakening]]."
+order: 3
+description: Enhanced Burst Communication Overflow Summoner guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: February 11, 2026
+showcase:
+  signatureSkills: ["Maririn", "Elcid", "Igna", "Pauru"]
+---
+
+<SkillCodes>
+  <SkillCode
+    title="Elemental Entwinement"
+    skill="Winged Spirit"
+    code="BB17998AC694589D492DCAA7233D8D44B3D405EF73F37DCDED0091C765BE3542E6E786239CCDC96C8AA0F8CBB0FB097F03AC0109FFE4E324EAFF77B1782810FF"
+  >
+    This code is for Elemental Entwinement. Set the <Tripod skill="Maririn" name="Charge Command" /> tripod on <Skill name="Maririn" /> for this setup.
+  </SkillCode>
+
+*Double check your gems, as skill codes randomly allocate the gem levels.*
+</SkillCodes>
+
+<Section id="overview" title="Overview">
+Enhanced Burst is similar in power level to Elemental Entwinement and Basic Training, but leads to a very awkward playstyle. Basic Training is recommended over it if you don't want or can't run Elemental Entwinement.
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_98.png"
+  label="Defense Reduction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Elcid', name: 'Elcid', duration: '6s' },
+  ]}
+>
+
+On hit, foe Defense **-12%**
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Elcid" />: She cannot move, so make sure she's always in range to apply your synergy.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="X/30" />
+      <ArkItem label="Specialization" value="X/30" />
+      <ArkItem label="Swiftness" value="X/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Communication Overflow" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Cleverness" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Communication Enhancement" value="X/5" />
+      <ArkItem label="Elemental's Harmony" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Total Command" value="X/5" />
+      <ArkItem label="Elemental Burst" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Transcendent Power" class="Summoner" value="5/5" />
+      <ArkItem label="Unleashed Power" class="Summoner" value="4/5" />
+      <ArkItem label="Instant Spell" class="Summoner" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Igna's Breath" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Use any pet from Crit/Swift/Spec. Nodes marked with an X are flexible.
+
+- The actual stat allocation on Communication Overflow is very flexible. Try to aim for 400+ Crit, 400+ Spec and 1500+ Swift. If you are not running <Engraving name="Raid Captain" />, you can drop Swift to 1300+.
+- Ultimately the stat allocation is up to you, each with their own pros and cons. You can test for yourself what is the most comfortable for your specific build.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Raid Captain', 'Keen Blunt Weapon', 'Grudge', 'Adrenaline']} />
+
+### Pick One
+
+<Engraving name="Mass Increase" /> is recommended.
+
+<Engravings engravings={['Mass Increase', 'Cursed Doll', 'Hit Master']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Elcid" level="Lvl 13" tripods="2-3-2" runes={['Wealth@Epic', 'Purify@Legendary']}>
+
+Summon Skill, main damage skill, synergy skill.
+
+- Elcid cannot move, so ensure she's always in range applying your synergy.
+- <Tripod skill="Elcid" name="Deadly Poison Seed" />: Higher DPS ceiling but will be less consistent on mobile bosses.
+- **Stagger:** 19 units per hit
+
+</SkillCard>
+
+<SkillCard name="Shurdi" level="Lvl 12" tripods="3-2-1" runes={['Bleed@Legendary']}>
+
+Summon Skill, main damage skill, self crit buff.
+
+- **Stagger:** 15 units per hit
+
+</SkillCard>
+
+<SkillCard name="Maririn" level="Lvl 14" tripods="1-2-2" runes={['Poison@Legendary', 'Quick Recharge@Epic']}>
+
+Summon Skill, main damage skill.
+
+- Be aware to always keep Maririn active. You don't want to resummon during your Akir buff window, but never want Maririn to be dead. Keep track of your Maririn well and resummon when she dies, or if lazy, just anytime you're outside of Akir Burst.
+- <Tripod skill="Maririn" name="Charge Command" /> is used because of the <Core name="Command Awakening" /> Star core.
+- If running one of the command tripods, Epic <Item name="Quick Recharge" grade="Epic" /> becomes an option.
+- **Stagger:** 22 units per hit
+
+</SkillCard>
+
+<SkillCard name="Pauru" level="Lvl 14" tripods="3-1-1" runes={['Quick Recharge@Legendary']}>
+
+Summon Skill, main damage skill, weakpoint.
+
+- Use the active skill off cooldown.
+- **Stagger:** 11 units per hit, 24 per active
+
+</SkillCard>
+
+<SkillCard name="Fleeting Gale Bird" level="Lvl 11" tripods="2-3-2" runes={['Wealth@Rare', 'Galewind@Legendary']}>
+
+Summon Skill, main damage skill.
+
+- <Tripod skill="Fleeting Gale Bird" name="Accumulated Energy" /> allows you to build gauge even without hitting any target.
+- <Tripod skill="Fleeting Gale Bird" name="Flame Bird" /> is a holding skill but gives more gauge than <Tripod skill="Fleeting Gale Bird" name="Free Flight" />. Use this if you're comfortable with a longer animation lock. If selecting this tripod, run <Item name="Galewind" grade="Legendary" />.
+- **Stagger:** 279 units
+
+</SkillCard>
+
+<SkillCard name="Winged Spirit" level="Lvl 11" tripods="1-1-2" runes={['Wealth@Rare']}>
+
+Summon Skill.
+
+- Will stay active for a long time, so be alert and active in canceling and recasting whenever a boss moves out.
+- **Stagger:** 216 units over full duration, 9 per tick
+
+</SkillCard>
+
+<SkillCard name="Water Elemental" level="Lvl 10" tripods="3-3-2" runes={['Wealth@Legendary']}>
+
+Summon Skill, high gauge gain, weakpoint, mana, counter.
+
+- Low damage skill but provides you a lot of mana and gauge. Use this off cooldown.
+- **Stagger:** 79 units
+
+</SkillCard>
+
+<SkillCard name="Steed Charge" level="Lvl 11" tripods="2-3-1" runes={['Wealth@Epic']}>
+
+Summon Skill, highest stagger, high gauge gain.
+
+- If overcapping on crit rate, you can select <Tripod skill="Steed Charge" name="Burning Sprint" /> instead.
+- **Stagger:** 550 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="utility" title="Utility">
+<SkillGrid>
+<SkillCard name="Released Will" level="Lvl 10" tripods="3-1-1" runes={['Quick Recharge@Epic']}>
+
+Normal Skill.
+
+- **EXTREMELY SITUATIONAL.** Only run this skill if you need the extra counter, the push immunity **AND** the mobility it provides. This is a massive damage loss, but sometimes that is worth it. For instance, if you are progging Kazeros Gate 2, specifically 2-2 and 2-3, this skill has some great utility.
+- Replaces <Skill name="Winged Spirit" />.
+- **Stagger:** 85 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Igna" level="T Skill">
+
+Summons Igna, the elemental of flames. Use off cooldown. If using its active, make sure to only activate it inside <Skill name="Akir Burst" />.
+
+</SkillCard>
+
+<SkillCard name="Kelsion" level="Awakening">
+
+Summon Kelsion, lightning incarnate. Lasts for 20 seconds (extended with Ark Passive) and deals massive damage while also generating massive gauge. Use as often as possible. Good Atropine window when he is up.
+
+</SkillCard>
+
+<SkillCard name="Judge Kelsion" level="Hyper Awakening">
+
+Similar to base Kelsion but does even more damage. Half of his damage will be on the initial landing, while the rest will be delivered over the next 20 seconds. Ensure you have the support T Skill for the initial landing to get most of the damage value out of it.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Maririn', 'Pauru', 'Elcid', 'Shurdi', 'Fleeting Gale Bird', 'Steed Charge', 'Winged Spirit']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Water Elemental', 'Steed Charge', 'Fleeting Gale Bird', 'Winged Spirit', 'Released Will']}>
+
+The gem on <Skill name="Released Will" /> is optional.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Enhanced Burst' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Burst Focus' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Command Awakening' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** Sun 14, Moon 17, Star 17
+
+**Core priority:** Star > Moon > Sun
+
+Chaos core alternatives:
+
+- **Sun:** <Core name="Stable Attack" /> or <Core name="Swift Attack" />
+- **Moon:** <Core name="Absorbing Strike" /> or <Core name="Crushing Strike" />
+- **Star:** <Core name="Weapon" />
+
+</NoteBox>
+</ArkCores>
+</Section>
+
+{/* TODO (editor): the old guide listed "Basic Training" as a second Star core here, but that is a Sun core. Probably Tactical Command was meant. */}
+
+<Section id="rotation" title="Rotation">
+{/* TODO (editor): the old guide had a second image called "Rotation" that the archive lost. The loop below comes from the "Opener / Burst" image. */}
+
+### Opener / Burst
+
+<Rotation>
+<RotationCard
+  phase="Set up"
+  desc="Set up your pets and synergy."
+  steps={['Shurdi', 'Elcid', 'Maririn', 'Pauru', 'Igna']}
+/>
+
+<RotationCard
+  phase="Burst"
+  desc="Akir Burst to buff all your pets. Use Atropine as Kelsion is landing."
+  steps={['Akir Burst', 'Kelsion']}
+/>
+
+<RotationCard
+  phase="Build gauge"
+  desc="Spam all gauge builders. Refresh Akir Burst when it's about to run out, then repeat."
+  steps={['Water Elemental', 'Steed Charge', 'Winged Spirit', 'Fleeting Gale Bird', 'Akir Burst']}
+  highlight="last"
+/>
+
+<RotationCard
+  phase="Throughout"
+  desc="After Akir Burst, keep spamming all your pet actives nonstop."
+  steps={['Pauru - Flame Breath', 'Igna - Breath', 'Kelsion - Thundercrack']}
+/>
+</Rotation>
+
+### DPS Distribution
+
+<DpsDistribution
+  height={400}
+  data={[
+    { label: 'Maririn', value: 18.8, color: '#94632d' },
+    { label: 'Elcid', value: 12.3, color: '#6f5a5a' },
+    { label: 'Igna', value: 12, color: '#bb6e57' },
+    { label: 'Pauru', value: 11.7, color: '#8a3a30' },
+    { label: 'Shurdi', value: 10.9, color: '#b36b0c' },
+    { label: 'Winged Spirit', value: 8.1, color: '#5f7085' },
+    { label: 'Steed Charge', value: 8, color: '#8e8fc8' },
+    { label: 'Fleeting Gale Bird', value: 7.9, color: '#368898' },
+    { label: 'Kelsion', value: 5.6, color: '#616483' },
+    { label: 'Bleed', value: 1.8, color: '#a3263f', icon: 'https://cdn.ags.lol/icon/use_7_206.png' },
+    { label: 'Water Elemental', value: 1.2, color: '#5fa8d8' },
+  ]}
+/>
+</Section>

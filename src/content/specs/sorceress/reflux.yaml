@@ -6,7 +6,6 @@ traits:
   - Wide Hit
   - Damage Amplification
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: palpatine
 arkPassive: "Reflux"
 tagline: "Skips the burst for shorter cooldowns and nonstop casting."

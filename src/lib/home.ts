@@ -1,0 +1,130 @@
+/**
+ * Data for the home page (`/`): articles, showcase classes, the new-player
+ * track and the quick links.
+ */
+import { articleHref, formatArticleDate } from './articles';
+import { getPublishedArticles } from './published';
+import { plainText } from './richText';
+import { getShowcaseGroups, type ShowcaseClass, type ShowcaseGroup } from './showcase';
+import { img } from './skills';
+
+export const DISCORD_URL = 'https://discord.com/invite/pszZK9pEaf';
+
+export interface HomeArticle {
+  href: string;
+  title: string;
+  summary: string;
+  image?: string;
+  tags: string[];
+  date: string;
+  navGroup?: string;
+}
+
+export interface StartStep {
+  title: string;
+  text: string;
+  href: string;
+  cta: string;
+  /** Picture in the step's badge. `mask` paints a one-colour shape (crests, emblems) in gold. */
+  icon: { src: string; mask?: boolean } | 'discord';
+  external?: boolean;
+}
+
+export interface QuickLink {
+  /** Key under which a favourite is saved in the visitor's browser: keep it when renaming the link. */
+  id: string;
+  title: string;
+  /** Small label under the title, as on the original site, e.g. "Calculator". */
+  kind: string;
+  /** Background picture. */
+  image?: string;
+  /** Left out for tools that are not on this site yet: the card shows "Soon". */
+  href?: string;
+  external?: boolean;
+}
+
+/** "New Player? Start Here", in order. `#top` is the showcase at the top of the home page. */
+export const START_HERE: StartStep[] = [
+  {
+    title: 'Pick a class',
+    text: 'Watch every class in action and find the playstyle that clicks with you.',
+    href: '#top',
+    cta: 'Browse the showcase',
+    icon: { src: '/images/showcase/groups/warriors.webp', mask: true },
+  },
+  {
+    title: 'Read your class guide',
+    text: 'Specs, builds, skill trees and rotations, maintained by class mentors. Open it from the showcase with View guide.',
+    href: '#top',
+    cta: 'Find your guide',
+    icon: { src: '/images/engravings/Grudge.webp' },
+  },
+  {
+    title: 'Learn the Ark Grid',
+    text: 'How cores and gems work, and how to plan your grid from day one.',
+    href: '/ark-grid/',
+    cta: 'Ark Grid basics',
+    icon: { src: '/images/cores/LOA_Core_Order_Sun.webp' },
+  },
+  {
+    title: 'Check the tier list',
+    text: 'Where each spec stands right now, with notes on why.',
+    href: '/tier-list/',
+    cta: 'See the tier list',
+    icon: { src: '/images/gems/dmggem.webp' },
+  },
+  {
+    title: 'Ask the community',
+    text: 'Stuck on something? Mentors and veterans answer questions every day.',
+    href: DISCORD_URL,
+    cta: 'Join the Discord',
+    icon: 'discord',
+    external: true,
+  },
+];
+
+const tile = (id: string) => `/images/showcase/tiles/${id}.webp`;
+
+/** Tools and hubs, in their order before favourites. Entries without `href` mirror the original site's tools that are not ported yet. */
+export const QUICK_LINKS: QuickLink[] = [
+  { id: 'class-showcase', title: 'Class Showcase', kind: 'Classes', image: tile('souleater'), href: '#top' },
+  { id: 'tier-list', title: 'Tier List', kind: 'Community', image: '/images/articles/07.jpg', href: '/tier-list/' },
+  { id: 'ark-grid', title: 'Ark Grid', kind: 'Guide', image: '/images/articles/06.jpg', href: '/ark-grid/' },
+  { id: 'discord', title: 'Discord', kind: 'Community', image: '/images/articles/08.jpg', href: DISCORD_URL, external: true },
+  { id: 'honing-forecast', title: 'Honing Forecast', kind: 'Calculator', image: '/images/articles/09.jpg' },
+  { id: 'raids', title: 'Raids', kind: 'Database', image: tile('slayer') },
+  { id: 'combat-power', title: 'Combat Power', kind: 'Simulator', image: tile('sorceress') },
+  { id: 'hell-rewards', title: 'Hell Rewards', kind: 'Calculator', image: tile('reaper') },
+];
+
+export interface HomeData {
+  articles: HomeArticle[];
+  groups: ShowcaseGroup[];
+  classes: ShowcaseClass[];
+  specCount: number;
+  buildCount: number;
+}
+
+export async function getHomeData(): Promise<HomeData> {
+  const [published, groups] = await Promise.all([getPublishedArticles(), getShowcaseGroups()]);
+  const classes = groups.flatMap((group) => group.classes);
+
+  const articles = published.map((article) => ({
+    href: articleHref(article),
+    title: article.data.title,
+    summary: plainText(article.data.summary ?? article.data.description ?? ''),
+    image: article.data.heroImage ? img(article.data.heroImage) : undefined,
+    tags: article.data.tags,
+    date: formatArticleDate(article.data.date),
+    navGroup: article.data.navGroup,
+  }));
+
+  const specs = classes.flatMap((cls) => cls.specs);
+  return {
+    articles,
+    groups,
+    classes,
+    specCount: specs.length,
+    buildCount: specs.reduce((sum, spec) => sum + spec.builds.length, 0),
+  };
+}

@@ -6,7 +6,6 @@ traits:
   - Rage
   - Weakness Exposure
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: spineflower
 arkPassive: "Order of the Emperor"
 tagline: "Adds the Emperor to your deck: build cards quickly and play him for a crushing blow."

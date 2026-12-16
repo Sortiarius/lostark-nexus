@@ -6,7 +6,6 @@ traits:
   - Summon
   - Armor Destruction
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: elemental-entwinement
 arkPassive: "Communication Overflow"
-tagline: "Keeps a small army of spirits on the field and fights alongside them."
+tagline: "Focuses on pets as the main damage source, buffing them up with Akir for strong sustained DPS."

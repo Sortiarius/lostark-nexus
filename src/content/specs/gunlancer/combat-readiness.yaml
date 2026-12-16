@@ -7,7 +7,6 @@ traits:
   - Damage Reduction
   - Tactical Command
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: 113-resounding-thunder
 arkPassive: "Combat Readiness"
 tagline: "Fights from behind the shield, breaking armor while Defensive Stance soaks the hits."

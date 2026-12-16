@@ -4,11 +4,14 @@ subtitle: Lost Ark Nexus Guide
 description: Aeromancer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Specialist/Specialist_Aeromancer.png
 heroImage: images/background/Aeromancer.webp
-incomplete: true
+editors: Noxshroom
+note: >-
+  Community-compiled class information. This is not meant as a new player guide, if you are a new player we suggest reading
+  <a href="https://maxroll.gg/lost-ark/category/build-guides" target="_blank">Maxroll's Build Guides</a> instead.
+  If you have any feedback or want to help with class discussions, join our <a href="https://discord.gg/loanexus" target="_blank">Discord</a>!
 background: images/ClassBackgrounds/Specialist/BG_Aeromancer.webp
 showcase:
   accent: "#ff8fb8"
-  fantasy: "Dances with the weather, parasol in hand."
   particles: petals
   portrait: { x: 0.64, y: 0.33, size: 0.22 }
   signatureSkills: ["Scorching Sun", "Wiping Wind", "Rainstorm", "Wind Gimlet"]

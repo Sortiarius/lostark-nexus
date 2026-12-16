@@ -1,0 +1,397 @@
+---
+spec: slayer/punisher
+label: 111 Guillotine Reset
+title: Punisher Slayer Guide
+subtitle: Slayer
+icon: Guillotine
+summary: "Weave Guillotine between Brutal Impact and Volcanic Eruption. [[core:Scaffold]], [[core:Blade of Judgment]] and [[core:Execution]]."
+order: 2
+description: 111 Guillotine Reset Punisher Slayer guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: June 20, 2026
+---
+
+<Section id="overview" title="Overview">
+This build resets your <Skill name="Guillotine" /> cooldown upon casting <Skill name="Volcanic Eruption" /> and <Skill name="Brutal Impact" />. As such you weave casts of <Skill name="Guillotine" /> between these skills.
+
+Due to the higher number of casts, mana may become a large issue and build adjustments may be required, such as <Item name="Focus" grade="Legendary" /> runes.
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_97.png"
+  label="Damage Amplification"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Wild Stomp', name: 'Wild Stomp', duration: '10s' },
+  ]}
+>
+
+On hit, Damage to foes from all party members **+6%**
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Wild Stomp" />: <Tripod skill="Wild Stomp" name="Damage Amplification" /> on row 1. It is also a meter generator and a counter.
+- <ArkPassive name="Crushing Fear" />: Also applies Damage Amplification for 15s to foes hit when you enter Burst Mode.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<Tabs
+  variant="pills"
+  tabs={[
+    { id: 'u111-standing-striker', label: 'Standing Striker', active: true },
+    { id: 'u111-blunt-thorn', label: 'Blunt Thorn' },
+  ]}
+>
+
+<Panel id="u111-standing-striker" active>
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="5/30" />
+      <ArkItem label="Specialization" value="30/30" />
+      <ArkItem label="Swiftness" value="5/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Strike" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Unwavering Strength" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Enhanced Skill" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Quench Thirst" value="1/5" />
+      <ArkItem label="Punisher" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Crushing Fear" value="1/5" />
+      <ArkItem label="Unstoppable Fury" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Slayer" value="5/5" />
+      <ArkItem label="Release Potential" class="Slayer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Slayer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Skilled Strength" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+The exact <ArkPassive name="Swiftness" /> / <ArkPassive name="Crit" /> distribution and usage of the <ArkPassive name="Master" /> node depend on two factors:
+
+- Hitting 140% Movement Speed in Burst Mode for <Engraving name="Raid Captain" /> efficiency. This depends on wine and 5% feast usage.
+- Aiming towards 100% crit on back attack. This depends on gear and access to a crit synergy.
+
+Other options:
+
+- <ArkPassive name="Master" /> is a viable option to supplement <ArkPassive name="Crit" />, due to the class having high burst with high Crit Damage while having long cooldowns.
+- <ArkPassive name="Optimized Training" /> can be utilized when your cooldown gems are low.
+- <ArkPassive name="Quench Thirst" /> can be swapped to <ArkPassive name="Crushing Fear" /> if mana is not an issue.
+</Panel>
+
+<Panel id="u111-blunt-thorn">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="10/30" />
+      <ArkItem label="Specialization" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Strike" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Blunt Thorn" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Unwavering Strength" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Enhanced Skill" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Quench Thirst" value="1/5" />
+      <ArkItem label="Punisher" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Crushing Fear" value="1/5" />
+      <ArkItem label="Unstoppable Fury" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Slayer" value="5/5" />
+      <ArkItem label="Release Potential" class="Slayer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Slayer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Skilled Strength" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Higher ceiling than <ArkPassive name="Standing Striker" />, but requires more crit rate investment, such as relic <Engraving name="Adrenaline" /> or access to crit synergies.
+
+- <ArkPassive name="Critical" /> can also be taken, given you meet the crit requirements.
+- Due to the lower <ArkPassive name="Swiftness" /> investment, Attack Speed, Movement Speed and cooldowns are slightly impaired. This can be mitigated with better access to crit.
+</Panel>
+
+</Tabs>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Ambush Master', 'Raid Captain', 'Adrenaline']} />
+
+### Pick One
+
+<Engraving name="Keen Blunt Weapon" /> is recommended.
+
+<Engravings engravings={['Keen Blunt Weapon', 'Cursed Doll']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Brutal Impact" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Legendary']}>
+
+Highest damage skill.
+
+- **Stagger:** 411 units
+- Weak Point: Lv. 2
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Volcanic Eruption" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Legendary']}>
+
+Second highest damage skill. Can be used as pseudo movement.
+
+- **Stagger:** 248 units
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Guillotine" level="Lvl 14" tripods="1-3-1" runes={['Quick Recharge@Legendary', 'Galewind@Epic']}>
+
+Strongest filler damage skill, low cooldown. Flexible rune choice.
+
+- <Core name="Execution" /> requires <Tripod skill="Guillotine" name="Furious Blow" />.
+- **Stagger:** 293 units
+- Weak Point: Lv. 1
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Furious Claw" level="Lvl 14" tripods="3-3-1" runes={['Wealth@Epic', 'Wealth@Rare']}>
+
+Primarily used as a meter generator, but can be used as filler damage due to its low cooldown.
+
+- **Stagger:** 203 units
+- No immunities (highly interruptible)
+
+</SkillCard>
+
+<SkillCard name="Spinning Sword" level="Lvl 10" tripods="3-3-1" runes={['Wealth@Legendary']}>
+
+Highest meter generator.
+
+- Applies an Attack Speed buff to yourself on use, ideal to use before slower skills.
+- **Stagger:** 269 units
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Ground Smash" level="Lvl 10" tripods="3-1-1" runes={['Wealth@Epic']}>
+
+Second highest meter generator.
+
+- **Stagger:** 209 units
+- Push Immunity
+
+</SkillCard>
+
+<SkillCard name="Wild Stomp" level="Lvl 10" tripods="3-1-1" runes={['Wealth@Rare', 'Purify@Legendary']}>
+
+Meter generator, synergy and counter.
+
+- **Stagger:** 192 units
+- No immunities (highly interruptible)
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="pick-one" title="Pick One">
+<SkillGrid>
+<SkillCard name="Punishing Draw" level="Lvl 10" tripods="3-3-2" runes={['Wealth@Rare']}>
+
+Meter generator and counter. Requires 1808 Specialization.
+
+- **Stagger:** 224 units
+- Weak Point: Lv. 1
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Cruel Pierce" level="Lvl 7" tripods="1-1" runes={['Wealth@Rare']}>
+
+Meter generator. Has the lowest Specialization requirement and better range than <Skill name="Punishing Draw" />.
+
+- Left at level 7 to keep mana costs low, as there are no benefits to leveling it to 10.
+- **Stagger:** 273 units
+- Weak Point: Lv. 1
+- No immunities (highly interruptible)
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="identity-skill" title="Identity Skill">
+<SkillGrid>
+<SkillCard name="Bloodlust" level="Identity (Z)">
+
+Highest damage skill. The cooldown is reset upon entering Burst Mode.
+
+- **Stagger:** 410 units
+- Weak Point: Lv. 1
+- Push Immunity
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Flame Deathblade" level="T Skill">
+
+Recommended pick. Highest damage skill with extremely long range.
+
+- The Leap node <ArkPassive name="Skilled Strength" /> reduces the charging from 2 levels to 1.
+- **Stagger:** 293 units
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Spiral Deathblade" level="T Skill">
+
+Lower damage, but very fast animation and lower cooldown.
+
+- The Leap node is preference.
+- **Stagger:** 207 units
+- Weak Point: Lv. 2
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Ragna Break" level="Awakening">
+
+Does more damage than <Skill name="Execute" />.
+
+- **Stagger:** 411 units
+- Push and Status Immunity
+
+</SkillCard>
+
+<SkillCard name="Execute" level="Awakening">
+
+Does less damage than <Skill name="Ragna Break" />, but completely fills your Fury Meter.
+
+- **Stagger:** 208 units
+- Weak Point: Lv. 2
+- Push and Status Immunity
+
+</SkillCard>
+
+<SkillCard name="Ragna Deathblade" level="Hyper Awakening">
+
+Hyper Awakening of <Skill name="Ragna Break" />.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Bloodlust', 'Brutal Impact', 'Guillotine', 'Volcanic Eruption', 'Furious Claw']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Guillotine', { skill: 'Brutal Impact', sep: '>' }, { skill: 'Volcanic Eruption', sep: '>' }, { skill: 'Furious Claw', sep: '>' }, { skill: 'Wild Stomp', sep: '>' }]}>
+
+Optional: <Skill name="Spinning Sword" /> and <Skill name="Ground Smash" />, or your pick-one skill.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Scaffold' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Blade of Judgment' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Execution' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+/>
+</Section>
+
+<Section id="rotation" title="Rotation">
+{/* TODO (editor): the old guide's Standard rotation and DPS distribution images are lost. Add them here once a Slayer editor confirms them. */}
+
+<Rotation>
+<RotationCard
+  phase="Example rotation"
+  desc="Enter Burst Mode (Z) first, then weave Guillotine."
+  steps={['Guillotine', 'Brutal Impact', 'Guillotine', 'Volcanic Eruption', 'Guillotine']}
+/>
+</Rotation>
+
+A second <Skill name="Guillotine" /> cast can be obtained with adequate cooldown reduction from high level gems or usage of <ArkPassive name="Optimized Training" />.
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>The suggested builder rotations don't work for me. Can I try other rotations with my exact Specialization?</FaqQuestion>
+<FaqAnswer>
+
+Yes. The [Punisher Gauge Calculator](https://docs.google.com/spreadsheets/d/1D3hbyD0dyyjfbe6jf2Foz1MIUBTwX-zYkeHmxVXwg8c/edit?usp=sharing) can help you find the optimal skill and rune setup for your exact Specialization value.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>
+
+<Section id="useful-links" title="Useful Links">
+- [Trixion showcase](https://www.youtube.com/watch?v=h_7SoQFTxXM): this build with the Blunt Thorn setup at 614m DPS
+</Section>

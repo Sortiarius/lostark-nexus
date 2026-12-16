@@ -7,7 +7,6 @@ incomplete: true
 background: images/ClassBackgrounds/Warrior/BG_GK.webp
 showcase:
   accent: "#e03350"
-  fantasy: "Wears the fury of a Guardian like armor."
   particles: embers
   portrait: { x: 0.665, y: 0.44, size: 0.24 }
   signatureSkills: ["Abaddon's Flame", "Blazing Flash", "Meteor Crash", "Rending Finisher"]

@@ -2,8 +2,9 @@
 import type { BuildContents } from '../../lib/builds';
 
 /**
- * Table of contents for every build of a spec. Each build is a button that
- * switches to it; only the active build's sections are listed.
+ * Table of contents for every build of a spec; only the active build's sections
+ * are shown. A lone build is headed by its name. With several, the side nav's
+ * build cards name and switch them instead.
  */
 interface Props {
   builds: BuildContents[];
@@ -11,23 +12,32 @@ interface Props {
 }
 
 const { builds, defaultId } = Astro.props;
+const single = builds.length === 1;
 ---
 
 <div class="contents-list">
   {
     builds.map((build) => (
       <div class="contents-build">
-        <button
-          type="button"
-          class:list={['contents-build-title', build.id === defaultId && 'active']}
-          data-build-target={build.id}
-          data-build-jump
-        >
-          {build.label}
-        </button>
-        <div class="contents-sections" data-build-sections={build.id} hidden={build.id !== defaultId}>
+        {single && (
+          <button
+            type="button"
+            class:list={['contents-build-title', build.id === defaultId && 'active']}
+            data-build-target={build.id}
+            data-build-jump
+          >
+            {build.label}
+          </button>
+        )}
+        <div class:list={['contents-sections', !single && 'contents-sections-flush']} data-build-sections={build.id} hidden={build.id !== defaultId}>
           {build.sections.map((section) => (
-            <a class="side-nav-link" href={section.href} style={`--level: ${section.level}`}>
+            <a
+              class="side-nav-link"
+              href={section.href}
+              style={`--level: ${section.level}`}
+              data-section-id={section.id}
+              data-section-level={section.level}
+            >
               {section.title}
             </a>
           ))}

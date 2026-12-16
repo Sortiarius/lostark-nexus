@@ -6,7 +6,6 @@ traits:
   - Hardness
   - Armor Destruction
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: fox-413
 arkPassive: "Ferality"
 tagline: "Shapeshifts constantly between beasts, growing fiercer with each change."

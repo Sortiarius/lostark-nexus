@@ -1,0 +1,156 @@
+---
+spec: arcanist/order-of-the-emperor
+label: Spineflower
+title: Order of the Emperor Arcanist Guide
+subtitle: Arcanist
+icon: "Dancing of Spineflower"
+summary: "Card-cycling build with Dancing of Spineflower. Said to be best in slot once you have the Spineflower cores. [[arcana:Emperor]] and [[arcana:Sovereign]] power the big hits."
+order: 1
+description: Spineflower Order of the Emperor Arcanist guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: December 15, 2026
+showcase:
+  signatureSkills: ["Emperor", "The Sun", "Unlimited Shuffle", "Dancing of Spineflower"]
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Weakness Exposure"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Return', name: 'Return', duration: '5s' },
+  ]}
+>
+Return's Exposed Darkness buff grants the party +10% crit.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<NoteBox>
+- The ark passive tree for this build is the same as the Standard build. See the Standard build for the full layout.
+</NoteBox>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Raid Captain']} />
+
+### Pick One
+<Engravings engravings={['Hit Master', 'Mass Increase', 'Cursed Doll', 'Stabilized Status']} />
+
+<NoteBox>
+- Hit Master, Mass Increase and Cursed Doll are the recommended picks. Stabilized Status is not recommended.
+</NoteBox>
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Dancing of Spineflower" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Epic']}>
+
+Third strongest skill. Fake Flip turns it into a normal skill, so it benefits from your Emperor enlightenment and the Chancellor and Sovereign cards. The first part of the skill applies stacks to the boss, and recasting it teleports you back and detonates those stacks for big damage. You must recast it to deal damage.
+</SkillCard>
+
+<SkillCard name="Call of Destiny" level="Lvl 10" tripods="3-1-1" runes={['Galewind@Legendary']}>
+
+Card draw. Used for card draw from Quick Draw. Chain Attack makes it hit an extra time, which counts for the 20% Quick Draw tripod to draw another card. It can be used to draw cards even on invulnerable targets.
+</SkillCard>
+
+<SkillCard name="Unlimited Shuffle" level="Lvl 14" tripods="1-2-2" runes={['Galewind@Legendary']}>
+
+Second strongest skill, with weak point and stagger. It has a long animation lock, which Galewind helps with. Shuffle of Destruction does more damage if you are close enough for the card storm to hit the boss. You can cancel its animation with Spacebar if you need to dodge.
+</SkillCard>
+
+<SkillCard name="Return" level="Lvl 10" tripods="1-3-2" runes={['Quick Recharge@Epic']}>
+
+Synergy, buff and counter. Weakness Exposure gives your party +10% crit. Exposed Darkness grants the buff window, boosting your Crit Damage by +77.5% for 5 seconds after hitting Return. Always try to land all of your damage inside this window. Return is a combo skill, but you should only tap it once when other skills are available.
+</SkillCard>
+
+<SkillCard name="Dark Resurrection" level="Lvl 14" tripods="2-1-1" runes={['Poison@Legendary']}>
+
+Low damage skill, with card draw. Its damage is delayed by roughly 0.7 seconds, which lets you follow it up with Return. Fear of Death is taken for its fast animation. With this tripod, Wheel of Fortune is not efficient on this skill because the bleed ticks do not stack.
+</SkillCard>
+
+<SkillCard name="Evoke" level="Lvl 14" tripods="3-2-2" runes={['Wealth@Legendary']}>
+
+Weakest damage skill, with stagger and card draw. Quick Draw, combined with Overlapping Magick Circle, generates a lot of cards for your main damage skills. Legendary Wealth is used because this is your highest meter generator. 111 tripods give more damage and slightly less, but more consistent card draw. They are harder to hit every time. 111 is likely better on stationary bosses such as Mordum or Kazeros G2 phase 1.
+</SkillCard>
+
+<SkillCard name="Lightstream" level="Lvl 10" tripods="3-3-2" runes={['Bleed@Legendary']}>
+
+Stacking skill and buff. Dark Edge gives +27.6% crit chance on hit, which lets you use your high base crit damage. The buff refreshes on every Lightstream tick and lasts 3 seconds after the last tick.
+</SkillCard>
+
+<SkillCard name="Mysterious Stampede" level="Lvl 10" tripods="3-2-1" runes={['Quick Recharge@Legendary']}>
+
+Utility and filler, with card draw, stagger and weak point. Quick Draw is mandatory, and it is your best source of card draw apart from generating meter. It can be used to draw cards on invulnerable targets. Focus can be slotted in if you have mana issues.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="The Sun" level="T Skill">
+
+Emperor's signature T Skill. It is considered a normal skill and scales with the Emperor ark passive. Preferably used with strong cards.
+</SkillCard>
+
+<SkillCard name="Prismatic Mirror" level="Awakening">
+
+Provides insignificant damage. It draws 2 cards at the end of its animation. The animation can be cancelled with Spacebar.
+</SkillCard>
+
+<SkillCard name="The Tower" level="Hyper Awakening">
+
+A powerful nuke skill used once per gate. It provides invincibility during the cast, but it does not protect you from true raid wipe mechanics. Players using Prismatic Mirror are paired with The Tower, which also draws 2 cards.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Unlimited Shuffle', 'Dancing of Spineflower', 'Dark Resurrection', 'Evoke']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Unlimited Shuffle', 'Dancing of Spineflower', 'Evoke', 'Dark Resurrection', 'Lightstream', 'Mysterious Stampede']} />
+
+<NoteBox>
+- Gem upgrade order prioritises damage gems over cooldown gems. Keep your damage gems one level above your cooldown gems.
+- {/* TODO (editor): the old guide's first damage gem uses an icon we could not name (icon dc1c89be). Add it as the first damage gem step. */}
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- Use Lightstream at the start for extra crit chance on your damage skills.
+- Mysterious Stampede is mainly used for card draw.
+- Using Dancing of Spineflower and Unlimited Shuffle together works well. Both can be used during the good damage cards, and they come back up at about the same time.
+- If you have no good cards in hand, you can delay Dancing of Spineflower, Unlimited Shuffle and The Sun a little to draw a good card with filler skills. Do not hold too much, though.
+- This build draws a lot of cards, so spam cards quickly when you expect to draw a lot.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation image for this build was lost. Write the sequence as RotationCards. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Normal Enhancement' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Stack Hold' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Shuffle Dance' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- Said to be the best in slot build using Dancing of Spineflower. Getting the Shuffle Dance core to relic is the most important step. Upgrade the Sun and Moon cores after Shuffle Dance, because they reach full functionality at legendary 14 points.
+- In the Sun slot, a cooldown reduction core is preferred because your hardest hitting skills have longer cooldowns. Normal Enhancement is the recommended choice.
+- In the Moon slot, both Emperor's Heart and Stack Hold can be used. Stack Hold is the better option.
+- The chaos cores are shown as chains in the guide: Flashy, then Stable, then Swift; Smoldering, then Absorbing; and Attack, then Weapon. The labels above use the base core names. {/* TODO (editor): confirm the chaos core chain for this build. */}
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="faq" title="FAQ">
+{/* TODO (editor): the old guide's FAQ table for this class was not ported. Its cells were lost in the port. */}
+</Section>

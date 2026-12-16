@@ -7,7 +7,6 @@ traits:
   - Damage Reduction
   - Tactical Command
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: 111-tactical-barrage
 arkPassive: "Lone Knight"
 tagline: "Drops the bodyguard role for Assault Stance and a very large gunlance."

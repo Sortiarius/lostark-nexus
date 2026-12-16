@@ -17,10 +17,12 @@ components. Styling, assets and behaviour are copied from the original
 | `npm run data:arkgrid`    | Regenerate `src/data/arkgrid-cores.json` from `gamedata/` |
 | `npm run data:arkpassive` | Regenerate `src/data/arkpassive-nodes.json` + fetch any missing icons |
 | `npm run data:engravings` | Regenerate `src/data/engravings.json` + fetch any missing icons |
+| `npm run data:map-icons` | Regenerate `src/data/map-icons.json` (add `--check-cdn` to verify every icon URL) |
 | `npm run data:skills` | Regenerate `src/data/skills.json` (add `--check-cdn` to verify every icon URL) |
 | `npm run data:tripods` | Regenerate `src/data/tripods.json` + fetch any missing icons |
-| `npm run data:showcase` | Convert class artwork to WebP and regenerate the portraits and emblems of `/classes/` |
-| `npm run encode:showcase` | Encode a gameplay capture for `/classes/` (needs `ffmpeg`) |
+| `npm run data:showcase` | Convert class artwork to WebP and regenerate the portraits and emblems of the class showcase |
+| `npm run data:signature-skills` | Fill each build's showcase skills from its DPS Distribution (add `--dry` to only list them) |
+| `npm run encode:showcase` | Encode a gameplay capture for the class showcase (needs `ffmpeg`) |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
 ## 📁 Project structure
@@ -35,6 +37,7 @@ components. Styling, assets and behaviour are copied from the original
 │   ├── build-arkgrid.mjs    # regenerates the Ark Grid core database (read-only on gamedata/)
 │   ├── build-arkpassive.mjs # regenerates the Ark Passive node database + icons
 │   ├── build-engravings.mjs # regenerates the engraving database + icons
+│   ├── build-map-icons.mjs  # regenerates the minimap icon list (icons stay on the CDN)
 │   ├── build-skills.mjs     # regenerates the skill database (icons stay on the CDN)
 │   └── build-tripods.mjs    # regenerates the skill tripod database + icons
 └── src/
@@ -46,6 +49,7 @@ components. Styling, assets and behaviour are copied from the original
     ├── data/arkgrid-cores.json     # generated Ark Grid core names + 10–20p effects
     ├── data/arkpassive-nodes.json  # generated Ark Passive nodes, icons + per-level effects
     ├── data/engravings.json        # generated engravings, icons + max-level effects
+    ├── data/map-icons.json         # generated minimap icon ids + names
     ├── data/skills.json            # generated skills, CDN icons + per-level effects
     ├── data/tripods.json           # generated skill tripods, icons + effects per tier
     ├── layouts/GuideLayout.astro
@@ -67,14 +71,13 @@ Routes:
 
 | URL | Source |
 | :-- | :----- |
-| `/` | every class in `src/content/classes` |
-| `/classes/` | class showcase; `?class=<id>&spec=<id>&build=<id>` opens a selection |
+| `/` | home page: class showcase, new-player track, quick links and searchable articles; `?class=<id>&spec=<id>&build=<id>` opens a showcase selection |
 | `/guides/<class>/` | class comparison page: one card per spec |
 | `/guides/<class>/<spec>/` | spec page; `?build=<id>` opens a specific build |
 
 ## 🎬 Class showcase
 
-`/classes/` shows every class, including `incomplete` ones; those say "Guide coming
+The class showcase at the top of the home page shows every class, including `incomplete` ones; those say "Guide coming
 soon" instead of linking to a guide. Its look is set in the class and spec files, and
 every field is optional:
 
@@ -82,7 +85,6 @@ every field is optional:
 # src/content/classes/souleater.yaml
 showcase:
   accent: "#b04be0"           # tint, glow, emblem and particles
-  fantasy: "One-line hook under the class name."
   particles: embers           # embers, petals, sparks or motes
   portrait: { x: 0.7, y: 0.28, size: 0.2 }  # centre of the face and crop width, 0–1
   art: { x: 0, y: 0, scale: 1 }             # fine-tuning on the stage
@@ -92,23 +94,42 @@ showcase:
 showcase:
   video: souleater/full-moon  # clip name, without extension
   signatureSkills: ["Astaros"] # replaces the class list
+
+# src/content/builds/souleater/full-moon/333-possession.mdx (frontmatter)
+showcase:
+  signatureSkills: ["Astaros", "Gluttony", "Vestige", "Guillotine Swing"] # replaces the spec list
 ```
 
-Run `npm run data:showcase` after adding a class or changing its `background`, `icon`
-or `portrait`.
+The skill icons change with the selected build. `npm run data:signature-skills` fills
+them in for builds with a `<DpsDistribution>`: the four skills with the largest share,
+leaving out entries that are not skills, such as "Other" or bleeds. Builds that already
+list skills are never changed, so edit the generated lists freely.
 
-**Gameplay clips.** Record 10–20 seconds at 1600×900 or larger, with the interface
-hidden and the action right of centre, because text covers the left side. Then encode
-it, giving the start and length in seconds:
+Run `npm run data:showcase` after adding a class or changing its `background`, `icon`
+or `portrait`. It also makes the tiles of the class picker, and downloads the base
+class crests from the AGS CDN (`class_symbol_<number>`). The picker groups classes by
+`baseClass`; a new base class also needs an entry in `CRESTS` in
+`scripts/build-showcase-art.mjs`.
+
+**Gameplay clips.** A clip replaces the character artwork and the large emblem; those
+only show for specs without one. Pick 7–20 seconds with the fight a little right of the centre, because text covers
+the left side. Then encode it, giving the start and length in seconds. The optional crop
+(`width:height:x:y` in pixels of the capture, close to 16:9) cuts off the interface:
 
 ```sh
 npm run encode:showcase -- capture.mp4 souleater/full-moon 12 15
+npm run encode:showcase -- capture.mp4 scrapper/ultimate-skill-taijutsu 27 7 1306:734:650:170
 ```
 
+The last half second blends into the start, so the clip loops without a jump.
+
 This writes `.webm`, `.mp4`, `-sm.mp4` (phones) and `.webp` (poster) to
-`public/media/showcase/`, which is not committed. For production, upload that folder
-to a bucket and set `PUBLIC_MEDIA_BASE` to its address when building, so that
-`$PUBLIC_MEDIA_BASE/showcase/souleater/full-moon.webm` works. A build can set its own
+`public/media/showcase/`. The files are committed and deployed with the site. That is
+fine for a limited number of clips: each adds about 6 MB, and git keeps every version.
+To move them to a bucket (e.g. Cloudflare R2), upload that folder, allow the site's
+domain in the bucket's CORS settings, and set `PUBLIC_MEDIA_BASE` to its address when
+building, so that `$PUBLIC_MEDIA_BASE/showcase/souleater/full-moon.webm` works.
+A build can set its own
 `showcase.video` in its frontmatter. Specs without a clip show tinted artwork.
 
 ## ✍️ Adding a class, spec or build
@@ -180,11 +201,15 @@ Components are available without imports in build files.
 
 Builds are switched in place with the badges under the hero. The chosen build is
 written to `?build=<id>`, so any build can be linked directly, and the class
-comparison cards link to each build.
+comparison cards link to each build. When a spec has several builds, the sidebar also
+shows a card for each one. Those keep the reader at the same section: the `<Section>` or
+`<Sub>` with the same `id` in the new build, else its parent section, else the top of the
+build. Use the same ids across a spec's builds so this works.
 
 The table of contents is generated from the `<Section>` and `<Sub>` tags of every build: the
-sidebar lists all builds, and only the active build's sections are expanded. It is
-hidden on screens narrower than 1300px. Give every `<Section>` and `<Sub>` a unique `id` and a `title`.
+sidebar lists the active build's sections. It is
+hidden on screens narrower than 1300px. Give every `<Section>` and `<Sub>` a `title` and
+an `id` that is unique within its file.
 
 Nest `<Sub>` inside a `<Section>` to add a subheading, and nest another `<Sub>` inside it for
 a deeper one. The heading level follows the nesting: 3 directly under a `<Section>`, then 4, 5
@@ -227,6 +252,7 @@ lists, links, `**bold**` and `<s>strike</s>` can be used in prose sections.
 | `Engraving` | Inline engraving mention — `<Engraving name="Grudge" />` |
 | `Core` | Inline ark grid core mention — `<Core name="Soul Core" />` |
 | `ArkPassive` | Inline ark passive mention — `<ArkPassive name="Soul Guide" value="2/5" />` (`value` optional, max level otherwise) |
+| `Icon` | Inline minimap icon with its name — `<Icon name="Legion Raid" />` (see [Minimap icons](#minimap-icons)) |
 | `GemRow` | Gem priority card (`type="dmg" \| "cdr"`, `steps=[…]` — skill icons resolved from the refs, each with a tooltip) |
 | `DpsDistribution` | Bar + donut Chart.js charts (`data=[{label,value,color,icon}]`; `icon` resolved from `label` when omitted) |
 | `Rotation` + `RotationCard` | Rotation cards (`steps`, `highlight`, note slot — icons resolved from the refs, each with a tooltip) |
@@ -244,6 +270,7 @@ the matching component:
 | `[[engraving:Name#id]]` | `Engraving` | `[[engraving:Grudge]]` |
 | `[[passive:Name@rank#id]]` | `ArkPassive` | `[[passive:Soul Guide@2/5]]` |
 | `[[tripod:Skill/Tripod]]` | `Tripod` | `[[tripod:Death Yard/Cry of the Dead]]` or `[[tripod:Death Yard/2.2]]` (tier.option) |
+| `[[icon:id\|label]]` | `Icon` | `[[icon:legion-raid]]`, `[[icon:legion-raid\|Raids]]` or `[[icon:legion-raid\|nolabel]]` |
 
 The chips don't navigate when they sit inside a card link. The same references
 work in a spec's `label`, which is shown on its class card and hero title, and in
@@ -461,6 +488,14 @@ Detection = `+120.0%`). Tier comes from the icon sheet rather than the slot
 number, because one skill in the whole database disagrees with the slot rule.
 All394 icons are downloaded into `public/images/tripods/` on the first run.
 
+Runes are written as `name@rarity`. The icon, rarity colour and tooltip come from
+the item database, so no local image is needed (`{ icon, label }` still works for
+custom images):
+
+```mdx
+<SkillCard name="Tornado" tripods="3-3-1" level="Lvl 10" runes={['Conviction@Legendary']} />
+```
+
 For inline mentions in prose there are the chip components — a 16px icon bubble
 plus the name, with the same tooltip. They all share `InlineChip.astro`:
 
@@ -525,6 +560,35 @@ ships to the browser unless a page references it.
 
 Grade labels and colours (`src/lib/items.ts`, `ITEM_GRADES`) follow the standard
 rarity order and are **not** read from the game dumps; check them in-game.
+
+### Minimap icons
+
+`Icon` shows a minimap icon (raid entrances, vendors, quest markers, …) followed
+by its name. Icons are hot-linked from the AGS CDN.
+
+```mdx
+<Icon name="Legion Raid" />
+<Icon name="Legion Raid" label="Legion Raids" />
+<Icon id="1_370" label={false} size={32} />
+```
+
+`name` works in any spelling (`Legion Raid`, `legion-raid`). `id` also takes the
+number of the icon on the CDN: `1_370` is `https://cdn.ags.lol/icon/minimap_symbol_1_370.png`.
+Use the number for icons without a name, for greyed-out variants (`1_gray_370`)
+and when a name matches several icons. Unknown and ambiguous names are logged
+during the build. `size` is in px; the source images are 64px.
+
+In frontmatter and table labels, use `[[icon:legion-raid]]`,
+`[[icon:legion-raid|Legion Raids]]` or `[[icon:legion-raid|nolabel]]`.
+
+All ids and names are listed in `src/data/map-icons.json`. Regenerate it with:
+
+```sh
+npm run data:map-icons       # add --check-cdn to HEAD every icon URL
+```
+
+Names come from the game data. Add names it lacks, such as "Chaos Rift", to
+`EXTRA_NAMES` in `scripts/build-map-icons.mjs`.
 
 ## 📖 Documentation
 

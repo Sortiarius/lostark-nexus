@@ -1,0 +1,239 @@
+---
+spec: wildsoul/phantom-beast-awakening
+label: Spiral
+title: Phantom Beast Awakening Wildsoul Guide
+subtitle: Wildsoul
+icon: "Ursine Windup"
+summary: "[[core:Infinite Awakening]] with [[core:Spiral]] and [[core:Boom Boom Punch]]. Spiral needs Boom Boom Punch."
+order: 1
+description: Spiral Phantom Beast Awakening Wildsoul guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: June 11, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Armor Destruction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Vulpine Velocity', name: 'Vulpine Velocity', duration: '8s' },
+  ]}
+>
+On hit, foe Defense -12.0% for 8 seconds.
+</SynergyBox>
+
+<NoteBox>
+- Rolling Wheel also applies Armor Destruction, for 12 seconds. It is used in this build after Infinite Awakening is unlocked at 14p, in place of Crow Commotion.
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Swiftness" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Illicit Spell" value="1/2" />
+      <ArkItem label="Keen Sense" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Master" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="MP Furnace" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Phantom Beast Awakening" value="3/3" />
+      <ArkItem label="Vigor" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Phantom Beast Spirit" value="3/3" />
+      <ArkItem label="Natural Talent" value="1/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Agile Gait" value="3/3" />
+      <ArkItem label="Phantom Beast Shaman" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Wildsoul" value="5/5" />
+      <ArkItem label="Release Potential" class="Wildsoul" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Enhance Unity" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Keen Sense can be moved around so as not to overcap your crit rate.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Adrenaline', 'Grudge', 'Raid Captain']} />
+
+### Pick One
+
+<Engravings engravings={['Mass Increase', 'Hit Master', 'MP Efficiency Increase', 'Cursed Doll']} />
+
+<Engraving name="Mass Increase" /> and <Engraving name="Hit Master" /> are recommended.
+
+- <Engraving name="MP Efficiency Increase" /> can be played at relic as a replacement for Hit Master. {/* TODO (editor): the old guide's note here is garbled. Confirm this reading. */}
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Ursine Windup" level="Lvl 14" tripods="1-3-1" runes={['Galewind@Legendary']}>
+
+Weak Point Lv. 1, High Stagger, Paralysis Immunity.
+
+- Sturdy Armor: Gives damage reduction while casting.
+- Unstoppable Power: Lessens cast time and lunges the character forward a short distance.
+- Cohesion: Increases crit damage.
+</SkillCard>
+
+<SkillCard name="Boulder Bear" level="Lvl 14" tripods="3-3-2" runes={['Galewind@Legendary']}>
+
+Weak Point Lv. 1, High Stagger, Paralysis Immunity.
+
+- Magick Control: Decreases mana cost.
+- Earthen Rage: Increases attack range and crit damage.
+- Phantom Beast Transformation: Changes into a phantom beast skill and increases damage.
+</SkillCard>
+
+<SkillCard name="Fox Flame" level="Lvl 14" tripods="3-2-2" runes={['Galewind@Epic']}>
+
+Weak Point Lv. 1, Mid Stagger, Paralysis Immunity.
+
+- Magick Control: Reduces mana cost.
+- Phantom Beast Transformation: Changes into a Phantom Beast Skill and increases crit damage.
+- Azure Lightning: Increases damage.
+
+Once the Infinite Awakening sun core is unlocked, you can drop the Galewind rune in favour of a Quick Recharge rune.
+</SkillCard>
+
+<SkillCard name="Swish Bear" level="Lvl 14" tripods="2-3-1" runes={['Vision@Epic']}>
+
+Weak Point Lv. 1, High Stagger, Paralysis Immunity.
+
+- Magick Control: Reduces mana cost.
+- Phantom Beast Transformation: Changes to a phantom beast skill and increases damage.
+- Iron Shell: Increases damage to push-immune foes.
+</SkillCard>
+
+<SkillCard name="Fox Leap" level="Lvl 14" tripods="3-2-2" runes={['Quick Recharge@Epic']}>
+
+Weak Point Lv. 1, Mid Stagger, Paralysis Immunity.
+
+- Magick Control: Reduces mana cost.
+- Phantom Beast Transformation: Changes to a Phantom Beast Skill and increases damage.
+- Sharp Fangs: Increases crit damage.
+</SkillCard>
+
+<SkillCard name="Vulpine Velocity" level="Lvl 10" tripods="3-1-1" runes={['Quick Recharge@Legendary']}>
+
+Synergy and Quick Recharge spam.
+
+- Armor Destruction: On hit, reduce foe defense.
+- Revitalize Illusion: Stacks up to two times.
+- Divided: Splits into three foxes. Increases damage if all foxes hit.
+</SkillCard>
+
+<SkillCard name="Crow Commotion" level="Lvl 10" tripods="1-1-1" runes={['Wealth@Legendary']}>
+
+Drop this skill after activating Infinite Awakening. Low Stagger. Main meter skill.
+
+- Energy Concentration: On hit, gain 75% more Phantom Beast Energy.
+- Wide-Angle Attack: Increases AoE radius.
+- Mental Connection: Stacks the skill up to two times.
+</SkillCard>
+
+<SkillCard name="Claw" level="Lvl 7" tripods="1-2" runes={['Wealth@Epic', 'Quick Recharge@Rare']}>
+
+Weak Point Lv. 1, Counter, Paralysis Immunity.
+
+- Brutal Honesty: Gain paralysis immunity on skill use.
+- Charge: Quick charge four meters and increase crit damage.
+
+Once you activate the Infinite Awakening sun core, drop the Wealth rune, as it is no longer necessary.
+</SkillCard>
+
+<SkillCard name="Rolling Wheel" level="Lvl 10" tripods="2-2-2" runes={['Galewind@Epic']}>
+
+Once the Infinite Awakening sun core is unlocked at 14p with a viable moon core also at 14p, drop Crow Commotion for Rolling Wheel. This skill does more damage than running Crow Commotion. Mid Stagger, Paralysis Immunity, Synergy.
+
+- Armor Destruction: Decreases the foe's defense.
+- Flawless Landing: Decreases the preparation time and triggers an explosion on contact with an enemy. Lowers recovery time and increases damage.
+- Spiky: Increases crit damage.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Floating Foxbear" level="T Skill">
+
+Hyper Awakening Technique (T Skill). Your character summons illusions to inflict damage on the foe, and then the summons explode, dealing massive damage.
+</SkillCard>
+
+<SkillCard name="Chaos Brawl" level="Awakening">
+
+Summons illusions to jump into the foe, inflicting massive damage.
+</SkillCard>
+
+<SkillCard name="Fox Fire Dance" level="Hyper Awakening">
+
+Summons a large red fox to dive-bomb your foe, inflicting massive damage.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Ursine Windup', 'Boulder Bear', 'Fox Flame', 'Swish Bear', 'Fox Leap']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Ursine Windup', 'Boulder Bear', 'Fox Flame', 'Swish Bear', 'Fox Leap', 'Vulpine Velocity']} />
+
+<NoteBox>
+- The Ursine Windup damage gem is the most important gem you will have.
+- For gem priority, always upgrade your damage gems first. Preferably, keep your cooldown gems even.
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- It's just the same thing, man. There's nothing really special about this.
+- No need to use Rolling Wheel at the beginning of rotations, as it just delays your main damage skills.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation image for this build is lost. Write the sequence as RotationCards. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Infinite Awakening' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Spiral' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Boom Boom Punch' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- The Spiral moon core is only to be played with Boom Boom Punch. Without Boom Boom Punch, Spiral is the worst moon core of the three options.
+- Boom Boom Punch allows you to have a push immunity option if you are unable to spacebar away from an attack.
+- With both Spiral and Boom Boom Punch, your Ursine Windup will more than likely take over 30% of the damage pie.
+</NoteBox>
+</ArkCores>
+</Section>

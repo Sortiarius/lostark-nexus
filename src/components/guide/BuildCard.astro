@@ -1,7 +1,7 @@
 ---
 /**
  * One build as a card: icon, bold name and description. `md` is the class page
- * card, `sm` the compact picker on spec pages. Renders as a link (`as="a"`) or
+ * card, `sm` the compact picker on spec pages, `xs` a one-line card for the side nav. Renders as a link (`as="a"`) or
  * a switch button (`as="button"`). Extra content, such as rating bars, goes in
  * the default slot.
  *
@@ -11,7 +11,7 @@ import RichText from './RichText.astro';
 
 interface Props {
   as?: 'a' | 'button';
-  size?: 'md' | 'sm';
+  size?: 'md' | 'sm' | 'xs';
   label: string;
   summary?: string;
   icon?: string;
@@ -129,5 +129,25 @@ const { as: Tag = 'a', size = 'md', label, summary, icon, recommended = false, a
   }
   .build-card-sm .build-card-summary {
     font-size: 12.5px;
+  }
+  .build-card-xs {
+    width: 100%;
+    flex-direction: row;
+    gap: 8px;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  .build-card-xs .build-card-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+  }
+  .build-card-xs .build-card-icon-empty {
+    font-size: 16px;
+  }
+  .build-card-xs .build-card-name {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.25;
   }
 </style>

@@ -1,0 +1,472 @@
+---
+spec: slayer/predator
+label: 231 Brutal Spam
+title: Predator Slayer Guide
+subtitle: Slayer
+icon: Brutal Impact
+summary: "Fill six skill slots with Brutal Impact and spin to reset it. [[core:Unpredictable]], [[core:Spiral Tempest]] and [[core:Swift Execution]]."
+order: 1
+description: 231 Brutal Spam Predator Slayer guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: June 20, 2026
+showcase:
+  signatureSkills: ["Brutal Impact", "Hurricane Sword", "Flame Deathblade", "Wild Stomp"]
+---
+
+<SkillCodes>
+  <SkillCode
+    title="231 Brutal Spam"
+    skill="Brutal Impact"
+    code="C2EA836D2220631D794B1DC8D6F4403D93F40E674FC043A0935DB13803A579AAA95FCE737F7650AB3C92CEE7E66F14CB0E3459EE9A46EBA1CB8FE218C300DBE0"
+  />
+</SkillCodes>
+
+<Section id="overview" title="Overview">
+This is the current ceiling build.
+
+Upon casting <Skill name="Hurricane Sword" />, a random skill slot will reset. Thus the ideal setup is to fill every slot with your highest damaging ability, <Skill name="Brutal Impact" />.
+
+However, for the benefit of your peers and synergy you should reserve a slot for <Skill name="Wild Stomp" />, since applying the synergy is also a personal DPS gain. That leaves 6 slots of <Skill name="Brutal Impact" />, 1 of <Skill name="Wild Stomp" /> and 1 of <Skill name="Hurricane Sword" />, which is why this build is also called "611".
+
+Yeah, this is dumb. Enjoy the spinning!
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_97.png"
+  label="Damage Amplification"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Wild Stomp', name: 'Wild Stomp', duration: '10s' },
+  ]}
+>
+
+On hit, Damage to foes from all party members **+6%**
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Wild Stomp" />: <Tripod skill="Wild Stomp" name="Damage Amplification" /> on row 1. It also has a counter, and can be placed on the boss when you have to retreat for a mechanic, to recover Fury Meter. Applying the synergy is also a personal DPS gain, so keep one slot for it.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<Tabs
+  variant="pills"
+  tabs={[
+    { id: 'p231-supersonic', label: 'Supersonic', active: true },
+    { id: 'p231-blunt-thorn', label: 'Blunt Thorn' },
+    { id: 'p231-swift-supersonic', label: 'Swift Supersonic' },
+  ]}
+>
+
+<Panel id="p231-supersonic" active>
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="18/30" />
+      <ArkItem label="Swiftness" value="22/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Illicit Spell" value="2/2" />
+      <ArkItem label="Limit Break" value="1/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Strike" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Supersonic Breakthrough" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Endless Fury" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Predator" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Wrath" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Intensifying Fury" value="3/3" />
+      <ArkItem label="Reckless Attack" value="2/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Slayer" value="5/5" />
+      <ArkItem label="Release Potential" class="Slayer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Slayer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Skilled Strength" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Recommended setup to play. An Attack Speed / Movement Speed feast is **mandatory** to cap <ArkPassive name="Supersonic Breakthrough" />, see the FAQ.
+
+- The aim is to have 100% crit while back attacking. Exact <ArkPassive name="Crit" /> and <ArkPassive name="Swiftness" /> depend on your stat sheet and on whether you have access to crit synergies. Make sure the math checks out for your character, as rings, bracelet, etc. give differing amounts of crit and swiftness.
+- Press P in-game, click on details and look for your displayed crit, then adjust your stat distribution accordingly:
+  - 18 Crit / 22 Swiftness: aim for 60% (+30% identity, +10% back attack) = 100%
+  - 13 Crit / 27 Swiftness: aim for 50% (+30% identity, +10% back attack, +10% crit synergy) = 100%
+- With 2 crit synergies, max out <ArkPassive name="Swiftness" /> and allocate <ArkPassive name="Crit" /> points into <ArkPassive name="Specialization" /> if necessary. This is not recommended and you're better off playing the <ArkPassive name="Blunt Thorn" /> setup (or find a new party, it's unplayable).
+- <ArkPassive name="MP Furnace" /> instead of <ArkPassive name="Supersonic Breakthrough" /> is an acceptable substitute if you don't want to use a feast for every raid, although the damage is slightly lower and the mana drain is higher.
+- Running <Engraving name="Adrenaline" /> is not recommended. If you absolutely must run it due to a 9/7 stone, the Swift Supersonic setup can work, but it requires high relocation from <ArkPassive name="Swiftness" /> to <ArkPassive name="Specialization" />. The <ArkPassive name="Blunt Thorn" /> setup works too.
+</Panel>
+
+<Panel id="p231-blunt-thorn">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="24/30" />
+      <ArkItem label="Swiftness" value="16/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="1/3" />
+      <ArkItem label="Optimized Training" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Strike" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Master" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Blunt Thorn" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Endless Fury" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Predator" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Wrath" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Intensifying Fury" value="3/3" />
+      <ArkItem label="Reckless Attack" value="2/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Slayer" value="5/5" />
+      <ArkItem label="Release Potential" class="Slayer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Slayer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Skilled Strength" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Ceiling setup using <Engraving name="Cursed Doll" />, only for this Ark Grid.
+
+- The aim is to have 120% crit while back attacking. Exact <ArkPassive name="Crit" /> and <ArkPassive name="Swiftness" /> depend on your stat sheet and on whether you have access to crit synergies.
+- Your stat sheet needs to be at 73% crit if you play with <Engraving name="Cursed Doll" />.
+- Your stat sheet needs to be at 53% crit if you play with <Engraving name="Adrenaline" />. Relocate leftover points into <ArkPassive name="Specialization" />.
+- With a crit synergy, swap <ArkPassive name="Master" /> for <ArkPassive name="Pulverize" />. Or don't change the setup, to ensure maximum <ArkPassive name="Blunt Thorn" /> efficiency even when you're not hitting the back.
+</Panel>
+
+<Panel id="p231-swift-supersonic">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="7/30" />
+      <ArkItem label="Specialization" value="3/30" />
+      <ArkItem label="Swiftness" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Illicit Spell" value="2/2" />
+      <ArkItem label="Limit Break" value="1/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Strike" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Supersonic Breakthrough" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Endless Fury" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Predator" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Wrath" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Intensifying Fury" value="3/3" />
+      <ArkItem label="Reckless Attack" value="2/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Slayer" value="5/5" />
+      <ArkItem label="Release Potential" class="Slayer" value="4/5" />
+      <ArkItem label="Instant Spell" class="Slayer" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Skilled Strength" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+For players who run <Engraving name="Adrenaline" />.
+
+- Damage per cast is lower due to <Engraving name="Adrenaline" />, so reaching the ceiling damage relies on maintaining higher uptime with the lower cooldowns.
+- This setup is significantly weaker with Ark Grid, as Predator Slayer's cores revolve around either reducing your cooldowns or resetting them entirely.
+- With this Ark Grid you can relocate points from <ArkPassive name="Swiftness" /> to <ArkPassive name="Specialization" />, for example Crit 7 / Specialization 9 / Swiftness 24. This way the damage per cast is similar to a setup without <Engraving name="Adrenaline" />.
+</Panel>
+
+</Tabs>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Raid Captain', 'Mass Increase', 'Ambush Master']} />
+
+### Pick One
+
+<Engraving name="Cursed Doll" /> is recommended.
+
+<Engravings engravings={['Cursed Doll', 'MP Efficiency Increase', 'Adrenaline']} />
+
+- <Engraving name="MP Efficiency Increase" />, for the Supersonic setup, provides 13% damage (16% at relic) while losing efficiency for your Awakening and <Item name="Bleed" grade="Legendary" />, but it also covers any MP problems you might have and enables you to play <ArkPassive name="Reckless Attack" /> comfortably. It is a cheaper relic book option and therefore a valid alternative to <Engraving name="Cursed Doll" /> with 14% (17% at relic).
+- If you absolutely must run <Engraving name="Adrenaline" /> (you have the relic book, or a 9/7 <Engraving name="Adrenaline" /> stone), play the Swift Supersonic or <ArkPassive name="Blunt Thorn" /> setup instead.
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Brutal Impact" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Legendary', 'Vision@Epic']}>
+
+Must be in 6 out of 8 slots in your skill bar. <Skill name="Wild Stomp" /> and <Skill name="Hurricane Sword" /> take the last 2 spots.
+
+- This ensures higher odds of the skill getting reset when <Skill name="Hurricane Sword" /> activates Destiny.
+
+</SkillCard>
+
+<SkillCard name="Wild Stomp" level="Lvl 14" tripods="3-1-2" runes={['Bleed@Legendary', 'Quick Recharge@Legendary']}>
+
+Party Synergy and counter.
+
+- Both damage and cooldown gems can be used to min-max damage, but they are optional.
+
+</SkillCard>
+
+<SkillCard name="Hurricane Sword" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Legendary', 'Poison@Legendary']}>
+
+Activates Destiny on use and will reset 1 out of 8 skills in your skill bar.
+
+- Always hold <Skill name="Hurricane Sword" /> for the entire duration, unless it resets itself or your T Skill is available.
+- 3-1-1 is recommended, but pick a combination of tripods that suits your playstyle.
+- <Tripod skill="Hurricane Sword" name="Great Wheel" /> can be used if the mobility from <Tripod skill="Hurricane Sword" name="Forward Slash" /> feels uncomfortable to play. It deals less damage unless combined with <Tripod skill="Hurricane Sword" name="Tornado" />, which then increases the damage of <Skill name="Hurricane Sword" /> by 20-40% on average.
+- <Tripod skill="Hurricane Sword" name="Tornado" /> requires the boss to remain stationary for 2 additional seconds. It backloads the damage, while also enabling additional cooldown reductions for <Skill name="Hurricane Sword" /> due to <Core name="Spiral Tempest" />. It introduces endlag at the end of the channel, which can feel clunky.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Flame Deathblade" level="T Skill">
+
+Recommended pick. Highest damage skill with extremely long range.
+
+- The Leap node <ArkPassive name="Skilled Strength" /> reduces the charging from 2 levels to 1.
+- **Stagger:** 293 units
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Spiral Deathblade" level="T Skill">
+
+Moderately lower damage, but instant cast and low cooldown. For players who prefer to play without charging skills.
+
+- Use with the <ArkPassive name="Brave Charge" /> Leap node.
+- **Stagger:** 207 units
+- Weak Point: Lv. 2
+- Paralysis Immunity
+
+</SkillCard>
+
+<SkillCard name="Ragna Break" level="Awakening">
+
+Does a moderate amount of damage more than <Skill name="Execute" />. Useful for burst windows or as a filler skill when all other skills are on cooldown.
+
+- **Stagger:** 411 units
+- Push and Status Immunity
+
+</SkillCard>
+
+<SkillCard name="Execute" level="Awakening">
+
+Fills your Fury Meter. Useful for avoiding the use of stimulants.
+
+- **Stagger:** 208 units
+- Weak Point: Lv. 2
+- Push and Status Immunity
+
+</SkillCard>
+
+<SkillCard name="Ragna Deathblade" level="Hyper Awakening">
+
+Hyper Awakening of <Skill name="Ragna Break" />.
+
+</SkillCard>
+
+<SkillCard name="Rage Slasher" level="Hyper Awakening">
+
+Hyper Awakening of <Skill name="Execute" />.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Brutal Impact', 'Hurricane Sword']}>
+
+Optional: <Skill name="Wild Stomp" />.
+
+</GemRow>
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Hurricane Sword']}>
+
+Optional: <Skill name="Wild Stomp" />.
+
+</GemRow>
+
+<NoteBox>
+
+Yes, you need zero gems outside of these 3. This build can be treated like a transformation class, which means you can fill the other 8 gem slots with gems from different classes.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Unpredictable' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Spiral Tempest' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Swift Execution' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** Sun 14, Moon 17, Star 10
+
+**Core priority:** Moon > Sun > Star
+
+Chaos core alternatives:
+
+- **Sun:** <Core name="Stable Attack" />
+- **Moon:** <Core name="Absorbing Strike" />
+- **Star:** <Core name="Weapon" />
+
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="rotation" title="Rotation">
+{/* TODO (editor): the old guide's rotation and DPS distribution images for this build are lost. Add them here once a Slayer editor confirms them. */}
+
+- Always hold the full duration of <Skill name="Hurricane Sword" />, unless you reset <Skill name="Hurricane Sword" /> itself, have your T Skill up or want to use your Awakening.
+- Use <Skill name="Wild Stomp" /> in between for synergy uptime and the cooldown reduction of <Skill name="Hurricane Sword" />.
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>How does Supersonic Breakthrough work?</FaqQuestion>
+<FaqAnswer>
+
+Your Attack Speed and Movement Speed must be 140%. After you reach 140% on both, 30% of the excess beyond that point is converted to Evolution damage. The node is capped at 24% in total.
+
+This means you need a total of 26.66% excess between Attack Speed and Movement Speed. Examples of this would be:
+
+- 153.33% Attack Speed and 153.33% Movement Speed (13.33% + 13.33%)
+- 146.33% Attack Speed and 160.33% Movement Speed (6.33% + 20.33%)
+
+These are the minimum values you need to reach to cap out <ArkPassive name="Supersonic Breakthrough" />.
+
+**Feast is always recommended, and mandatory if you play the Supersonic setup.**
+
+General minimum Swiftness requirements to cap it (excluding an Attack / Movement Speed roll on your bracelet):
+
+- 1330 Swiftness (+9% Yearning, 5% Feast, 3% Attack or Movement Speed Wine)
+- 1417 Swiftness (+9% Yearning, 5% Feast, no Wine)
+- 1708 Swiftness (+9% Yearning, no Feast or Wine)
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Should I use skills when in a state of Exhaustion?</FaqQuestion>
+<FaqAnswer>
+
+Even though many skills have tripods that require Burst Mode to provide a damage increase, it is still better to cast most skills while in a state of Exhaustion rather than not casting at all.
+
+<Skill name="Brutal Impact" /> can still deal significant damage outside of Burst Mode. A good rule of thumb:
+
+- If Exhaustion lasts longer than half of <Skill name="Brutal Impact" />'s cooldown, cast it outside of Burst Mode.
+- If it lasts less than half of the cooldown, hold it until you re-enter Burst Mode.
+
+The same can be generalized for the rest of your skills; prioritize using skills with low cooldowns and lower dependency on Burst Mode while in Exhaustion.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>What can I do about mana issues?</FaqQuestion>
+<FaqAnswer>
+
+If you struggle with mana, go <ArkPassive name="Combat Instinct" />. <ArkPassive name="Reckless Attack" /> at rank 2 (the current max level with full Enlightenment points) provides 0.8% more damage than <ArkPassive name="Combat Instinct" /> while costing 20% more mana.
+
+If you can mitigate the increased mana costs, it becomes worth running. However, that will often come at the cost of using mana food, <Engraving name="MP Efficiency Increase" /> or <ArkPassive name="Illicit Spell" />, which each come with various downsides. If you don't care about chasing perfect ceiling damage, save yourself the trouble and just run <ArkPassive name="Combat Instinct" />.
+
+Mana consumption depends on a variety of factors, including your support's uptime, rune setup, boss patterns and the amount of cooldown reduction in your build. If you still encounter mana issues, equip <Item name="Focus" grade="Legendary" /> runes instead of <Item name="Quick Recharge" grade="Legendary" />, consume mana regeneration food, or even opt for a lower Swiftness setup.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Is Predator or Punisher Slayer stronger?</FaqQuestion>
+<FaqAnswer>
+
+Currently it favors Predator Slayer.
+
+- **Predator** has a simpler, more intuitive playstyle. By nature of being a primarily Swiftness class, its Attack Speed, Movement Speed and low spacebar cooldowns make it more forgiving. It excels in content with few interruption windows and an emphasis on mobility.
+- **Punisher** in turn has much higher burst damage and a moderately higher ceiling. It especially excels in re-clear content where burst damage is favored.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>
+
+<Section id="useful-links" title="Useful Links">
+- [Trixion showcase](https://www.youtube.com/watch?v=o4dPpLdkc8g): this build at 887m DPS
+- [Domuk](https://www.youtube.com/@domuk123): Korean, Kazeros the 4th clear
+- [Sycaro](https://www.youtube.com/@sycaro7007): NA, Thaemine the 3rd and Kazeros 2nd clear
+- [Senjouu](https://www.youtube.com/@Senjouu_loa/videos): EU, Kazeros the 2nd clear
+- [Korean Slayer channel](https://youtube.com/channel/UCPPTpoHRRL6F0J_BJFIty9A): regularly uploads clears and builds
+- [Bin_Bu_Siu](https://www.youtube.com/@Bin_Bu_Siu): Korean Slayer, regularly uploads clears and builds
+- [chambong9650](https://www.youtube.com/@chambong9650/videos): Korean Slayer, regularly uploads clears and builds
+</Section>

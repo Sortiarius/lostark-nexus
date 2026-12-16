@@ -1,0 +1,256 @@
+---
+spec: sorceress/reflux
+label: Insta ED
+title: Reflux Sorceress Guide
+subtitle: Sorceress
+icon: "Energy Discharge"
+summary: "Energy Discharge keeps the party's damage up. [[core:Bias]], [[core:Exchange]] and [[core:Null Element]]."
+order: 1
+description: Insta Energy Discharge Reflux Sorceress guide with ark grid, ark passives, engravings, skills, gems, rotation and FAQ.
+lastUpdated: July 9, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Damage Amplification"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Energy Discharge', name: 'Energy Discharge', duration: '8s' },
+  ]}
+>
+Applies **+6%** damage to foes for the party.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Swiftness" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Illicit Spell" value="2/2" />
+      <ArkItem label="Keen Sense" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="MP Furnace" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Reflux" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Reflux Energy" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Reflux Enhancement" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Magick Charge" value="3/3" />
+      <ArkItem label="Concentrated Magick" value="2/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Sorceress" value="5/5" />
+      <ArkItem label="Release Potential" class="Sorceress" value="4/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Instant Spell" class="Sorceress" value="2/3" />
+      <ArkItem label="Frost Mastery" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Swap Pulverize to Critical.
+- More than ~92% total Crit Rate if running BL1. More than ~87% total Crit Rate if running KS1.
+- If you have a Crit synergy, adjust your crit rate to avoid excessive overcap.
+- Drop Keen Sense for Limit Break.
+- Drop Master for Pulverize. Master is still stronger than Pulverize if you overcap by less than 2%.
+- Adjust the Crit/Swift ratio.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon', 'MP Efficiency Increase']} />
+
+### Pick One
+
+<Engraving name="Hit Master" /> is recommended.
+
+<Engravings engravings={['Hit Master', 'Cursed Doll', 'Stabilized Status']} />
+
+- <Engraving name="Stabilized Status" /> is a cheaper alternative for a minor condition (65%+ HP), and it is roster-friendly (except for G2 Serca).
+- {/* TODO (editor): the old guide says to drop Keen Blunt Weapon for "another 17% engraving option" in this build, but doesn't name it. */}
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Energy Discharge" level="Lvl 14" tripods="2-1-1" runes={['Bleed@Legendary']}>
+
+Main damage skill, synergy skill.
+
+- Damage Amplification applies +6% damage to foes for the party for 8 seconds.
+</SkillCard>
+
+<SkillCard name="Rime Arrow" level="Lvl 14" tripods="3-1-1" runes={['Conviction@Legendary']}>
+
+Main damage skill.
+
+- Can and should be animation canceled with Blink or Spacebar.
+- Flexible rune slot.
+</SkillCard>
+
+<SkillCard name="Esoteric Reaction" level="Lvl 14" tripods="3-1-2" runes={['Poison@Legendary']}>
+
+Main damage skill.
+
+- It can fall off in damage distribution, because it is easy for the target to walk out of its range by the time it fully explodes.
+- Can be animation canceled with Blink or Spacebar, but it is not recommended.
+</SkillCard>
+
+<SkillCard name="Reverse Gravity" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Legendary']}>
+
+Main damage skill.
+
+- Highest potential DPS in the entire kit, but it can fall off due to requiring melee range, and because it is easy for the target to walk out of its range.
+- Animation-locked skill. Put your highest rarity Galewind on this skill.
+- Can be animation canceled with Blink or Spacebar, but it is not recommended.
+</SkillCard>
+
+<SkillCard name="Seraphic Hail" level="Lvl 14" tripods="2-3-2" runes={['Judgment@Legendary']}>
+
+Damage filler.
+
+- Provides relatively good damage with a low cooldown.
+- Skill has travel time, so it is easier to hit if in melee range.
+- Easier to proc C/J.
+- Flexible rune slot.
+</SkillCard>
+
+<SkillCard name="Punishing Strike" level="Lvl 12" tripods="2-1-2" runes={['Vision@Legendary']}>
+
+Damage filler.
+
+- Provides decent stagger on demand.
+- Can be animation canceled with Blink or Spacebar.
+</SkillCard>
+
+<SkillCard name="Explosion" level="Lvl 12" tripods="1-1-2" runes={['Galewind@Legendary']}>
+
+Damage filler.
+
+- Provides weak point on demand.
+</SkillCard>
+
+<SkillCard name="Squall" level="Lvl 1" runes={['Quick Recharge@Legendary', 'Purify@Legendary']}>
+
+Counter.
+
+- Flexible rune skill. Can slot an extra Quick Recharge, Rage or Purify as needed (e.g. Denouement: Final Day, Kazeros).
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Rushing Glacier" level="T Skill">
+
+Hyper Awakening skill (T Skill). The main T Skill of Reflux. Deals 50% more damage outside of Arcane Rupture, which is locked on Reflux.
+</SkillCard>
+
+<SkillCard name="Apocalypse Call" level="Awakening">
+
+Offers much greater damage potential than Enviska's Might, with a lesser animation lock. Typically used when skills are on cooldown or during a large damage opening.
+</SkillCard>
+
+<SkillCard name="Apocalypse" level="Hyper Awakening">
+
+A powerful nuke skill used once per gate, which provides invincibility during cast (not immune to true raid wipe mechanics). Typically used during a large damage opening.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Reverse Gravity', 'Esoteric Reaction', 'Energy Discharge', 'Rime Arrow', 'Punishing Strike', 'Explosion', 'Seraphic Hail']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Reverse Gravity', 'Esoteric Reaction', 'Energy Discharge', 'Rime Arrow']} />
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- Constantly use Blink to amplify your damage, while making use of animation canceling.
+- After putting your skills on cooldown from your opener, Reflux becomes a truly rotation-less class. Rather than following a fluid rotation, it is up to the player to prioritize skills that fit the circumstance of the fight.
+- Weave Energy Discharge whenever it is off cooldown to upkeep your synergy. You can also fish for Quick Recharge procs with counter if everything is off cooldown and the boss will not require a counter in the next 8 seconds or so.
+- Current Moon core (112) users: you can follow the same general priority, but you want to open with Punishing Strike and Explosion (either right before entering the raid or early in the rotation), and then refresh Destiny near the end of the buff duration, to stagger the two cooldowns. After this you can play as normal, and the cooldowns will allow for high Destiny uptime.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation image for this build is kept at images/308c2391-f54c-4386-afed-cc1e94f4a41d.webp in the archive port folder. It has icons but no labels, so the sequence should be written as RotationCards by an editor. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Bias' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Exchange' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Null Element' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- Moon > Sun > Star priority.
+- Regardless of which Moon core you play, Moon is mandatory at 17P, otherwise you cannot maintain Destiny uptime.
+- <Core name="Exchange" /> vs <Core name="Current" /> is an activator and rotation preference. Current gives more skill damage than Exchange at more than 87% Destiny uptime (assumes 17P and the same skill CPM; the threshold will be lower if you have more points).
+- You can check your uptime in the self buff tab in the Bible.
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What rock do I cut?</FaqQuestion>
+<FaqAnswer>
+
+Hit Master or Cursed Doll, plus MP Efficiency.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Mass Increase (MI)?</FaqQuestion>
+<FaqAnswer>
+
+Yes, but it is not recommended for Palpatine.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Raid Captain (Relic RC)?</FaqQuestion>
+<FaqAnswer>
+
+If you have 1247+ Swiftness with Feast and Yearning, it is equal to a 17% damage engraving. Not recommended for Reflux, unless you have a specific setup (synergy, bracelet, preference, etc.) to justify the use of Raid Captain.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+
+**Tips**
+
+- Highly recommended to play with "Skill Instant Cast" (Settings -> Gameplay -> Control Settings).
+- Lower "Battle Effects Visibility (Self)" to make boss pattern recognition easier (Settings -> Gameplay -> Display Settings).
+- Learn how to "Ability Queue". This is a mechanic that allows you to input your next skill during the animation of your current skill, so you can rotate quickly even with high latency. See "How to do more damage in Lost Ark with Ability Queuing" by Averse on YouTube.
+</Section>

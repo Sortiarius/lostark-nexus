@@ -8,6 +8,7 @@ import {
   tripodTip,
   type TripodTipPayload,
 } from '../../lib/tripods';
+import { resolveItem, itemTip, ITEM_GRADES } from '../../lib/items';
 
 export type TagType = 'damage' | 'synergy' | 'meter' | 'counter' | 'utility';
 
@@ -32,12 +33,19 @@ interface Props {
    * one tier, "|" separates alternatives, "X"/empty means no tripod there.
    */
   tripods?: string | string[];
-  runes?: Rune[];
+  /**
+   * Runes: "Conviction@Legendary" (name@rarity) takes the icon, rarity colour
+   * and tooltip from the item database; { icon, label } shows a local image.
+   */
+  runes?: (string | Rune)[];
   /** Tags, shown inside the accordion above the slot content. */
   tags?: { label: string; type?: TagType }[];
 }
 
 const { icon, name, level, tripods, runes = [], tags = [] } = Astro.props;
+
+// Cards without tags or notes have nothing to expand, so they get no toggle.
+const hasNotes = tags.length > 0 || Astro.slots.has('default');
 
 // Resolve the skill for its CDN icon + tooltip.
 let resolved = resolveSkill(name);
@@ -68,6 +76,22 @@ if (tripods) {
   }
 }
 
+const runePayload: Record<string, ReturnType<typeof itemTip>['tip']> = {};
+const runeChips = runes.map((rune) => {
+  if (typeof rune !== 'string') return { src: img(rune.icon), label: rune.label, color: undefined, tipKey: undefined };
+  const [runeName, grade] = rune.split('@');
+  const match = resolveItem({ name: runeName, grade });
+  if (match.warning) console.warn(`[SkillCard] rune on "${name}": ${match.warning}`);
+  const runeTip = match.item && match.id ? itemTip(match.id, match.item) : undefined;
+  if (runeTip) runePayload[runeTip.key] = runeTip.tip;
+  return {
+    src: match.item?.cdn,
+    label: match.name,
+    color: match.item ? ITEM_GRADES[match.item.grade]?.color : undefined,
+    tipKey: runeTip?.key,
+  };
+});
+
 const skillPayload: Record<string, SkillTipPayload> = tip ? { [tip.key]: tip.tip } : {};
 const tripodPayload: Record<string, TripodTipPayload> = {};
 for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, item.tier);
@@ -95,11 +119,17 @@ for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, it
         {name}
       </h3>
       {
-        runes.length > 0 && (
+        runeChips.length > 0 && (
           <div class="skill-runes">
-            {runes.map((rune) => (
-              <span class="rune rune-with-label">
-                <img src={img(rune.icon)} alt="" />
+            {runeChips.map((rune) => (
+              <span
+                class="rune rune-with-label"
+                style={rune.color ? `border-color:${rune.color}` : undefined}
+                data-arktip-id={rune.tipKey}
+                data-arktip-kind={rune.tipKey ? 'item' : undefined}
+                tabindex={rune.tipKey ? '0' : undefined}
+              >
+                {rune.src && <img src={rune.src} alt="" />}
                 <span>{rune.label}</span>
               </span>
             ))}
@@ -127,7 +157,7 @@ for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, it
           </div>
         )
       }
-      <button
+      {hasNotes && <button
         type="button"
         class="skill-toggle"
         aria-label="Toggle skill notes"
@@ -144,7 +174,7 @@ for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, it
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
-      </button>
+      </button>}
     </div>
   </div>
 
@@ -195,6 +225,12 @@ for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, it
   )
 }
 
+{
+  Object.keys(runePayload).length > 0 && (
+    <script type="application/json" data-arktip="item" set:html={JSON.stringify(runePayload).replace(/</g, '\\u003c')} />
+  )
+}
+
 <script>
   import { initArkTooltip } from '../../lib/arkTooltip';
   initArkTooltip();
@@ -217,9 +253,9 @@ for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, it
       event.stopPropagation();
       toggle();
     });
-    // clicking a tripod only arms its tooltip — it must not expand the notes
-    card.querySelectorAll('.skill-tripod').forEach((tripod) => {
-      tripod.addEventListener('click', (event) => event.stopPropagation());
+    // clicking a tripod or rune only arms its tooltip — it must not expand the notes
+    card.querySelectorAll('.skill-tripod, .rune[data-arktip-id]').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => event.stopPropagation());
     });
     card.querySelector('.skill-head')?.addEventListener('click', toggle);
   });

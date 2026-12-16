@@ -1,0 +1,363 @@
+---
+spec: summoner/master-summoner
+label: Inherited Power
+title: Master Summoner Guide
+subtitle: Summoner
+icon: Phoenix
+summary: "Your Moon and Star cores decide which Ancient Skill you focus on. [[core:Inherited Power]], [[core:Concentration of Power]] and [[core:Balance of Power]]."
+order: 3
+description: Inherited Power Master Summoner guide with ark grid, ark passives, engravings, skills and gems.
+lastUpdated: February 11, 2026
+showcase:
+  signatureSkills: ["Phoenix", "Mariposa", "Ancient Spear", "Earth Collapse"]
+---
+
+<SkillCodes>
+  <SkillCode
+    title="Inherited Power / Power Circulation"
+    skill="Phoenix"
+    code="B97F336201D010F42E2AE23BE2FD697AB8DC933511C40658C087D689FFE4DB9ED6B003358012AF1BB2E7CAD2749B3B3B1D7CAD09EF04AA5774D65010114A42D8"
+  />
+
+*Double check your gems, as skill codes randomly allocate the gem levels.*
+</SkillCodes>
+
+<Section id="overview" title="Overview">
+This line of cores is the weaker option out of the Master Summoner cores. Only pick this if you really like the playstyle, as you will be doing less damage than with the other two options.
+
+Your selection of Moon and/or Star core will determine which Ancient Skill your build will focus on:
+
+<Table>
+  <TableColumn width="1.5fr">Moon</TableColumn>
+  <TableColumn width="1.2fr">Star</TableColumn>
+  <TableColumn width="1fr">Focus</TableColumn>
+  <TableRow>
+<TableCell><Core name="Concentration of Power" /></TableCell>
+<TableCell><Core name="Balance of Power" /></TableCell>
+<TableCell><Skill name="Phoenix" /></TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell><Core name="Elemental Ring" /></TableCell>
+<TableCell><Core name="Balance of Power" /></TableCell>
+<TableCell><Skill name="Akir" /></TableCell>
+  </TableRow>
+  <TableRow>
+<TableCell><Core name="Elemental Ring" /></TableCell>
+<TableCell><Core name="Elemental Guide" /></TableCell>
+<TableCell><Skill name="Jahia & Ligheas" label="Jahia" /></TableCell>
+  </TableRow>
+</Table>
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_98.png"
+  label="Defense Reduction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Sticky Moss Swamp', name: 'Sticky Moss Swamp', duration: '16s' },
+  ]}
+>
+
+On hit, foe Defense **-12%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_3_79.png"
+  label="MP Recovery"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Shurdi', name: 'Shurdi' },
+  ]}
+>
+
+While Shurdi is summoned, MP Natural Recovery speed of all party members **+40%**
+
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="10/30" />
+      <ArkItem label="Specialization" value="30/30" />
+      <ArkItem label="Swiftness" value="X/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+      <ArkItem label="Keen Sense" value="X/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="2/2" />
+      <ArkItem label="Destruction Charger" value="X/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Master Summoner" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Mind Concentration" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ancient Strength" class="Summoner" value="3/3" />
+      <ArkItem label="Ancient Wind" value="1/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ancient Blessing" value="3/3" />
+      <ArkItem label="Ancient Whisper" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Transcendent Power" class="Summoner" value="5/5" />
+      <ArkItem label="Unleashed Power" class="Summoner" value="5/5" />
+      <ArkItem label="Release Potential" class="Summoner" value="X/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Enlightenment" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+Use a specialization pet. Nodes marked with an X are flexible and only used for the adjustments below.
+
+- You can move some points from <ArkPassive name="Crit" /> to <ArkPassive name="Swiftness" /> if you feel like the class is too slow. Just be aware of the probable damage loss by doing so.
+- <ArkPassive name="Blunt Thorn" /> is also an option, in which case you would need to invest points into <ArkPassive name="Keen Sense" /> to ensure you hit the crit cap (120% crit rate).
+- If the fight lasts longer than about 10 minutes, consider running <ArkPassive name="Release Potential" class="Summoner" /> over <ArkPassive name="Transcendent Power" class="Summoner" />.
+- This build gets a large amount of innate crit rate (<ArkPassive name="Ancient Strength" class="Summoner" /> 16% + <Skill name="Shurdi" /> 11.8%), so be aware of not going over the crit cap. If you do due to synergies, you can take a point out of <ArkPassive name="Zealous Smite" /> and put it into <ArkPassive name="Destruction Charger" />. Other options include going <ArkPassive name="Blunt Thorn" /> or simply moving points from <ArkPassive name="Crit" /> to <ArkPassive name="Swiftness" />.
+- If you are running one of the non-<Skill name="Phoenix" /> setups, make sure to alter your Ark Passive and put both extra points into <ArkPassive name="Ancient Wind" />.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Cursed Doll', 'Keen Blunt Weapon', 'Grudge', 'Adrenaline']} />
+
+### Pick One
+
+<Engraving name="Hit Master" /> is recommended.
+
+<Engravings engravings={['Hit Master', 'Raid Captain']} />
+
+You are able to cap <Engraving name="Raid Captain" /> with the following bonuses:
+
+- Base Swift (1.3%) + <Skill name="Shurdi" /> (19.2%) + <ArkPassive name="Ancient Wind" /> (10%) + Yearning (9%) + Feast (5%) = 44.5%
+
+Critically, this requires you to run the move speed tripod on <Skill name="Shurdi" />, <Tripod skill="Shurdi" name="Ignore Collision" />, which lowers your crit chance. Therefore I currently only recommend doing this if you have either a crit synergy, a crazy bracelet providing high crit chance, or you own Relic <Engraving name="Raid Captain" /> books as opposed to Legendary <Engraving name="Cursed Doll" /> or <Engraving name="Hit Master" />.
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Electric Storm" level="Lvl 14" tripods="2-3-2" runes={['Wealth@Legendary']}>
+
+Normal Skill, highest gauge generation.
+
+- Important to keep this skill off cooldown.
+- Will slowly track boss movement and can also be precast. It is an important skill to the animation cancel arsenal, as it can both animation cancel other skills and be animation canceled itself.
+- **Stagger:** 240 units over full duration, 15 per tick
+
+</SkillCard>
+
+<SkillCard name="Ancient Spear" level="Lvl 14" tripods="3-1-2" runes={['Galewind@Legendary', 'Wealth@Epic']}>
+
+Normal Skill, strongest damage skill, high gauge generation, high stagger, high weakpoint.
+
+- Your most impactful skill, it offers high damage, gauge, stagger and weakpoint. Make sure to aim properly to hit the three spears on every cast.
+- If running the Epic <Item name="Wealth" grade="Epic" /> rune over <Item name="Galewind" grade="Legendary" />, downgrade <Skill name="Steed Charge" /> to a Rare rune.
+- **Stagger:** 504 units
+
+</SkillCard>
+
+<SkillCard name="Steed Charge" level="Lvl 14" tripods="2-3-1" runes={['Wealth@Epic']}>
+
+Summon Skill, high stagger, high gauge gain.
+
+- If overcapping on crit rate, you can select <Tripod skill="Steed Charge" name="Burning Sprint" /> instead.
+- **Stagger:** 550 units
+
+</SkillCard>
+
+<SkillCard name="Earth Collapse" level="Lvl 14" tripods="1-2-1" runes={['Wealth@Rare']}>
+
+Normal Skill, strong damage skill, medium gauge generation, weakpoint.
+
+- <Tripod skill="Earth Collapse" name="Aftershock" /> offers slightly more damage and gauge, but it will be less reliable to hit.
+- Can be used to animation cancel <Skill name="Electric Storm" /> or <Skill name="Ancient Spear" />.
+- **Stagger:** 193 units
+
+</SkillCard>
+
+<SkillCard name="Shurdi" level="Lvl 10" tripods="3-3-2" runes={['Bleed@Legendary']}>
+
+Summon Skill, group mana synergy, self crit buff.
+
+- <Tripod skill="Shurdi" name="Ignore Collision" /> is a viable alternative that enables you to run <Engraving name="Raid Captain" /> at the cost of crit chance.
+- **Stagger:** 15 units per hit
+
+</SkillCard>
+
+<SkillCard name="Sticky Moss Swamp" level="Lvl 10" tripods="2-1-1" runes={['Poison@Legendary', 'Wealth@Rare']}>
+
+Normal Skill, damage synergy.
+
+- <Tripod skill="Sticky Moss Swamp" name="Snare Moss Swamp" /> extends the duration and, when paired with a Rare <Item name="Wealth" grade="Rare" /> rune, allows for some decent gauge generation.
+- **Stagger:** 75 units
+
+</SkillCard>
+
+<SkillCard name="Water Elemental" level="Lvl 10" tripods="3-3-2" runes={['Wealth@Epic']}>
+
+Summon Skill, high gauge gain, weakpoint, mana, counter.
+
+- Low damage skill but provides you a lot of mana and gauge. Use this off cooldown.
+- <Tripod skill="Water Elemental" name="Swift Cast" /> is an alternative if you don't find yourself needing the mana. This offers a slightly faster cast time for a more responsive counter.
+- **Stagger:** 79 units
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="pick-one" title="Pick One">
+<SkillGrid>
+<SkillCard name="Released Will" level="Lvl 10" tripods="3-3-1" runes={['Quick Recharge@Legendary', 'Wealth@Rare']}>
+
+Normal Skill, highest utility, counter.
+
+- Recommended choice. Offers good utility in mobility, a second counter and still provides some gauge.
+- If you find the need for push immunity, you can run <Tripod skill="Released Will" name="Tenacity" /> instead.
+- **Stagger:** 85 units
+
+</SkillCard>
+
+<SkillCard name="Winged Spirit" level="Lvl 14" tripods="1-1-2" runes={['Wealth@Rare']}>
+
+Summon Skill, highest DPS option.
+
+- Will stay active for a long time, so be alert and active in canceling and recasting whenever a boss moves out.
+- Requires high uptime to be superior to <Skill name="Released Will" />, so be mindful of what content you run this skill on. Mordum G3 is a prime example of a strong use case.
+- Replace the <Skill name="Steed Charge" /> damage gem with this skill's damage gem.
+- **Stagger:** 216 units over full duration, 9 per tick
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Mariposa" level="T Skill">
+
+Summon the buds of Mariposa to the specified location. After a while, Mariposa flies out of the flower, freezing the enemies within range. Once fully bloomed, freezes all enemies within range.
+
+</SkillCard>
+
+<SkillCard name="Bagron's Wrath" level="Awakening">
+
+Summon quicksand. After some time, Bagron jumps out of the sand, dealing damage to foes at the center of the quicksand and launching them into the air. Bagron then bites the foes in the air, dealing damage and slamming them down onto the ground.
+
+**Bagron's Wrath is very important to maximize the burst this spec can do.**
+
+</SkillCard>
+
+<SkillCard name="Bagron's Frenzy" level="Hyper Awakening">
+
+Summons Bagron's Sand Nest. Bagron goes on a rampage dealing damage, and when she reveals herself, Bagron roars and deals damage again. The damage is centered around the caster.
+
+**Bagron's Frenzy is very important to maximize the burst this spec can do.**
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Akir', 'Ancient Spear', 'Earth Collapse', 'Steed Charge']}>
+
+If you run <Skill name="Winged Spirit" />, replace the <Skill name="Steed Charge" /> gem with its gem.
+
+</GemRow>
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Ancient Spear', 'Electric Storm', 'Earth Collapse', 'Water Elemental', 'Steed Charge', 'Released Will', 'Shurdi']}>
+
+Try to keep the cooldown gems for <Skill name="Earth Collapse" /> and <Skill name="Electric Storm" /> the same level.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Inherited Power' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Concentration of Power' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Balance of Power' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** Sun 14, Moon 14, Star 10
+
+**Core priority:** Moon > Star > Sun
+
+Order core alternatives, depending on the Ancient Skill you focus on (see the overview):
+
+- **Moon:** <Core name="Elemental Ring" />
+- **Star:** <Core name="Elemental Guide" />
+
+Chaos core alternatives:
+
+- **Sun:** <Core name="Stable Attack" /> or <Core name="Swift Attack" />
+- **Moon:** <Core name="Absorbing Strike" /> or <Core name="Crushing Strike" />
+- **Star:** <Core name="Weapon" />
+
+</NoteBox>
+</ArkCores>
+</Section>
+
+{/* The old guide has no rotation for this build. */}
+
+<Section id="dps" title="DPS Distribution">
+<DpsDistribution
+  height={420}
+  data={[
+    { label: 'Phoenix', value: 57.3, color: '#da8f24' },
+    { label: 'Mariposa', value: 15.6, color: '#7ab0e4' },
+    { label: 'Ancient Spear', value: 9.8, color: '#91501c' },
+    { label: 'Earth Collapse', value: 5.3, color: '#8a6a44' },
+    { label: 'Steed Charge', value: 3.4, color: '#8e8fc8' },
+    { label: "Bagron's Wrath", value: 1.9, color: '#b08a3a' },
+    { label: 'Electric Storm', value: 1.8, color: '#3f7fd0' },
+    { label: 'Bleed', value: 1.5, color: '#a3263f', icon: 'https://cdn.ags.lol/icon/use_7_206.png' },
+    { label: 'Water Elemental', value: 0.6, color: '#5fa8d8' },
+    { label: 'Shurdi', value: 0.5, color: '#d9a520' },
+    { label: 'Released Will', value: 0.3, color: '#3a6fb0' },
+    { label: 'Sticky Moss Swamp', value: 0.1, color: '#4d8a3c' },
+  ]}
+/>
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What Elixir should I use?</FaqQuestion>
+<FaqAnswer>
+
+Critical.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Section>

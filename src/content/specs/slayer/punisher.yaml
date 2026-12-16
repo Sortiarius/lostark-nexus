@@ -6,7 +6,6 @@ traits:
   - Power Up
   - Damage Amplification
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: 333-rage-explosion
 arkPassive: "Punisher"
-tagline: "Packs all of her strength into a short, ferocious Burst Mode."
+tagline: "High burst damage."

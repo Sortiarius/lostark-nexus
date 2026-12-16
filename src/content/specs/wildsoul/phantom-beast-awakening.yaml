@@ -6,7 +6,6 @@ traits:
   - Hardness
   - Armor Destruction
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: spiral
 arkPassive: "Phantom Beast Awakening"
 tagline: "Builds Phantom Beast Energy, then awakens the beast within."

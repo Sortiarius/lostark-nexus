@@ -1,0 +1,347 @@
+---
+/**
+ * "New Player? Start Here": an intro panel with the main calls to action,
+ * beside the steps as a list of cards with a game icon each.
+ */
+import { DISCORD_URL, type StartStep } from '../../lib/home';
+
+interface Props {
+  steps: StartStep[];
+  /** Id of the heading, for the section's aria-labelledby. */
+  titleId: string;
+}
+
+const { steps, titleId } = Astro.props;
+const DISCORD_PATH = 'M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z';
+---
+
+<div class="start">
+  <div class="start-intro">
+    <span class="start-crest" aria-hidden="true"></span>
+    <p class="start-kicker">New player?</p>
+    <h2 class="start-heading" id={titleId}>Start here</h2>
+    <p class="start-lede">
+      Lost Ark is big. These {steps.length} steps take you from picking a class to your first build, without the
+      guesswork.
+    </p>
+    <div class="start-ctas">
+      <a class="start-btn start-btn-gold" href="#top">Find your class</a>
+      <a class="start-btn start-btn-ghost" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={DISCORD_PATH} /></svg>
+        Ask on Discord
+      </a>
+    </div>
+  </div>
+
+  <ol class="start-steps">
+    {
+      steps.map((step, index) => (
+        <li>
+          <a
+            class="step"
+            href={step.href}
+            target={step.external ? '_blank' : undefined}
+            rel={step.external ? 'noopener noreferrer' : undefined}
+          >
+            <span class="step-badge" aria-hidden="true">
+              {step.icon === 'discord' ? (
+                <svg class="step-discord" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d={DISCORD_PATH} /></svg>
+              ) : step.icon.mask ? (
+                <span class="step-mask" style={`--icon:url(${step.icon.src})`} />
+              ) : (
+                <img src={step.icon.src} alt="" width="40" height="40" loading="lazy" />
+              )}
+            </span>
+            <span class="step-body">
+              <span class="step-title">
+                <span class="visually-hidden">Step {index + 1}: </span>
+                {step.title}
+              </span>
+              <span class="step-text">{step.text}</span>
+              <span class="step-cta">
+                {step.cta} <span class="step-arrow" aria-hidden="true">→</span>
+              </span>
+            </span>
+            <span class="step-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .start {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ─── Intro panel ─── */
+  .start-intro {
+    position: sticky;
+    top: 96px;
+    overflow: hidden;
+    padding: 40px 36px;
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 0%, rgba(200, 169, 110, 0.16), transparent 70%),
+      linear-gradient(160deg, var(--bg3), var(--bg2));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  /* Large faint crest in the corner. */
+  .start-crest {
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 280px;
+    height: 280px;
+    background: var(--gold);
+    opacity: 0.06;
+    -webkit-mask: url(/images/showcase/groups/warriors.webp) center / contain no-repeat;
+    mask: url(/images/showcase/groups/warriors.webp) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .start-kicker {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .start-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 64px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-shadow: 0 0 50px rgba(200, 169, 110, 0.25);
+  }
+  /* The guide pages' h2 rule adds a line after the heading. */
+  .start-heading::after {
+    content: none;
+  }
+  .start-lede {
+    position: relative;
+    margin: 18px 0 28px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .start-ctas {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .start-btn-gold {
+    background: var(--gold);
+    color: var(--bg);
+  }
+  .start-btn-gold:hover {
+    background: #dcc08a;
+  }
+  .start-btn-ghost {
+    border: 1px solid var(--border-bright);
+    color: var(--text-bright);
+  }
+  .start-btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ─── Steps ─── */
+  .start-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px 18px 18px;
+    overflow: hidden;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  /* Gold edge that grows on hover. */
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.2s, top 0.2s, bottom 0.2s;
+  }
+  .step:hover,
+  .step:focus-visible {
+    border-color: var(--gold-dim);
+    background: linear-gradient(90deg, rgba(200, 169, 110, 0.07), var(--bg3) 60%);
+    transform: translateX(4px);
+    outline: none;
+  }
+  .step:hover::before,
+  .step:focus-visible::before {
+    opacity: 1;
+    top: 0;
+    bottom: 0;
+  }
+
+  .step-badge {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: radial-gradient(circle at 50% 35%, var(--bg4), var(--bg2));
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    box-shadow: inset 0 0 18px rgba(200, 169, 110, 0.08);
+  }
+  .step-badge img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .step-mask {
+    width: 34px;
+    height: 34px;
+    background: var(--gold);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .step-discord {
+    color: #8b95f9;
+  }
+
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .step-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .step-cta {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .step-arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .step:hover .step-arrow {
+    transform: translateX(4px);
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border-bright);
+    transition: -webkit-text-stroke-color 0.2s;
+  }
+  .step:hover .step-num {
+    -webkit-text-stroke-color: var(--gold-dim);
+  }
+
+  @media (max-width: 960px) {
+    .start {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .start-intro {
+      position: relative;
+      top: 0;
+      padding: 32px 24px;
+    }
+  }
+  @media (max-width: 560px) {
+    .step {
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 16px;
+    }
+    .step-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    .step-badge img {
+      width: 32px;
+      height: 32px;
+    }
+    .step-num {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 28px;
+    }
+    .step-title {
+      padding-right: 36px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step,
+    .step-arrow {
+      transition: none;
+    }
+    .step:hover,
+    .step:focus-visible {
+      transform: none;
+    }
+  }
+</style>

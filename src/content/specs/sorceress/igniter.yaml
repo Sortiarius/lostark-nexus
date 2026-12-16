@@ -6,7 +6,6 @@ traits:
   - Wide Hit
   - Damage Amplification
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: triple-doomsday
 arkPassive: "Igniter"
 tagline: "Fills the Arcane gauge, then resets and unloads the biggest spells in the book."

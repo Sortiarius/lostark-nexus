@@ -11,7 +11,9 @@ export interface BuildSection {
 export interface BuildContents {
   id: string;
   label: string;
-  sections: { title: string; href: string; level: number }[];
+  /** Icon URL for the build's card in the side nav. */
+  icon?: string;
+  sections: (BuildSection & { href: string })[];
 }
 
 /**
@@ -30,16 +32,43 @@ export function scopedSectionId(buildId: string, sectionId: string): string {
   return `${buildId}${BUILD_SCOPE_SEPARATOR}${sectionId}`;
 }
 
-export function buildContents(buildId: string, label: string, sections: BuildSection[]): BuildContents {
+export function buildContents(
+  buildId: string,
+  label: string,
+  sections: BuildSection[],
+  icon?: string,
+): BuildContents {
   return {
     id: buildId,
     label,
+    icon,
     sections: sections.map((section) => ({
+      id: section.id,
       title: section.title,
       href: `#${scopedSectionId(buildId, section.id)}`,
       level: section.level,
     })),
   };
+}
+
+/**
+ * Section of another build to show in place of `currentId`: the one with the same
+ * id, else the nearest enclosing section that exists there. Undefined when neither does.
+ */
+export function equivalentSectionId(
+  sections: Pick<BuildSection, 'id' | 'level'>[],
+  currentId: string,
+  targetIds: string[],
+): string | undefined {
+  const index = sections.findIndex((section) => section.id === currentId);
+  let level = Infinity;
+  for (let i = index; i >= 0; i--) {
+    const section = sections[i];
+    if (section.level >= level) continue;
+    if (targetIds.includes(section.id)) return section.id;
+    level = section.level;
+  }
+  return undefined;
 }
 
 /** Link to a spec page that preselects one build. */

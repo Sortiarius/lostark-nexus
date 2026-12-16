@@ -8,7 +8,6 @@ incomplete: true
 background: images/ClassBackgrounds/Gunner/BG_Sharpshooter.webp
 showcase:
   accent: "#d8b84a"
-  fantasy: "The hawk marks you. The arrow finishes it."
   particles: motes
   portrait: { x: 0.45, y: 0.3, size: 0.2 }
   signatureSkills: ["Atomic Arrow", "Charged Shot", "Arrow Shower", "Claymore Mine"]

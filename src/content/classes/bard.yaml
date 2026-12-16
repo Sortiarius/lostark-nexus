@@ -12,7 +12,6 @@ note: >-
 background: images/ClassBackgrounds/Mage/BG_Bard.webp
 showcase:
   accent: "#7fb8f0"
-  fantasy: "Turns the tide of a fight with a song."
   particles: motes
   portrait: { x: 0.425, y: 0.28, size: 0.2 }
   signatureSkills: ["Heavenly Tune", "Guardian Tune", "Sonatina", "Prelude of Storm"]

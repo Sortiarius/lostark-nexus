@@ -34,7 +34,7 @@ const classes = defineCollection({
     editors: z.string().optional(),
     /** Italic note under the hero. HTML tags are allowed. */
     note: z.string().optional(),
-    /** How the class looks on the showcase page (`/classes/`). Regenerate portraits with `npm run data:showcase` after changing `portrait`. */
+    /** How the class looks in the class showcase on the home page. Regenerate portraits with `npm run data:showcase` after changing `portrait`. */
     showcase: z
       .object({
         /** Class colour: backdrop tint, glow, emblem and particles. */
@@ -42,8 +42,6 @@ const classes = defineCollection({
           .string()
           .regex(/^#[0-9a-f]{6}$/i, 'Use a six-digit hex colour, e.g. "#af37cd"')
           .optional(),
-        /** One-line hook under the class name. */
-        fantasy: z.string().optional(),
         /** Ambient particle effect. */
         particles: z.enum(['embers', 'petals', 'sparks', 'motes']).default('motes'),
         /** Centre of the face in the `background` artwork, as fractions of its width and height. Places the character on the stage. */
@@ -101,7 +99,7 @@ const specs = defineCollection({
     support: z.boolean().default(false),
     /** Name of the Ark Passive node whose icon is the spec icon, e.g. "Order of the Emperor" for Arcanist. */
     arkPassive: z.string().optional(),
-    /** Extras for the showcase page (`/classes/`). */
+    /** Extras for the class showcase on the home page. */
     showcase: z.object({ video: showcaseVideo, signatureSkills }).optional(),
     /** Hides the spec and its pages from the site until set to false. */
     incomplete: z.boolean().default(false),
@@ -149,8 +147,12 @@ const builds = defineCollection({
     editors: z.string().optional(),
     /** Italic note under the hero. HTML tags are allowed. */
     note: z.string().optional(),
-    /** Clip for the showcase page (`/classes/`). Falls back to the spec's. */
-    showcase: z.object({ video: showcaseVideo }).optional(),
+    /**
+     * Class showcase (`/classes/`): the clip, and the skills shown as icons while this
+     * build is selected. Both fall back to the spec's. Fill the skills from the DPS
+     * Distribution with `npm run data:signature-skills`.
+     */
+    showcase: z.object({ video: showcaseVideo, signatureSkills }).optional(),
     /** Hides the build from the site until set to false. */
     incomplete: z.boolean().default(false),
   }),
@@ -183,7 +185,7 @@ const specBlocks = defineCollection({
  * `_template.mdx`) are not published.
  */
 const articles = defineCollection({
-  loader: glob({ base: './src/content/articles', pattern: '**/[!_]*.{md,mdx}' }),
+  loader: glob({ base: './src/content/articles', pattern: '**/[^_]*.{md,mdx}' }),
   schema: ({ image }) =>
     z.object({
     /** Page title, shown as the <h1> of the hero and in cards and search. */
@@ -221,7 +223,7 @@ const articles = defineCollection({
  * page. Files starting with `_` (such as `_template.mdx`) are not published.
  */
 const chaosBuilds = defineCollection({
-  loader: glob({ base: './src/content/chaos', pattern: '[!_]*.{md,mdx}' }),
+  loader: glob({ base: './src/content/chaos', pattern: '[^_]*.{md,mdx}' }),
   schema: z.object({
     /** Section heading on the class page. */
     label: z.string().default('Chaos Build'),
@@ -240,4 +242,22 @@ const chaosBuilds = defineCollection({
   }),
 });
 
-export const collections = { classes, specs, builds, specBlocks, articles, chaosBuilds };
+/**
+ * Class-level identity section, shown on the class page above Specializations.
+ * One MDX file per class in `src/content/identity/`, named after the class id,
+ * e.g. `arcanist.mdx`. The body is plain MDX, so it can use `<ArcanaGrid>` and
+ * other guide components. Files starting with `_` are not published.
+ */
+const identity = defineCollection({
+  loader: glob({ base: './src/content/identity', pattern: '[^_]*.{md,mdx}' }),
+  schema: z.object({
+    /** Section heading on the class page. */
+    label: z.string().default('Identity'),
+    /** Short intro above the body. Supports inline `[[arcana:…]]` references. */
+    summary: z.string().optional(),
+    /** Keeps the file but leaves the section off the class page. */
+    hidden: z.boolean().default(false),
+  }),
+});
+
+export const collections = { classes, specs, builds, specBlocks, articles, chaosBuilds, identity };

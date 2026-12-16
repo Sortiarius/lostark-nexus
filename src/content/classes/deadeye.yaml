@@ -8,7 +8,6 @@ incomplete: true
 background: images/ClassBackgrounds/Gunner/BG_Deadeye.webp
 showcase:
   accent: "#e88a35"
-  fantasy: "Three guns, one target, no mercy."
   particles: embers
   portrait: { x: 0.47, y: 0.28, size: 0.2 }
   signatureSkills: ["One Shot One Kill", "Shotgun Dominator", "Enforce Execution", "Cruel Tracker"]

@@ -21,6 +21,11 @@ export interface ClientSpec {
   builds: { id: string; label: string; href: string; video?: string }[];
 }
 
+/** Clip of a spec as it is first shown: its default build's, or its own. */
+export function defaultVideo(spec?: Pick<ClientSpec, 'video' | 'defaultBuild' | 'builds'>): string | undefined {
+  return spec?.builds.find((build) => build.id === spec.defaultBuild)?.video ?? spec?.video;
+}
+
 export function toClientClass(cls: ShowcaseClass): ClientClass {
   const { id, title, accent, particles, art, emblem, focus, adjust } = cls;
   return {

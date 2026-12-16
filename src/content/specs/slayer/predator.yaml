@@ -6,7 +6,6 @@ traits:
   - Power Up
   - Damage Amplification
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: 231-brutal-spam
 arkPassive: "Predator"
-tagline: "Feeds on the fight to keep Fury flowing and the greatsword moving."
+tagline: "Constant uptime damage."

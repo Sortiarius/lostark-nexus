@@ -11,7 +11,6 @@ note: >-
 background: images/ClassBackgrounds/Fighter/BG_Scrapper.webp
 showcase:
   accent: "#ff5a36"
-  fantasy: "Heavy gauntlets, heavier consequences."
   particles: embers
   portrait: { x: 0.375, y: 0.35, size: 0.2 }
   signatureSkills: ["Iron Cannon Blow", "Chain Destruction Fist", "Death Rattle", "Battering Fists"]

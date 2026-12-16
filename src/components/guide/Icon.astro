@@ -1,0 +1,61 @@
+---
+/**
+ * Minimap icon inline with text, followed by its name.
+ *
+ *   <Icon name="Legion Raid" />
+ *   <Icon name="Legion Raid" label="Legion Raids" />
+ *   <Icon id="1_370" label={false} size={32} />
+ */
+import { resolveMapIcon } from '../../lib/mapIcons';
+
+interface Props {
+  /** Name in any spelling, e.g. "Legion Raid" or "legion-raid". */
+  name?: string;
+  /** Icon id, e.g. "1_370"; names work too. Wins over `name`. */
+  id?: string;
+  /** Text next to the icon. Defaults to the icon's name; `false` shows only the icon. */
+  label?: string | false;
+  /** Icon width and height in px. The source is 64px. */
+  size?: number;
+}
+
+const { name, id, label, size = 20 } = Astro.props;
+
+const icon = resolveMapIcon(id ?? name ?? '');
+if (icon.warning) console.warn(`[Icon] ${icon.warning}`);
+
+const text = label === false ? '' : (label ?? icon.name);
+---
+
+{
+  icon.src ? (
+    <span class="map-icon">
+      <img
+        src={icon.src}
+        alt={text ? '' : icon.name}
+        title={text ? undefined : icon.name || undefined}
+        width={size}
+        height={size}
+        loading="lazy"
+      />
+      {text && <b>{text}</b>}
+    </span>
+  ) : (
+    <b class="inline-chip-missing">{label || icon.name}</b>
+  )
+}
+
+<style>
+  .map-icon {
+    white-space: nowrap;
+  }
+  .map-icon img {
+    display: inline-block;
+    vertical-align: middle;
+    object-fit: contain;
+  }
+  .map-icon b {
+    margin-left: 4px;
+    font-weight: 600;
+  }
+</style>

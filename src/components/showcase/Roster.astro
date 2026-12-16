@@ -1,6 +1,11 @@
 ---
-/** Class picker along the bottom of the stage: one slanted portrait per class, grouped by base class. */
-import type { ShowcaseGroup } from '../../lib/showcase';
+/**
+ * Class picker, laid out like the game's character selection: one row per base
+ * class, and the open row shows its classes. A column on the right of wide
+ * screens; on smaller ones, crests along the bottom with the classes above them.
+ */
+import SupportMark from './SupportMark.astro';
+import type { ShowcaseClass, ShowcaseGroup } from '../../lib/showcase';
 
 interface Props {
   groups: ShowcaseGroup[];
@@ -8,161 +13,339 @@ interface Props {
 }
 
 const { groups, activeId } = Astro.props;
+
+const accent = groups.flatMap((group) => group.classes).find((cls) => cls.id === activeId)?.accent;
+const hasSupport = (cls: ShowcaseClass) => cls.specs.some((spec) => spec.role === 'support');
+/** Tiles per row in the column: 4 classes make two even rows. */
+const columns = (count: number) => (count === 4 ? 2 : Math.min(count, 3));
 ---
 
-<div class="roster" role="radiogroup" aria-label="Choose a class" data-roster>
+{/* Has its own --accent: inheriting the blended one would repaint every row on each frame. */}
+<div class="picker" data-roster style={`--accent:${accent}`}>
+  <p class="picker-title">Select a class</p>
   {
-    groups.map((group) => (
-      <div class="roster-group" style={`--tiles:${group.classes.length}`}>
-        {group.classes.map((cls) => (
+    groups.map((group) => {
+      const picked = group.classes.some((cls) => cls.id === activeId);
+      return (
+        <div class="group" data-group={group.id} data-open={picked} data-picked={picked}>
           <button
             type="button"
-            role="radio"
-            class="roster-tile"
-            style={`--tile:${cls.accent}`}
-            aria-checked={cls.id === activeId ? 'true' : 'false'}
-            aria-label={cls.title}
-            tabindex={cls.id === activeId ? 0 : -1}
-            data-class={cls.id}
+            class="group-head"
+            id={`group-${group.id}`}
+            aria-expanded={picked ? 'true' : 'false'}
+            aria-controls={`classes-${group.id}`}
+            title={group.label}
+            data-group-head
           >
-            <span class="roster-frame">
-              <img src={cls.portrait} alt="" width="132" height="198" />
-            </span>
-            <span class="roster-name" aria-hidden="true">{cls.title}</span>
+            <span class="crest" style={`--crest:url(${group.crest})`} aria-hidden="true" />
+            <span class="group-label">{group.label}</span>
           </button>
-        ))}
-      </div>
-    ))
+          <div class="group-body" id={`classes-${group.id}`} inert={!picked}>
+            <div class="group-clip">
+              <div
+                class="group-tiles"
+                role="radiogroup"
+                aria-labelledby={`group-${group.id}`}
+                style={`--cols:${columns(group.classes.length)}`}
+                data-tiles
+              >
+                {group.classes.map((cls, index) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    class:list={['tile', { 'tile-support': hasSupport(cls) }]}
+                    style={`--tile:${cls.accent}`}
+                    aria-checked={cls.id === activeId ? 'true' : 'false'}
+                    tabindex={cls.id === activeId || (!picked && index === 0) ? 0 : -1}
+                    data-class={cls.id}
+                  >
+                    <span class="tile-frame">
+                      <img src={cls.tile} alt="" width="360" height="180" />
+                    </span>
+                    <span class="tile-emblem" style={`--emblem:url(${cls.emblem})`} aria-hidden="true" />
+                    <span class="tile-name">
+                      {hasSupport(cls) && <SupportMark label="Has a support spec:" />}
+                      {cls.title}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })
   }
 </div>
 
 <style>
-  .roster {
+  .picker {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .picker-title {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-bottom: 6px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* ── base class rows ── */
+  .group-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: var(--head-h);
+    padding: 0 14px;
+    background: linear-gradient(90deg, rgba(10, 11, 15, 0.82), rgba(10, 11, 15, 0.5));
+    border: 1px solid var(--border-bright);
+    color: var(--text-bright);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .crest {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(180deg, var(--white) 30%, var(--gold));
+    -webkit-mask: var(--crest) center / contain no-repeat;
+    mask: var(--crest) center / contain no-repeat;
+  }
+  .group-head:hover {
+    border-color: color-mix(in srgb, var(--accent) 70%, white);
+    color: var(--white);
+  }
+  .group[data-open='true'] .group-head {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 62%, var(--bg)), color-mix(in srgb, var(--accent) 24%, var(--bg)));
+    border-color: color-mix(in srgb, var(--accent) 75%, white);
+    color: var(--white);
+  }
+  /* The row of the class on stage, while another row is open. */
+  .group[data-picked='true'] .group-head::before {
+    content: '';
+    position: absolute;
+    inset: -1px auto -1px -1px;
+    width: 4px;
+    background: var(--gold);
+  }
+  .group-head:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ── classes of the open row ── */
+  .group-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin: 0 -10px;
+    visibility: hidden;
+    transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s;
+  }
+  .group[data-open='true'] .group-body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .group-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .group-tiles {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 14px;
+    gap: 6px;
+    padding: 10px 20px 8px;
   }
-  .roster-group {
-    display: flex;
-    flex: var(--tiles) 1 0;
-    gap: 4px;
-    max-width: calc(var(--tiles) * 62px);
-  }
-  .roster-tile {
+  .tile {
     position: relative;
-    flex: 1 1 0;
+    flex: 1 1 calc(100% / var(--cols) - 6px);
     min-width: 0;
-    height: 78px;
+    /* Wider than this, the crop would cut into the face. */
+    max-width: 190px;
+    height: var(--tile-h);
     padding: 0;
     background: none;
     border: 0;
     cursor: pointer;
-    transition: transform 0.12s ease-out;
   }
-  .roster-frame {
-    display: block;
-    height: 100%;
+  .tile-frame {
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     transform: skewX(var(--slant));
-    background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 22%, var(--bg3)), color-mix(in srgb, var(--tile) 55%, var(--bg3)));
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 30%, var(--bg3)), color-mix(in srgb, var(--tile) 78%, var(--bg3)));
+    border: 1px solid rgba(255, 255, 255, 0.2);
     transition: border-color 0.12s, box-shadow 0.2s;
   }
-  .roster-frame img {
+  .tile-frame img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
-    transform: skewX(calc(var(--slant) * -1)) scale(1.36);
-    filter: saturate(0.55) brightness(0.78);
-    transition: filter 0.15s;
+    transform: skewX(calc(var(--slant) * -1)) scale(1.16);
+    filter: saturate(0.7) brightness(0.8);
+    transition: filter 0.15s, transform 0.25s;
   }
-  .roster-name {
+  /* Keeps the name and the emblem readable on any artwork. */
+  .tile-frame::after {
+    content: '';
     position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    z-index: 2;
-    padding: 3px 10px;
-    transform: translate(-50%, 4px);
-    background: var(--bg);
-    border: 1px solid var(--tile);
-    color: var(--white);
+    inset: 0;
+    background:
+      linear-gradient(0deg, rgba(10, 11, 15, 0.88), transparent 52%),
+      radial-gradient(circle at 92% 8%, rgba(10, 11, 15, 0.7), transparent 42%);
+  }
+  .tile-emblem {
+    position: absolute;
+    top: 6px;
+    right: 3px;
+    width: 24px;
+    height: 24px;
+    background: var(--white);
+    -webkit-mask: var(--emblem) center / contain no-repeat;
+    mask: var(--emblem) center / contain no-repeat;
+  }
+  .tile-name {
+    position: absolute;
+    inset: auto 4px 6px 0;
+    color: var(--text-bright);
     font-size: 13px;
     font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.12s, transform 0.12s;
+    line-height: 1.1;
+    text-align: left;
   }
-  .roster-tile:hover,
-  .roster-tile:focus-visible,
-  .roster-tile[aria-checked='true'] {
-    z-index: 1;
-    transform: translateY(-8px);
+  .tile-support .tile-frame {
+    border-color: color-mix(in srgb, var(--support) 65%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--support) 38%, transparent);
   }
-  .roster-tile:hover img,
-  .roster-tile:focus-visible img,
-  .roster-tile[aria-checked='true'] img {
+  .tile-support .tile-frame::after {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 100%, color-mix(in srgb, var(--support) 34%, transparent), transparent),
+      linear-gradient(0deg, rgba(10, 11, 15, 0.88), transparent 52%),
+      radial-gradient(circle at 92% 8%, rgba(10, 11, 15, 0.7), transparent 42%);
+  }
+  .tile:hover .tile-frame,
+  .tile:focus-visible .tile-frame {
+    border-color: color-mix(in srgb, var(--tile) 60%, white);
+  }
+  .tile:hover img,
+  .tile:focus-visible img,
+  .tile[aria-checked='true'] img {
     filter: none;
   }
-  .roster-tile:hover .roster-name,
-  .roster-tile:focus-visible .roster-name {
-    opacity: 1;
-    transform: translate(-50%, 0);
+  .tile:hover img {
+    transform: skewX(calc(var(--slant) * -1)) scale(1.24);
   }
-  .roster-tile[aria-checked='true'] .roster-frame {
-    border: 2px solid var(--tile);
-    box-shadow: 0 0 22px color-mix(in srgb, var(--tile) 65%, transparent);
+  .tile[aria-checked='true'] {
+    z-index: 1;
   }
-  .roster-tile:focus-visible {
+  .tile[aria-checked='true'] .tile-frame {
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--tile) 75%, transparent);
+  }
+  .tile[aria-checked='true'] .tile-name {
+    color: var(--gold);
+  }
+  .tile:focus-visible {
     outline: none;
   }
-  .roster-tile:focus-visible .roster-frame {
+  .tile:focus-visible .tile-frame {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
+
+  /* ── tablets and phones: crests along the bottom, classes above them ── */
   @media (max-width: 1199px) {
-    .roster-group {
-      flex: 0 0 auto;
-      max-width: none;
+    .picker {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0 6px;
     }
-    /* Two rows: the longer one holds 19 classes. */
-    .roster-tile {
-      flex: 0 0 min(48px, calc((100vw - 2 * var(--gutter) - 48px) / 19 - 4px));
-      height: 62px;
+    .picker-title {
+      display: none;
     }
-  }
-  @media (max-height: 800px) and (min-width: 768px) {
-    .roster-tile {
-      height: 60px;
+    .group {
+      display: contents;
     }
-  }
-  /* Phones: one strip that scrolls sideways. */
-  @media (max-width: 767px) {
-    .roster {
+    .group-head {
+      grid-row: 2;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 6px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
+    .crest {
+      width: 26px;
+      height: 26px;
+    }
+    .group[data-picked='true'] .group-head::before {
+      inset: auto -1px -1px;
+      width: auto;
+      height: 3px;
+    }
+    .group-body {
+      display: none;
+      grid-row: 1;
+      grid-column: 1 / -1;
+    }
+    .group[data-open='true'] .group-body {
+      display: grid;
+    }
+    .group-tiles {
       flex-wrap: nowrap;
-      justify-content: flex-start;
+      justify-content: center;
+    }
+    .tile {
+      flex: 0 1 150px;
+    }
+  }
+  @media (max-width: 767px) {
+    .picker {
+      gap: 0 4px;
+      padding: 0 12px 10px;
+    }
+    .group-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .group-body {
+      margin: 0 -12px;
+    }
+    /* Scrolls sideways when the classes do not fit. */
+    .group-tiles {
+      justify-content: safe center;
       overflow-x: auto;
-      padding: 12px 16px 10px;
       scrollbar-width: none;
       overscroll-behavior-x: contain;
     }
-    .roster-tile {
-      flex-basis: 48px;
-      height: 64px;
+    .tile {
+      flex: 0 0 104px;
     }
-    .roster-tile[aria-checked='true'] {
-      transform: translateY(-4px);
+    .tile-emblem {
+      width: 20px;
+      height: 20px;
     }
-    .roster-name {
-      display: none;
+    .tile-name {
+      font-size: 12px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .roster-tile,
-    .roster-name {
+    .group-body,
+    .tile-frame img {
       transition: none;
     }
   }

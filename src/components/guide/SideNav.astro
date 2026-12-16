@@ -1,4 +1,5 @@
 ---
+import BuildCard from './BuildCard.astro';
 import ContentsList from './ContentsList.astro';
 import type { BuildContents } from '../../lib/builds';
 
@@ -17,6 +18,24 @@ const { builds, defaultId } = Astro.props;
   </button>
   <div class="side-nav-inner">
     <div class="side-nav-title">Contents</div>
+    {
+      builds.length > 1 && (
+        <div class="side-nav-builds" role="group" aria-label="Builds">
+          {builds.map((build) => (
+            <BuildCard
+              as="button"
+              type="button"
+              size="xs"
+              label={build.label}
+              icon={build.icon}
+              active={build.id === defaultId}
+              data-build-target={build.id}
+              data-build-keep-section
+            />
+          ))}
+        </div>
+      )
+    }
     <div class="side-nav-links">
       <a class="side-nav-link side-nav-top" href="#">↑ Back to Top</a>
       <hr class="side-nav-divider" />
@@ -26,25 +45,17 @@ const { builds, defaultId } = Astro.props;
 </nav>
 
 <script>
+  import { activeSectionLinks, currentSectionLink } from '../../lib/currentSection';
+
   const toggle = document.getElementById('sideNavToggle');
   toggle?.addEventListener('click', () => {
     document.getElementById('sideNav')?.classList.toggle('collapsed');
   });
 
   function onScroll() {
-    const y = window.scrollY + 100;
-    const group = document.querySelector<HTMLElement>('.contents-sections:not([hidden])');
     document.querySelectorAll<HTMLAnchorElement>('.side-nav-link').forEach((l) => l.classList.remove('active'));
-    if (!group) return;
-
-    const links = Array.from(group.querySelectorAll<HTMLAnchorElement>('.side-nav-link'));
-    let currentId: string | null = links[0]?.getAttribute('href')?.slice(1) ?? null;
-    for (const link of links) {
-      const section = document.getElementById(link.getAttribute('href')!.slice(1));
-      if (section && y >= section.getBoundingClientRect().top + window.scrollY) currentId = section.id;
-    }
-    if (!currentId) return;
-    links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+    const links = activeSectionLinks();
+    (currentSectionLink(links) ?? links[0])?.classList.add('active');
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });

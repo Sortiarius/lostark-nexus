@@ -1,0 +1,1477 @@
+{
+ "icons": {
+  "0": "Party",
+  "1": "Co-op Quest",
+  "2": "Story Mission",
+  "3": "Dungeons",
+  "4": "Party/Ark Dungeon",
+  "5": "Guardian Raid",
+  "6": "Chaos Gate",
+  "7": "Portal",
+  "8": "",
+  "10": "Codex",
+  "11": "Main Quest",
+  "12": "Main Quest",
+  "13": "Main Quest",
+  "14": "Normal Quest",
+  "15": "Normal Quest",
+  "18": "Normal Quest",
+  "19": "",
+  "21": "Ore",
+  "22": "Timber",
+  "23": "Foraging",
+  "24": "Fishing Spot",
+  "28": "",
+  "29": "Storage",
+  "31": "",
+  "33": "Adventurer Helper",
+  "35": "Mail",
+  "38": "Stone Cutter",
+  "40": "Field Bosses",
+  "41": "",
+  "42": "",
+  "43": "",
+  "46": "",
+  "47": "",
+  "48": "",
+  "49": "",
+  "50": "",
+  "55": "",
+  "56": "",
+  "58": "Party",
+  "59": "Party",
+  "60": "Party",
+  "64": "Chaos Gate",
+  "65": "Chaos Gate",
+  "66": "Chaos Gate",
+  "67": "Chaos Gate",
+  "68": "Monster",
+  "69": "",
+  "70": "",
+  "71": "Triport",
+  "72": "",
+  "73": "Triport",
+  "74": "",
+  "75": "",
+  "76": "",
+  "77": "Dungeon Quest",
+  "78": "Dungeon Quest",
+  "79": "Dungeon Quest",
+  "80": "Sudden Quest",
+  "81": "Sudden Quest",
+  "82": "Sudden Quest",
+  "84": "Rapport NPC",
+  "86": "Co-op Quest",
+  "87": "Co-op Quest",
+  "88": "Co-op Quest",
+  "89": "Co-op Quest",
+  "90": "",
+  "91": "",
+  "92": "Port",
+  "93": "Flotsam",
+  "94": "",
+  "95": "",
+  "96": "Adventure",
+  "97": "",
+  "98": "",
+  "99": "",
+  "100": "",
+  "101": "",
+  "102": "",
+  "103": "",
+  "104": "",
+  "105": "",
+  "106": "",
+  "107": "",
+  "108": "",
+  "109": "",
+  "110": "",
+  "111": "",
+  "112": "",
+  "113": "",
+  "114": "",
+  "115": "",
+  "116": "",
+  "117": "",
+  "118": "",
+  "119": "",
+  "120": "",
+  "121": "",
+  "122": "",
+  "123": "",
+  "124": "",
+  "125": "",
+  "126": "",
+  "127": "",
+  "128": "",
+  "129": "Adventure",
+  "130": "",
+  "131": "",
+  "132": "",
+  "133": "",
+  "134": "",
+  "135": "",
+  "140": "",
+  "141": "",
+  "142": "",
+  "143": "",
+  "144": "Hunting",
+  "145": "",
+  "146": "",
+  "147": "",
+  "150": "Ruins",
+  "151": "Market Broker",
+  "152": "Trade Merchant",
+  "153": "Map Exchange",
+  "157": "Guild Manager",
+  "158": "Repairer",
+  "162": "Gear Merchant",
+  "171": "Trade Skill Tool Merchant",
+  "175": "Merchant",
+  "176": "Potion Merchant",
+  "177": "",
+  "179": "Bartender",
+  "180": "Special Merchant",
+  "181": "Luck: Ability Stone",
+  "183": "Trading Ship",
+  "184": "",
+  "190": "",
+  "193": "",
+  "197": "",
+  "200": "",
+  "202": "Crafting and Processing",
+  "206": "Cook",
+  "207": "Alchemist",
+  "208": "",
+  "209": "",
+  "210": "",
+  "211": "",
+  "212": "",
+  "213": "",
+  "214": "",
+  "215": "",
+  "216": "",
+  "217": "",
+  "218": "Island",
+  "219": "Island",
+  "220": "",
+  "221": "",
+  "223": "",
+  "224": "Manage Ocean Liner",
+  "228": "Trade Skill Material Exchange",
+  "229": "",
+  "230": "Marinas",
+  "231": "Ocean Activity",
+  "232": "",
+  "233": "Wandering Merchant Ship",
+  "234": "",
+  "235": "",
+  "236": "",
+  "237": "",
+  "238": "",
+  "239": "Adventure Quest",
+  "242": "Co-op Quest",
+  "243": "World Quest",
+  "244": "World Quest",
+  "245": "World Quest",
+  "246": "Adventure Quest",
+  "247": "Adventure Quest",
+  "248": "Adventure Quest",
+  "249": "Normal Quest",
+  "250": "Normal Quest",
+  "251": "Normal Quest",
+  "252": "Normal Quest",
+  "253": "Normal Quest",
+  "254": "Normal Quest",
+  "1_0": "",
+  "1_1": "",
+  "1_2": "",
+  "1_3": "",
+  "1_4": "",
+  "1_5": "",
+  "1_25": "Stronghold Quests",
+  "1_26": "Stronghold Quests",
+  "1_27": "Stronghold Quests",
+  "1_28": "Stronghold Quests",
+  "1_29": "Stronghold Quests",
+  "1_30": "Stronghold Quests",
+  "1_31": "Stronghold Quests",
+  "1_32": "Stronghold Quests",
+  "1_33": "Stronghold Quests",
+  "1_34": "Adventure Island",
+  "1_36": "",
+  "1_38": "Chaos Dungeon",
+  "1_39": "Mokoko Seed Reward",
+  "1_40": "Collection Reward",
+  "1_47": "",
+  "1_48": "",
+  "1_49": "",
+  "1_50": "",
+  "1_51": "Una's Tasks",
+  "1_52": "Una's Tasks",
+  "1_53": "Una's Tasks",
+  "1_54": "Una's Tasks",
+  "1_55": "Normal Quest",
+  "1_56": "Normal Quest",
+  "1_57": "Co-op Quest",
+  "1_58": "Co-op Quest",
+  "1_59": "Co-op Quest",
+  "1_60": "Co-op Quest",
+  "1_80": "Normal Quest",
+  "1_84": "",
+  "1_92": "",
+  "1_93": "",
+  "1_95": "",
+  "1_96": "",
+  "1_97": "",
+  "1_98": "",
+  "1_99": "",
+  "1_100": "",
+  "1_101": "",
+  "1_102": "",
+  "1_103": "",
+  "1_109": "Adventure",
+  "1_110": "",
+  "1_111": "",
+  "1_118": "",
+  "1_119": "",
+  "1_120": "",
+  "1_121": "Mokoko Seeds",
+  "1_122": "Giant's Heart Exchange",
+  "1_123": "Masterpiece Exchange",
+  "1_124": "",
+  "1_126": "",
+  "1_130": "",
+  "1_132": "",
+  "1_133": "",
+  "1_134": "",
+  "1_135": "",
+  "1_136": "",
+  "1_137": "",
+  "1_138": "",
+  "1_143": "",
+  "1_144": "",
+  "1_145": "",
+  "1_146": "",
+  "1_147": "Currency Broker",
+  "1_148": "",
+  "1_149": "",
+  "1_150": "",
+  "1_151": "",
+  "1_152": "Siege Status Board",
+  "1_153": "",
+  "1_154": "",
+  "1_155": "",
+  "1_156": "",
+  "1_157": "",
+  "1_158": "",
+  "1_159": "",
+  "1_160": "",
+  "1_162": "",
+  "1_163": "",
+  "1_164": "",
+  "1_165": "",
+  "1_166": "",
+  "1_171": "",
+  "1_172": "",
+  "1_173": "",
+  "1_174": "",
+  "1_176": "",
+  "1_178": "Starting Location",
+  "1_179": "",
+  "1_180": "",
+  "1_181": "Target Location",
+  "1_182": "",
+  "1_183": "",
+  "1_185": "",
+  "1_186": "Portal Statue",
+  "1_187": "",
+  "1_188": "",
+  "1_189": "",
+  "1_190": "",
+  "1_191": "",
+  "1_192": "",
+  "1_193": "",
+  "1_194": "",
+  "1_195": "",
+  "1_196": "",
+  "1_197": "",
+  "1_198": "",
+  "1_199": "",
+  "1_200": "",
+  "1_201": "",
+  "1_202": "",
+  "1_203": "Pet Management",
+  "1_204": "Ocean Dungeon",
+  "1_206": "",
+  "1_207": "Gear Honing",
+  "1_208": "",
+  "1_209": "Abyssal Dungeon",
+  "1_211": "Party",
+  "1_212": "Party",
+  "1_213": "Party",
+  "1_214": "Party",
+  "1_215": "Party",
+  "1_216": "Party",
+  "1_217": "Party",
+  "1_218": "Party",
+  "1_219": "",
+  "1_220": "",
+  "1_221": "",
+  "1_222": "",
+  "1_223": "",
+  "1_224": "",
+  "1_225": "",
+  "1_226": "",
+  "1_227": "",
+  "1_228": "",
+  "1_229": "",
+  "1_230": "",
+  "1_231": "",
+  "1_232": "",
+  "1_233": "",
+  "1_234": "",
+  "1_235": "",
+  "1_236": "",
+  "1_237": "",
+  "1_238": "Abyss Raid",
+  "1_239": "",
+  "1_240": "",
+  "1_241": "",
+  "1_242": "",
+  "1_243": "Party",
+  "1_244": "Party",
+  "1_245": "Party",
+  "1_246": "Party",
+  "1_247": "Party",
+  "1_248": "Party",
+  "1_249": "Party",
+  "1_250": "Party",
+  "1_251": "Party",
+  "1_252": "Party",
+  "1_253": "Party",
+  "1_254": "Party",
+  "1_255": "Party",
+  "1_256": "Party",
+  "1_257": "Party",
+  "1_258": "Party",
+  "1_259": "",
+  "1_260": "",
+  "1_261": "",
+  "1_262": "",
+  "1_263": "",
+  "1_265": "",
+  "1_273": "Abyssal Dungeon",
+  "1_274": "",
+  "1_275": "Exchange Rapport",
+  "1_276": "",
+  "1_277": "",
+  "1_278": "",
+  "1_279": "Normal Quest",
+  "1_280": "Normal Quest",
+  "1_281": "Normal Quest",
+  "1_282": "Stronghold Quests",
+  "1_283": "Stronghold Quests",
+  "1_284": "Stronghold Quests",
+  "1_285": "Stronghold Quests",
+  "1_286": "Stronghold Quests",
+  "1_287": "Stronghold Quests",
+  "1_290": "Ruins",
+  "1_296": "Gem Expert",
+  "1_298": "Lab",
+  "1_299": "Crafting Workshop",
+  "1_300": "Dispatch Station",
+  "1_301": "Manor",
+  "1_302": "Chef's Kitchen",
+  "1_303": "",
+  "1_304": "",
+  "1_305": "",
+  "1_306": "",
+  "1_307": "",
+  "1_308": "",
+  "1_309": "Ebony Cube",
+  "1_310": "Platinum Field",
+  "1_311": "Boss Rush",
+  "1_312": "Abyssal Dungeon",
+  "1_315": "",
+  "1_316": "",
+  "1_317": "",
+  "1_318": "Exchange Sea Bounty",
+  "1_320": "Exchange World Tree Leaf",
+  "1_321": "Exchange Omnium Star",
+  "1_323": "",
+  "1_324": "",
+  "1_325": "",
+  "1_326": "",
+  "1_327": "",
+  "1_328": "",
+  "1_330": "",
+  "1_331": "",
+  "1_332": "",
+  "1_333": "",
+  "1_335": "",
+  "1_336": "Trade Merchant",
+  "1_337": "",
+  "1_338": "",
+  "1_339": "Abyssal Dungeon",
+  "1_340": "",
+  "1_341": "",
+  "1_342": "",
+  "1_351": "",
+  "1_352": "",
+  "1_353": "",
+  "1_354": "",
+  "1_355": "",
+  "1_356": "",
+  "1_357": "",
+  "1_358": "",
+  "1_359": "",
+  "1_360": "",
+  "1_361": "",
+  "1_362": "",
+  "1_363": "",
+  "1_364": "",
+  "1_365": "",
+  "1_366": "",
+  "1_367": "",
+  "1_370": "Legion Raid",
+  "1_371": "",
+  "1_373": "",
+  "1_374": "",
+  "1_375": "",
+  "1_376": "",
+  "1_377": "",
+  "1_378": "",
+  "1_379": "",
+  "1_380": "Quality Upgrade",
+  "1_381": "Training Camp",
+  "1_382": "",
+  "1_386": "Farm",
+  "1_387": "Skinsmithing",
+  "1_389": "",
+  "1_390": "",
+  "1_391": "",
+  "1_392": "",
+  "1_393": "",
+  "1_394": "",
+  "1_395": "",
+  "1_397": "Knowledge Vault",
+  "1_398": "Bracelet Specialist",
+  "1_399": "Normal Quest",
+  "1_400": "Normal Quest",
+  "1_401": "Normal Quest",
+  "1_402": "Normal Quest",
+  "1_403": "Normal Quest",
+  "1_404": "Normal Quest",
+  "1_405": "Normal Quest",
+  "1_406": "Normal Quest",
+  "1_407": "Normal Quest",
+  "1_408": "Pet Ranch",
+  "1_409": "Sidereal Weapon",
+  "1_410": "",
+  "1_412": "",
+  "1_413": "",
+  "1_414": "",
+  "1_416": "",
+  "1_417": "",
+  "1_418": "",
+  "1_419": "",
+  "1_420": "",
+  "1_421": "",
+  "1_434": "",
+  "1_435": "",
+  "1_436": "",
+  "1_438": "",
+  "1_439": "",
+  "1_440": "",
+  "1_441": "",
+  "1_454": "",
+  "1_455": "",
+  "1_456": "",
+  "1_457": "Exchange Ignea Tokens",
+  "1_458": "",
+  "1_459": "",
+  "1_461": "",
+  "1_463": "Party",
+  "1_464": "",
+  "1_466": "",
+  "1_467": "",
+  "1_468": "",
+  "1_469": "",
+  "1_473": "Jukebox",
+  "1_474": "",
+  "1_475": "",
+  "1_476": "",
+  "1_477": "",
+  "1_478": "",
+  "1_479": "",
+  "1_480": "Return Memory Orb",
+  "1_485": "",
+  "1_486": "",
+  "1_487": "",
+  "1_488": "",
+  "1_489": "",
+  "1_490": "",
+  "1_491": "",
+  "1_492": "",
+  "1_504": "Pleccia - Masterwork Exchange",
+  "1_506": "",
+  "1_508": "",
+  "1_509": "",
+  "1_512": "",
+  "1_513": "",
+  "1_514": "",
+  "1_515": "",
+  "1_516": "",
+  "1_518": "",
+  "1_519": "",
+  "1_520": "",
+  "1_521": "",
+  "1_522": "",
+  "1_523": "Guest Book",
+  "1_525": "",
+  "1_526": "Gold Shop",
+  "1_527": "",
+  "1_528": "Primal Island",
+  "1_529": "",
+  "1_530": "",
+  "1_531": "",
+  "1_533": "",
+  "1_536": "Wandering Merchant",
+  "1_539": "",
+  "1_542": "",
+  "1_543": "",
+  "1_544": "",
+  "1_545": "Kazeros Raid",
+  "1_546": "",
+  "1_547": "",
+  "1_548": "Teleport",
+  "1_549": "Epic Raid",
+  "1_550": "Refine Accessory",
+  "1_552": "Solo/Matching Mode",
+  "1_553": "Bloodclaw's Chart Exchange",
+  "1_554": "Clear Medal Exchange",
+  "1_558": "",
+  "1_559": "",
+  "1_560": "",
+  "1_561": "",
+  "1_562": "",
+  "1_563": "",
+  "1_566": "",
+  "1_567": "Reskin",
+  "1_568": "Paradise",
+  "1_569": "Ark Grid Expert",
+  "1_570": "",
+  "1_571": "",
+  "1_572": "",
+  "1_574": "Nukman's Illusion Stone Exchange",
+  "1_576": "",
+  "1_577": "Shadow Raid",
+  "1_580": "",
+  "1_581": "",
+  "1_584": "",
+  "1_585": "",
+  "1_586": "",
+  "1_587": "",
+  "1_588": "",
+  "1_589": "",
+  "1_gray_25": "Stronghold Quests",
+  "1_gray_26": "Stronghold Quests",
+  "1_gray_27": "Stronghold Quests",
+  "1_gray_28": "Stronghold Quests",
+  "1_gray_29": "Stronghold Quests",
+  "1_gray_30": "Stronghold Quests",
+  "1_gray_31": "Stronghold Quests",
+  "1_gray_32": "Stronghold Quests",
+  "1_gray_33": "Stronghold Quests",
+  "1_gray_34": "",
+  "1_gray_36": "",
+  "1_gray_38": "",
+  "1_gray_47": "",
+  "1_gray_51": "Una's Tasks",
+  "1_gray_52": "Una's Tasks",
+  "1_gray_53": "Una's Tasks",
+  "1_gray_54": "Una's Tasks",
+  "1_gray_55": "Normal Quest",
+  "1_gray_56": "Normal Quest",
+  "1_gray_57": "Co-op Quest",
+  "1_gray_58": "Co-op Quest",
+  "1_gray_59": "Co-op Quest",
+  "1_gray_60": "Co-op Quest",
+  "1_gray_80": "Normal Quest",
+  "1_gray_118": "",
+  "1_gray_119": "",
+  "1_gray_120": "",
+  "1_gray_126": "",
+  "1_gray_132": "",
+  "1_gray_133": "",
+  "1_gray_134": "",
+  "1_gray_135": "",
+  "1_gray_136": "",
+  "1_gray_137": "",
+  "1_gray_145": "",
+  "1_gray_146": "",
+  "1_gray_148": "",
+  "1_gray_149": "",
+  "1_gray_150": "",
+  "1_gray_151": "",
+  "1_gray_153": "",
+  "1_gray_154": "",
+  "1_gray_155": "",
+  "1_gray_156": "",
+  "1_gray_157": "",
+  "1_gray_158": "",
+  "1_gray_159": "",
+  "1_gray_186": "Portal Statue",
+  "1_gray_187": "",
+  "1_gray_188": "",
+  "1_gray_189": "",
+  "1_gray_190": "",
+  "1_gray_191": "",
+  "1_gray_192": "",
+  "1_gray_193": "",
+  "1_gray_194": "",
+  "1_gray_195": "",
+  "1_gray_196": "",
+  "1_gray_204": "Ocean Dungeon",
+  "1_gray_206": "",
+  "1_gray_209": "Abyssal Dungeon",
+  "1_gray_219": "",
+  "1_gray_220": "",
+  "1_gray_221": "",
+  "1_gray_222": "",
+  "1_gray_223": "",
+  "1_gray_224": "",
+  "1_gray_225": "",
+  "1_gray_226": "",
+  "1_gray_227": "",
+  "1_gray_228": "",
+  "1_gray_229": "",
+  "1_gray_230": "",
+  "1_gray_238": "Abyss Raid",
+  "1_gray_240": "",
+  "1_gray_241": "",
+  "1_gray_242": "",
+  "1_gray_274": "",
+  "1_gray_279": "Normal Quest",
+  "1_gray_280": "Normal Quest",
+  "1_gray_281": "Normal Quest",
+  "1_gray_282": "Stronghold Quests",
+  "1_gray_283": "Stronghold Quests",
+  "1_gray_284": "Stronghold Quests",
+  "1_gray_285": "Stronghold Quests",
+  "1_gray_286": "Stronghold Quests",
+  "1_gray_287": "Stronghold Quests",
+  "1_gray_296": "Gem Expert",
+  "1_gray_303": "",
+  "1_gray_304": "",
+  "1_gray_305": "",
+  "1_gray_306": "",
+  "1_gray_307": "",
+  "1_gray_308": "",
+  "1_gray_310": "Platinum Field",
+  "1_gray_311": "Boss Rush",
+  "1_gray_312": "Abyssal Dungeon",
+  "1_gray_328": "",
+  "1_gray_339": "Abyssal Dungeon",
+  "1_gray_352": "",
+  "1_gray_353": "",
+  "1_gray_354": "",
+  "1_gray_370": "Legion Raid",
+  "1_gray_380": "Quality Upgrade",
+  "1_gray_389": "Triport",
+  "1_gray_390": "Triport",
+  "1_gray_398": "Bracelet Specialist",
+  "1_gray_399": "Normal Quest",
+  "1_gray_400": "Normal Quest",
+  "1_gray_401": "Normal Quest",
+  "1_gray_402": "Normal Quest",
+  "1_gray_403": "Normal Quest",
+  "1_gray_404": "Normal Quest",
+  "1_gray_405": "Normal Quest",
+  "1_gray_406": "Normal Quest",
+  "1_gray_407": "Normal Quest",
+  "1_gray_409": "Sidereal Weapon",
+  "1_gray_545": "Kazeros Raid",
+  "1_gray_548": "Teleport",
+  "1_gray_549": "Epic Raid",
+  "1_gray_550": "Refine Accessory",
+  "1_gray_568": "Paradise",
+  "1_gray_576": "",
+  "1_gray_577": "Shadow Raid",
+  "gray_1": "Co-op Quest",
+  "gray_5": "Guardian Raid",
+  "gray_6": "Chaos Gate",
+  "gray_31": "",
+  "gray_40": "",
+  "gray_56": "",
+  "gray_64": "Chaos Gate",
+  "gray_65": "Chaos Gate",
+  "gray_66": "Chaos Gate",
+  "gray_67": "Chaos Gate",
+  "gray_69": "",
+  "gray_73": "Triport",
+  "gray_91": "",
+  "gray_230": "Marinas"
+ },
+ "names": {
+  "Ability Stone Cutter": [
+   "38"
+  ],
+  "Abyss Raid": [
+   "1_238"
+  ],
+  "Abyssal Dungeon": [
+   "1_312"
+  ],
+  "Abyssal Dungeon Craft Workshop": [
+   "207"
+  ],
+  "Adventure": [
+   "1_109",
+   "96",
+   "129"
+  ],
+  "Adventure Island": [
+   "1_34"
+  ],
+  "Adventure Quest": [
+   "246",
+   "248",
+   "239",
+   "247"
+  ],
+  "Adventurer Helper": [
+   "33"
+  ],
+  "Alakkir Exchange": [
+   "152"
+  ],
+  "Alchemist": [
+   "207"
+  ],
+  "Alchemy Crafting": [
+   "207"
+  ],
+  "Amethyst Shard Exchange": [
+   "152"
+  ],
+  "Ark Grid Expert": [
+   "1_569"
+  ],
+  "Ark Grid Mercenary": [
+   "1_569"
+  ],
+  "Astella Exchange": [
+   "152"
+  ],
+  "Astray Shipbuilder": [
+   "183"
+  ],
+  "Asura Reward Exchange": [
+   "152"
+  ],
+  "Bartender": [
+   "179"
+  ],
+  "Black Market Merchant": [
+   "1_336"
+  ],
+  "Bloodclaw's Chart Exchange": [
+   "1_553"
+  ],
+  "Boombling Transformation Potion": [
+   "152"
+  ],
+  "Boss Rush": [
+   "1_311"
+  ],
+  "Bracelet Specialist": [
+   "1_398"
+  ],
+  "Cashew Juice Merchant": [
+   "179"
+  ],
+  "Chaos Dungeon": [
+   "1_38"
+  ],
+  "Chaos Gate": [
+   "6"
+  ],
+  "Chaos Rift": [
+   "1_38"
+  ],
+  "Chef": [
+   "1_302"
+  ],
+  "Chef's Kitchen": [
+   "1_302"
+  ],
+  "Chicking Exchange": [
+   "152"
+  ],
+  "Clear Medal Exchange": [
+   "1_554"
+  ],
+  "Club Goodies Merchant": [
+   "175"
+  ],
+  "Co-op Quest": [
+   "86",
+   "87",
+   "89",
+   "1",
+   "1_57",
+   "1_58",
+   "1_59",
+   "1_60",
+   "88",
+   "242"
+  ],
+  "Codex": [
+   "10"
+  ],
+  "Collection Reward": [
+   "1_40"
+  ],
+  "Cook": [
+   "206"
+  ],
+  "Cookie Exchange Merchant": [
+   "1_275"
+  ],
+  "Cooking Shop": [
+   "206"
+  ],
+  "Craft": [
+   "1_299"
+  ],
+  "Craft Compass": [
+   "152"
+  ],
+  "Craft Kaleidoscope": [
+   "202"
+  ],
+  "Craft Rapport": [
+   "202"
+  ],
+  "Craft Ta-da Capsule": [
+   "207"
+  ],
+  "Crafting and Processing": [
+   "202"
+  ],
+  "Crafting Recipe Exchange": [
+   "152"
+  ],
+  "Crafting Workshop": [
+   "1_299"
+  ],
+  "Crescent Isle Exchange": [
+   "152"
+  ],
+  "Crew Employer": [
+   "152"
+  ],
+  "Crystallized Scale Exchange": [
+   "152"
+  ],
+  "Currency Broker": [
+   "1_147"
+  ],
+  "Currency Exchange": [
+   "1_147"
+  ],
+  "Death's Hold Island Exchange": [
+   "152"
+  ],
+  "Demon Merchant": [
+   "180"
+  ],
+  "Dessert Merchant": [
+   "179"
+  ],
+  "Dispatch Station": [
+   "1_300"
+  ],
+  "Dungeon Quest": [
+   "77",
+   "78",
+   "79"
+  ],
+  "Dungeons": [
+   "3"
+  ],
+  "Ebony Cube": [
+   "1_309"
+  ],
+  "Elemental Token Exchange": [
+   "152"
+  ],
+  "Enigmatic Crew Broker": [
+   "152"
+  ],
+  "Epic Raid": [
+   "1_549"
+  ],
+  "Epic Raid Exchange": [
+   "152"
+  ],
+  "Exchange": [
+   "152"
+  ],
+  "Exchange Abyssal Shard": [
+   "152"
+  ],
+  "Exchange Crimson Skein": [
+   "152"
+  ],
+  "Exchange Crystallized Azure Wind": [
+   "152"
+  ],
+  "Exchange Dungeon Entrance Ticket": [
+   "152"
+  ],
+  "Exchange Ebony Cube Entrance Ticket": [
+   "152"
+  ],
+  "Exchange Honing Material": [
+   "152"
+  ],
+  "Exchange Ignea Tokens": [
+   "1_457"
+  ],
+  "Exchange Nukman's Illusion Stone": [
+   "1_574"
+  ],
+  "Exchange Omnium Star": [
+   "1_321"
+  ],
+  "Exchange Rapport": [
+   "1_275"
+  ],
+  "Exchange Sea Bounty": [
+   "1_318"
+  ],
+  "Exchange Slime Gem": [
+   "152"
+  ],
+  "Exchange Tooki Transformation Coin": [
+   "152"
+  ],
+  "Exchange World Tree Leaf": [
+   "1_320"
+  ],
+  "Exclusive Crew Exchange": [
+   "152"
+  ],
+  "Faceting Ability Stones": [
+   "38"
+  ],
+  "Facility Structure Exchange": [
+   "152"
+  ],
+  "Farm": [
+   "1_386"
+  ],
+  "Farm Manager": [
+   "1_386"
+  ],
+  "Field Bosses": [
+   "40"
+  ],
+  "Fishing Spot": [
+   "24"
+  ],
+  "Flotsam": [
+   "93"
+  ],
+  "Foraging": [
+   "23"
+  ],
+  "Foul Sculpture Exchange": [
+   "152"
+  ],
+  "Game Voucher Merchant": [
+   "175"
+  ],
+  "Gear Honing": [
+   "1_207"
+  ],
+  "Gear Merchant": [
+   "162"
+  ],
+  "Gem Expert": [
+   "1_296"
+  ],
+  "Gem Management": [
+   "1_296"
+  ],
+  "General Goods Shop": [
+   "175"
+  ],
+  "General Merchant": [
+   "175"
+  ],
+  "Giant's Heart Exchange": [
+   "1_122"
+  ],
+  "Goblin Coin Exchange": [
+   "152"
+  ],
+  "Goblin Island Exchange": [
+   "152"
+  ],
+  "Gold Shop": [
+   "1_526"
+  ],
+  "Golden Bell Usage Inquiry": [
+   "175"
+  ],
+  "Growth Equipment Crafting": [
+   "202"
+  ],
+  "Growth Supplies Trade Merchant": [
+   "1_336"
+  ],
+  "Guardian Raid": [
+   "5"
+  ],
+  "Guest Book": [
+   "1_523"
+  ],
+  "Guild Manager": [
+   "157"
+  ],
+  "Hangover Cure": [
+   "175"
+  ],
+  "Honeybee Shop": [
+   "152"
+  ],
+  "Hunting": [
+   "144"
+  ],
+  "Indoor Structure Exchange": [
+   "1_275"
+  ],
+  "Island": [
+   "218",
+   "219"
+  ],
+  "Island Soul Reward": [
+   "1_40"
+  ],
+  "Island Soul Turn-In": [
+   "1_40"
+  ],
+  "Jelly Coin Exchange": [
+   "152"
+  ],
+  "Jukebox": [
+   "1_473"
+  ],
+  "Jukebox Music Exchange": [
+   "1_275"
+  ],
+  "Kazeros Extreme Crafting": [
+   "1_275"
+  ],
+  "Kazeros Raid": [
+   "1_545"
+  ],
+  "Kazeros Raid Exchange": [
+   "152"
+  ],
+  "Knowledge Vault": [
+   "1_397"
+  ],
+  "Lab": [
+   "1_298"
+  ],
+  "Legion Raid": [
+   "1_370"
+  ],
+  "Luck: Ability Stone": [
+   "181"
+  ],
+  "Luck: Card": [
+   "181"
+  ],
+  "Luck: Gift": [
+   "181"
+  ],
+  "Luck: Luxury": [
+   "181"
+  ],
+  "Luck: Rune": [
+   "181"
+  ],
+  "Luminous Coral Stone Exchange": [
+   "152"
+  ],
+  "Mail": [
+   "35"
+  ],
+  "Main Quest": [
+   "11",
+   "12",
+   "13"
+  ],
+  "Manage Ocean Liner": [
+   "224"
+  ],
+  "Manor": [
+   "1_301"
+  ],
+  "Manor Management": [
+   "1_301"
+  ],
+  "Map Exchange": [
+   "153"
+  ],
+  "Marinas": [
+   "230"
+  ],
+  "Market Broker": [
+   "151"
+  ],
+  "Market Brokerage": [
+   "151"
+  ],
+  "Masterpiece Exchange": [
+   "1_123"
+  ],
+  "Merchant": [
+   "175"
+  ],
+  "Moko Island Coin Exchange": [
+   "152"
+  ],
+  "Mokoko Seed Reward": [
+   "1_39"
+  ],
+  "Mokoko Seeds": [
+   "1_121"
+  ],
+  "Monster": [
+   "1",
+   "68"
+  ],
+  "Monster Structure Exchange": [
+   "1_275"
+  ],
+  "Monte Island Exchange": [
+   "152"
+  ],
+  "Normal Quest": [
+   "1_55",
+   "1_56",
+   "1_80",
+   "1_279",
+   "1_280",
+   "1_281",
+   "1_399",
+   "1_400",
+   "1_401",
+   "1_402",
+   "1_403",
+   "1_404",
+   "1_405",
+   "1_406",
+   "1_407",
+   "14",
+   "15",
+   "18",
+   "249",
+   "250",
+   "251",
+   "252",
+   "253",
+   "254"
+  ],
+  "Nukman's Illusion Stone Exchange": [
+   "1_574"
+  ],
+  "Ocean Activity": [
+   "231"
+  ],
+  "Ocean Dungeon": [
+   "1_204"
+  ],
+  "Ocean Liner Disembarkation": [
+   "224"
+  ],
+  "Ocean Liner Embarkation": [
+   "224"
+  ],
+  "Ore": [
+   "21"
+  ],
+  "Paradise": [
+   "1_568"
+  ],
+  "Paradise Exchange": [
+   "1_275"
+  ],
+  "Party": [
+   "0",
+   "1_211",
+   "1_212",
+   "1_213",
+   "1_214",
+   "1_215",
+   "1_216",
+   "1_217",
+   "1_218",
+   "1_243",
+   "1_244",
+   "1_245",
+   "1_246",
+   "1_247",
+   "1_248",
+   "1_249",
+   "1_250",
+   "1_251",
+   "1_252",
+   "1_253",
+   "1_254",
+   "1_255",
+   "1_256",
+   "1_257",
+   "1_258",
+   "1_463",
+   "58",
+   "59",
+   "60"
+  ],
+  "Party/Ark Dungeon": [
+   "4"
+  ],
+  "Peach Wine Crafting": [
+   "206"
+  ],
+  "Pet Management": [
+   "1_203"
+  ],
+  "Pet Ranch": [
+   "1_408"
+  ],
+  "Pirate Black Market Merchant": [
+   "152"
+  ],
+  "Pirate Merchant": [
+   "152"
+  ],
+  "Platinum Field": [
+   "1_310"
+  ],
+  "Pleccia - Masterwork Exchange": [
+   "1_504"
+  ],
+  "Plump Peach Exchange": [
+   "152"
+  ],
+  "Port": [
+   "92"
+  ],
+  "Portal": [
+   "7"
+  ],
+  "Portal Statue": [
+   "1_186"
+  ],
+  "Potion Merchant": [
+   "176"
+  ],
+  "Potion Shop": [
+   "176"
+  ],
+  "Primal Island": [
+   "1_528"
+  ],
+  "Punctual Book Seller": [
+   "152"
+  ],
+  "Quality Upgrade": [
+   "1_380"
+  ],
+  "Rainbow Corn Exchange": [
+   "152"
+  ],
+  "Rapport NPC": [
+   "84"
+  ],
+  "Refine Accessory": [
+   "1_550"
+  ],
+  "Repair": [
+   "158"
+  ],
+  "Repairer": [
+   "158"
+  ],
+  "Research": [
+   "1_298"
+  ],
+  "Reskin": [
+   "1_567"
+  ],
+  "Return Memory Orb": [
+   "1_480"
+  ],
+  "Rift Fragment Exchange": [
+   "152"
+  ],
+  "Roster Resource Exchange": [
+   "228"
+  ],
+  "Ruins": [
+   "1_290",
+   "150"
+  ],
+  "Seal Merchant: Navigation": [
+   "1_336"
+  ],
+  "Seal Merchant: Special": [
+   "1_336"
+  ],
+  "Shadow Raid": [
+   "1_577"
+  ],
+  "Shadow Raid Workshop": [
+   "207"
+  ],
+  "Sidereal Weapon": [
+   "1_409"
+  ],
+  "Siege Status Board": [
+   "1_152"
+  ],
+  "Skinsmithing": [
+   "1_387"
+  ],
+  "Slime Island Exchange": [
+   "152"
+  ],
+  "Solo/Matching Mode": [
+   "1_552"
+  ],
+  "Souvenir Merchant": [
+   "180"
+  ],
+  "Special Exchange": [
+   "152"
+  ],
+  "Special Merchant": [
+   "180"
+  ],
+  "Special Refining Stone Exchange": [
+   "152"
+  ],
+  "Star Fragment Exchange": [
+   "228"
+  ],
+  "Starting Location": [
+   "1_178"
+  ],
+  "Stone Cutter": [
+   "38"
+  ],
+  "Storage": [
+   "29"
+  ],
+  "Storage Keep": [
+   "29"
+  ],
+  "Story Mission": [
+   "2"
+  ],
+  "Stronghold Quests": [
+   "1_25",
+   "1_26",
+   "1_27",
+   "1_28",
+   "1_29",
+   "1_30",
+   "1_31",
+   "1_32",
+   "1_33",
+   "1_282",
+   "1_283",
+   "1_284",
+   "1_285",
+   "1_286",
+   "1_287"
+  ],
+  "Sudden Quest": [
+   "80",
+   "81",
+   "82"
+  ],
+  "Surprise Magick Merchant": [
+   "152"
+  ],
+  "Sylmael Crystal Exchange": [
+   "152"
+  ],
+  "Target Location": [
+   "1_181"
+  ],
+  "Teleport": [
+   "1_548"
+  ],
+  "Tick-Tock Peddler": [
+   "152"
+  ],
+  "Tier 4 Gear Crafting": [
+   "202"
+  ],
+  "Timber": [
+   "22"
+  ],
+  "Trade Merchant": [
+   "1_336",
+   "152"
+  ],
+  "Trade Skill Material Exchange": [
+   "228"
+  ],
+  "Trade Skill Tool Merchant": [
+   "171"
+  ],
+  "Trading Ship": [
+   "183"
+  ],
+  "Training Camp": [
+   "1_381"
+  ],
+  "Triport": [
+   "71",
+   "73"
+  ],
+  "Una's Tasks": [
+   "1_51",
+   "1_53",
+   "1_52",
+   "1_54"
+  ],
+  "Vitameow Exchange": [
+   "152"
+  ],
+  "Wandering Merchant": [
+   "1_536"
+  ],
+  "Wandering Merchant Ship": [
+   "233"
+  ],
+  "Workshop Shop": [
+   "152"
+  ],
+  "World Quest": [
+   "244",
+   "243",
+   "245"
+  ]
+ }
+}

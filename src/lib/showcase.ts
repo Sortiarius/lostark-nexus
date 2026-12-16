@@ -1,5 +1,5 @@
 /**
- * Data for the class showcase (`/classes/`). Unlike the guide pages, the
+ * Data for the class showcase on the home page (`/`). Unlike the guide pages, the
  * showcase lists every class, including those marked `incomplete`; those only
  * lose their links, so nothing points at a page that is not published.
  */
@@ -23,6 +23,8 @@ export interface ShowcaseBuild {
   href: string;
   /** Base URL of the clip, without extension. Falls back to the spec's clip. */
   video?: string;
+  /** Signature skills while this build is selected. Falls back to the spec's. */
+  skills: string[];
 }
 
 export interface ShowcaseSpec {
@@ -45,11 +47,14 @@ export interface ShowcaseClass {
   id: string;
   title: string;
   baseClass: string;
-  fantasy?: string;
+  /** Class page of the guides; undefined until the class is published. */
+  href?: string;
   accent: string;
   particles: string;
   art?: string;
-  /** Small portrait and emblem made by `npm run data:showcase`. */
+  /** Picker tile and emblem made by `npm run data:showcase`. */
+  tile: string;
+  /** Tall portrait crop (132×198), also made by `npm run data:showcase`. */
   portrait: string;
   emblem: string;
   focus: { x: number; y: number };
@@ -58,14 +63,17 @@ export interface ShowcaseClass {
 }
 
 export interface ShowcaseGroup {
+  id: string;
   label: string;
+  /** Crest of the base class, used as a mask. */
+  crest: string;
   classes: ShowcaseClass[];
 }
 
 /** --purple-bright, for classes without their own accent. */
 const DEFAULT_ACCENT = '#a37dd4';
 
-/** Where the clips are served from: a bucket in production, `public/media` by default. */
+/** Where the clips are served from: `public/media` by default, or a bucket. */
 const MEDIA_BASE = (import.meta.env.PUBLIC_MEDIA_BASE ?? '/media').replace(/\/+$/, '');
 
 function mediaUrl(name?: string): string | undefined {
@@ -92,10 +100,11 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
         id: cls.id,
         title: cls.data.title,
         baseClass: cls.data.baseClass,
-        fantasy: look?.fantasy,
+        href: isPublished(cls) ? `/guides/${cls.id}/` : undefined,
         accent: look?.accent ?? DEFAULT_ACCENT,
         particles: look?.particles ?? 'motes',
         art: cls.data.background ? img(cls.data.background) : undefined,
+        tile: `/images/showcase/tiles/${cls.id}.webp`,
         portrait: `/images/showcase/portraits/${cls.id}.webp`,
         emblem: `/images/showcase/emblems/${cls.id}.webp`,
         focus: { x: look?.portrait.x ?? 0.5, y: look?.portrait.y ?? 0.33 },
@@ -111,6 +120,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
             : [];
           const recommended = recommendedBuild(spec, specBuilds);
           const ownSkills = spec.data.showcase?.signatureSkills ?? [];
+          const specSkills = ownSkills.length > 0 ? ownSkills : (look?.signatureSkills ?? []);
 
           return {
             id: leafIdOf(spec),
@@ -119,7 +129,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
             tagline: spec.data.tagline,
             traits: spec.data.traits,
             role: showRoles ? roleOf(spec) : undefined,
-            skills: ownSkills.length > 0 ? ownSkills : (look?.signatureSkills ?? []),
+            skills: specSkills,
             video: specVideo,
             href,
             builds: specBuilds.map((build) => ({
@@ -131,6 +141,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
               recommended: build === recommended,
               href: buildHref(href ?? '', leafIdOf(build)),
               video: mediaUrl(build.data.showcase?.video) ?? specVideo,
+              skills: build.data.showcase?.signatureSkills.length ? build.data.showcase.signatureSkills : specSkills,
             })),
             defaultBuild: recommended ? leafIdOf(recommended) : undefined,
           };
@@ -139,6 +150,14 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
     });
 
   return baseClasses
-    .map((label) => ({ label, classes: entries.filter((cls) => cls.baseClass === label) }))
+    .map((label) => {
+      const id = label.toLowerCase().replace(/\s+/g, '-');
+      return {
+        id,
+        label,
+        crest: `/images/showcase/groups/${id}.webp`,
+        classes: entries.filter((cls) => cls.baseClass === label),
+      };
+    })
     .filter((group) => group.classes.length > 0);
 }

@@ -7,7 +7,6 @@ traits:
   - Tactical Maneuver
   - Weakness Exposure
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: standard-drizzle
 arkPassive: "Drizzle"
-tagline: "Stretches Sun Shower further, keeping the sky on your side while your weather skills do the work."
+tagline: "Focuses on Weather Skills, building Meter then unleashing big damage."

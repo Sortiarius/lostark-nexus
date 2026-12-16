@@ -6,7 +6,6 @@ traits:
   - Summon
   - Armor Destruction
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: ancient-legacy
 arkPassive: "Master Summoner"
-tagline: "Calls on Ancient Elementals more often, with the heaviest summons in the arsenal."
+tagline: "Focuses on identity generation and big bursts by utilizing its ancient summons class identity."

@@ -1,0 +1,61 @@
+---
+spec: slayer/predator
+label: Predator Basics
+order: 0
+---
+
+Constant uptime damage.
+
+<Table>
+  <TableColumn>Pros</TableColumn>
+  <TableColumn>Cons</TableColumn>
+  <TableRow>
+<TableCell>
+
+- Build meter once, activate it, and keep attacking to maintain the identity buff as long as you can
+- High amounts of Swiftness with low spacebar cooldown
+- High utility (strong on-demand burst stagger, 2 counters, easy synergy uptime)
+- 3 gem class with the 231 Brutal Spam Ark Grid
+
+</TableCell>
+<TableCell>
+
+- Back attack reliant
+- High uptime required
+- No push immunity outside of spacebar
+
+</TableCell>
+  </TableRow>
+</Table>
+
+### How does my identity work?
+
+Similar to Berserker, Slayer has a Fury Meter that is filled by hitting the enemy with any one of her attacks, and can be activated once full to enter Burst Mode.
+
+During Burst Mode your Fury Meter depletes with every second. By hitting the boss with any skill, auto attacks or lingering abilities like <Skill name="Wild Stomp" />, you gain Fury Meter back.
+
+While in Burst Mode, you are provided with the following effects:
+
+- 30% Crit Rate increase and 20% Attack Speed + Movement Speed
+- 51% Crit Damage (<ArkPassive name="Wrath" />)
+- 3% Damage per Burst Enhancement stack, up to 30% (<ArkPassive name="Intensifying Fury" />)
+
+### Fatigue and Exhaustion
+
+In Burst Mode you accumulate a Fatigue stack every 3 seconds. Each Fatigue stack increases Fury Meter consumption by 10%. This means that eventually, when you have accumulated enough Fatigue, you will run out of your Burst Mode. This is not avoidable, and you enter the state of Exhaustion: you can't gain any Fury Meter and your Burst Mode is locked until Exhaustion wears off.
+
+- Cancelling Burst Mode or running out of Fury Meter will always set Exhaustion to 10 seconds if your Fatigue was at 20 or fewer stacks. The Exhaustion time is reduced by 1 second for each stack above 20.
+- Burst Mode can be cancelled (default keybind X) after unlocking the 4th Enlightenment node, <ArkPassive name="Intensifying Fury" />.
+- It is recommended to turn off Burst Mode before a long cutscene or other periods of downtime specific to a raid encounter.
+
+### Burst Enhancement
+
+Your current Burst Enhancement stacks are indicated both as a UI element next to your character and on your buff bar, with a number above the icon.
+
+![Burst Enhancement at 3 stacks](./assets/burst-3-stacks.webp)
+
+![Burst Enhancement at 10 stacks](./assets/burst-10-stacks.webp)
+
+- You can build stacks by attacking the boss with any ability, auto attacks or lingering abilities.
+- The stacks have a global cooldown. You can't build more than 1 stack per second.
+- Once you reach 10 stacks, Burst Enhancement will stay active until you exit Burst Mode. Every time you enter Burst Mode you will need to stack it again.

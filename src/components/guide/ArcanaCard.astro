@@ -1,0 +1,90 @@
+---
+/**
+ * One Arcana card: the card art, its name and effect. Name and effect come from
+ * `lib/arcana.ts`; `effect` overrides the effect text. With `inline`, it renders
+ * as a small chip for use inside prose (`[[arcana:Emperor]]`).
+ *
+ *   <ArcanaCard name="Emperor" />
+ *   <ArcanaCard name="Emperor" inline />
+ */
+import { arcanaCard, arcanaIcon } from '../../lib/arcana';
+import InlineChip from './InlineChip.astro';
+import type { ArkSkillTip } from '../../lib/arkTooltip';
+
+interface Props {
+  /** Card name, e.g. "Emperor". Case-insensitive. */
+  name: string;
+  /** Overrides the effect text from the card database. */
+  effect?: string;
+  /** Renders a small inline chip instead of a full card. */
+  inline?: boolean;
+}
+
+const { name, effect, inline = false } = Astro.props;
+const card = arcanaCard(name);
+if (!card) console.warn(`[ArcanaCard] no Arcana card named "${name}"`);
+
+const label = card?.name ?? name;
+const src = card ? arcanaIcon(card.id) : undefined;
+const text = effect ?? card?.effect;
+
+// Inline chips show the card's details in the shared hover tooltip (kind "skill").
+const tipKey = card ? `arcana:${card.id}` : undefined;
+const tip: ArkSkillTip | undefined =
+  card && src
+    ? { name: card.name, cooldown: 0, details: [], image: src, effect: text ?? '' }
+    : undefined;
+---
+
+{
+  inline ? (
+    <InlineChip
+      kind="skill"
+      tipId={tipKey}
+      src={src}
+      label={label}
+      payload={tipKey && tip ? { [tipKey]: tip } : undefined}
+    />
+  ) : (
+    <figure class="arcana-card">
+      {src && <img src={src} alt={label} loading="lazy" />}
+      <figcaption>
+        <strong class="arcana-card-name">{label}</strong>
+        {text && <p class="arcana-card-effect">{text}</p>}
+      </figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .arcana-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    text-align: center;
+  }
+  .arcana-card img {
+    width: 100px;
+    height: auto;
+    aspect-ratio: 120 / 170;
+    object-fit: contain;
+  }
+  .arcana-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .arcana-card-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--text-bright);
+  }
+  .arcana-card-effect {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-dim);
+  }
+</style>

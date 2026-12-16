@@ -15,9 +15,14 @@
  *   [[item:Ark Grid Stone]]                 Item by name
  *   [[item:Ark Grid Stone#1234]]            Item by id, for shared names
  *   [[item:Order Astrogem: Stability@Epic]] Item at a rank, for items sold at several ranks
+ *   [[icon:legion-raid]]                    Minimap icon with its name
+ *   [[icon:legion-raid|Legion Raids]]       Minimap icon with another label
+ *   [[icon:legion-raid|nolabel]]            Minimap icon on its own
+ *   [[arcana:Emperor]]                      Arcanist Arcana card
  *
  * `@value` and `#id` are optional and can be combined as `@value#id`.
  */
+import { resolveMapIcon } from './mapIcons.ts';
 
 export type RichSegment =
   | { type: 'text'; value: string }
@@ -27,9 +32,11 @@ export type RichSegment =
   | { type: 'passive'; name: string; value?: string; id?: string }
   | { type: 'tripod'; skill: string; name?: string; tier?: number; option?: number }
   | { type: 'item'; name: string; id?: string; grade?: string }
-  | { type: 'article'; path: string; preview: boolean };
+  | { type: 'article'; path: string; preview: boolean }
+  | { type: 'icon'; id: string; label?: string | false }
+  | { type: 'arcana'; name: string };
 
-const REF = /\[\[(skill|core|engraving|passive|tripod|item|article):([^\]]+)\]\]/g;
+const REF = /\[\[(skill|core|engraving|passive|tripod|item|article|icon|arcana):([^\]]+)\]\]/g;
 
 function splitBody(body: string): { target: string; value?: string; id?: string } {
   let rest = body.trim();
@@ -53,6 +60,11 @@ function refSegment(kind: string, body: string): RichSegment {
     const [path, flag] = body.split('|').map((part) => part.trim());
     return { type: 'article', path, preview: flag !== 'nopreview' };
   }
+  if (kind === 'icon') {
+    const [id, label] = body.split('|').map((part) => part.trim());
+    return { type: 'icon', id, label: label === 'nolabel' ? false : label || undefined };
+  }
+  if (kind === 'arcana') return { type: 'arcana', name: body.trim() };
   const { target, value, id } = splitBody(body);
   switch (kind) {
     case 'skill':
@@ -92,6 +104,9 @@ export function richSegments(text: string): RichSegment[] {
 
 function labelOf(segment: Exclude<RichSegment, { type: 'text' }>): string {
   if (segment.type === 'article') return segment.path;
+  if (segment.type === 'icon') {
+    return segment.label === false ? '' : (segment.label ?? resolveMapIcon(segment.id).name);
+  }
   if (segment.type === 'tripod') {
     return segment.name ?? `${segment.tier}.${segment.option}`;
   }

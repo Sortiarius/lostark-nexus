@@ -7,7 +7,6 @@ traits:
   - Tactical Maneuver
   - Weakness Exposure
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: 221-current-control
 arkPassive: "Wind Fury"
-tagline: "Sun Shower becomes a powerful strike of its own and grants Wind Fury, opening a window of fast umbrella attacks."
+tagline: "Focuses on Umbrella Skills alternating between Builder and Spender Skills."

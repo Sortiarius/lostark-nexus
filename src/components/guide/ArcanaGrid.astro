@@ -1,0 +1,22 @@
+<div class="arcana-grid">
+  <slot />
+</div>
+
+<style>
+  /* Six cards per row like the reference; fewer columns on narrower screens. */
+  .arcana-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  @media (max-width: 900px) {
+    .arcana-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .arcana-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

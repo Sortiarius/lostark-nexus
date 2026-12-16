@@ -1,0 +1,270 @@
+---
+spec: sorceress/igniter
+label: Triple Doomsday
+title: Igniter Sorceress Guide
+subtitle: Sorceress
+icon: "Doomsday"
+summary: "Three Doomsday casts per Arcane Rupture. [[core:Beginning of the End]], [[core:Repeated Apocalypse]] and [[core:Apocalyptic Poem]]."
+order: 1
+description: Triple Doomsday Igniter Sorceress guide with ark grid, ark passives, engravings, skills, gems, rotation and FAQ.
+lastUpdated: July 9, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Damage Amplification"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Blaze', name: 'Blaze', duration: '8s' },
+  ]}
+>
+Applies **+6%** damage to foes for the party. Blaze ticks reapply Bleed for 5 seconds.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="10/30" />
+      <ArkItem label="Specialization" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Illicit Spell" value="2/2" />
+      <ArkItem label="Keen Sense" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Critical" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="MP Furnace" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Igniter" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Igniter's Ember" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Ignite" value="3/3" />
+      <ArkItem label="Firepower Charge" value="1/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Magick Cycle" value="3/3" />
+      <ArkItem label="Blink Explosion" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Sorceress" value="5/5" />
+      <ArkItem label="Transcendent Power" class="Sorceress" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Great Explosion" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Critical, Master and Pulverize combinations:
+  - Critical + Master for the most common setups.
+  - Master + Pulverize for setups with extra Crit Hit (bracelet or synergy).
+  - Run Critical + Pulverize if you can reach ~95% Crit.
+  - If you have too many Crit sources (double synergy or a high Crit bracelet), you can swap KS1 for LB1, or swap out Master if you overcap by more than ~1-2%.
+- Taking one point in the <ArkPassive name="Firepower Charge" /> side node gives a small damage increase over two points in <ArkPassive name="Blink Explosion" />, due to the increased contribution of casting skills in Triple DD's damage distribution (~88%).
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'All-Out Attack']} />
+
+### Pick One
+
+<Engraving name="Hit Master" /> and <Engraving name="Cursed Doll" /> are recommended.
+
+<Engravings engravings={['Hit Master', 'Cursed Doll', 'MP Efficiency Increase', 'Mass Increase']} />
+
+- If running <Engraving name="Mass Increase" />, AS/MS Feast and Peyto Wine are highly recommended.
+- <Engraving name="MP Efficiency Increase" /> is a much cheaper alternative to <Engraving name="Cursed Doll" />. It does not carry a potion debuff, and it solves any potential mana issues. It does not affect Awakening or Bleed, so overall you will lose a bit over 1% damage.
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Doomsday" level="Lvl 14" tripods="1-2-1" runes={['Galewind@Legendary']}>
+
+Highest damage skill. Should be cast three times per Arcane Rupture, and almost never outside of it.
+</SkillCard>
+
+<SkillCard name="Explosion" level="Lvl 14" tripods="1-3-1" runes={['Galewind@Legendary']}>
+
+Main damage skill. Always paired with Punishing Strike to animation cancel.
+
+- Alternative: <Tripod skill="Explosion" name="Mind Enhancement" /> can be used to alleviate mana issues at the cost of some damage.
+</SkillCard>
+
+<SkillCard name="Punishing Strike" level="Lvl 14" tripods="3-2-1" runes={['Vision@Legendary']}>
+
+Main damage skill. Always paired with Explosion to animation cancel.
+
+- Wide-Angle Attack provides extra range, which can help when needing to cast at a distance or for sudden boss movements.
+- Alternative: <Tripod skill="Punishing Strike" name="Mind Enhancement" /> can be used to alleviate mana issues at the cost of some quality of life.
+</SkillCard>
+
+<SkillCard name="Blaze" level="Lvl 11" tripods="2-2-1" runes={['Quick Recharge@Legendary', 'Bleed@Legendary']}>
+
+Damage filler, synergy skill. Optional damage gem.
+
+- Damage Amplification applies +6% damage to foes for the party for 8 seconds.
+- Blaze ticks reapply Bleed for 5 seconds.
+- Alternative: <Tripod skill="Blaze" name="Charge Flame" /> offers greater versatility for synergy application and maintaining Adrenaline stacks.
+- Pair this tripod with Quick Recharge to increase chances of reducing Doomsday's cooldown during the meter build phase.
+</SkillCard>
+
+<SkillCard name="Inferno" level="Lvl 14" tripods="2-3-2" runes={['Wealth@Epic']}>
+
+Damage filler, meter generator.
+
+- Provides weak point on demand.
+- Use your second highest rarity Wealth.
+</SkillCard>
+
+<SkillCard name="Frost's Call" level="Lvl 7" tripods="3-2" runes={['Wealth@Legendary']}>
+
+Highest meter generator. Should never be cast inside Arcane Rupture.
+</SkillCard>
+
+<SkillCard name="Rime Arrow" level="Lvl 14" tripods="3-1-1" runes={['Quick Recharge@Epic', 'Poison@Legendary']}>
+
+Pick one damage filler. Damage filler, meter generator. Provides slightly more damage than Seraphic Hail.
+</SkillCard>
+
+<SkillCard name="Seraphic Hail" level="Lvl 14" tripods="2-3-1" runes={['Quick Recharge@Epic', 'Poison@Legendary']}>
+
+Pick one damage filler. Damage filler, meter generator. Slightly less damage than Rime Arrow, but a lower cooldown. Skill has travel time, making it easier to hit when in melee range.
+</SkillCard>
+
+<SkillCard name="Squall" level="Lvl 10" tripods="2-1-1" runes={['Purify@Legendary', 'Quick Recharge@Rare']}>
+
+Pick one counter. Counter, mana regeneration. Provides weak point on demand.
+
+- MP Charge helps alleviate any potential mana issues.
+- If mana isn't an issue, Squall points can be dropped and reallocated into Blaze (and change Squall CD to Blaze DMG).
+</SkillCard>
+
+<SkillCard name="Ice Shower" level="Lvl 7" tripods="2-3" runes={['Purify@Legendary', 'Quick Recharge@Rare']}>
+
+Pick one counter. Counter, push immunity.
+
+- Slower cast and shorter range compared to Squall, but a good option if push immunity is desired.
+- You can move the cooldown gem into Blaze DMG, based on preference.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Lava Blast" level="T Skill">
+
+Hyper Awakening Technique (T Skill). Used during Arcane Rupture every other burst rotation. Higher damage per cast. Scales with All-Out Attack.
+</SkillCard>
+
+<SkillCard name="Apocalypse Call" level="Awakening">
+
+Typically cast right before entering Arcane Rupture, to benefit from enhanced damage and additional Crit Rate.
+</SkillCard>
+
+<SkillCard name="Apocalypse" level="Hyper Awakening">
+
+A powerful nuke skill that can be used once per gate. Provides invincibility during cast (not immune to true raid wipe mechanics). Used outside of Arcane Rupture, typically during a large damage opening. Meteor has a delayed impact.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Doomsday', 'Explosion', 'Punishing Strike', 'Rime Arrow', 'Inferno', 'Blaze']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Doomsday', 'Frost\'s Call', 'Rime Arrow', 'Inferno', 'Blaze', 'Squall']} />
+
+<NoteBox>
+- The Doomsday damage gem is much more valuable than any other damage gem for Triple Doomsday Igniter (see the distribution in the DPS section).
+- The Doomsday cooldown gem is the primary bottleneck for your burst rotation.
+- Aim to get these gems as high as you can afford. Damage takes the most priority.
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- Destiny (DD Reset) procs on Arcane Rupture and Explosion while inside Arcane Rupture (marked with *).
+- Some notes on the sequencing inside the burst rotation:
+  - EX -> DD -> PS puts the third DD on cooldown earlier. EX -> PS -> DD maintains the old animation canceling sequence, and may be more comfortable for long-time players.
+  - T Skill can be used upfront, as depicted in the diagram, or it can be placed after the third DD (which puts DD on cooldown earlier).
+  - Manually exit Arcane Rupture after Rime Arrow and Inferno land.
+  - It is not recommended to use filler skills (Rime/Inferno) early in the burst rotation to fit two casts inside Arcane Rupture, because it will delay the third DD cast, which will slow down your next rotation. You can use your own discretion in raid situations to greed additional casts if you know you will have downtime soon after.
+- Blink (X Skill) can be used to build an Adrenaline stack in the opener, but it will leave you without an on-demand mobility skill.
+</NoteBox>
+
+{/* TODO (editor): the old guide's rotation diagram for this build is kept at images/1e5a45b9-c0a4-43c5-b860-c7dae6cc51d7.webp in the archive port folder. It has icons but no labels, so the sequence should be written as RotationCards by an editor. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Beginning of the End' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Repeated Apocalypse' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Apocalyptic Poem' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- <Core name="Repeated Apocalypse" /> (Order Moon) is mandatory at relic 17P to play Triple DD properly. The other cores are playable at legendary. Priority: Moon > Sun > Star with your Ark Grid pities and selectors.
+- Moon > Star > Sun for Ancient Core damage gain.
+</NoteBox>
+</ArkCores>
+
+{/* TODO (editor): the old guide's DPS distribution image for this build is kept at images/99369aed-a025-4c08-bf47-83eb9ede9093.webp in the archive port folder. It is a bar chart with no values, so it should be converted to a DpsDistribution by an editor. */}
+</Section>
+
+<Section id="faq" title="FAQ">
+<Faq>
+<FaqItem>
+<FaqQuestion>What rock do I cut?</FaqQuestion>
+<FaqAnswer>
+
+Hit Master and Cursed Doll. Flexibility between builds and future-proofing: Adrenaline and Grudge.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Mass Increase (MI)?</FaqQuestion>
+<FaqAnswer>
+
+Yes, but it is not recommended for Palpatine.
+
+</FaqAnswer>
+</FaqItem>
+<FaqItem>
+<FaqQuestion>Can I run Raid Captain (Relic RC)?</FaqQuestion>
+<FaqAnswer>
+
+If you have 1247+ Swiftness with Feast and Yearning, it is equal to a 17% damage engraving. Not recommended for Reflux, unless you have a specific setup (synergy, bracelet, preference, etc.) to justify the use of Raid Captain.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+
+**Tips**
+
+- Highly recommended to play with "Skill Instant Cast" (Settings -> Gameplay -> Control Settings).
+- Lower "Battle Effects Visibility (Self)" to make boss pattern recognition easier (Settings -> Gameplay -> Display Settings).
+- Learn how to "Ability Queue". This is a mechanic that allows you to input your next skill during the animation of your current skill, so you can rotate quickly even with high latency. See "How to do more damage in Lost Ark with Ability Queuing" by Averse on YouTube.
+</Section>

@@ -1,0 +1,63 @@
+---
+/** Kicker, title and an optional link on the right, above a home page section. */
+interface Props {
+  kicker: string;
+  title: string;
+  id?: string;
+  link?: { href: string; label: string };
+}
+
+const { kicker, title, id, link } = Astro.props;
+---
+
+<header class="home-head">
+  <div>
+    <p class="home-kicker">{kicker}</p>
+    <h2 class="home-title" id={id}>{title}</h2>
+  </div>
+  {
+    link && (
+      <a class="home-head-link" href={link.href}>
+        {link.label} <span aria-hidden="true">→</span>
+      </a>
+    )
+  }
+</header>
+
+<style>
+  .home-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .home-kicker {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .home-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 34px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .home-head-link {
+    flex-shrink: 0;
+    color: var(--text-dim);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .home-head-link:hover {
+    color: var(--gold);
+  }
+</style>

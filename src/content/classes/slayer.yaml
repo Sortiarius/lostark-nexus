@@ -4,11 +4,14 @@ subtitle: Lost Ark Nexus Guide
 description: Slayer guides for every specialization and Ark Grid build.
 icon: images/ClassIcons/Warrior/Warrior_Slayer.png
 heroImage: images/background/Slayer.webp
-incomplete: true
+editors: Kai, Mysaki
+note: >-
+  Community-compiled class information. This is not meant as a new player guide, if you are a new player we suggest reading
+  <a href="https://maxroll.gg/lost-ark/category/build-guides" target="_blank">Maxroll's Build Guides</a> instead.
+  If you have any feedback or want to help with class discussions, join our <a href="https://discord.gg/loanexus" target="_blank">Discord</a>!
 background: images/ClassBackgrounds/Warrior/BG_Slayer.webp
 showcase:
   accent: "#ef3b4c"
-  fantasy: "Rage with a blade the size of a door."
   particles: embers
   portrait: { x: 0.63, y: 0.39, size: 0.2 }
   signatureSkills: ["Volcanic Eruption", "Fatal Sword", "Furious Claw", "Brutal Impact"]

@@ -1,0 +1,241 @@
+---
+spec: wildsoul/ferality
+label: "323"
+title: Ferality Wildsoul Guide
+subtitle: Wildsoul
+icon: "Forbidden Sorcery"
+summary: "[[core:Shapeshifter!]] with [[core:Forbidden Sorcery]] and [[core:Starlight Fox]]. The lowest DPS of the three Ferality builds."
+order: 3
+description: 323 Ferality Wildsoul guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: June 11, 2026
+---
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  label="Armor Destruction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Vulpine Velocity', name: 'Vulpine Velocity', duration: '8s' },
+  ]}
+>
+On hit, foe Defense -12.0% for 8 seconds.
+</SynergyBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Specialization" value="30/30" />
+      <ArkItem label="Crit" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+      <ArkItem label="Unlimited Magick" value="1/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="1/2" />
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Ferality" class="Wildsoul" value="3/3" />
+      <ArkItem label="Awakened Potential" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Wild Impulse" value="3/3" />
+      <ArkItem label="Bestial Resonance" value="1/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Hunter Instinct" value="3/3" />
+      <ArkItem label="Swiftness" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Wildsoul" value="5/5" />
+      <ArkItem label="Release Potential" class="Wildsoul" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Nimble Movement" value="3/3" />
+      <ArkItem label="Ancient Strength" class="Wildsoul" value="X/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- 323 is mainly played with Nimble Movement. It can be swapped for Ancient Strength for higher damage per cast and easier Phantom Beast meter management.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Adrenaline', 'Grudge', 'Keen Blunt Weapon', 'Cursed Doll']} />
+
+### Pick One
+
+<Engraving name="Mass Increase" /> is recommended.
+
+<Engravings engravings={['Mass Increase', 'Hit Master', 'Raid Captain']} />
+
+- Do not try to force <Engraving name="MP Efficiency Increase" />. Your Z skills for bear and fox do not use mana. If you are really running out of mana, invest in mana food.
+- Raid Captain can be used for Bear under certain circumstances, when you are playing with a Valkyrie, Artist, Spirit Sword, Death Blow, Striker or Wind Dancer. A Valkyrie is a guarantee for good Raid Captain efficiency, while the rest depends on how the other player plays their class. You can drop Cursed Doll for Raid Captain for slightly higher damage. If you have a 6% move speed bracelet, you can also play Raid Captain.
+</Section>
+
+<Section id="skills" title="Skills">
+<SkillGrid>
+<SkillCard name="Forbidden Sorcery: Fox Star Rainstorm">
+
+Z skill, unlocked when the Fox meter is full. You must already be in fox form. Summons 5 orbs and launches them towards the direction you are facing, dealing massive damage.
+</SkillCard>
+
+<SkillCard name="Boulder Bear" level="Lvl 14" tripods="3-2-1" runes={['Galewind@Legendary']}>
+
+Weak Point Lv. 1, Mid Stagger, Push Immunity.
+
+- Magick Control: Reduces MP cost.
+- Enhanced Strike: Increases damage.
+- Ancient Strength: Increases attack range, grants push immunity, and increases damage.
+</SkillCard>
+
+<SkillCard name="Fox Flame" level="Lvl 14" tripods="1-3-1" runes={['Wealth@Legendary']}>
+
+Weak Point Lv. 1, Mid Stagger, Paralysis Immunity.
+
+- Energy Concentration: On hit, gain 45% more fox energy.
+- Flash: Immediately launches the final ray, dealing more damage.
+- Enhanced Strike: Increases damage of the final ray.
+</SkillCard>
+
+<SkillCard name="Swish Bear" level="Lvl 14" tripods="1-2-1" runes={['Galewind@Legendary']}>
+
+Mid-High Stagger, Paralysis Immunity.
+
+- Energy Concentration: On hit, gain 45% more bear energy.
+- Ancient Strength: Increases attack range, changes the skill to normal mode, and increases damage.
+- Iron Shell: Increases damage to push-immune enemies.
+</SkillCard>
+
+<SkillCard name="Fox Illusion" level="Lvl 14" tripods="3-1-2" runes={['Conviction@Legendary', 'Wealth@Rare']}>
+
+Low Stagger, Paralysis Immunity, Counter.
+
+- Enhanced Phantom Beast: Reduces phantom beast energy consumption.
+- Blade Charge: Stacks the skill up to 3 times, increases attack range, and increases damage.
+- Illusion Swoop: Once the phantom blade disappears, a phantom fox emerges and inflicts damage.
+</SkillCard>
+
+<SkillCard name="Fox Orb" level="Lvl 13" tripods="1-2-1" runes={['Judgment@Legendary', 'Wealth@Rare']}>
+
+- Energy Concentration: On hit, gain 45% more fox energy.
+- Lightning: Changes the skill element to lightning and gains crit damage.
+- Ruthless Barrage: Increases damage.
+</SkillCard>
+
+<SkillCard name="Vulpine Velocity" level="Lvl 10" tripods="3-1-1" runes={['Quick Recharge@Legendary']}>
+
+Synergy.
+
+- Armor Destruction: Reduces enemy defense.
+- Revitalize Illusion: Stacks the skill up to 2 times. Increases damage.
+- Divided: The illusion fox splits and increases damage if all attacks hit.
+</SkillCard>
+
+<SkillCard name="Tailwind" level="Lvl 10" tripods="1-1-1" runes={['Wealth@Epic']}>
+
+Mid Stagger. Main human meter skill.
+
+- Energy Concentration: On hit, gain 75% more Phantom Beast Energy.
+- Transfigure: Changes the skill to point mode and throws an illusion orb at the target location. Increases damage.
+- Illusion Explosion: When the illusion orb disappears, it explodes an additional time, dealing additional damage.
+</SkillCard>
+
+<SkillCard name="Claw" level="Lvl 7" tripods="1-2" runes={['Wealth@Epic']}>
+
+Weak Point Lv. 1, Counter, Paralysis Immunity.
+
+- Brutal Honesty: Gain paralysis immunity.
+- Charge: Dash 4 meters and gain crit damage.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="One-Hit Bear" level="T Skill">
+
+High Stagger, Paralysis Immunity. Hyper Awakening skill (T Skill). Classified as a Bear skill, so it contributes towards a stack of Hunter Instinct.
+</SkillCard>
+
+<SkillCard name="Earthquake Pound" level="Awakening">
+
+Max Stagger, Push Immunity, and Status Immunity. The player jumps into the air, transforms into a bear, and lands on the target, dealing massive damage and refilling Phantom Beast Energy to 100%.
+</SkillCard>
+
+<SkillCard name="Smack Smite" level="Hyper Awakening">
+
+Functions exactly the same as Earthquake Pound.
+</SkillCard>
+
+<SkillCard name="Chaos Brawl" level="Awakening">
+
+Summons illusions to jump into the foe, inflicting massive damage.
+</SkillCard>
+
+<SkillCard name="Fox Fire Dance" level="Hyper Awakening">
+
+Summons a large red fox to dive-bomb your foe, inflicting massive damage.
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Forbidden Sorcery: Fox Star Rainstorm', 'Fox Flame', 'Boulder Bear', 'Swish Bear', 'Fox Illusion', 'Fox Orb']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Fox Flame', 'Boulder Bear', 'Swish Bear', 'Fox Illusion', 'Fox Orb']} />
+
+<NoteBox>
+- The damage gem on Forbidden Sorcery is the most important damage gem. If you are ever upgrading damage gems on Ferality, always choose to upgrade Forbidden Sorcery, if all gems are even.
+- Pre-Ark-Grid, Fox Flame and Boulder Bear are relatively similar in overall damage. Once you unlock the Starlight Fox core, Fox Flame will massively out-damage Boulder Bear.
+- You can choose which skill to upgrade after the main three. Swish Bear typically does more damage than Fox Illusion and Fox Orb, but the difference is minuscule.
+- To ensure that your skills come off cooldown at relatively the same time and mitigate waiting periods, keep Boulder Bear and Fox Flame at the same cooldown gem, and keep Fox Illusion, Fox Orb and Swish Bear at the same cooldown gem. This is not a strict requirement and can range plus or minus 1 level.
+</NoteBox>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<NoteBox>
+- THIS OPENER IS ONLY POSSIBLE WITH A STIMULANT.
+- At the start of the opener, Tailwind is used at a distance to make use of the incoming Phantom Beast Meter, which lets you continue the end of the rotation uninterrupted. To get a feel for this, go into Trixion and practice until you can comfortably land it, then move into a Guardian Raid to practice in a real scenario.
+- Once you have used the first Fox Z, you can immediately press Fox Orb during the animation, and it will still go off and count towards filling your next meter and giving a stack of Hunter's Instinct.
+- Occasionally you will be short on a little bit of meter before you can cast Fox Z or Bear Z. You can stay inside that form and generate meter. Using auto attacks also generates tiny amounts of meter to get you towards the 100% meter required.
+- After the opener, Ferality becomes a rotation-less class where you aim to manage your meter and prioritise the skills you want to stick to.
+- Ensure that you are rotating between Fox and Bear skills to make use of Bestial Resonance.
+</NoteBox>
+
+{/* TODO (editor): the old guide's opener image for this build is lost. Write the sequence as RotationCards. */}
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Shapeshifter!' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Forbidden Sorcery' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Starlight Fox' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+- This build is the lowest DPS option. It is only included for players who want to play 323.
+- You could technically play this build on 413, but it is not the premier option.
+- If you are missing crit sources, consider swapping Smoldering Strike for Crushing to gain a little bit more crit rate. {/* TODO (editor): the old guide says "crushing" without naming the core. Confirm which one it means. */}
+</NoteBox>
+</ArkCores>
+</Section>

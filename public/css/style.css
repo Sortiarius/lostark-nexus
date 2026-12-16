@@ -594,6 +594,7 @@ body:has(.site-search[open]) { overflow: hidden; }
   font-size: 13px;
   padding-left: calc(8px + (var(--level, 2) - 2) * 12px);
 }
+.contents-sections-flush { padding: 0; }
 .build-panel { scroll-margin-top: 100px; }
 .section,
 .sub-section { scroll-margin-top: 90px; }
@@ -651,6 +652,12 @@ body:has(.site-search[open]) { overflow: hidden; }
   font-weight: 700;
   color: var(--text-bright);
   letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.side-nav-builds {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 12px;
 }
 .side-nav-divider {
@@ -874,6 +881,7 @@ h3 {
   border-radius: 6px;
   overflow: hidden;
 }
+.synergy-box ~ .synergy-box { margin-top: 12px; }
 .synergy-header {
   background: var(--bg4);
   padding: 12px 16px;
@@ -2385,6 +2393,8 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.table-cell .inline-chip { white-space: normal; }
+.table-cell .inline-chip img { flex-shrink: 0; }
 .table-cell strong { color: var(--text-bright); }
 .table-cell p + p { margin-top: 0.5em; }
 .table-cell ul { list-style: none; padding: 0; }

@@ -3,6 +3,7 @@
  * Spec selector of one class: one slanted window per spec, with a highlight
  * that slides to the selected one. Works as a tab list.
  */
+import SupportMark from './SupportMark.astro';
 import type { ShowcaseSpec } from '../../lib/showcase';
 
 interface Props {
@@ -23,7 +24,7 @@ const { classId, classTitle, specs } = Astro.props;
         <button
           type="button"
           role="tab"
-          class="spec-tab"
+          class:list={['spec-tab', { 'spec-tab-support': spec.role === 'support' }]}
           id={`tab-${classId}-${spec.id}`}
           aria-controls={`panel-${classId}-${spec.id}`}
           aria-selected={index === 0 ? 'true' : 'false'}
@@ -31,7 +32,10 @@ const { classId, classTitle, specs } = Astro.props;
           data-spec-tab={spec.id}
         >
           {spec.icon && <img src={spec.icon} alt="" width="36" height="36" loading="lazy" />}
-          <span>{spec.label}</span>
+          <span>
+            {spec.role === 'support' && <SupportMark label="Support:" />}
+            {spec.label}
+          </span>
         </button>
       ))
     }
@@ -99,6 +103,19 @@ const { classId, classTitle, specs } = Astro.props;
   .spec-tab[aria-selected='true'] img {
     filter: none;
   }
+  /* Support specs glow green, and the highlight turns green on them. */
+  .spec-tab-support {
+    background: radial-gradient(ellipse 75% 120% at 30% 100%, color-mix(in srgb, var(--support) 22%, transparent), transparent);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--support) 75%, transparent);
+  }
+  .spec-tab-support img {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--support) 70%, transparent), 0 0 12px color-mix(in srgb, var(--support) 45%, transparent);
+  }
+  .spec-track:has(.spec-tab-support[aria-selected='true']) .spec-thumb {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--support) 34%, transparent), color-mix(in srgb, var(--support) 12%, transparent));
+    border-color: var(--support);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--support) 35%, transparent);
+  }
   .spec-tab:focus-visible,
   .spec-step:focus-visible {
     outline: 2px solid var(--gold);
@@ -106,9 +123,10 @@ const { classId, classTitle, specs } = Astro.props;
   }
   .spec-step {
     width: 28px;
-    background: none;
+    background: radial-gradient(closest-side, rgba(10, 11, 15, 0.85), transparent);
     border: 0;
-    color: var(--text);
+    color: var(--white);
+    text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg);
     font-size: 30px;
     line-height: 1;
     cursor: pointer;
