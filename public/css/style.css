@@ -2231,6 +2231,11 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
   border-color: var(--gold-dim);
   box-shadow: 0 0 8px rgba(200,169,110,0.25);
 }
+.skill-icon.rot-item {
+  border-color: color-mix(in srgb, var(--grade-color, var(--border-bright)) 55%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--grade-color, transparent) 28%, var(--bg3)), var(--bg3) 70%);
+}
+.skill-icon.rot-item img { object-fit: contain; }
 
 @media (max-width: 768px) {
   .rotation-card { flex-direction: column; align-items: flex-start; }

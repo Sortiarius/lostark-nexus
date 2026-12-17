@@ -1,0 +1,50 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout title="Page not found" parent={{ href: '/', label: 'Home' }}>
+  <!--
+    Short links (src/data/redirects/) are lowercase, as on the original site where
+    /GL and /Zerker also worked. Retry a mixed-case URL in lowercase; a lowercase
+    URL that is still missing stays on this page, so this cannot loop.
+  -->
+  <script is:inline>
+    (function () {
+      var path = location.pathname;
+      var lower = path.toLowerCase();
+      if (lower !== path) location.replace(lower + location.search + location.hash);
+    })();
+  </script>
+
+  <section class="not-found">
+    <img src="/images/404.webp" alt="A confused mokoko" width="202" height="202" />
+    <h1>Page not found</h1>
+    <p>Sorry, there is nothing at this address.</p>
+    <p><a href="/">Go back home</a></p>
+  </section>
+</GuideLayout>
+
+<style>
+  .not-found {
+    max-width: 640px;
+    margin: 64px auto 96px;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .not-found img {
+    display: block;
+    margin: 0 auto 16px;
+  }
+  .not-found h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--text-bright);
+  }
+  .not-found p {
+    color: var(--text-dim);
+  }
+  .not-found a {
+    color: var(--gold);
+  }
+</style>

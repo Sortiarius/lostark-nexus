@@ -12,3 +12,5 @@ support: true
 incomplete: true
 arkPassive: "Liberator"
 tagline: "A support who releases her light to heal and strengthen the party."
+showcase:
+  video: valkyrie/liberator

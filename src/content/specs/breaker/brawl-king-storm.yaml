@@ -10,3 +10,5 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Brawl King Storm"
 tagline: "Builds Shock Energy and spends it in Brawl King Stance on one devastating finisher."
+showcase:
+  video: breaker/brawl-king-storm

@@ -1,0 +1,223 @@
+{
+  "aeromancer": {
+    "aliases": ["aero", "am"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/aeromancer",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/aeromancer"
+    }
+  },
+  "arcanist": {
+    "aliases": ["arcana"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/arcanist"
+  },
+  "artillerist": {
+    "aliases": ["arti", "artil", "blaster"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/artillerist",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/artillerist",
+      "stagger": "https://docs.google.com/spreadsheets/d/1n2rkRzzR8gNo122SfIDLLF_TwJXnRG1wGNDklRPFkZQ/edit#gid=0"
+    }
+  },
+  "artist": {
+    "aliases": ["ayaya"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/artist"
+  },
+  "bard": {
+    "aliases": [],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/bard",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/bard"
+    }
+  },
+  "berserker": {
+    "aliases": ["zerk", "zerker"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/berserker",
+    "links": {
+      "stagger": "https://imgur.com/a/tq9UYTu"
+    }
+  },
+  "breaker": {
+    "aliases": ["fister"],
+    "legacyGuide": "https://docs.google.com/document/d/1OJQfnS3yd8sxNLI8gpxmrzW5fLoTt0Rl8AuP2adw9RU/edit?usp=sharing",
+    "links": {
+      "asura-setup": "https://docs.google.com/spreadsheets/d/17tOX8ldmzNs0oMAbsFQ1OUza9JBA4kHN90WpFHY-16w/",
+      "kingfist-setup": "https://docs.google.com/spreadsheets/d/1oz5CVuhCSWysOynbg82vLkqK-syKbCjFT6tl80rAFSQ/",
+      "gauge": "https://docs.google.com/spreadsheets/d/1m1HY7jz31HjQjm4lwbYGnhYzbZJrCa7HCzqPToDlcNk/edit?usp=sharing"
+    }
+  },
+  "deadeye": {
+    "aliases": ["de", "dh", "devilhunter", "pistoleer"],
+    "legacyGuide": "https://docs.google.com/document/d/11UgBa19HP7-BZv09tNJTBTIbvx7oQvSWFcBsGGIUXd8/edit#heading=h.m6rcokaux2q",
+    "links": {
+      "calculator": "https://docs.google.com/spreadsheets/d/1Nab1dsWGUVGWFvE07fjbD4lrTJBxQOCY_psfqsTi7ug/edit?usp=sharing",
+      "stagger": "/classLinks/deadeyestagger.png"
+    }
+  },
+  "deathblade": {
+    "aliases": ["db", "blade"],
+    "legacyGuide": "https://interlockme.github.io/deathblade/",
+    "links": {
+      "dps-calculator": "https://bit.ly/DeathbladeCalculator",
+      "engravings": "https://docs.google.com/document/d/1yuNQLYkQT6VhB7hKXRoV2AiwV0D-y2PQTkpVd0ibPEA/edit"
+    }
+  },
+  "destroyer": {
+    "aliases": ["destro", "bonk", "dt"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/destroyer",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/destroyer",
+      "bracelet": "https://docs.google.com/spreadsheets/d/1cNfkPAW0PB-0d22elpytKFEEDRfQ7aVMaDHy68YYYlw/edit?usp=sharing",
+      "pvp": "https://docs.google.com/document/d/1hXhgmC9JRvszEhcilytM1IQhueAgAbw9j7wNVjL7pko/edit"
+    }
+  },
+  "dimensionalist": {
+    "aliases": ["twink", "timetwink", "time", "chronomancer", "space"],
+    "legacyGuide": "https://docs.google.com/document/d/1zpFlulXppMRzwrd1JEFiWtdQgA76R0pikyO7fwmS34o/edit?tab=t.0"
+  },
+  "glaivier": {
+    "aliases": ["lancemaster", "lm", "glaive"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/glaivier",
+    "links": {
+      "archive": "https://docs.google.com/document/d/1X6zj1AJBUiYpADNKCIaeJsQYT1IZc8V_2YeXFz-KuYc/edit?usp=sharing"
+    }
+  },
+  "guardianknight": {
+    "aliases": ["guardian", "knight", "gk"],
+    "legacyGuide": "https://docs.google.com/document/d/1Zph4KaAauDV2R3zorySLRBMvthRZNyC_icU8OsVQKgc/edit?usp=sharing"
+  },
+  "gunlancer": {
+    "aliases": ["gunlance", "warlord", "gl"],
+    "legacyGuide": "https://docs.google.com/document/d/1EPVvtqL_5URvU6H6RP89pWi_0qmo7RJJAsqA4rGuGac/edit?usp=sharing",
+    "links": {
+      "pvp": "https://docs.google.com/document/d/1KYu7pEwZDUcLE0Gja0oh70ARqKVM_oyONZDfxV_BrVU/edit?usp=sharing",
+      "bus": "https://docs.google.com/document/d/1_jIef9veWJMXskshDpvzOGGCXl2hil_N9W0IHPCal5Y/edit"
+    }
+  },
+  "gunslinger": {
+    "aliases": ["gs"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/gunslinger",
+    "links": {
+      "archive": "https://docs.google.com/document/u/4/d/1Dr4egW6_YR7JGkukK-pbPXg3ckbfE31iuMxOSSudD64/edit?usp=sharing",
+      "dps-calculator": "https://docs.google.com/spreadsheets/d/1UqlRWrqYYdyfpDk748L9JYLRtWdzSEphHta_87IlJSk/copy?usp=sharing"
+    }
+  },
+  "machinist": {
+    "aliases": ["scouter"],
+    "legacyGuide": "https://docs.google.com/document/d/1Nkd1R14ZNVHsyfHCiyw_nd2stA-5PDseNM58dC5gVK0/edit?usp=sharing",
+    "links": {
+      "spec-calculator": "https://docs.google.com/spreadsheets/d/10Ib1-3fE4QiQ0bVyceMxnprs0e5Ytmp3l7HduwkSwJU/edit?usp=sharing",
+      "engravings": "https://docs.google.com/spreadsheets/d/1IZOr74SlSfUTdsV9IrRYDoK-wrtv0sGFi4G-Ejp2t9M/edit?usp=drivesdk"
+    }
+  },
+  "paladin": {
+    "aliases": ["pally", "holyknight", "hk"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/paladin"
+  },
+  "reaper": {
+    "aliases": [],
+    "legacyGuide": "https://docs.google.com/document/d/1EsAOOw-QXbq5NiPxeAISsII3zE6ZSgyq1WIVgZ8-q7U/edit?usp=sharing",
+    "links": {
+      "spec-calculator": "https://bit.ly/LVSpecCalc",
+      "bracelet": "https://bit.ly/LunarBraceletCalculator",
+      "retrospective": "https://bit.ly/ReaperRetrospective"
+    }
+  },
+  "scrapper": {
+    "aliases": ["infighter", "inf", "scrap"],
+    "legacyGuide": "https://docs.google.com/document/d/1AQ300Di03divMVbRimnp0LmFN7VBQMSBqQaXZP2sDEo/edit?usp=sharing",
+    "links": {
+      "setup-calc": "https://docs.google.com/spreadsheets/d/1WwuV2R4BBifaIrbvDfglCo6eL_GD1wVMqH8KVTcWkcQ/edit?usp=sharing"
+    }
+  },
+  "shadowhunter": {
+    "aliases": ["sh", "smoge", "demonic"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/shadowhunter",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/shadowhunter",
+      "engravings": "https://docs.google.com/spreadsheets/d/1ht05iU3QKDwEZZ8xIvr3ucE6fR8qM0Qtd_kxpzwfj_M/edit?usp=sharing",
+      "spec-calc": "https://docs.google.com/spreadsheets/d/1hOyvhWJbmeBMMoSQWcEH6urxEMNR_IpjuGQjMAyAZl8/"
+    }
+  },
+  "sharpshooter": {
+    "aliases": ["ss", "hawkeye", "civo"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/sharpshooter",
+    "links": {
+      "stat-calculator": "https://docs.google.com/spreadsheets/d/1Lxz-SG012S1waOfSz5vuOmveQynaQ8fGq-oKNxCN_v8/edit?usp=sharing",
+      "advanced-calculator": "https://docs.google.com/spreadsheets/d/1016LmawjoQiYGM6sMXk2xms6WHp0ISXG_Yc82cv_yBQ/edit#gid=788198186"
+    }
+  },
+  "slayer": {
+    "aliases": ["booba"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/slayer"
+  },
+  "sorceress": {
+    "aliases": ["sorc"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/sorceress",
+    "links": {
+      "sorcfaq": {
+        "url": "https://docs.google.com/document/d/13DKv5_4TEkcpiFVoaKbnN3RLYUZqhHt_-55fJi46oU0",
+        "aliases": ["faq"]
+      },
+      "sorcbracelet": {
+        "url": "https://docs.google.com/spreadsheets/d/11FMLZw_s1-D4J5zO7ngzC12K0Y8Exh8x09GDW3Xamc8",
+        "aliases": ["bracelet"]
+      },
+      "sorcsetup": {
+        "url": "https://docs.google.com/spreadsheets/d/1a495v8Nx-Yu8bui988VI0tFc9ad8rEh-obYq4b88lU4",
+        "aliases": ["igniter", "setup"]
+      },
+      "sorcsets": {
+        "url": "https://docs.google.com/document/d/1mWJN9Uf2S8kJ45jaPTFk04JeH8UC1XEKO-ME-JZE39s",
+        "aliases": ["sets"]
+      },
+      "gauge": "https://docs.google.com/spreadsheets/d/1epn6jFKrwY9WvEblpAq4R423Nv1YT0tP_jAqa3H-X8I/edit?usp=sharing"
+    }
+  },
+  "souleater": {
+    "aliases": ["ghostplate", "se", "haste"],
+    "legacyGuide": "https://docs.google.com/document/d/1Da0MFsuencYbmcFMo6cUPBEGubavgsebeYtR7iCtaoQ/edit?usp=sharing",
+    "links": {
+      "fmsetup": "https://docs.google.com/spreadsheets/d/18xbGFXrLxZ2bqaIS8juIPZkqtZ1KHQJuohS7-KZ5O-Y/",
+      "fmbracelet": "https://docs.google.com/spreadsheets/d/1w7X-LZCSkgXqSYkYFsOhcfS5PAIlV9JjoS3Bzcxq0gE/",
+      "nedmgcalc": "https://docs.google.com/spreadsheets/d/1V4lpso_J579T9ElLgEsw0rd85y-XZxLqMbk6OHFmkSQ/"
+    }
+  },
+  "soulfist": {
+    "aliases": ["sf", "sm", "soulmaster"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/soulfist",
+    "links": {
+      "archive": "https://docs.google.com/document/d/13eqpkeGoC35mL3M967SKQr6NvusMch4tLa95UUwyB5s/edit?usp=sharing"
+    }
+  },
+  "striker": {
+    "aliases": [],
+    "legacyGuide": "https://docs.google.com/document/d/1jwN-92AAbPhXSEeUcD_92Gj10KVJKnex7qq77V-wsG0/edit?usp=sharing",
+    "links": {}
+  },
+  "summoner": {
+    "aliases": ["summon"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/summoner",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/summoner"
+    }
+  },
+  "valkyrie": {
+    "aliases": ["boobadin", "fempally", "valk", "valky"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/valkyrie",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/valkyrie"
+    }
+  },
+  "wardancer": {
+    "aliases": ["battlemaster", "bm", "wd"],
+    "legacyGuide": "https://mokokompendium.pages.dev/guides/classes/wardancer",
+    "links": {
+      "archive": "https://lostark-nexus-archive.pages.dev/guides/wardancer",
+      "engravings-eso": "/info/wdeng.png"
+    }
+  },
+  "wildsoul": {
+    "aliases": ["ws", "wild", "bear"],
+    "legacyGuide": "https://lostark-nexus-archive.pages.dev/guides/wildsoul"
+  }
+}

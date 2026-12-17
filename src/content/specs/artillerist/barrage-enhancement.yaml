@@ -10,3 +10,5 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Barrage Enhancement"
 tagline: "Lives in Barrage Mode, planting the cannon and burying the target in heavy fire."
+showcase:
+  video: artillerist/barrage-enhancement

@@ -10,3 +10,5 @@ order: 1
 defaultBuild: 221-current-control
 arkPassive: "Wind Fury"
 tagline: "Focuses on Umbrella Skills alternating between Builder and Spender Skills."
+showcase:
+  video: aeromancer/wind-fury

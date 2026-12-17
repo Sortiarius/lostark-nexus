@@ -190,11 +190,20 @@ export function createRenderer({
     return undefined;
   }
 
-  function tableValue(tableKey, col, id, level) {
+  /** True when `table` is keyed by (PrimaryKey, SecondaryKey). */
+  function hasSecondaryKey(db, table) {
+    return columns(db, table).has('secondarykey');
+  }
+
+  /**
+   * @param {number} [row]  explicit SecondaryKey for non-level-scoped tables,
+   *     e.g. the trailing `9` in <$TABLE_ABILITYFEATURE Value02 2170100 9/>
+   */
+  function tableValue(tableKey, col, id, level, row) {
     const entry = tables[tableKey];
     if (!entry) return undefined;
     const [db, table] = entry;
-    const cacheKey = `${table}.${col}.${id}.${level ?? ''}`;
+    const cacheKey = `${table}.${col}.${id}.${level ?? ''}.${row ?? ''}`;
     if (valCache.has(cacheKey)) return valCache.get(cacheKey);
 
     let value;
@@ -203,7 +212,7 @@ export function createRenderer({
       value =
         level !== undefined && LEVEL_SCOPED.has(tableKey)
           ? levelScopedValue(tableKey, colName, id, level)
-          : rowValue(db, table, colName, id);
+          : rowValue(db, table, colName, id, row);
     }
     valCache.set(cacheKey, value);
     return value;
@@ -257,9 +266,18 @@ export function createRenderer({
       return value;
     }
     // level-scoped tables: a trailing argument is the level (Mokokompendium
-    // reads it that way); otherwise it is a column-name suffix (AbilityFeature)
+    // reads it that way). Elsewhere it names the row: AbilityFeature,
+    // ArkPassiveOption and SkillBuff are keyed by (PrimaryKey, SecondaryKey)
+    // and <$TABLE_ABILITYFEATURE Value02 2170100 9/> reads SecondaryKey 9 —
+    // reading the first row instead gives 0 for most Ark Passive nodes.
+    // As a last resort it is tried as a column-name suffix.
     const scoped = level !== undefined && LEVEL_SCOPED.has(tableKey);
-    let value = tableValue(tableKey, col, id, scoped ? Number(extra ?? level) : level);
+    const entry = tables[tableKey];
+    const row =
+      !scoped && extra !== undefined && entry && hasSecondaryKey(entry[0], entry[1])
+        ? Number(extra)
+        : undefined;
+    let value = tableValue(tableKey, col, id, scoped ? Number(extra ?? level) : level, row);
     if (!scoped && value === undefined && extra !== undefined) {
       value = tableValue(tableKey, `${col}${extra}`, id, level);
     }

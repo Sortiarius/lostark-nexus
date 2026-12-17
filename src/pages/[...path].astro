@@ -8,19 +8,32 @@ import { getPublishedArticles } from '../lib/published';
 import { buildContents, leafIdOf, type BuildSection } from '../lib/builds';
 import { plainText } from '../lib/richText';
 import { img } from '../lib/skills';
+import { getRedirects } from '../lib/redirects';
 
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
   assertArticlePaths(articles);
   assertArticleImages(articles);
 
-  return articles.map((article) => ({
-    params: { path: article.data.path },
-    props: { article },
+  // Short links from the original site (src/data/redirects/), built as redirect pages.
+  const redirects = (await getRedirects()).map(({ from, to }) => ({
+    params: { path: from },
+    props: { redirectTo: to },
   }));
+
+  return [
+    ...articles.map((article) => ({
+      params: { path: article.data.path },
+      props: { article },
+    })),
+    ...redirects,
+  ];
 }
 
-const { article } = Astro.props as { article: Article };
+const props = Astro.props as { article: Article } | { redirectTo: string };
+if ('redirectTo' in props) return Astro.redirect(props.redirectTo, 301);
+
+const { article } = props;
 const { Content, remarkPluginFrontmatter } = await render(article);
 const sections = (remarkPluginFrontmatter?.sections ?? []) as BuildSection[];
 

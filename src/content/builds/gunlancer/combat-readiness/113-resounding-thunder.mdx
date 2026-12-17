@@ -95,7 +95,7 @@ This build guide is being written.
                 <ArkRow>
                     <ArkItem label="Unleashed Power" value="5/5" />
                     <ArkItem label="Release Potential" value="4/5" />
-                    <ArkItem label="Instant Spell" value="3/3" />
+                    <ArkItem label="Instant Spell" value="2/3" />
                 </ArkRow>
                 <ArkRow>
                     <ArkItem label="Vanguard's Protection" value="3/3" />
@@ -103,6 +103,11 @@ This build guide is being written.
             </ArkColumn>
         </ArkGrid>
     </Box>
+
+    <NoteBox>
+        - You can replace <ArkPassive name="Keen Sense" /> with <ArkPassive name="Optimized Training" /> for even more CDR. This is not really recommended as the class is already starved for crit.
+        - <ArkPassive name="Unleashed Power" value="4/5"/> 4 / <ArkPassive name="Release Potential" value="3/5"/> 3 / <ArkPassive name="Instant Spell"value="3/5" /> 3 / <ArkPassive name="Awakening Amplifier" value="1/5"/> 1 is an alternate Leap Tree setup.
+    </NoteBox>
 </Section>
 
 <Section id="engravings" title="Engravings">
@@ -132,36 +137,176 @@ This build guide is being written.
 <Sub id="core-skills" title="Core Skills">
 {/* TODO (editor): fill level, tripods and runes, e.g. level="Lvl 14" tripods="1-2-1" runes={['Galewind@Legendary']}, and add the remaining skills. */}
 <SkillGrid>
-<SkillCard name="Guardian's Thundercrack">
+
+<SkillCard name="Shield Bash" tripods="1-3-2" level="Lvl 14"
+           tags={[]}
+>
 </SkillCard>
 
-<SkillCard name="Leap Attack">
+<SkillCard name="Guardian's Thundercrack" tripods="3-3-1" level="Lvl 14"
+           tags={[]}
+>
 </SkillCard>
 
-<SkillCard name="Shield Bash">
+<SkillCard name="Leap Attack" tripods="1-2-1" level="Lvl 14"
+           tags={[
+               { label: 'Damage', type: 'damage' },
+               { label: 'Mobility', type: 'utility' },
+           ]}
+>
+    - <Tripod skill="Leap Attack" name="Quick Prep"/> can be taken over <Tripod skill="Leap Attack" name="Enhanced Strike"/>. The build has so much CDR that you usually can't cast it enough to make up for the damage loss.
+    - <Tripod skill="Leap Attack" name="Shockwave" /> does less damage than <Tripod skill="Leap Attack" name="Electric Field" />, but guarantees all the damage up-front.
 </SkillCard>
 
-<SkillCard name="Shield Shock">
+<SkillCard name="Shield Charge" tripods="3-1-2" level="Lvl 14"
+           tags={[]}
+>
 </SkillCard>
+
+<SkillCard name="Shield Shock" tripods="1-3-2" level="Lvl 14"
+           tags={[]}
+>
+</SkillCard>
+
+<SkillCard name="Shout of Hatred" tripods="1-3-1" level="Lvl 10"
+           tags={[
+               { label: 'Synergy', type: 'synergy' },
+               { label: 'Meter Gen', type: 'meter' },
+           ]}
+>
+    - You can toggle your <Skill name="Defensive Stance" /> while in the casting animation for this skill.
+</SkillCard>
+
+<SkillCard name="Nelasia's Energy" tripods="3-3-1"
+           tags={[]}
+>
+</SkillCard>
+
+<SkillCard name="Dash Upper Fire" tripods="1-3"
+           tags={[]}
+>
+</SkillCard>
+
+
 </SkillGrid>
-</Sub>
-
-<Sub id="identity-skill" title="Identity Skill">
-{/* TODO (editor): identity skill(s). */}
 </Sub>
 </Section>
 
 <Section id="awakening" title="T Skill & Awakening">
-{/* TODO (editor): SkillCards with level="T Skill", "Awakening" and "Hyper Awakening". */}
+    <SkillGrid>
+        <SkillCard
+            name="Shield Dash"
+            level="Hyper Awakening Skill (T Skill)"
+            tags={[]}
+        >
+
+        </SkillCard>
+
+        <SkillCard
+            name="Guardian's Protection"
+            level="Awakening / Hyper Awakening"
+            tags={[
+                { label: 'Push Immunity, Status Ailment Immunity', type: 'utility' },
+            ]}
+        >
+
+        </SkillCard>
+    </SkillGrid>
 </Section>
 
 <Section id="gems" title="Gems">
-{/* TODO (editor):
-<GemRow type="dmg" title="Damage Gems" steps={[]} />
-<GemRow type="cdr" title="Cooldown Gems" steps={[]} />
-*/}
+    <GemRow
+        type="dmg"
+        title="DMG"
+        steps={['Guardian\'s Thundercrack', 'Leap Attack', { skill: 'Shield Bash'}, { skill: 'Shield Charge', sep: '/' }, 'Shield Shock']}
+    >
+        <NoteBox slot="intro">
+            Gems are listed in order of most to least important from left to right.
+        </NoteBox>
+    </GemRow>
+
+    <GemRow
+        type="cdr"
+        title="CDR"
+        steps={['Guardian\'s Thundercrack', 'Leap Attack', { skill: 'Shield Bash'}, { skill: 'Shield Shock', sep: '/' }, 'Shield Charge', { skill: 'Nelasia\'s Energy', sep: '/' }]}
+    >
+    </GemRow>
 </Section>
 
 <Section id="rotation" title="Rotation">
-{/* TODO (editor): Rotation with RotationCards, and a DpsDistribution if available. */}
+    <Rotation>
+
+        <RotationCard
+            phase="Standard Priority"
+            steps={[ 'Guardian\'s Thundercrack','Shield Bash', 'Shield Shock', 'Leap Attack','Shield Charge', 'Shield Dash', ]}
+        >
+            <NoteBox>
+                This build does not have a strict rotation, it instead works off a priority system.
+                <br />
+                This is a high CDR build. You will end up with multiple major damage skills' cooldowns overlapping if you just cast your biggest skills first. Give heavy priority to <Skill name="Shield Bash" /> and <Skill name="Shield Shock" /> as they reduce your other skills' cooldowns.
+                <br />
+                <Skill name="Shout of Hatred" /> should be used during downtime to ensure your meter stays topped up.
+                <br />
+                You want to spend as little time moving as possible. Use your spacebar, <Skill name="Shield Shock" />, <Skill name="Leap Attack" />, <Skill name="Shield Charge" />, and <Skill name="Shield Dash" /> as the primary source of your mobility. You will have better uptime using mobility skills to gapclose than you will perfectly following the prio system.
+
+
+            </NoteBox>
+        </RotationCard>
+
+        <RotationCard
+            phase="Atropine"
+            steps={['Guardian\'s Thundercrack', 'Atropine Potion', 'Leap Attack', 'Shield Charge', 'Shield Dash', 'Shield Bash', { skill: 'Shield Shock', sep: '/' }, 'Shield Bash', { skill: 'Shield Shock', sep: '/' }, 'Leap Attack', 'Shield Charge', 'Guardian\'s Thundercrack']}
+
+        >
+        <NoteBox>
+            - You **must** use your <Item name="Atropine Potion" /> while you are in the animation for <Skill name="Guardian's Thundercrack" />, or the second cast will not be buffed.
+        </NoteBox>
+        </RotationCard>
+    </Rotation>
+</Section>
+
+<Section id="dps" title="DPS Distribution">
+    <DpsDistribution
+        data={[
+            { label: 'Guardian\'s Thundercrack', value: 26, color: '#3E8EDB' },
+            { label: 'Leap Attack', value: 18, color: '#2BB5CC' },
+            { label: 'Shield Dash', value: 17, color: '#4A72C9' },
+            { label: 'Shield Bash', value: 14, color: '#6FCBEA' },
+            { label: 'Shield Charge', value: 12, color: '#2F55A0'},
+            { label: "Shield Shock", value: 8, color: '#6E95B8' },
+            { label: 'Other', value: 5, color: '#3D4A60' },
+        ]}
+        note="This is an approximation. Due to our low crit rate, crit RNG will shift the order and percentages of skills 3-5."
+    />
+</Section>
+
+
+<Section id="faq" title="FAQ">
+    <Faq>
+        <FaqItem>
+
+            <FaqQuestion>
+
+                WIP
+
+            </FaqQuestion>
+
+            <FaqAnswer>
+
+                WIP
+
+            </FaqAnswer>
+
+        </FaqItem>
+    </Faq>
+</Section>
+
+{/* ─── RESOURCES ─── */}
+
+<Section id="resources" title="Resources">
+    <Resources>
+        <Resource
+            WIP
+        />
+    </Resources>
 </Section>

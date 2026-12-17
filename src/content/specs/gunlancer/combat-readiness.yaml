@@ -10,3 +10,5 @@ order: 1
 defaultBuild: 113-resounding-thunder
 arkPassive: "Combat Readiness"
 tagline: "Fights from behind the shield, breaking armor while Defensive Stance soaks the hits."
+showcase:
+  video: gunlancer/combat-readiness

@@ -10,6 +10,10 @@ export default defineConfig({
     processor: satteri({ mdastPlugins: [buildIdsPlugin] }),
   },
   integrations: [mdx()],
+  experimental: {
+    // Themed redirect page for every redirect: src/pages/3xx.astro.
+    redirectPage: true,
+  },
   // The class showcase moved to the home page.
   redirects: {
     '/classes': '/',

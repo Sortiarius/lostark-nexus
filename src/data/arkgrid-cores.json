@@ -763,7 +763,7 @@
    "effects": {
     "10": "Frontal Attack Damage +1.8%.",
     "14": "On Destiny activation, gain the Destiny: Singularity effect.\nDestiny: Singularity: Perfect Swing always hits as a Frontal Attack. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for Destiny: Singularity. Perfect Swing always hits as a Frontal Attack. Damage +0.0%.",
+    "17": "Enhanced effectiveness for Destiny: Singularity. Perfect Swing always hits as a Frontal Attack. Damage +21.0%.",
     "18": "Frontal Attack Damage +0.2%.",
     "19": "Frontal Attack Damage +0.2%.",
     "20": "Frontal Attack Damage +0.2%."
@@ -771,7 +771,7 @@
    "effectsHtml": {
     "10": "Frontal Attack Damage +<span style=\"color:#99ff99\">1.8%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Singularity</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Singularity</span>: Perfect Swing always hits as a Frontal Attack. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Singularity</span>. Perfect Swing always hits as a Frontal Attack. Damage +<span style=\"color:#99ff99\">0.0%</span>.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Singularity</span>. Perfect Swing always hits as a Frontal Attack. Damage +<span style=\"color:#99ff99\">21.0%</span>.",
     "18": "Frontal Attack Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Frontal Attack Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Frontal Attack Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -825,7 +825,7 @@
    "effects": {
     "10": "Flash Slash Damage +10.0%.",
     "14": "On Flash Slash's Swift Swordcraft use, casting the skill again immediately activates it in quick succession.\nOn Destiny activation, consume both Sword of Punishment and Judgment Sword to gain 3 stacks of Destiny: Divine Power.\nDestiny: Divine Power: On Flash Slash use, consume 1 stack to reset Flash Slash's cooldown.",
-    "17": "Destiny: Divine Power effect is enhanced. Flash Slash Damage +25.0%.",
+    "17": "Destiny: Divine Power effect is enhanced. Flash Slash Damage +30.5%.",
     "18": "Flash Slash Damage +1.0%.",
     "19": "Flash Slash Damage +1.0%.",
     "20": "Flash Slash Damage +1.0%."
@@ -833,7 +833,7 @@
    "effectsHtml": {
     "10": "Flash Slash Damage +<span style=\"color:#99ff99\">10.0%</span>.",
     "14": "On Flash Slash's Swift Swordcraft use, casting the skill again immediately activates it in quick succession.<br>On <span style=\"color:#bf9ef6\">Destiny</span> activation, consume both Sword of Punishment and Judgment Sword to gain <span style=\"color:#ffff99\">3</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Divine Power</span>.<br><span style=\"color:#bf9ef6\">Destiny: Divine Power</span>: On Flash Slash use, consume <span style=\"color:#ffff99\">1</span> stack to reset Flash Slash's cooldown.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Divine Power</span> effect is enhanced. Flash Slash Damage +<span style=\"color:#99ff99\">25.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Divine Power</span> effect is enhanced. Flash Slash Damage +<span style=\"color:#99ff99\">30.5%</span>.",
     "18": "Flash Slash Damage +<span style=\"color:#99ff99\">1.0%</span>.",
     "19": "Flash Slash Damage +<span style=\"color:#99ff99\">1.0%</span>.",
     "20": "Flash Slash Damage +<span style=\"color:#99ff99\">1.0%</span>."
@@ -856,7 +856,7 @@
    "effects": {
     "10": "Normal Skill Damage in Burst Mode +1.5%.",
     "14": "On Destiny activation, gain the Destiny: Guillotine effect.\nDestiny: Guillotine: When using Volcano Eruption, consumes Destiny: Guillotine to increase Damage by +14.0% and reset Guillotine's cooldown.",
-    "17": "Destiny: Guillotine: On Volcanic Eruption or Brutal Impact use, consumes Destiny: Guillotine to increase Damage +14.0% and reset Guillotine's cooldown.",
+    "17": "Destiny: Guillotine: On Volcanic Eruption or Brutal Impact use, consumes Destiny: Guillotine to increase Damage +18.0% and reset Guillotine's cooldown.",
     "18": "Normal Skill Damage in Burst Mode +0.3%.",
     "19": "Normal Skill Damage in Burst Mode +0.3%.",
     "20": "Normal Skill Damage in Burst Mode +0.3%."
@@ -864,7 +864,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage in Burst Mode <span style=\"color:#99ff99\">+1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Guillotine</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Guillotine</span>: When using Volcano Eruption, consumes <span style=\"color:#bf9ef6\">Destiny: Guillotine</span> to increase Damage by +<span style=\"color:#99ff99\">14.0%</span> and reset Guillotine's cooldown.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Guillotine</span>: On Volcanic Eruption or Brutal Impact use, consumes <span style=\"color:#bf9ef6\">Destiny: Guillotine</span> to increase Damage +<span style=\"color:#99ff99\">14.0%</span> and reset Guillotine's cooldown.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Guillotine</span>: On Volcanic Eruption or Brutal Impact use, consumes <span style=\"color:#bf9ef6\">Destiny: Guillotine</span> to increase Damage +<span style=\"color:#99ff99\">18.0%</span> and reset Guillotine's cooldown.",
     "18": "Normal Skill Damage in Burst Mode +<span style=\"color:#99ff99\">0.3%</span>.",
     "19": "Normal Skill Damage in Burst Mode +<span style=\"color:#99ff99\">0.3%</span>.",
     "20": "Normal Skill Damage in Burst Mode +<span style=\"color:#99ff99\">0.3%</span>."
@@ -887,7 +887,7 @@
    "effects": {
     "10": "Final Splendor Damage +4.0%.",
     "14": "On Destiny activation, Light Meter recovers.\n* Amount recovered is the same as the Light Meter gained on Justice Skill or Holy Blade Skill use.",
-    "17": "On Destiny activation, gain the Destiny: Final effect.\nDestiny: Final: Next Final Splendor Damage +7.0%. Consumed upon using Final Splendor.",
+    "17": "On Destiny activation, gain the Destiny: Final effect.\nDestiny: Final: Next Final Splendor Damage +10.0%. Consumed upon using Final Splendor.",
     "18": "Final Splendor Damage +0.25%.",
     "19": "Final Splendor Damage +0.25%.",
     "20": "Final Splendor Damage +0.25%."
@@ -895,7 +895,7 @@
    "effectsHtml": {
     "10": "Final Splendor Damage +<span style=\"color:#99ff99\">4.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Light Meter recovers.<br><span style=\"color:#ffffac\">* Amount recovered is the same as the Light Meter gained on Justice Skill or Holy Blade Skill use.</span>",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Final</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Final</span>: Next Final Splendor Damage +<span style=\"color:#99ff99\">7.0%</span>. Consumed upon using Final Splendor.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Final</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Final</span>: Next Final Splendor Damage +<span style=\"color:#99ff99\">10.0%</span>. Consumed upon using Final Splendor.",
     "18": "Final Splendor Damage +<span style=\"color:#99ff99\">0.25%</span>.",
     "19": "Final Splendor Damage +<span style=\"color:#99ff99\">0.25%</span>.",
     "20": "Final Splendor Damage +<span style=\"color:#99ff99\">0.25%</span>."
@@ -1228,7 +1228,7 @@
    "effects": {
     "10": "In Brawl King Stance, Damage to foes +1.5%.",
     "14": "On Destiny activation, gain 4 stacks of the Destiny: True Brawl King effect.\nDestiny: True Brawl King: Next Shock Skill Damage +3.0%. On Shock Skill use, buff consumes 1 stack.",
-    "17": "On Destiny activation, gain the Destiny: Waves of Wind effect.\nDestiny: Waves of Wind: Next Brawl King Twelve Forms: Violent Waves Damage +34.0%. Removed upon using Brawl King Twelve Forms: Violent Waves.",
+    "17": "On Destiny activation, gain the Destiny: Waves of Wind effect.\nDestiny: Waves of Wind: Next Brawl King Twelve Forms: Violent Waves Damage +42.0%. Removed upon using Brawl King Twelve Forms: Violent Waves.",
     "18": "In Brawl King Stance, Damage to foes +0.2%.",
     "19": "In Brawl King Stance, Damage to foes +0.2%.",
     "20": "In Brawl King Stance, Damage to foes +0.2%."
@@ -1236,7 +1236,7 @@
    "effectsHtml": {
     "10": "In Brawl King Stance, Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#99ff99\">4</span> stacks of the <span style=\"color:#bf9ef6\">Destiny: True Brawl King</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: True Brawl King</span>: Next Shock Skill Damage +<span style=\"color:#99ff99\">3.0%</span>. On Shock Skill use, buff consumes <span style=\"color:#ffff99\">1</span> stack.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Waves of Wind</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Waves of Wind</span>: Next Brawl King Twelve Forms: Violent Waves Damage +<span style=\"color:#99ff99\">34.0%</span>. Removed upon using Brawl King Twelve Forms: Violent Waves.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Waves of Wind</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Waves of Wind</span>: Next Brawl King Twelve Forms: Violent Waves Damage +<span style=\"color:#99ff99\">42.0%</span>. Removed upon using Brawl King Twelve Forms: Violent Waves.",
     "18": "In Brawl King Stance, Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "In Brawl King Stance, Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "In Brawl King Stance, Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -1290,7 +1290,7 @@
    "effects": {
     "10": "On Crit Hit, Damage +2.0%.",
     "14": "On Destiny activation, gain 3 stack(s) of Destiny: Edge of Fate.\nDestiny: Edge of Fate: On Ruin Skill use, consume 1 stack of Destiny: Edge of Fate. Damage +8.0%.",
-    "17": "Number of Destiny: Edge of Fate stacks obtained changes to 5. Ruin Skill Damage Bonus is now 8.0%.",
+    "17": "Number of Destiny: Edge of Fate stacks obtained changes to 5. Ruin Skill Damage Bonus is now 14.5%.",
     "18": "On Crit Hit, Damage +0.2%.",
     "19": "On Crit Hit, Damage +0.2%.",
     "20": "On Crit Hit, Damage +0.2%."
@@ -1298,7 +1298,7 @@
    "effectsHtml": {
     "10": "On Crit Hit, Damage +<span style=\"color:#99ff99\">2.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">3</span> stack(s) of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span>.<br><span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span>: On Ruin Skill use, consume <span style=\"color:#ffff99\">1</span> stack of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span>. Damage +<span style=\"color:#99ff99\">8.0%</span>.",
-    "17": "Number of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span> stacks obtained changes to <span style=\"color:#ffff99\">5</span>. Ruin Skill Damage Bonus is now <span style=\"color:#99ff99\">8.0%</span>.",
+    "17": "Number of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span> stacks obtained changes to <span style=\"color:#ffff99\">5</span>. Ruin Skill Damage Bonus is now <span style=\"color:#99ff99\">14.5%</span>.",
     "18": "On Crit Hit, Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "On Crit Hit, Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "On Crit Hit, Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -1383,7 +1383,7 @@
    "effects": {
     "10": "Deathblade Surge Damage +2.5%.",
     "14": "On Destiny activation, Damage to foes +5.0% for 30.0s.",
-    "17": "On Destiny activation, next Deathblade Surge Damage +6.0% for 1 time(s).",
+    "17": "On Destiny activation, next Deathblade Surge Damage +7.5% for 1 time(s).",
     "18": "Deathblade Surge Damage +0.25%.",
     "19": "Deathblade Surge Damage +0.25%.",
     "20": "Deathblade Surge Damage +0.25%."
@@ -1391,7 +1391,7 @@
    "effectsHtml": {
     "10": "Deathblade Surge Damage +<span style=\"color:#99ff99\">2.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Damage to foes +<span style=\"color:#99ff99\">5.0%</span> for <span style=\"color:#ffff99\">30.0s</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Deathblade Surge Damage +<span style=\"color:#99ff99\">6.0%</span> for <span style=\"color:#ffff99\">1</span> time(s).",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Deathblade Surge Damage +<span style=\"color:#99ff99\">7.5%</span> for <span style=\"color:#ffff99\">1</span> time(s).",
     "18": "Deathblade Surge Damage +<span style=\"color:#99ff99\">0.25%</span>.",
     "19": "Deathblade Surge Damage +<span style=\"color:#99ff99\">0.25%</span>.",
     "20": "Deathblade Surge Damage +<span style=\"color:#99ff99\">0.25%</span>."
@@ -1445,7 +1445,7 @@
    "effects": {
     "10": "Swoop Skill Damage +1.6%.",
     "14": "On Back Attack hit, Damage to foes +3.0%. On Destiny activation, Damage to foes +4.5% for 10.0s.",
-    "17": "Dance of Fury Cooldown -2.0s. On Destiny activation, next Swoop Skill Damage +3.5% for 1 time(s).",
+    "17": "Dance of Fury Cooldown -2.0s. On Destiny activation, next Swoop Skill Damage +4.3% for 1 time(s).",
     "18": "Swoop Skill Damage +0.17%.",
     "19": "Swoop Skill Damage +0.17%.",
     "20": "Swoop Skill Damage +0.17%."
@@ -1453,7 +1453,7 @@
    "effectsHtml": {
     "10": "Swoop Skill Damage +<span style=\"color:#99ff99\">1.6%</span>.",
     "14": "On Back Attack hit, Damage to foes +<span style=\"color:#99ff99\">3.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, Damage to foes +<span style=\"color:#99ff99\">4.5%</span> for <span style=\"color:#ffff99\">10.0s</span>.",
-    "17": "Dance of Fury Cooldown -<span style=\"color:#99ff99\">2.0s</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Swoop Skill Damage +<span style=\"color:#99ff99\">3.5%</span> for <span style=\"color:#ffff99\">1</span> time(s).",
+    "17": "Dance of Fury Cooldown -<span style=\"color:#99ff99\">2.0s</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Swoop Skill Damage +<span style=\"color:#99ff99\">4.3%</span> for <span style=\"color:#ffff99\">1</span> time(s).",
     "18": "Swoop Skill Damage +<span style=\"color:#99ff99\">0.17%</span>.",
     "19": "Swoop Skill Damage +<span style=\"color:#99ff99\">0.17%</span>.",
     "20": "Swoop Skill Damage +<span style=\"color:#99ff99\">0.17%</span>."
@@ -1538,7 +1538,7 @@
    "effects": {
     "10": "Paint: Shattering Strike Damage +6.0%.",
     "14": "On Destiny activation, gain the Destiny: Harmonious Hour effect for 120.0s.\nDestiny: Harmonious Hour: Harmony Meter gain +15.0%.",
-    "17": "On Destiny activation, gain the Destiny: Unstoppable Force effect.\nDestiny: Unstoppable Force: Next Paint: Shattering Strike Damage +19.5%. Removed on Paint: Shattering Strike use.",
+    "17": "On Destiny activation, gain the Destiny: Unstoppable Force effect.\nDestiny: Unstoppable Force: Next Paint: Shattering Strike Damage +22.5%. Removed on Paint: Shattering Strike use.",
     "18": "Paint: Shattering Strike Damage +0.4%.",
     "19": "Paint: Shattering Strike Damage +0.4%.",
     "20": "Paint: Shattering Strike Damage +0.4%."
@@ -1546,7 +1546,7 @@
    "effectsHtml": {
     "10": "Paint: Shattering Strike Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Harmonious Hour</span> effect for <span style=\"color:#ffff99\">120.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Harmonious Hour</span>: Harmony Meter gain +<span style=\"color:#99ff99\">15.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Unstoppable Force</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Unstoppable Force</span>: Next Paint: Shattering Strike Damage +<span style=\"color:#99ff99\">19.5%</span>. Removed on Paint: Shattering Strike use.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Unstoppable Force</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Unstoppable Force</span>: Next Paint: Shattering Strike Damage +<span style=\"color:#99ff99\">22.5%</span>. Removed on Paint: Shattering Strike use.",
     "18": "Paint: Shattering Strike Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Paint: Shattering Strike Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Paint: Shattering Strike Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -1755,7 +1755,7 @@
    "effects": {
     "10": "Holy Sword Damage +17.0%.",
     "14": "On Destiny activation, gain the Destiny: Sacred Strike effect.\nDestiny: Sacred Strike: Holy Sword Damage +35.0%. This effect disappears after one use.",
-    "17": "Damage Bonus of Destiny: Sacred Strike increases to 35.0%.",
+    "17": "Damage Bonus of Destiny: Sacred Strike increases to 87.0%.",
     "18": "Holy Sword Damage +0.8%.",
     "19": "Holy Sword Damage +0.8%.",
     "20": "Holy Sword Damage +0.8%."
@@ -1763,7 +1763,7 @@
    "effectsHtml": {
     "10": "Holy Sword Damage +<span style=\"color:#99ff99\">17.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span>: Holy Sword Damage +<span style=\"color:#99ff99\">35.0%</span>. This effect disappears after one use.",
-    "17": "Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span> increases to <span style=\"color:#99ff99\">35.0%</span>.",
+    "17": "Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span> increases to <span style=\"color:#99ff99\">87.0%</span>.",
     "18": "Holy Sword Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "19": "Holy Sword Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "20": "Holy Sword Damage +<span style=\"color:#99ff99\">0.8%</span>."
@@ -1817,7 +1817,7 @@
    "effects": {
     "10": "Holy Blade Skill Damage +3.0%.",
     "14": "On Destiny activation, gain 3 stacks of Destiny: Prayer.\nDestiny: Prayer: Holy Blade Skill Damage 10.0%. Consumed when Shining Knight ends.",
-    "17": "On Destiny activation, restore 15.0% MP. Holy Blade Skill Damage Bonus of Destiny: Prayer changes to 10.0%.",
+    "17": "On Destiny activation, restore 15.0% MP. Holy Blade Skill Damage Bonus of Destiny: Prayer changes to 22.5%.",
     "18": "Holy Blade Skill Damage +0.3%.",
     "19": "Holy Blade Skill Damage +0.3%.",
     "20": "Holy Blade Skill Damage +0.3%."
@@ -1825,7 +1825,7 @@
    "effectsHtml": {
     "10": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#99ff99\">3</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Prayer</span>.<br><span style=\"color:#bf9ef6\">Destiny: Prayer</span>: Holy Blade Skill Damage <span style=\"color:#99ff99\">10.0%</span>. Consumed when Shining Knight ends.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, restore <span style=\"color:#99ff99\">15.0%</span> MP. Holy Blade Skill Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Prayer</span> changes to <span style=\"color:#99ff99\">10.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, restore <span style=\"color:#99ff99\">15.0%</span> MP. Holy Blade Skill Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Prayer</span> changes to <span style=\"color:#99ff99\">22.5%</span>.",
     "18": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">0.3%</span>.",
     "19": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">0.3%</span>.",
     "20": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">0.3%</span>."
@@ -2127,7 +2127,7 @@
    "effects": {
     "10": "Esoteric Skill Damage +1.55%.",
     "14": "On Destiny activation, gain the Destiny: Blast effect for 20.0s.\nDestiny: Blast: Atk. Speed +10.0% and Esoteric Skill: Blast Formation Damage +10.0%.",
-    "17": "While the Destiny: Blast effect is active, on Skill use (excluding Berserk Circle), gain the Destiny: Utter Carnage effect for 20.0s. On Esoteric Skill: Blast Formation use, Berserk Circle cooldown -5.0s.\nDestiny: Utter Carnage: Berserk Circle Damage +30.0% per stack. Max 3 stacks. Using Berserk Circle cancels this effect.",
+    "17": "While the Destiny: Blast effect is active, on Skill use (excluding Berserk Circle), gain the Destiny: Utter Carnage effect for 20.0s. On Esoteric Skill: Blast Formation use, Berserk Circle cooldown -5.0s.\nDestiny: Utter Carnage: Berserk Circle Damage +35.0% per stack. Max 3 stacks. Using Berserk Circle cancels this effect.",
     "18": "Normal Skill Damage +1.2%.",
     "19": "Normal Skill Damage +1.2%.",
     "20": "Normal Skill Damage +1.2%."
@@ -2135,7 +2135,7 @@
    "effectsHtml": {
     "10": "Esoteric Skill Damage +<span style=\"color:#99ff99\">1.55%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Blast</span> effect for <span style=\"color:#ffff99\">20.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Blast</span>: Atk. Speed +<span style=\"color:#99ff99\">10.0%</span> and Esoteric Skill: Blast Formation Damage +<span style=\"color:#99ff99\">10.0%</span>.",
-    "17": "While the <span style=\"color:#bf9ef6\">Destiny: Blast</span> effect is active, on Skill use (excluding Berserk Circle), gain the <span style=\"color:#bf9ef6\">Destiny: Utter Carnage</span> effect for <span style=\"color:#ffff99\">20.0s</span>. On Esoteric Skill: Blast Formation use, Berserk Circle cooldown -<span style=\"color:#99ff99\">5.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Utter Carnage</span>: Berserk Circle Damage <span style=\"color:#99ff99\">+30.0%</span> per stack. Max <span style=\"color:#ffff99\">3</span> stacks. Using Berserk Circle cancels this effect.",
+    "17": "While the <span style=\"color:#bf9ef6\">Destiny: Blast</span> effect is active, on Skill use (excluding Berserk Circle), gain the <span style=\"color:#bf9ef6\">Destiny: Utter Carnage</span> effect for <span style=\"color:#ffff99\">20.0s</span>. On Esoteric Skill: Blast Formation use, Berserk Circle cooldown -<span style=\"color:#99ff99\">5.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Utter Carnage</span>: Berserk Circle Damage <span style=\"color:#99ff99\">+35.0%</span> per stack. Max <span style=\"color:#ffff99\">3</span> stacks. Using Berserk Circle cancels this effect.",
     "18": "Normal Skill Damage +<span style=\"color:#99ff99\">1.2%</span>.",
     "19": "Normal Skill Damage +<span style=\"color:#99ff99\">1.2%</span>.",
     "20": "Normal Skill Damage +<span style=\"color:#99ff99\">1.2%</span>."
@@ -2158,7 +2158,7 @@
    "effects": {
     "10": "Eye of the Storm Damage +3.0%.",
     "14": "On Destiny activation, gain the Destiny: Skybreaker effect for 30.0s.\nDestiny: Skybreaker: On Stamina Skill use, Eye of the Storm cooldown -1.0s.",
-    "17": "On Destiny activation, gain the Destiny: Supreme Storm effect.\nDestiny: Supreme Storm: Next Eye of the Storm Damage +15.0%. Removed on Eye of the Storm use.",
+    "17": "On Destiny activation, gain the Destiny: Supreme Storm effect.\nDestiny: Supreme Storm: Next Eye of the Storm Damage +18.0%. Removed on Eye of the Storm use.",
     "18": "Eye of the Storm Damage +0.4%.",
     "19": "Eye of the Storm Damage +0.4%.",
     "20": "Eye of the Storm Damage +0.4%."
@@ -2166,7 +2166,7 @@
    "effectsHtml": {
     "10": "Eye of the Storm Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Skybreaker</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Skybreaker</span>: On Stamina Skill use, Eye of the Storm cooldown -<span style=\"color:#99ff99\">1.0s</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Supreme Storm</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Supreme Storm</span>: Next Eye of the Storm Damage +<span style=\"color:#99ff99\">15.0%</span>. Removed on Eye of the Storm use.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Supreme Storm</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Supreme Storm</span>: Next Eye of the Storm Damage +<span style=\"color:#99ff99\">18.0%</span>. Removed on Eye of the Storm use.",
     "18": "Eye of the Storm Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Eye of the Storm Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Eye of the Storm Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -2282,7 +2282,7 @@
    "effects": {
     "10": "Casting Control Skill Damage +2.0%.",
     "14": "Cannot gain Arcane Magick to max, but on Destiny activation, gain the Destiny: Incomplete Combustion effect which lasts for the duration of Magick Enhancement.\nDestiny: Incomplete Combustion: Crit Rate +10.0% and Doomsday, Explosion, and Punishing Strike Damage +125.0%.",
-    "17": "Destiny: Incomplete Combustion Damage Bonus increases to 125.0%.",
+    "17": "Destiny: Incomplete Combustion Damage Bonus increases to 148.0%.",
     "18": "Casting Control Skill Damage +0.2%.",
     "19": "Casting Control Skill Damage +0.2%.",
     "20": "Casting Control Skill Damage +0.2%."
@@ -2290,7 +2290,7 @@
    "effectsHtml": {
     "10": "Casting Control Skill Damage +<span style=\"color:#99ff99\">2.0%</span>.",
     "14": "Cannot gain Arcane Magick to max, but on <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span> effect which lasts for the duration of Magick Enhancement.<br><span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span>: Crit Rate +<span style=\"color:#99ff99\">10.0%</span> and Doomsday, Explosion, and Punishing Strike Damage +<span style=\"color:#99ff99\">125.0%</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span> Damage Bonus increases to <span style=\"color:#99ff99\">125.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span> Damage Bonus increases to <span style=\"color:#99ff99\">148.0%</span>.",
     "18": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -2313,7 +2313,7 @@
    "effects": {
     "10": "Normal Skill Damage +3.0%.",
     "14": "On Destiny activation, gain the Destiny: Slaughter Spectacle effect.\nDestiny: Slaughter Spectacle: On Deathly Slash use, consume the Destiny: Slaughter Spectacle effect. Damage +30.0%.",
-    "17": "While Destiny: Slaughter Spectacle is active, using a Normal Skill other than Deathly Slash grants the Destiny: Enhanced Sharpness effect, stackable up to 5 times.\nDestiny: Enhanced Sharpness: On Deathly Slash use, consume the Destiny: Enhanced Sharpness effect. Damage +4.0% per stack.",
+    "17": "While Destiny: Slaughter Spectacle is active, using a Normal Skill other than Deathly Slash grants the Destiny: Enhanced Sharpness effect, stackable up to 5 times.\nDestiny: Enhanced Sharpness: On Deathly Slash use, consume the Destiny: Enhanced Sharpness effect. Damage +5.0% per stack.",
     "18": "Normal Skill Damage +0.3%.",
     "19": "Normal Skill Damage +0.3%.",
     "20": "Normal Skill Damage +0.3%."
@@ -2321,7 +2321,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Slaughter Spectacle</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Slaughter Spectacle</span>: On Deathly Slash use, consume the <span style=\"color:#bf9ef6\">Destiny: Slaughter Spectacle</span> effect. Damage +<span style=\"color:#99ff99\">30.0%</span>.",
-    "17": "While <span style=\"color:#bf9ef6\">Destiny: Slaughter Spectacle</span> is active, using a Normal Skill other than Deathly Slash grants the <span style=\"color:#bf9ef6\">Destiny: Enhanced Sharpness</span> effect, stackable up to <span style=\"color:#ffff99\">5</span> times.<br><span style=\"color:#bf9ef6\">Destiny: Enhanced Sharpness</span>: On Deathly Slash use, consume the <span style=\"color:#bf9ef6\">Destiny: Enhanced Sharpness</span> effect. Damage +<span style=\"color:#99ff99\">4.0%</span> per stack.",
+    "17": "While <span style=\"color:#bf9ef6\">Destiny: Slaughter Spectacle</span> is active, using a Normal Skill other than Deathly Slash grants the <span style=\"color:#bf9ef6\">Destiny: Enhanced Sharpness</span> effect, stackable up to <span style=\"color:#ffff99\">5</span> times.<br><span style=\"color:#bf9ef6\">Destiny: Enhanced Sharpness</span>: On Deathly Slash use, consume the <span style=\"color:#bf9ef6\">Destiny: Enhanced Sharpness</span> effect. Damage +<span style=\"color:#99ff99\">5.0%</span> per stack.",
     "18": "Normal Skill Damage +<span style=\"color:#99ff99\">0.3%</span>.",
     "19": "Normal Skill Damage +<span style=\"color:#99ff99\">0.3%</span>.",
     "20": "Normal Skill Damage +<span style=\"color:#99ff99\">0.3%</span>."
@@ -2344,7 +2344,7 @@
    "effects": {
     "10": "Demon Skill Damage +1.8%.",
     "14": "Shadowburst Meter Gain -50.0%. On Destiny activation, recover 100% of Shadowburst Meter and 1 stack of Destiny: Sinister. (Max 3 stacks)\nDestiny: Sinister: Blood Demonic Clone Damage +7.0%.",
-    "17": "On Destiny activation, gain 2 stacks of Destiny: Sinister instead. Also, the max stack count increases to 6, and Blood Demonic Clone Damage +7.0% per stack.",
+    "17": "On Destiny activation, gain 2 stacks of Destiny: Sinister instead. Also, the max stack count increases to 6, and Blood Demonic Clone Damage +9.5% per stack.",
     "18": "Demon Skill Damage +0.2%.",
     "19": "Demon Skill Damage +0.2%.",
     "20": "Demon Skill Damage +0.2%."
@@ -2352,7 +2352,7 @@
    "effectsHtml": {
     "10": "Demon Skill Damage +<span style=\"color:#99ff99\">1.8%</span>.",
     "14": "Shadowburst Meter Gain -<span style=\"color:#ff9999\">50.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, recover <span style=\"color:#99ff99\">100%</span> of Shadowburst Meter and <span style=\"color:#ffff99\">1</span> stack of <span style=\"color:#bf9ef6\">Destiny: Sinister</span>. (Max <span style=\"color:#ffff99\">3</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Sinister</span>: Blood Demonic Clone Damage +<span style=\"color:#99ff99\">7.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Sinister</span> instead. Also, the max stack count increases to <span style=\"color:#ffff99\">6</span>, and Blood Demonic Clone Damage +<span style=\"color:#99ff99\">7.0%</span> per stack.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Sinister</span> instead. Also, the max stack count increases to <span style=\"color:#ffff99\">6</span>, and Blood Demonic Clone Damage +<span style=\"color:#99ff99\">9.5%</span> per stack.",
     "18": "Demon Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Demon Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Demon Skill Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -2530,7 +2530,7 @@
    "effects": {
     "10": "Using Rending Finisher or Blaze Sweep consumes -2 additional Embereth's Energy.",
     "14": "Abaddon's Flame, Avenging Spear, Blazing Flash, and Wing Lash Damage -70.0%.\nRending Finisher's Embereth's Orb Meter Recover -50%, but Cooldown -12.0s.\nWhen Destiny is activated, gain the Destiny: Quintessential effect for 30.0s.\nDestiny: Quintessential: Attack Speed and Move Speed +10.0% and Manifestation Skill Damage +57.0%.",
-    "17": "With the Destiny: Quintessential effect, using a Manifestation Skill grants the Destiny: Resonance effect. (Up to 6 stacks)\nDestiny: Resonance: Inferno Burst and Exploding Finisher Damage +4.0% per stack. This effect disappears when Incarnation Mode ends.\nWhen Inferno Burst ends, Incarnation Mode also ends.",
+    "17": "With the Destiny: Quintessential effect, using a Manifestation Skill grants the Destiny: Resonance effect. (Up to 6 stacks)\nDestiny: Resonance: Inferno Burst and Exploding Finisher Damage +5.0% per stack. This effect disappears when Incarnation Mode ends.\nWhen Inferno Burst ends, Incarnation Mode also ends.",
     "18": "Manifestation Skill Damage +0.32%.",
     "19": "Manifestation Skill Damage +0.32%.",
     "20": "Manifestation Skill Damage +0.32%."
@@ -2538,7 +2538,7 @@
    "effectsHtml": {
     "10": "Using Rending Finisher or Blaze Sweep consumes <span style=\"color:#99ff99\">-2</span> additional Embereth's Energy.",
     "14": "Abaddon's Flame, Avenging Spear, Blazing Flash, and Wing Lash Damage -<span style=\"color:#ff9999\">70.0%</span>.<br>Rending Finisher's Embereth's Orb Meter Recover -<span style=\"color:#ff9999\">50%</span>, but Cooldown -<span style=\"color:#99ff99\">12.0s</span>.<br>When <span style=\"color:#bf9ef6\">Destiny</span> is activated, gain the <span style=\"color:#bf9ef6\">Destiny: Quintessential</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Quintessential</span>: Attack Speed and Move Speed +<span style=\"color:#99ff99\">10.0%</span> and Manifestation Skill Damage +<span style=\"color:#99ff99\">57.0%</span>.",
-    "17": "With the <span style=\"color:#bf9ef6\">Destiny: Quintessential</span> effect, using a Manifestation Skill grants the <span style=\"color:#bf9ef6\">Destiny: Resonance</span> effect. (Up to <span style=\"color:#ffff99\">6</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Resonance</span>: Inferno Burst and Exploding Finisher Damage +<span style=\"color:#99ff99\">4.0%</span> per stack. This effect disappears when Incarnation Mode ends.<br>When Inferno Burst ends, Incarnation Mode also ends.",
+    "17": "With the <span style=\"color:#bf9ef6\">Destiny: Quintessential</span> effect, using a Manifestation Skill grants the <span style=\"color:#bf9ef6\">Destiny: Resonance</span> effect. (Up to <span style=\"color:#ffff99\">6</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Resonance</span>: Inferno Burst and Exploding Finisher Damage +<span style=\"color:#99ff99\">5.0%</span> per stack. This effect disappears when Incarnation Mode ends.<br>When Inferno Burst ends, Incarnation Mode also ends.",
     "18": "Manifestation Skill Damage +<span style=\"color:#99ff99\">0.32%</span>.",
     "19": "Manifestation Skill Damage +<span style=\"color:#99ff99\">0.32%</span>.",
     "20": "Manifestation Skill Damage +<span style=\"color:#99ff99\">0.32%</span>."
@@ -2716,7 +2716,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "Normal Skill Damage -40.0%. On Destiny activation, cooldown of Brutal Impact is reset, and gain the Destiny: Rage effect for the duration of Burst Mode.\nDestiny: Rage: On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +25.0%, proportional to consumed Fury up to 80%.",
-    "17": "Fury Meter Gain +15.0%.\nDestiny: Rage: Effect is enhanced. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +25.0%, proportional to consumed Fury up to 80%.",
+    "17": "Fury Meter Gain +15.0%.\nDestiny: Rage: Effect is enhanced. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +55.0%, proportional to consumed Fury up to 80%.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
     "20": "Damage to foes +0.2%."
@@ -2724,7 +2724,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "Normal Skill Damage -<span style=\"color:#ff9999\">40.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, cooldown of Brutal Impact is reset, and gain the <span style=\"color:#bf9ef6\">Destiny: Rage</span> effect for the duration of Burst Mode.<br><span style=\"color:#bf9ef6\">Destiny: Rage</span>: On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +<span style=\"color:#99ff99\">25.0%</span>, proportional to consumed Fury up to <span style=\"color:#ffff99\">80%</span>.",
-    "17": "Fury Meter Gain +<span style=\"color:#99ff99\">15.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny: Rage</span>: Effect is enhanced. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +<span style=\"color:#99ff99\">25.0%</span>, proportional to consumed Fury up to <span style=\"color:#ffff99\">80%</span>.",
+    "17": "Fury Meter Gain +<span style=\"color:#99ff99\">15.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny: Rage</span>: Effect is enhanced. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +<span style=\"color:#99ff99\">55.0%</span>, proportional to consumed Fury up to <span style=\"color:#ffff99\">80%</span>.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -2747,7 +2747,7 @@
    "effects": {
     "10": "Justice Skill Damage +10.0%.",
     "14": "On Destiny activation, Whisper of Judgment Cooldown -4.0s.",
-    "17": "On Destiny activation, gain the Destiny: Whispering Sword effect.\nDestiny: Whispering Sword: Next Whisper of Judgment Damage +33.5%. Consumed upon using Whisper of Judgment.",
+    "17": "On Destiny activation, gain the Destiny: Whispering Sword effect.\nDestiny: Whispering Sword: Next Whisper of Judgment Damage +38.5%. Consumed upon using Whisper of Judgment.",
     "18": "Justice Skill Damage +0.45%.",
     "19": "Justice Skill Damage +0.45%.",
     "20": "Justice Skill Damage +0.45%."
@@ -2755,7 +2755,7 @@
    "effectsHtml": {
     "10": "Justice Skill Damage +<span style=\"color:#99ff99\">10.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Whisper of Judgment Cooldown -<span style=\"color:#99ff99\">4.0s</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Whispering Sword</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Whispering Sword</span>: Next Whisper of Judgment Damage +<span style=\"color:#99ff99\">33.5%</span>. Consumed upon using Whisper of Judgment.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Whispering Sword</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Whispering Sword</span>: Next Whisper of Judgment Damage +<span style=\"color:#99ff99\">38.5%</span>. Consumed upon using Whisper of Judgment.",
     "18": "Justice Skill Damage +<span style=\"color:#99ff99\">0.45%</span>.",
     "19": "Justice Skill Damage +<span style=\"color:#99ff99\">0.45%</span>.",
     "20": "Justice Skill Damage +<span style=\"color:#99ff99\">0.45%</span>."
@@ -3119,7 +3119,7 @@
    "effects": {
     "10": "Maririn Damage +5.0%.",
     "14": "On Destiny activation, gain the Destiny: Basic Training effect for 60.0s.\nDestiny: Basic Training: Basic Attack Damage of Igna, Maririn, and Pauru +20.0%.\nAncient Energy gained from using Command Skill with Igna, Maririn, and Pauru as well as their Command Skill Damage -90.0%.",
-    "17": "Fleeting Gale Bird Damage +15.0%. For every 6 Basic Attack hit landed with Companions other than Kelsion, Fleeting Gale Bird cooldown -20.0%.",
+    "17": "Fleeting Gale Bird Damage +15.0%. For every 6 Basic Attack hit landed with Companions other than Kelsion, Fleeting Gale Bird cooldown -25.0%.",
     "18": "Maririn Damage +0.6%.",
     "19": "Maririn Damage +0.6%.",
     "20": "Maririn Damage +0.6%."
@@ -3127,7 +3127,7 @@
    "effectsHtml": {
     "10": "Maririn Damage +<span style=\"color:#99ff99\">5.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Basic Training</span> effect for <span style=\"color:#ffff99\">60.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Basic Training</span>: Basic Attack Damage of Igna, Maririn, and Pauru +<span style=\"color:#99ff99\">20.0%</span>.<br>Ancient Energy gained from using Command Skill with Igna, Maririn, and Pauru as well as their Command Skill Damage -<span style=\"color:#ff9999\">90.0%</span>.",
-    "17": "Fleeting Gale Bird Damage +<span style=\"color:#99ff99\">15.0%</span>. For every <span style=\"color:#ffff99\">6</span> Basic Attack hit landed with Companions other than Kelsion, Fleeting Gale Bird cooldown -<span style=\"color:#99ff99\">20.0%</span>.",
+    "17": "Fleeting Gale Bird Damage +<span style=\"color:#99ff99\">15.0%</span>. For every <span style=\"color:#ffff99\">6</span> Basic Attack hit landed with Companions other than Kelsion, Fleeting Gale Bird cooldown -<span style=\"color:#99ff99\">25.0%</span>.",
     "18": "Maririn Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "19": "Maririn Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "20": "Maririn Damage +<span style=\"color:#99ff99\">0.6%</span>."
@@ -3181,7 +3181,7 @@
    "effects": {
     "10": "Sound Shock Damage +30.0%. Cooldown +8.0s.",
     "14": "On Destiny activation, gain the Destiny: Shock Cadenza effect for 120.0s.\nDestiny: Shock Cadenza: Serenade Meter gained from skill hits -100.0%, but gain Serenade Meter +1800 on Crit Hit with Sound Shock's explosion.",
-    "17": "On Destiny activation, gain 2 stacks of Destiny: Shock Loop for 18.0s.\nDestiny: Shock Loop: On Sound Shock use, consume 1 stack to reduce cooldown -35.0% and Damage +10.0%.",
+    "17": "On Destiny activation, gain 2 stacks of Destiny: Shock Loop for 18.0s.\nDestiny: Shock Loop: On Sound Shock use, consume 1 stack to reduce cooldown -35.0% and Damage +20.0%.",
     "18": "Sound Shock Damage +0.9%.",
     "19": "Sound Shock Damage +0.9%.",
     "20": "Sound Shock Damage +0.9%."
@@ -3189,7 +3189,7 @@
    "effectsHtml": {
     "10": "Sound Shock Damage +<span style=\"color:#99ff99\">30.0%</span>. Cooldown +<span style=\"color:#ff9999\">8.0s</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Shock Cadenza</span> effect for <span style=\"color:#ffff99\">120.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Shock Cadenza</span>: Serenade Meter gained from skill hits -<span style=\"color:#ff9999\">100.0%</span>, but gain Serenade Meter +<span style=\"color:#99ff99\">1800</span> on Crit Hit with Sound Shock's explosion.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Shock Loop</span> for <span style=\"color:#ffff99\">18.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Shock Loop</span>: On Sound Shock use, consume <span style=\"color:#ffff99\">1</span> stack to reduce cooldown -<span style=\"color:#99ff99\">35.0%</span> and Damage +<span style=\"color:#99ff99\">10.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Shock Loop</span> for <span style=\"color:#ffff99\">18.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Shock Loop</span>: On Sound Shock use, consume <span style=\"color:#ffff99\">1</span> stack to reduce cooldown -<span style=\"color:#99ff99\">35.0%</span> and Damage +<span style=\"color:#99ff99\">20.0%</span>.",
     "18": "Sound Shock Damage +<span style=\"color:#99ff99\">0.9%</span>.",
     "19": "Sound Shock Damage +<span style=\"color:#99ff99\">0.9%</span>.",
     "20": "Sound Shock Damage +<span style=\"color:#99ff99\">0.9%</span>."
@@ -3243,7 +3243,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "Activating Destiny resets the cooldown of Blitz Rush.",
-    "17": "On Destiny activation, next Blitz Rush Damage +26.0% for 1 time(s).",
+    "17": "On Destiny activation, next Blitz Rush Damage +34.0% for 1 time(s).",
     "18": "Blitz Rush Damage +0.6%.",
     "19": "Blitz Rush Damage +0.6%.",
     "20": "Blitz Rush Damage +0.6%."
@@ -3251,7 +3251,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "Activating <span style=\"color:#bf9ef6\">Destiny</span> resets the cooldown of Blitz Rush.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Blitz Rush Damage +<span style=\"color:#99ff99\">26.0%</span> for <span style=\"color:#ffff99\">1</span> time(s).",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Blitz Rush Damage +<span style=\"color:#99ff99\">34.0%</span> for <span style=\"color:#ffff99\">1</span> time(s).",
     "18": "Blitz Rush Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "19": "Blitz Rush Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "20": "Blitz Rush Damage +<span style=\"color:#99ff99\">0.6%</span>."
@@ -3336,7 +3336,7 @@
    "effects": {
     "10": "Stygian Skill Damage +3.0%.",
     "14": "On Destiny is activation, Stygian Skill cooldown -50% and gains the Destiny: Death Step effect for 10.0s.\nDestiny: Death Step: Move Speed +5.0%.",
-    "17": "On Destiny activation, gain the Destiny: Footsteps of the Dead effect for 13.0s.\nDestiny: Footsteps of the Dead: Stygian Skill Damage +54.0% for 2 time(s) in Deathlord Mode.",
+    "17": "On Destiny activation, gain the Destiny: Footsteps of the Dead effect for 13.0s.\nDestiny: Footsteps of the Dead: Stygian Skill Damage +64.0% for 2 time(s) in Deathlord Mode.",
     "18": "Stygian Skill Damage +0.6%.",
     "19": "Stygian Skill Damage +0.6%.",
     "20": "Stygian Skill Damage +0.6%."
@@ -3344,7 +3344,7 @@
    "effectsHtml": {
     "10": "Stygian Skill Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> is activation, Stygian Skill cooldown -<span style=\"color:#99ff99\">50%</span> and gains the <span style=\"color:#bf9ef6\">Destiny: Death Step</span> effect for <span style=\"color:#ffff99\">10.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Death Step</span>: Move Speed +<span style=\"color:#99ff99\">5.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Footsteps of the Dead</span> effect for <span style=\"color:#ffff99\">13.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Footsteps of the Dead</span>: Stygian Skill Damage +<span style=\"color:#99ff99\">54.0%</span> for <span style=\"color:#ffff99\">2</span> time(s) in Deathlord Mode.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Footsteps of the Dead</span> effect for <span style=\"color:#ffff99\">13.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Footsteps of the Dead</span>: Stygian Skill Damage +<span style=\"color:#99ff99\">64.0%</span> for <span style=\"color:#ffff99\">2</span> time(s) in Deathlord Mode.",
     "18": "Stygian Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "19": "Stygian Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "20": "Stygian Skill Damage +<span style=\"color:#99ff99\">0.6%</span>."
@@ -3367,7 +3367,7 @@
    "effects": {
     "10": "Piercing Wind Damage +8.0%.",
     "14": "On Destiny activation, gain the Destiny: Wind Blade effect.\nDestiny: Wind Blade: Next Piercing Wind Damage +25.0%. Removed upon using Piercing Wind.",
-    "17": "On Destiny activation, next Piercing Wind cast grants Push Immunity. Destiny: Wind Blade effect Damage Bonus changed to 25.0%.",
+    "17": "On Destiny activation, next Piercing Wind cast grants Push Immunity. Destiny: Wind Blade effect Damage Bonus changed to 44.0%.",
     "18": "Piercing Wind Damage +0.5%.",
     "19": "Piercing Wind Damage +0.5%.",
     "20": "Piercing Wind Damage +0.5%."
@@ -3375,7 +3375,7 @@
    "effectsHtml": {
     "10": "Piercing Wind Damage +<span style=\"color:#99ff99\">8.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Wind Blade</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Wind Blade</span>: Next Piercing Wind Damage +<span style=\"color:#99ff99\">25.0%</span>. Removed upon using Piercing Wind.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Piercing Wind cast grants Push Immunity. <span style=\"color:#bf9ef6\">Destiny: Wind Blade</span> effect Damage Bonus changed to <span style=\"color:#99ff99\">25.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Piercing Wind cast grants Push Immunity. <span style=\"color:#bf9ef6\">Destiny: Wind Blade</span> effect Damage Bonus changed to <span style=\"color:#99ff99\">44.0%</span>.",
     "18": "Piercing Wind Damage +<span style=\"color:#99ff99\">0.5%</span>.",
     "19": "Piercing Wind Damage +<span style=\"color:#99ff99\">0.5%</span>.",
     "20": "Piercing Wind Damage +<span style=\"color:#99ff99\">0.5%</span>."
@@ -3398,7 +3398,7 @@
    "effects": {
     "10": "Paint Skill Damage +3.0%.",
     "14": "On Destiny activation, Defense -12% to foes within 24 meters for 10s. Paint Skill Damage +2.0%.",
-    "17": "On Destiny activation, gain 5 stacks of the Destiny: Inkbloom effect.\nDestiny: Inkbloom: Consumed upon using a Paint skill. Skill Damage +4.0%.",
+    "17": "On Destiny activation, gain 5 stacks of the Destiny: Inkbloom effect.\nDestiny: Inkbloom: Consumed upon using a Paint skill. Skill Damage +6.0%.",
     "18": "Paint Skill Damage +0.15%.",
     "19": "Paint Skill Damage +0.15%.",
     "20": "Paint Skill Damage +0.15%."
@@ -3406,7 +3406,7 @@
    "effectsHtml": {
     "10": "Paint Skill Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Defense -<span style=\"color:#99ff99\">12%</span> to foes within <span style=\"color:#ffff99\">24 meters</span> for <span style=\"color:#ffff99\">10s</span>. Paint Skill Damage +<span style=\"color:#99ff99\">2.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">5</span> stacks of the <span style=\"color:#bf9ef6\">Destiny: Inkbloom</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Inkbloom</span>: Consumed upon using a Paint skill. Skill Damage +<span style=\"color:#99ff99\">4.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">5</span> stacks of the <span style=\"color:#bf9ef6\">Destiny: Inkbloom</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Inkbloom</span>: Consumed upon using a Paint skill. Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "18": "Paint Skill Damage +<span style=\"color:#99ff99\">0.15%</span>.",
     "19": "Paint Skill Damage +<span style=\"color:#99ff99\">0.15%</span>.",
     "20": "Paint Skill Damage +<span style=\"color:#99ff99\">0.15%</span>."
@@ -3460,7 +3460,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "Abaddon's Flame Damage -90.0%. On Destiny activation, gain the Destiny: Red Wings effect for 30.0s.\nDestiny: Red Wings: On Avenging Spear use, consume the effect. Damage +70.0%.",
-    "17": "Destiny: Red Wings effect is enhanced. Damage Bonus changed to 70.0%.",
+    "17": "Destiny: Red Wings effect is enhanced. Damage Bonus changed to 150.0%.",
     "18": "Incarnation Skill Damage +0.23%.",
     "19": "Incarnation Skill Damage +0.23%.",
     "20": "Incarnation Skill Damage +0.23%."
@@ -3468,7 +3468,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "Abaddon's Flame Damage -<span style=\"color:#ff9999\">90.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Red Wings</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Red Wings</span>: On Avenging Spear use, consume the effect. Damage +<span style=\"color:#99ff99\">70.0%</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Red Wings</span> effect is enhanced. Damage Bonus changed to <span style=\"color:#99ff99\">70.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Red Wings</span> effect is enhanced. Damage Bonus changed to <span style=\"color:#99ff99\">150.0%</span>.",
     "18": "Incarnation Skill Damage +<span style=\"color:#99ff99\">0.23%</span>.",
     "19": "Incarnation Skill Damage +<span style=\"color:#99ff99\">0.23%</span>.",
     "20": "Incarnation Skill Damage +<span style=\"color:#99ff99\">0.23%</span>."
@@ -3522,7 +3522,7 @@
    "effects": {
     "10": "Dark Rush Damage +15.0%.",
     "14": "On Destiny activation, gain Destiny: Dark Power.\nDestiny: Dark Power: Dark Rush Damage +40.0%. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for Destiny: Dark Power. Dark Rush always triggers Back Attack. The increased Damage is changed to 40.0%.",
+    "17": "Enhanced effectiveness for Destiny: Dark Power. Dark Rush always triggers Back Attack. The increased Damage is changed to 77.0%.",
     "18": "Dark Rush Damage +1.5%.",
     "19": "Dark Rush Damage +1.5%.",
     "20": "Dark Rush Damage +1.5%."
@@ -3530,7 +3530,7 @@
    "effectsHtml": {
     "10": "Dark Rush Damage +<span style=\"color:#99ff99\">15.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#bf9ef6\">Destiny: Dark Power</span>.<br><span style=\"color:#bf9ef6\">Destiny: Dark Power</span>: Dark Rush Damage +<span style=\"color:#99ff99\">40.0%</span>. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Dark Power</span>. Dark Rush always triggers <span style=\"color:#ffff99\">Back Attack</span>. The increased Damage is changed to <span style=\"color:#99ff99\">40.0%</span>.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Dark Power</span>. Dark Rush always triggers <span style=\"color:#ffff99\">Back Attack</span>. The increased Damage is changed to <span style=\"color:#99ff99\">77.0%</span>.",
     "18": "Dark Rush Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "19": "Dark Rush Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "20": "Dark Rush Damage +<span style=\"color:#99ff99\">1.5%</span>."
@@ -3646,7 +3646,7 @@
    "effects": {
     "10": "Brutal Impact Damage +8.0%.",
     "14": "On Destiny activation, gain the Destiny: Pulverize effect for the duration of Burst Mode.\nDestiny: Pulverize: Crit Damage +25.0%.",
-    "17": "On Destiny activation, gain the Destiny: Seething Fury effect in Burst Mode.\nDestiny: Seething Fury: On Brutal Impact use, consumes Destiny: Seething Fury to inflict +40.0% Damage.",
+    "17": "On Destiny activation, gain the Destiny: Seething Fury effect in Burst Mode.\nDestiny: Seething Fury: On Brutal Impact use, consumes Destiny: Seething Fury to inflict +44.0% Damage.",
     "18": "Brutal Impact Damage +0.5%.",
     "19": "Brutal Impact Damage +0.5%.",
     "20": "Brutal Impact Damage +0.5%."
@@ -3654,7 +3654,7 @@
    "effectsHtml": {
     "10": "Brutal Impact Damage +<span style=\"color:#99ff99\">8.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Pulverize</span> effect for the duration of Burst Mode.<br><span style=\"color:#bf9ef6\">Destiny: Pulverize</span>: Crit Damage +<span style=\"color:#99ff99\">25.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Seething Fury</span> effect in Burst Mode.<br><span style=\"color:#bf9ef6\">Destiny: Seething Fury</span>: On Brutal Impact use, consumes <span style=\"color:#bf9ef6\">Destiny: Seething Fury</span> to inflict +<span style=\"color:#99ff99\">40.0%</span> Damage.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Seething Fury</span> effect in Burst Mode.<br><span style=\"color:#bf9ef6\">Destiny: Seething Fury</span>: On Brutal Impact use, consumes <span style=\"color:#bf9ef6\">Destiny: Seething Fury</span> to inflict +<span style=\"color:#99ff99\">44.0%</span> Damage.",
     "18": "Brutal Impact Damage +<span style=\"color:#99ff99\">0.5%</span>.",
     "19": "Brutal Impact Damage +<span style=\"color:#99ff99\">0.5%</span>.",
     "20": "Brutal Impact Damage +<span style=\"color:#99ff99\">0.5%</span>."
@@ -4018,7 +4018,7 @@
    "effects": {
     "10": "Eye of the Storm Damage +8.0%.",
     "14": "On Destiny activation, Asura Energy +20.0%.",
-    "17": "On Destiny activation, gain the Destiny: Sky-Rending Aura effect.\nDestiny: Sky-Rending Aura: Next Shock Skill Damage +20.0%. Removed on Shock Skill use.",
+    "17": "On Destiny activation, gain the Destiny: Sky-Rending Aura effect.\nDestiny: Sky-Rending Aura: Next Shock Skill Damage +30.0%. Removed on Shock Skill use.",
     "18": "Eye of the Storm Damage +0.7%.",
     "19": "Eye of the Storm Damage +0.7%.",
     "20": "Eye of the Storm Damage +0.7%."
@@ -4026,7 +4026,7 @@
    "effectsHtml": {
     "10": "Eye of the Storm Damage +<span style=\"color:#99ff99\">8.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Asura Energy +<span style=\"color:#99ff99\">20.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Sky-Rending Aura</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Sky-Rending Aura</span>: Next Shock Skill Damage +<span style=\"color:#99ff99\">20.0%</span>. Removed on Shock Skill use.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Sky-Rending Aura</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Sky-Rending Aura</span>: Next Shock Skill Damage +<span style=\"color:#99ff99\">30.0%</span>. Removed on Shock Skill use.",
     "18": "Eye of the Storm Damage +<span style=\"color:#99ff99\">0.7%</span>.",
     "19": "Eye of the Storm Damage +<span style=\"color:#99ff99\">0.7%</span>.",
     "20": "Eye of the Storm Damage +<span style=\"color:#99ff99\">0.7%</span>."
@@ -4173,7 +4173,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "On Destiny activation, Damage to foes +5.0% for 15.0s.",
-    "17": "On Destiny activation, Damage of next Twin Shadows, Turning Slash, and Death Sentence +16.0% for 3 time(s).",
+    "17": "On Destiny activation, Damage of next Twin Shadows, Turning Slash, and Death Sentence +20.0% for 3 time(s).",
     "18": "Damage to foes +0.15%.",
     "19": "Damage to foes +0.15%.",
     "20": "Damage to foes +0.15%."
@@ -4181,7 +4181,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Damage to foes +<span style=\"color:#99ff99\">5.0%</span> for <span style=\"color:#ffff99\">15.0s</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Damage of next Twin Shadows, Turning Slash, and Death Sentence +<span style=\"color:#99ff99\">16.0%</span> for <span style=\"color:#ffff99\">3</span> time(s).",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Damage of next Twin Shadows, Turning Slash, and Death Sentence +<span style=\"color:#99ff99\">20.0%</span> for <span style=\"color:#ffff99\">3</span> time(s).",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.15%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.15%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.15%</span>."
@@ -4390,7 +4390,7 @@
    "effects": {
     "10": "Soaring Strike Damage -70.0%. Charging Skill Damage +4.0%.",
     "14": "Normal Skill Damage -45.0% (excluding Soul Divide). On Destiny activation, gain the Destiny: Hyperfocus effect for 20.0s\nDestiny: Hyperfocus: Quake Smash, Piercing Shock, and Rending Finisher's Charge Mode Damage +138.0%.",
-    "17": "On Destiny activation, gain 2 stacks of Destiny: Charge Enhancement for 20.0s.\nDestiny: Charge Enhancement: When using Charge Skills, consume 1 stack. Damage +8.0%.",
+    "17": "On Destiny activation, gain 2 stacks of Destiny: Charge Enhancement for 20.0s.\nDestiny: Charge Enhancement: When using Charge Skills, consume 1 stack. Damage +9.5%.",
     "18": "Charge Mode Skill Damage +0.2%.",
     "19": "Charge Mode Skill Damage +0.2%.",
     "20": "Charge Mode Skill Damage +0.2%."
@@ -4398,7 +4398,7 @@
    "effectsHtml": {
     "10": "Soaring Strike Damage -<span style=\"color:#ff9999\">70.0%</span>. Charging Skill Damage +<span style=\"color:#99ff99\">4.0%</span>.",
     "14": "Normal Skill Damage -<span style=\"color:#ff9999\">45.0%</span> (excluding Soul Divide). On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Hyperfocus</span> effect for <span style=\"color:#ffff99\">20.0</span>s<br><span style=\"color:#bf9ef6\">Destiny: Hyperfocus</span>: Quake Smash, Piercing Shock, and Rending Finisher's Charge Mode Damage +<span style=\"color:#99ff99\">138.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Charge Enhancement</span> for <span style=\"color:#ffff99\">20.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Charge Enhancement</span>: When using Charge Skills, consume <span style=\"color:#ffff99\">1</span> stack. Damage +<span style=\"color:#99ff99\">8.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Charge Enhancement</span> for <span style=\"color:#ffff99\">20.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Charge Enhancement</span>: When using Charge Skills, consume <span style=\"color:#ffff99\">1</span> stack. Damage +<span style=\"color:#99ff99\">9.5%</span>.",
     "18": "Charge Mode Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Charge Mode Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Charge Mode Skill Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -4576,7 +4576,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "On Destiny activation, gain theDestiny: Unpredictable effect.\nDestiny: Unpredictable: One of the 8 skills registered in Normal Skill Slots (excluding Hyper Awakening Techniques) is randomly selected, and its cooldown is reset. If it's a stacking skill, all stacks are charged. MP is immediately recovered by 20.0%.",
-    "17": "Damage to foes +3.0%.\nDestiny: Unpredictable: Selected skill gains a 1 time 0.0% Damage Increase effect until the next Destiny activation.",
+    "17": "Damage to foes +3.0%.\nDestiny: Unpredictable: Selected skill gains a 1 time 7.0% Damage Increase effect until the next Destiny activation.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
     "20": "Damage to foes +0.2%."
@@ -4584,7 +4584,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the<span style=\"color:#bf9ef6\">Destiny: Unpredictable</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Unpredictable</span>: One of the <span style=\"color:#ffff99\">8</span> skills registered in Normal Skill Slots (excluding Hyper Awakening Techniques) is randomly selected, and its cooldown is reset. If it's a stacking skill, all stacks are charged. MP is immediately recovered by <span style=\"color:#99ff99\">20.0%</span>.",
-    "17": "Damage to foes +<span style=\"color:#99ff99\">3.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny: Unpredictable</span>: Selected skill gains a <span style=\"color:#ffff99\">1</span> time <span style=\"color:#99ff99\">0.0%</span> Damage Increase effect until the next <span style=\"color:#bf9ef6\">Destiny</span> activation.",
+    "17": "Damage to foes +<span style=\"color:#99ff99\">3.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny: Unpredictable</span>: Selected skill gains a <span style=\"color:#ffff99\">1</span> time <span style=\"color:#99ff99\">7.0%</span> Damage Increase effect until the next <span style=\"color:#bf9ef6\">Destiny</span> activation.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -4731,7 +4731,7 @@
    "effects": {
     "10": "Normal Skill Damage +1.5%.",
     "14": "On Destiny activation, gain the Destiny: Demon Fire effect for 30.0s.\nDestiny: Demon Fire: Napalm Shot and Flamethrower Damage +10.0%.",
-    "17": "While the Destiny: Demon Fire effect is active, on each Flamethrower hit, gain 1 stack of Destiny: Infernal Flames effect. (Max 50 stacks)\nDestiny: Infernal Flames: On Napalm Shot use, consume the effect. Damage +4.0% per stack.",
+    "17": "While the Destiny: Demon Fire effect is active, on each Flamethrower hit, gain 1 stack of Destiny: Infernal Flames effect. (Max 50 stacks)\nDestiny: Infernal Flames: On Napalm Shot use, consume the effect. Damage +4.5% per stack.",
     "18": "Normal Skill Damage +0.16%.",
     "19": "Normal Skill Damage +0.16%.",
     "20": "Normal Skill Damage +0.16%."
@@ -4739,7 +4739,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Demon Fire</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Demon Fire</span>: Napalm Shot and Flamethrower Damage <span style=\"color:#99ff99\">+10.0%</span>.",
-    "17": "While the <span style=\"color:#bf9ef6\">Destiny: Demon Fire</span> effect is active, on each Flamethrower hit, gain <span style=\"color:#ffff99\">1</span> stack of <span style=\"color:#bf9ef6\">Destiny: Infernal Flames</span> effect. (Max <span style=\"color:#ffff99\">50</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Infernal Flames</span>: On Napalm Shot use, consume the effect. Damage +<span style=\"color:#99ff99\">4.0%</span> per stack.",
+    "17": "While the <span style=\"color:#bf9ef6\">Destiny: Demon Fire</span> effect is active, on each Flamethrower hit, gain <span style=\"color:#ffff99\">1</span> stack of <span style=\"color:#bf9ef6\">Destiny: Infernal Flames</span> effect. (Max <span style=\"color:#ffff99\">50</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Infernal Flames</span>: On Napalm Shot use, consume the effect. Damage +<span style=\"color:#99ff99\">4.5%</span> per stack.",
     "18": "Normal Skill Damage +<span style=\"color:#99ff99\">0.16%</span>.",
     "19": "Normal Skill Damage +<span style=\"color:#99ff99\">0.16%</span>.",
     "20": "Normal Skill Damage +<span style=\"color:#99ff99\">0.16%</span>."
@@ -4793,7 +4793,7 @@
    "effects": {
     "10": "Stamina Skill Damage +1.5%.",
     "14": "On Destiny activation, gain the Destiny: Repeated Leap effect for 30.0s.\nDestiny: Repeated Leap: Dragon Advent Damage +15.0%. On Stamina Skill use, Dragon Advent cooldown -0.5s.",
-    "17": "While Destiny: Repeated Leap is active, Dragon Advent activates the Destiny: Ascent effect for 30.0s at the end of its use.\nDestiny: Ascent: At 2 stacks, gain the Destiny: Advent effect for 30.0s.\nDestiny: Advent: On Dragon Advent use, restore 30 Stamina Energy and Damage +60.0%. This effect expires upon using Dragon Advent.",
+    "17": "While Destiny: Repeated Leap is active, Dragon Advent activates the Destiny: Ascent effect for 30.0s at the end of its use.\nDestiny: Ascent: At 2 stacks, gain the Destiny: Advent effect for 30.0s.\nDestiny: Advent: On Dragon Advent use, restore 30 Stamina Energy and Damage +72.0%. This effect expires upon using Dragon Advent.",
     "18": "Stamina Skill Crit Damage +0.4%.",
     "19": "Stamina Skill Crit Damage +0.4%.",
     "20": "Stamina Skill Crit Damage +0.4%."
@@ -4801,7 +4801,7 @@
    "effectsHtml": {
     "10": "Stamina Skill Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Repeated Leap</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Repeated Leap</span>: Dragon Advent Damage +<span style=\"color:#99ff99\">15.0%</span>. On Stamina Skill use, Dragon Advent cooldown -<span style=\"color:#99ff99\">0.5s</span>.",
-    "17": "While <span style=\"color:#bf9ef6\">Destiny: Repeated Leap</span> is active, Dragon Advent activates the <span style=\"color:#bf9ef6\">Destiny: Ascent</span> effect for <span style=\"color:#ffff99\">30.0s</span> at the end of its use.<br><span style=\"color:#bf9ef6\">Destiny: Ascent</span>: At 2 stacks, gain the <span style=\"color:#bf9ef6\">Destiny: Advent</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Advent</span>: On Dragon Advent use, restore <span style=\"color:#99ff99\">30</span> Stamina Energy and Damage +<span style=\"color:#99ff99\">60.0%</span>. This effect expires upon using Dragon Advent.",
+    "17": "While <span style=\"color:#bf9ef6\">Destiny: Repeated Leap</span> is active, Dragon Advent activates the <span style=\"color:#bf9ef6\">Destiny: Ascent</span> effect for <span style=\"color:#ffff99\">30.0s</span> at the end of its use.<br><span style=\"color:#bf9ef6\">Destiny: Ascent</span>: At 2 stacks, gain the <span style=\"color:#bf9ef6\">Destiny: Advent</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Advent</span>: On Dragon Advent use, restore <span style=\"color:#99ff99\">30</span> Stamina Energy and Damage +<span style=\"color:#99ff99\">72.0%</span>. This effect expires upon using Dragon Advent.",
     "18": "Stamina Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Stamina Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Stamina Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -4979,7 +4979,7 @@
    "effects": {
     "10": "Normal Skill Damage +6.0%.",
     "14": "On Destiny activation, gain the Destiny: Ancient Legacy effect.\nDestiny: Ancient Legacy: On Ancient Spear use, consume Destiny: Ancient Legacy to increase Damage by 30.0%.",
-    "17": "Ancient Spear Damage Bonus of Destiny: Ancient Legacy increases to 30.0%.",
+    "17": "Ancient Spear Damage Bonus of Destiny: Ancient Legacy increases to 59.0%.",
     "18": "Casting Skill Damage +0.4%.",
     "19": "Casting Skill Damage +0.4%.",
     "20": "Casting Skill Damage +0.4%."
@@ -4987,7 +4987,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span>: On Ancient Spear use, consume <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> to increase Damage by <span style=\"color:#99ff99\">30.0%</span>.",
-    "17": "Ancient Spear Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> increases to <span style=\"color:#99ff99\">30.0%</span>.",
+    "17": "Ancient Spear Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> increases to <span style=\"color:#99ff99\">59.0%</span>.",
     "18": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -5227,7 +5227,7 @@
    "effects": {
     "10": "Sun Shower Damage +12.0%.",
     "14": "On Destiny activation, gain the Destiny: Bolt From the Blue effect for 30.0s.\nDestiny: Bolt From the Blue: On Sun Shower hit, Thundercrack strikes 1 time, inflicting […] Damage. On Thundercrack hit, Rainstorm cooldown -0.8.",
-    "17": "On Destiny activation, gain 2 stack(s) of Destiny: Localized Rainstorm effect.\nDestiny: Localized Rainstorm: Next Rainstorm Damage +35.0%.",
+    "17": "On Destiny activation, gain 2 stack(s) of Destiny: Localized Rainstorm effect.\nDestiny: Localized Rainstorm: Next Rainstorm Damage +45.0%.",
     "18": "Rainstorm Damage +1.0%.",
     "19": "Rainstorm Damage +1.0%.",
     "20": "Rainstorm Damage +1.0%."
@@ -5235,7 +5235,7 @@
    "effectsHtml": {
     "10": "Sun Shower Damage +<span style=\"color:#99ff99\">12.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Bolt From the Blue</span> effect for <span style=\"color:#ffff99\">30.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Bolt From the Blue</span>: On Sun Shower hit, Thundercrack strikes <span style=\"color:#ffff99\">1</span> time, inflicting […] Damage. On Thundercrack hit, Rainstorm cooldown -<span style=\"color:#99ff99\">0.8</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stack(s) of <span style=\"color:#bf9ef6\">Destiny: Localized Rainstorm</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Localized Rainstorm</span>: Next Rainstorm Damage +<span style=\"color:#99ff99\">35.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stack(s) of <span style=\"color:#bf9ef6\">Destiny: Localized Rainstorm</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Localized Rainstorm</span>: Next Rainstorm Damage +<span style=\"color:#99ff99\">45.0%</span>.",
     "18": "Rainstorm Damage +<span style=\"color:#99ff99\">1.0%</span>.",
     "19": "Rainstorm Damage +<span style=\"color:#99ff99\">1.0%</span>.",
     "20": "Rainstorm Damage +<span style=\"color:#99ff99\">1.0%</span>."
@@ -5289,7 +5289,7 @@
    "effects": {
     "10": "Ursine Windup Damage +6.0%.",
     "14": "On Destiny activation, Defense -12%to foes within 24 meters for 8s. Ursine Windup Damage +8.0%.",
-    "17": "On Destiny activation, gain the Destiny: Bear Fist effect for 10.0s.\nDestiny: Bear Fist: Next Ursine Windup Damage +10.0%. Removed upon using Ursine Windup.",
+    "17": "On Destiny activation, gain the Destiny: Bear Fist effect for 10.0s.\nDestiny: Bear Fist: Next Ursine Windup Damage +13.0%. Removed upon using Ursine Windup.",
     "18": "Ursine Windup Damage +0.35%.",
     "19": "Ursine Windup Damage +0.35%.",
     "20": "Ursine Windup Damage +0.35%."
@@ -5297,7 +5297,7 @@
    "effectsHtml": {
     "10": "Ursine Windup Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Defense -<span style=\"color:#99ff99\">12%</span>to foes within <span style=\"color:#ffff99\">24 meters</span> for <span style=\"color:#ffff99\">8s</span>. Ursine Windup Damage +<span style=\"color:#99ff99\">8.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Bear Fist</span> effect for <span style=\"color:#ffff99\">10.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Bear Fist</span>: Next Ursine Windup Damage +<span style=\"color:#99ff99\">10.0%</span>. Removed upon using Ursine Windup.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Bear Fist</span> effect for <span style=\"color:#ffff99\">10.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Bear Fist</span>: Next Ursine Windup Damage +<span style=\"color:#99ff99\">13.0%</span>. Removed upon using Ursine Windup.",
     "18": "Ursine Windup Damage +<span style=\"color:#99ff99\">0.35%</span>.",
     "19": "Ursine Windup Damage +<span style=\"color:#99ff99\">0.35%</span>.",
     "20": "Ursine Windup Damage +<span style=\"color:#99ff99\">0.35%</span>."
@@ -5382,7 +5382,7 @@
    "effects": {
     "10": "Holding Skill Damage +6.0%.",
     "14": "On Destiny activation, the Rage effect triggers for 20.0s.\nRage: Atk. Power +24.0%.",
-    "17": "On Destiny activation, gain the Destiny: Holding Edge effect.\nDestiny: Holding Edge: Holding Skill Damage +24.0%. This effect disappears after one use.",
+    "17": "On Destiny activation, gain the Destiny: Holding Edge effect.\nDestiny: Holding Edge: Holding Skill Damage +27.0%. This effect disappears after one use.",
     "18": "Holding Skill Damage +0.6%.",
     "19": "Holding Skill Damage +0.6%.",
     "20": "Holding Skill Damage +0.6%."
@@ -5390,7 +5390,7 @@
    "effectsHtml": {
     "10": "Holding Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, the <span style=\"color:#ffff99\">Rage</span> effect triggers for <span style=\"color:#ffff99\">20.0s</span>.<br><span style=\"color:#ffff99\">Rage</span>: Atk. Power +<span style=\"color:#99ff99\">24.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Holding Edge</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Holding Edge</span>: Holding Skill Damage +<span style=\"color:#99ff99\">24.0%</span>. This effect disappears after one use.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Holding Edge</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Holding Edge</span>: Holding Skill Damage +<span style=\"color:#99ff99\">27.0%</span>. This effect disappears after one use.",
     "18": "Holding Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "19": "Holding Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "20": "Holding Skill Damage +<span style=\"color:#99ff99\">0.6%</span>."
@@ -5661,7 +5661,7 @@
    "effects": {
     "10": "Atk. Speed +20%.",
     "14": "On Destiny activation, gain the Destiny: Jumper effect for 20.0s.\nDestiny: Jumper: On Normal Skill use, Jump Barrage cooldown -20.0%. On Jump Barrage use, Pressurized Heatbomb and Multi-Rocket Launcher cooldown -20.0%.",
-    "17": "On Destiny activation, next Pressurized Heatbomb or Multi-Rocket Launcher Damage +35.0%.",
+    "17": "On Destiny activation, next Pressurized Heatbomb or Multi-Rocket Launcher Damage +38.0%.",
     "18": "Normal Skill Damage +0.16%.",
     "19": "Normal Skill Damage +0.16%.",
     "20": "Normal Skill Damage +0.16%."
@@ -5669,7 +5669,7 @@
    "effectsHtml": {
     "10": "Atk. Speed +<span style=\"color:#99ff99\">20%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Jumper</span> effect for <span style=\"color:#ffff99\">20.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Jumper</span>: On Normal Skill use, Jump Barrage cooldown -<span style=\"color:#99ff99\">20.0%</span>. On Jump Barrage use, Pressurized Heatbomb and Multi-Rocket Launcher cooldown -<span style=\"color:#99ff99\">20.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Pressurized Heatbomb or Multi-Rocket Launcher Damage +<span style=\"color:#99ff99\">35.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Pressurized Heatbomb or Multi-Rocket Launcher Damage +<span style=\"color:#99ff99\">38.0%</span>.",
     "18": "Normal Skill Damage +<span style=\"color:#99ff99\">0.16%</span>.",
     "19": "Normal Skill Damage +<span style=\"color:#99ff99\">0.16%</span>.",
     "20": "Normal Skill Damage +<span style=\"color:#99ff99\">0.16%</span>."
@@ -5909,7 +5909,7 @@
    "effects": {
     "10": "Ancient Elemental Skill Damage (excluding Hyper Awakening Techniques) +3.0%.",
     "14": "On Destiny activation, gain the Destiny: Ancient Elemental effect, which repeats the last used Ancient Elemental Skill with increased Damage.\nDestiny: Ancient Elemental: Damage of Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir +145.0%, 35.0%, 20.0%, 10.0%, 40.0% respectively. (No Damage increase if no Ancient Elemental Skill was used recently.)",
-    "17": "On Destiny activation, Elemental Wings Cooldown -2.0s. Damage Bonus of Destiny: Ancient Elemental applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to 145.0%, 35.0%, 20.0%, 10.0%, 40.0% respectively.",
+    "17": "On Destiny activation, Elemental Wings Cooldown -2.0s. Damage Bonus of Destiny: Ancient Elemental applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to 155.0%, 68.0%, 52.0%, 36.0%, 56.0% respectively.",
     "18": "Akir Damage +1.3%.",
     "19": "Akir Damage +1.3%.",
     "20": "Akir Damage +1.3%."
@@ -5917,7 +5917,7 @@
    "effectsHtml": {
     "10": "Ancient Elemental Skill Damage (excluding Hyper Awakening Techniques) +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span> effect, which repeats the last used Ancient Elemental Skill with increased Damage.<br><span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span>: Damage of Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir +<span style=\"color:#99ff99\">145.0%</span>, <span style=\"color:#99ff99\">35.0%</span>, <span style=\"color:#99ff99\">20.0%</span>, <span style=\"color:#99ff99\">10.0%</span>, <span style=\"color:#99ff99\">40.0%</span> respectively. (No Damage increase if no Ancient Elemental Skill was used recently.)",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Elemental Wings Cooldown -<span style=\"color:#99ff99\">2.0s</span>. Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span> applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to <span style=\"color:#99ff99\">145.0%</span>, <span style=\"color:#99ff99\">35.0%</span>, <span style=\"color:#99ff99\">20.0%</span>, <span style=\"color:#99ff99\">10.0%</span>, <span style=\"color:#99ff99\">40.0%</span> respectively.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Elemental Wings Cooldown -<span style=\"color:#99ff99\">2.0s</span>. Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span> applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to <span style=\"color:#99ff99\">155.0%</span>, <span style=\"color:#99ff99\">68.0%</span>, <span style=\"color:#99ff99\">52.0%</span>, <span style=\"color:#99ff99\">36.0%</span>, <span style=\"color:#99ff99\">56.0%</span> respectively.",
     "18": "Akir Damage +<span style=\"color:#99ff99\">1.3%</span>.",
     "19": "Akir Damage +<span style=\"color:#99ff99\">1.3%</span>.",
     "20": "Akir Damage +<span style=\"color:#99ff99\">1.3%</span>."
@@ -6002,7 +6002,7 @@
    "effects": {
     "10": "Lightning Skill and Frost Skill Damage +2.2%.",
     "14": "On Destiny activation, gain the Destiny: Condense effect for 30.0s. \nDestiny: Condense: On Holding Skill use, consumes the Destiny: Condense effect. Holding Speed +30.0%. Damage +45.0%.",
-    "17": "Destiny: Condense Damage Bonus +45.0%.",
+    "17": "Destiny: Condense Damage Bonus +84.0%.",
     "18": "Holding Skill Damage +0.4%.",
     "19": "Holding Skill Damage +0.4%.",
     "20": "Holding Skill Damage +0.4%."
@@ -6010,7 +6010,7 @@
    "effectsHtml": {
     "10": "Lightning Skill and Frost Skill Damage +<span style=\"color:#99ff99\">2.2%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Condense</span> effect for <span style=\"color:#ffff99\">30.0</span>s. <br><span style=\"color:#bf9ef6\">Destiny: Condense</span>: On Holding Skill use, consumes the <span style=\"color:#bf9ef6\">Destiny: Condense</span> effect. Holding Speed +<span style=\"color:#99ff99\">30.0%</span>. Damage +<span style=\"color:#99ff99\">45.0%</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Condense</span> Damage Bonus +<span style=\"color:#99ff99\">45.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Condense</span> Damage Bonus +<span style=\"color:#99ff99\">84.0%</span>.",
     "18": "Holding Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Holding Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Holding Skill Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -6157,7 +6157,7 @@
    "effects": {
     "10": "Wiping Wind and Scorching Sun Damage +4.0%.",
     "14": "On Destiny activation, gain the Destiny: Sun and Wind effect.\nDestiny: Sun and Wind: Next Wiping Wind Damage +35.0%. Removed upon using Wiping Wind.",
-    "17": "Changes Destiny: Sun and Wind effect's Damage Bonus to 35.0%.",
+    "17": "Changes Destiny: Sun and Wind effect's Damage Bonus to 74.0%.",
     "18": "Wiping Wind Damage +0.8%.",
     "19": "Wiping Wind Damage +0.8%.",
     "20": "Wiping Wind Damage +0.8%."
@@ -6165,7 +6165,7 @@
    "effectsHtml": {
     "10": "Wiping Wind and Scorching Sun Damage +<span style=\"color:#99ff99\">4.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span>: Next Wiping Wind Damage +<span style=\"color:#99ff99\">35.0%</span>. Removed upon using Wiping Wind.",
-    "17": "Changes <span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span> effect's Damage Bonus to <span style=\"color:#99ff99\">35.0%</span>.",
+    "17": "Changes <span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span> effect's Damage Bonus to <span style=\"color:#99ff99\">74.0%</span>.",
     "18": "Wiping Wind Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "19": "Wiping Wind Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "20": "Wiping Wind Damage +<span style=\"color:#99ff99\">0.8%</span>."
@@ -10559,7 +10559,7 @@
    "effects": {
     "10": "Normal Skill Damage +6.0%.",
     "14": "Using Earth Collapse activates Destiny.\nOn Ancient Spear use, consume 3 Elemental Orbs to increase Damage by 72.0%. (No Damage increase without Elemental Orbs.)",
-    "17": "On Ancient Spear use, consume 3 Elemental Orbs to increase Damage by 72.0%.",
+    "17": "On Ancient Spear use, consume 3 Elemental Orbs to increase Damage by 89.0%.",
     "18": "Casting Skill Damage +0.4%.",
     "19": "Casting Skill Damage +0.4%.",
     "20": "Casting Skill Damage +0.4%."
@@ -10567,7 +10567,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "Using Earth Collapse activates <span style=\"color:#bf9ef6\">Destiny</span>.<br>On Ancient Spear use, consume <span style=\"color:#ffff99\">3</span> Elemental Orbs to increase Damage by <span style=\"color:#99ff99\">72.0%</span>. (No Damage increase without Elemental Orbs.)",
-    "17": "On Ancient Spear use, consume <span style=\"color:#ffff99\">3</span> Elemental Orbs to increase Damage by <span style=\"color:#99ff99\">72.0%</span>.",
+    "17": "On Ancient Spear use, consume <span style=\"color:#ffff99\">3</span> Elemental Orbs to increase Damage by <span style=\"color:#99ff99\">89.0%</span>.",
     "18": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -10652,7 +10652,7 @@
    "effects": {
     "10": "Casting Control Skill Damage +7.0%.",
     "14": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction 6 time(s), Destiny activates.",
-    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction 6 time(s), Destiny activates.\nNormal Skill Damage +6.0%.",
+    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction 3 time(s), Destiny activates.\nNormal Skill Damage +6.0%.",
     "18": "Casting Control Skill Damage +0.6%.",
     "19": "Casting Control Skill Damage +0.6%.",
     "20": "Casting Control Skill Damage +0.6%."
@@ -10660,7 +10660,7 @@
    "effectsHtml": {
     "10": "Casting Control Skill Damage +<span style=\"color:#99ff99\">7.0%</span>.",
     "14": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction <span style=\"color:#ffff99\">6</span> time(s), <span style=\"color:#bf9ef6\">Destiny</span> activates.",
-    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction <span style=\"color:#ffff99\">6</span> time(s), <span style=\"color:#bf9ef6\">Destiny</span> activates.<br>Normal Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
+    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction <span style=\"color:#ffff99\">3</span> time(s), <span style=\"color:#bf9ef6\">Destiny</span> activates.<br>Normal Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "18": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "19": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "20": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.6%</span>."
@@ -18063,7 +18063,7 @@
    "effects": {
     "10": "Frontal Attack Damage +1.8%.",
     "14": "On Destiny activation, gain the Destiny: Singularity effect.\nDestiny: Singularity: Perfect Swing always hits as a Frontal Attack. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for Destiny: Singularity. Perfect Swing always hits as a Frontal Attack. Damage +0.0%.",
+    "17": "Enhanced effectiveness for Destiny: Singularity. Perfect Swing always hits as a Frontal Attack. Damage +18.0%.",
     "18": "Frontal Attack Damage +0.2%.",
     "19": "Frontal Attack Damage +0.2%.",
     "20": "Frontal Attack Damage +0.2%."
@@ -18071,7 +18071,7 @@
    "effectsHtml": {
     "10": "Frontal Attack Damage +<span style=\"color:#99ff99\">1.8%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Singularity</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Singularity</span>: Perfect Swing always hits as a Frontal Attack. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Singularity</span>. Perfect Swing always hits as a Frontal Attack. Damage +<span style=\"color:#99ff99\">0.0%</span>.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Singularity</span>. Perfect Swing always hits as a Frontal Attack. Damage +<span style=\"color:#99ff99\">18.0%</span>.",
     "18": "Frontal Attack Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Frontal Attack Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Frontal Attack Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -18590,7 +18590,7 @@
    "effects": {
     "10": "On Crit Hit, Damage +2.0%.",
     "14": "On Destiny activation, gain 3 stack(s) of Destiny: Edge of Fate.\nDestiny: Edge of Fate: On Ruin Skill use, consume 1 stack of Destiny: Edge of Fate. Damage +8.0%.",
-    "17": "Number of Destiny: Edge of Fate stacks obtained changes to 5. Ruin Skill Damage Bonus is now 8.0%.",
+    "17": "Number of Destiny: Edge of Fate stacks obtained changes to 5. Ruin Skill Damage Bonus is now 13.0%.",
     "18": "On Crit Hit, Damage +0.2%.",
     "19": "On Crit Hit, Damage +0.2%.",
     "20": "On Crit Hit, Damage +0.2%."
@@ -18598,7 +18598,7 @@
    "effectsHtml": {
     "10": "On Crit Hit, Damage +<span style=\"color:#99ff99\">2.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">3</span> stack(s) of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span>.<br><span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span>: On Ruin Skill use, consume <span style=\"color:#ffff99\">1</span> stack of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span>. Damage +<span style=\"color:#99ff99\">8.0%</span>.",
-    "17": "Number of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span> stacks obtained changes to <span style=\"color:#ffff99\">5</span>. Ruin Skill Damage Bonus is now <span style=\"color:#99ff99\">8.0%</span>.",
+    "17": "Number of <span style=\"color:#bf9ef6\">Destiny: Edge of Fate</span> stacks obtained changes to <span style=\"color:#ffff99\">5</span>. Ruin Skill Damage Bonus is now <span style=\"color:#99ff99\">13.0%</span>.",
     "18": "On Crit Hit, Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "On Crit Hit, Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "On Crit Hit, Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -19055,7 +19055,7 @@
    "effects": {
     "10": "Holy Sword Damage +17.0%.",
     "14": "On Destiny activation, gain the Destiny: Sacred Strike effect.\nDestiny: Sacred Strike: Holy Sword Damage +35.0%. This effect disappears after one use.",
-    "17": "Damage Bonus of Destiny: Sacred Strike increases to 35.0%.",
+    "17": "Damage Bonus of Destiny: Sacred Strike increases to 82.0%.",
     "18": "Holy Sword Damage +0.8%.",
     "19": "Holy Sword Damage +0.8%.",
     "20": "Holy Sword Damage +0.8%."
@@ -19063,7 +19063,7 @@
    "effectsHtml": {
     "10": "Holy Sword Damage +<span style=\"color:#99ff99\">17.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span>: Holy Sword Damage +<span style=\"color:#99ff99\">35.0%</span>. This effect disappears after one use.",
-    "17": "Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span> increases to <span style=\"color:#99ff99\">35.0%</span>.",
+    "17": "Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Sacred Strike</span> increases to <span style=\"color:#99ff99\">82.0%</span>.",
     "18": "Holy Sword Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "19": "Holy Sword Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "20": "Holy Sword Damage +<span style=\"color:#99ff99\">0.8%</span>."
@@ -19117,7 +19117,7 @@
    "effects": {
     "10": "Holy Blade Skill Damage +3.0%.",
     "14": "On Destiny activation, gain 3 stacks of Destiny: Prayer.\nDestiny: Prayer: Holy Blade Skill Damage 10.0%. Consumed when Shining Knight ends.",
-    "17": "On Destiny activation, restore 15.0% MP. Holy Blade Skill Damage Bonus of Destiny: Prayer changes to 10.0%.",
+    "17": "On Destiny activation, restore 15.0% MP. Holy Blade Skill Damage Bonus of Destiny: Prayer changes to 19.5%.",
     "18": "Holy Blade Skill Damage +0.3%.",
     "19": "Holy Blade Skill Damage +0.3%.",
     "20": "Holy Blade Skill Damage +0.3%."
@@ -19125,7 +19125,7 @@
    "effectsHtml": {
     "10": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#99ff99\">3</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Prayer</span>.<br><span style=\"color:#bf9ef6\">Destiny: Prayer</span>: Holy Blade Skill Damage <span style=\"color:#99ff99\">10.0%</span>. Consumed when Shining Knight ends.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, restore <span style=\"color:#99ff99\">15.0%</span> MP. Holy Blade Skill Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Prayer</span> changes to <span style=\"color:#99ff99\">10.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, restore <span style=\"color:#99ff99\">15.0%</span> MP. Holy Blade Skill Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Prayer</span> changes to <span style=\"color:#99ff99\">19.5%</span>.",
     "18": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">0.3%</span>.",
     "19": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">0.3%</span>.",
     "20": "Holy Blade Skill Damage +<span style=\"color:#99ff99\">0.3%</span>."
@@ -19582,7 +19582,7 @@
    "effects": {
     "10": "Casting Control Skill Damage +2.0%.",
     "14": "Cannot gain Arcane Magick to max, but on Destiny activation, gain the Destiny: Incomplete Combustion effect which lasts for the duration of Magick Enhancement.\nDestiny: Incomplete Combustion: Crit Rate +10.0% and Doomsday, Explosion, and Punishing Strike Damage +125.0%.",
-    "17": "Destiny: Incomplete Combustion Damage Bonus increases to 125.0%.",
+    "17": "Destiny: Incomplete Combustion Damage Bonus increases to 145.0%.",
     "18": "Casting Control Skill Damage +0.2%.",
     "19": "Casting Control Skill Damage +0.2%.",
     "20": "Casting Control Skill Damage +0.2%."
@@ -19590,7 +19590,7 @@
    "effectsHtml": {
     "10": "Casting Control Skill Damage +<span style=\"color:#99ff99\">2.0%</span>.",
     "14": "Cannot gain Arcane Magick to max, but on <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span> effect which lasts for the duration of Magick Enhancement.<br><span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span>: Crit Rate +<span style=\"color:#99ff99\">10.0%</span> and Doomsday, Explosion, and Punishing Strike Damage +<span style=\"color:#99ff99\">125.0%</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span> Damage Bonus increases to <span style=\"color:#99ff99\">125.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Incomplete Combustion</span> Damage Bonus increases to <span style=\"color:#99ff99\">145.0%</span>.",
     "18": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -19644,7 +19644,7 @@
    "effects": {
     "10": "Demon Skill Damage +1.8%.",
     "14": "Shadowburst Meter Gain -50.0%. On Destiny activation, recover 100% of Shadowburst Meter and 1 stack of Destiny: Sinister. (Max 3 stacks)\nDestiny: Sinister: Blood Demonic Clone Damage +7.0%.",
-    "17": "On Destiny activation, gain 2 stacks of Destiny: Sinister instead. Also, the max stack count increases to 6, and Blood Demonic Clone Damage +7.0% per stack.",
+    "17": "On Destiny activation, gain 2 stacks of Destiny: Sinister instead. Also, the max stack count increases to 6, and Blood Demonic Clone Damage +8.0% per stack.",
     "18": "Demon Skill Damage +0.2%.",
     "19": "Demon Skill Damage +0.2%.",
     "20": "Demon Skill Damage +0.2%."
@@ -19652,7 +19652,7 @@
    "effectsHtml": {
     "10": "Demon Skill Damage +<span style=\"color:#99ff99\">1.8%</span>.",
     "14": "Shadowburst Meter Gain -<span style=\"color:#ff9999\">50.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, recover <span style=\"color:#99ff99\">100%</span> of Shadowburst Meter and <span style=\"color:#ffff99\">1</span> stack of <span style=\"color:#bf9ef6\">Destiny: Sinister</span>. (Max <span style=\"color:#ffff99\">3</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Sinister</span>: Blood Demonic Clone Damage +<span style=\"color:#99ff99\">7.0%</span>.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Sinister</span> instead. Also, the max stack count increases to <span style=\"color:#ffff99\">6</span>, and Blood Demonic Clone Damage +<span style=\"color:#99ff99\">7.0%</span> per stack.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#ffff99\">2</span> stacks of <span style=\"color:#bf9ef6\">Destiny: Sinister</span> instead. Also, the max stack count increases to <span style=\"color:#ffff99\">6</span>, and Blood Demonic Clone Damage +<span style=\"color:#99ff99\">8.0%</span> per stack.",
     "18": "Demon Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Demon Skill Damage +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Demon Skill Damage +<span style=\"color:#99ff99\">0.2%</span>."
@@ -20016,7 +20016,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "Normal Skill Damage -40.0%. On Destiny activation, cooldown of Brutal Impact is reset, and gain the Destiny: Rage effect for the duration of Burst Mode.\nDestiny: Rage: On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +25.0%, proportional to consumed Fury up to 80%.",
-    "17": "Fury Meter Gain +15.0%.\nEnhanced Destiny: Rage effectiveness. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +25.0%, proportional to consumed Fury up to 80%.",
+    "17": "Fury Meter Gain +15.0%.\nEnhanced Destiny: Rage effectiveness. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +50.0%, proportional to consumed Fury up to 80%.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
     "20": "Damage to foes +0.2%."
@@ -20024,7 +20024,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "Normal Skill Damage -<span style=\"color:#ff9999\">40.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, cooldown of Brutal Impact is reset, and gain the <span style=\"color:#bf9ef6\">Destiny: Rage</span> effect for the duration of Burst Mode.<br><span style=\"color:#bf9ef6\">Destiny: Rage</span>: On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +<span style=\"color:#99ff99\">25.0%</span>, proportional to consumed Fury up to <span style=\"color:#ffff99\">80%</span>.",
-    "17": "Fury Meter Gain +<span style=\"color:#99ff99\">15.0%</span>.<br>Enhanced <span style=\"color:#bf9ef6\">Destiny: Rage</span> effectiveness. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +<span style=\"color:#99ff99\">25.0%</span>, proportional to consumed Fury up to <span style=\"color:#ffff99\">80%</span>.",
+    "17": "Fury Meter Gain +<span style=\"color:#99ff99\">15.0%</span>.<br>Enhanced <span style=\"color:#bf9ef6\">Destiny: Rage</span> effectiveness. On using Brutal Impact in Burst Mode, fully depletes Fury Meter. Damage increases up to +<span style=\"color:#99ff99\">50.0%</span>, proportional to consumed Fury up to <span style=\"color:#ffff99\">80%</span>.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -20667,7 +20667,7 @@
    "effects": {
     "10": "Piercing Wind Damage +8.0%.",
     "14": "On Destiny activation, gain the Destiny: Wind Blade effect.\nDestiny: Wind Blade: Next Piercing Wind Damage +25.0%. Removed upon using Piercing Wind.",
-    "17": "On Destiny activation, next Piercing Wind cast grants Push Immunity. Destiny: Wind Blade effect Damage Bonus changed to 25.0%.",
+    "17": "On Destiny activation, next Piercing Wind cast grants Push Immunity. Destiny: Wind Blade effect Damage Bonus changed to 40.0%.",
     "18": "Piercing Wind Damage +0.5%.",
     "19": "Piercing Wind Damage +0.5%.",
     "20": "Piercing Wind Damage +0.5%."
@@ -20675,7 +20675,7 @@
    "effectsHtml": {
     "10": "Piercing Wind Damage +<span style=\"color:#99ff99\">8.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Wind Blade</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Wind Blade</span>: Next Piercing Wind Damage +<span style=\"color:#99ff99\">25.0%</span>. Removed upon using Piercing Wind.",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Piercing Wind cast grants Push Immunity. <span style=\"color:#bf9ef6\">Destiny: Wind Blade</span> effect Damage Bonus changed to <span style=\"color:#99ff99\">25.0%</span>.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, next Piercing Wind cast grants Push Immunity. <span style=\"color:#bf9ef6\">Destiny: Wind Blade</span> effect Damage Bonus changed to <span style=\"color:#99ff99\">40.0%</span>.",
     "18": "Piercing Wind Damage +<span style=\"color:#99ff99\">0.5%</span>.",
     "19": "Piercing Wind Damage +<span style=\"color:#99ff99\">0.5%</span>.",
     "20": "Piercing Wind Damage +<span style=\"color:#99ff99\">0.5%</span>."
@@ -20760,7 +20760,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "Abaddon's Flame Damage -90.0%. On Destiny activation, gain the Destiny: Red Wings effect for 30.0s.\nDestiny: Red Wings: On Avenging Spear use, consume the effect. Damage +70.0%.",
-    "17": "Destiny: Red Wings effect is enhanced. Damage Bonus changed to 70.0%.",
+    "17": "Destiny: Red Wings effect is enhanced. Damage Bonus changed to 132.0%.",
     "18": "Incarnation Skill Damage +0.23%.",
     "19": "Incarnation Skill Damage +0.23%.",
     "20": "Incarnation Skill Damage +0.23%."
@@ -20768,7 +20768,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "Abaddon's Flame Damage -<span style=\"color:#ff9999\">90.0%</span>. On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Red Wings</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Red Wings</span>: On Avenging Spear use, consume the effect. Damage +<span style=\"color:#99ff99\">70.0%</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Red Wings</span> effect is enhanced. Damage Bonus changed to <span style=\"color:#99ff99\">70.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Red Wings</span> effect is enhanced. Damage Bonus changed to <span style=\"color:#99ff99\">132.0%</span>.",
     "18": "Incarnation Skill Damage +<span style=\"color:#99ff99\">0.23%</span>.",
     "19": "Incarnation Skill Damage +<span style=\"color:#99ff99\">0.23%</span>.",
     "20": "Incarnation Skill Damage +<span style=\"color:#99ff99\">0.23%</span>."
@@ -20822,7 +20822,7 @@
    "effects": {
     "10": "Dark Rush Damage +15.0%.",
     "14": "On Destiny activation, gain Destiny: Dark Power.\nDestiny: Dark Power: Dark Rush Damage +40.0%. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for Destiny: Dark Power. Dark Rush always triggers Back Attack. The increased Damage is changed to 40.0%.",
+    "17": "Enhanced effectiveness for Destiny: Dark Power. Dark Rush always triggers Back Attack. The increased Damage is changed to 70.0%.",
     "18": "Dark Rush Damage +1.5%.",
     "19": "Dark Rush Damage +1.5%.",
     "20": "Dark Rush Damage +1.5%."
@@ -20830,7 +20830,7 @@
    "effectsHtml": {
     "10": "Dark Rush Damage +<span style=\"color:#99ff99\">15.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain <span style=\"color:#bf9ef6\">Destiny: Dark Power</span>.<br><span style=\"color:#bf9ef6\">Destiny: Dark Power</span>: Dark Rush Damage +<span style=\"color:#99ff99\">40.0%</span>. This effect disappears after one use.",
-    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Dark Power</span>. Dark Rush always triggers <span style=\"color:#ffff99\">Back Attack</span>. The increased Damage is changed to <span style=\"color:#99ff99\">40.0%</span>.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Dark Power</span>. Dark Rush always triggers <span style=\"color:#ffff99\">Back Attack</span>. The increased Damage is changed to <span style=\"color:#99ff99\">70.0%</span>.",
     "18": "Dark Rush Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "19": "Dark Rush Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "20": "Dark Rush Damage +<span style=\"color:#99ff99\">1.5%</span>."
@@ -21876,7 +21876,7 @@
    "effects": {
     "10": "Damage to foes +1.5%.",
     "14": "On Destiny activation, gain theDestiny: Unpredictable effect.\nDestiny: Unpredictable: One of the 8 skills registered in Normal Skill Slots (excluding Hyper Awakening Techniques) is randomly selected, and its cooldown is reset. If it's a stacking skill, all stacks are charged. MP is immediately recovered by 20.0%.",
-    "17": "Damage to foes +2.0%.\nDestiny: Unpredictable: Selected skill gains a 1 time 0.0% Damage Increase effect until the next Destiny activation.",
+    "17": "Damage to foes +2.0%.\nDestiny: Unpredictable: Selected skill gains a 1 time 7.0% Damage Increase effect until the next Destiny activation.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
     "20": "Damage to foes +0.2%."
@@ -21884,7 +21884,7 @@
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the<span style=\"color:#bf9ef6\">Destiny: Unpredictable</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Unpredictable</span>: One of the <span style=\"color:#ffff99\">8</span> skills registered in Normal Skill Slots (excluding Hyper Awakening Techniques) is randomly selected, and its cooldown is reset. If it's a stacking skill, all stacks are charged. MP is immediately recovered by <span style=\"color:#99ff99\">20.0%</span>.",
-    "17": "Damage to foes +<span style=\"color:#99ff99\">2.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny: Unpredictable</span>: Selected skill gains a <span style=\"color:#ffff99\">1</span> time <span style=\"color:#99ff99\">0.0%</span> Damage Increase effect until the next <span style=\"color:#bf9ef6\">Destiny</span> activation.",
+    "17": "Damage to foes +<span style=\"color:#99ff99\">2.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny: Unpredictable</span>: Selected skill gains a <span style=\"color:#ffff99\">1</span> time <span style=\"color:#99ff99\">7.0%</span> Damage Increase effect until the next <span style=\"color:#bf9ef6\">Destiny</span> activation.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -22279,7 +22279,7 @@
    "effects": {
     "10": "Normal Skill Damage +6.0%.",
     "14": "On Destiny activation, gain the Destiny: Ancient Legacy effect.\nDestiny: Ancient Legacy: On Ancient Spear use, consume Destiny: Ancient Legacy to increase Damage by 30.0%.",
-    "17": "Ancient Spear Damage Bonus of Destiny: Ancient Legacy increases to 30.0%.",
+    "17": "Ancient Spear Damage Bonus of Destiny: Ancient Legacy increases to 55.0%.",
     "18": "Casting Skill Damage +0.4%.",
     "19": "Casting Skill Damage +0.4%.",
     "20": "Casting Skill Damage +0.4%."
@@ -22287,7 +22287,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span>: On Ancient Spear use, consume <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> to increase Damage by <span style=\"color:#99ff99\">30.0%</span>.",
-    "17": "Ancient Spear Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> increases to <span style=\"color:#99ff99\">30.0%</span>.",
+    "17": "Ancient Spear Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Legacy</span> increases to <span style=\"color:#99ff99\">55.0%</span>.",
     "18": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -23209,7 +23209,7 @@
    "effects": {
     "10": "Ancient Elemental Skill Damage (excluding Hyper Awakening Techniques) +3.0%.",
     "14": "On Destiny activation, gain the Destiny: Ancient Elemental effect, which repeats the last used Ancient Elemental Skill with increased Damage.\nDestiny: Ancient Elemental: Damage of Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir +145.0%, 35.0%, 20.0%, 10.0%, 40.0% respectively. (No Damage increase if no Ancient Elemental Skill was used recently.)",
-    "17": "On Destiny activation, Elemental Wings Cooldown -2.0s. Damage Bonus of Destiny: Ancient Elemental applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to 145.0%, 35.0%, 20.0%, 10.0%, 40.0% respectively.",
+    "17": "On Destiny activation, Elemental Wings Cooldown -2.0s. Damage Bonus of Destiny: Ancient Elemental applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to 145.0%, 68.0%, 52.0%, 36.0%, 48.0% respectively.",
     "18": "Akir Damage +1.3%.",
     "19": "Akir Damage +1.3%.",
     "20": "Akir Damage +1.3%."
@@ -23217,7 +23217,7 @@
    "effectsHtml": {
     "10": "Ancient Elemental Skill Damage (excluding Hyper Awakening Techniques) +<span style=\"color:#99ff99\">3.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span> effect, which repeats the last used Ancient Elemental Skill with increased Damage.<br><span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span>: Damage of Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir +<span style=\"color:#99ff99\">145.0%</span>, <span style=\"color:#99ff99\">35.0%</span>, <span style=\"color:#99ff99\">20.0%</span>, <span style=\"color:#99ff99\">10.0%</span>, <span style=\"color:#99ff99\">40.0%</span> respectively. (No Damage increase if no Ancient Elemental Skill was used recently.)",
-    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Elemental Wings Cooldown -<span style=\"color:#99ff99\">2.0s</span>. Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span> applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to <span style=\"color:#99ff99\">145.0%</span>, <span style=\"color:#99ff99\">35.0%</span>, <span style=\"color:#99ff99\">20.0%</span>, <span style=\"color:#99ff99\">10.0%</span>, <span style=\"color:#99ff99\">40.0%</span> respectively.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, Elemental Wings Cooldown -<span style=\"color:#99ff99\">2.0s</span>. Damage Bonus of <span style=\"color:#bf9ef6\">Destiny: Ancient Elemental</span> applied to Osh, Alimaji, Phoenix, Jahia & Ligheas, and Akir changes to <span style=\"color:#99ff99\">145.0%</span>, <span style=\"color:#99ff99\">68.0%</span>, <span style=\"color:#99ff99\">52.0%</span>, <span style=\"color:#99ff99\">36.0%</span>, <span style=\"color:#99ff99\">48.0%</span> respectively.",
     "18": "Akir Damage +<span style=\"color:#99ff99\">1.3%</span>.",
     "19": "Akir Damage +<span style=\"color:#99ff99\">1.3%</span>.",
     "20": "Akir Damage +<span style=\"color:#99ff99\">1.3%</span>."
@@ -23302,7 +23302,7 @@
    "effects": {
     "10": "Lightning Skill and Frost Skill Damage +2.2%.",
     "14": "On Destiny activation, gain the Destiny: Condense effect for 30.0s. \nDestiny: Condense: On Holding Skill use, consumes the Destiny: Condense effect. Holding Speed +30.0%. Damage +45.0%.",
-    "17": "Destiny: Condense Damage Bonus +45.0%.",
+    "17": "Destiny: Condense Damage Bonus +78.0%.",
     "18": "Holding Skill Damage +0.4%.",
     "19": "Holding Skill Damage +0.4%.",
     "20": "Holding Skill Damage +0.4%."
@@ -23310,7 +23310,7 @@
    "effectsHtml": {
     "10": "Lightning Skill and Frost Skill Damage +<span style=\"color:#99ff99\">2.2%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Condense</span> effect for <span style=\"color:#ffff99\">30.0</span>s. <br><span style=\"color:#bf9ef6\">Destiny: Condense</span>: On Holding Skill use, consumes the <span style=\"color:#bf9ef6\">Destiny: Condense</span> effect. Holding Speed +<span style=\"color:#99ff99\">30.0%</span>. Damage +<span style=\"color:#99ff99\">45.0%</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny: Condense</span> Damage Bonus +<span style=\"color:#99ff99\">45.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny: Condense</span> Damage Bonus +<span style=\"color:#99ff99\">78.0%</span>.",
     "18": "Holding Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Holding Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Holding Skill Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -23457,7 +23457,7 @@
    "effects": {
     "10": "Wiping Wind and Scorching Sun Damage +4.0%.",
     "14": "On Destiny activation, gain the Destiny: Sun and Wind effect.\nDestiny: Sun and Wind: Next Wiping Wind Damage +35.0%. Removed upon using Wiping Wind.",
-    "17": "Changes Destiny: Sun and Wind effect's Damage Bonus to 35.0%.",
+    "17": "Changes Destiny: Sun and Wind effect's Damage Bonus to 66.0%.",
     "18": "Wiping Wind Damage +0.8%.",
     "19": "Wiping Wind Damage +0.8%.",
     "20": "Wiping Wind Damage +0.8%."
@@ -23465,7 +23465,7 @@
    "effectsHtml": {
     "10": "Wiping Wind and Scorching Sun Damage +<span style=\"color:#99ff99\">4.0%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span>: Next Wiping Wind Damage +<span style=\"color:#99ff99\">35.0%</span>. Removed upon using Wiping Wind.",
-    "17": "Changes <span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span> effect's Damage Bonus to <span style=\"color:#99ff99\">35.0%</span>.",
+    "17": "Changes <span style=\"color:#bf9ef6\">Destiny: Sun and Wind</span> effect's Damage Bonus to <span style=\"color:#99ff99\">66.0%</span>.",
     "18": "Wiping Wind Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "19": "Wiping Wind Damage +<span style=\"color:#99ff99\">0.8%</span>.",
     "20": "Wiping Wind Damage +<span style=\"color:#99ff99\">0.8%</span>."
@@ -27859,7 +27859,7 @@
    "effects": {
     "10": "Normal Skill Damage +6.0%.",
     "14": "Using Earth Collapse activates Destiny.\nOn Ancient Spear use, consume 3 Elemental Orbs to increase Damage by 72.0%. (No Damage increase without Elemental Orbs.)",
-    "17": "On Ancient Spear use, consume 3 Elemental Orbs to increase Damage by 72.0%.",
+    "17": "On Ancient Spear use, consume 3 Elemental Orbs to increase Damage by 85.0%.",
     "18": "Casting Skill Damage +0.4%.",
     "19": "Casting Skill Damage +0.4%.",
     "20": "Casting Skill Damage +0.4%."
@@ -27867,7 +27867,7 @@
    "effectsHtml": {
     "10": "Normal Skill Damage +<span style=\"color:#99ff99\">6.0%</span>.",
     "14": "Using Earth Collapse activates <span style=\"color:#bf9ef6\">Destiny</span>.<br>On Ancient Spear use, consume <span style=\"color:#ffff99\">3</span> Elemental Orbs to increase Damage by <span style=\"color:#99ff99\">72.0%</span>. (No Damage increase without Elemental Orbs.)",
-    "17": "On Ancient Spear use, consume <span style=\"color:#ffff99\">3</span> Elemental Orbs to increase Damage by <span style=\"color:#99ff99\">72.0%</span>.",
+    "17": "On Ancient Spear use, consume <span style=\"color:#ffff99\">3</span> Elemental Orbs to increase Damage by <span style=\"color:#99ff99\">85.0%</span>.",
     "18": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Casting Skill Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -27952,7 +27952,7 @@
    "effects": {
     "10": "Casting Control Skill Damage +7.0%.",
     "14": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction 6 time(s), Destiny activates.",
-    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction 6 time(s), Destiny activates.\nNormal Skill Damage +4.0%.",
+    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction 3 time(s), Destiny activates.\nNormal Skill Damage +4.0%.",
     "18": "Casting Control Skill Damage +0.6%.",
     "19": "Casting Control Skill Damage +0.6%.",
     "20": "Casting Control Skill Damage +0.6%."
@@ -27960,7 +27960,7 @@
    "effectsHtml": {
     "10": "Casting Control Skill Damage +<span style=\"color:#99ff99\">7.0%</span>.",
     "14": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction <span style=\"color:#ffff99\">6</span> time(s), <span style=\"color:#bf9ef6\">Destiny</span> activates.",
-    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction <span style=\"color:#ffff99\">6</span> time(s), <span style=\"color:#bf9ef6\">Destiny</span> activates.<br>Normal Skill Damage +<span style=\"color:#99ff99\">4.0%</span>.",
+    "17": "Upon using Energy Discharge, Squall, Reverse Gravity, and Esoteric Reaction <span style=\"color:#ffff99\">3</span> time(s), <span style=\"color:#bf9ef6\">Destiny</span> activates.<br>Normal Skill Damage +<span style=\"color:#99ff99\">4.0%</span>.",
     "18": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "19": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.6%</span>.",
     "20": "Casting Control Skill Damage +<span style=\"color:#99ff99\">0.6%</span>."

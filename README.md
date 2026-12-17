@@ -255,7 +255,7 @@ lists, links, `**bold**` and `<s>strike</s>` can be used in prose sections.
 | `Icon` | Inline minimap icon with its name — `<Icon name="Legion Raid" />` (see [Minimap icons](#minimap-icons)) |
 | `GemRow` | Gem priority card (`type="dmg" \| "cdr"`, `steps=[…]` — skill icons resolved from the refs, each with a tooltip) |
 | `DpsDistribution` | Bar + donut Chart.js charts (`data=[{label,value,color,icon}]`; `icon` resolved from `label` when omitted) |
-| `Rotation` + `RotationCard` | Rotation cards (`steps`, `highlight`, note slot — icons resolved from the refs, each with a tooltip) |
+| `Rotation` + `RotationCard` | Rotation cards (`steps`, `highlight`, note slot — icons resolved from the refs, each with a tooltip). Steps can be battle items too: `{ item: 'Atropine Potion' }` (`id` / `grade` optional), or just the item's name when no skill shares it |
 | `Faq` + `FaqItem` | Accordion (`<FaqItem q="Question">answer</FaqItem>`) |
 | `Resources` + `Resource` | Resource link list with `notes` |
 
@@ -589,6 +589,35 @@ npm run data:map-icons       # add --check-cdn to HEAD every icon URL
 
 Names come from the game data. Add names it lacks, such as "Chaos Rift", to
 `EXTRA_NAMES` in `scripts/build-map-icons.mjs`.
+
+## 🔀 Short links
+
+The short links of the original Nexus site (`/gl`, `/gunlancer/bus`, `/vykas`, …)
+are defined in two JSON files and built as redirect pages by `src/pages/[...path].astro`.
+
+`src/data/redirects/classes.json`, keyed by class id:
+
+```json
+"gunlancer": {
+  "aliases": ["gunlance", "warlord", "gl"],
+  "legacyGuide": "https://docs.google.com/document/d/…",
+  "links": {
+    "bus": "https://docs.google.com/document/d/…",
+    "sorcsetup": { "url": "https://…", "aliases": ["igniter", "setup"] }
+  }
+}
+```
+
+- `/<class>/`, `/<alias>/` and `/guides/<alias>/` lead to `/guides/<class>/` once the
+  class is published, and to `legacyGuide` while it is `incomplete`.
+- `links` adds `/<class>/<name>/`; a value is a URL, or an object with extra `aliases`.
+
+`src/data/redirects/links.json` holds site-wide links, `"<name>": "<url>"` → `/<name>/`.
+
+Names are lowercase; the 404 page retries mixed-case URLs (`/GL`) in lowercase.
+A destination is an absolute URL or the path of a file in `public/` (e.g. `/raids/vykas.png`).
+The build fails if two links share a path, a link clashes with an article or a site
+route, a class id is unknown, or a local destination is missing.
 
 ## 📖 Documentation
 

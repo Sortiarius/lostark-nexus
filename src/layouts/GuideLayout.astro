@@ -46,6 +46,19 @@ const hasContents = contents.some((build) => build.sections.length > 0);
       <!-- ─── FOOTER ─── -->
       <div class="site-footer">
         <a href="#" class="back-top">↑ Back to Top</a>
+        <!-- Hide Back to Top while the page fits on screen; recheck as content or the window resizes. -->
+        <script is:inline>
+          (function () {
+            var link = document.currentScript.previousElementSibling;
+            var root = document.documentElement;
+            var update = function () {
+              link.hidden = root.scrollHeight <= root.clientHeight + 1;
+            };
+            update();
+            new ResizeObserver(update).observe(document.body);
+            addEventListener('resize', update);
+          })();
+        </script>
       </div>
     </div><!-- /page-wrap -->
   </body>

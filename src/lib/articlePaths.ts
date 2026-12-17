@@ -14,6 +14,10 @@ export const RESERVED_ARTICLE_ROOTS = [
   '_astro',
   'favicon.svg',
   'favicon.ico',
+  // Images that short links in src/data/redirects/ point to.
+  'raids',
+  'info',
+  'classLinks',
 ];
 
 /** Lowercase segments of letters, digits and hyphens, joined by single slashes. */

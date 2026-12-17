@@ -1,0 +1,112 @@
+---
+/**
+ * Redirect page for every redirect of the static build: the short links in
+ * src/data/redirects/ and `redirects` in astro.config.mjs. Needs
+ * `experimental.redirectPage`. In a static build the meta refresh *is* the
+ * redirect, so it must stay; the inline script only leaves sooner.
+ *
+ * Styles are inline so the page paints in the site's colours without waiting
+ * for /css/style.css, and the text fades in late, so a fast redirect only ever
+ * shows the background.
+ */
+import type { RedirectPageProps } from 'astro';
+
+// Astro also builds this file as a plain page (/3xx) with no props; send that one home.
+const { to = '/', delay = 0 } = Astro.props as Partial<RedirectPageProps>;
+const absolute = /^https?:\/\//.test(to);
+const label = absolute ? new URL(to).hostname.replace(/^www\./, '') : to;
+const canonical = absolute || !Astro.site ? to : new URL(to, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`${delay};url=${to}`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Redirecting to {label}</title>
+    {delay === 0 && <script is:inline define:vars={{ to }}>location.replace(to);</script>}
+    <style is:inline>
+      html {
+        background: #0a0b0f;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        color: #c8cad8;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        background:
+          radial-gradient(ellipse 80% 50% at 20% 10%, rgba(123, 94, 167, 0.06) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 80% 80%, rgba(200, 169, 110, 0.04) 0%, transparent 50%),
+          repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255, 255, 255, 0.012) 39px, rgba(255, 255, 255, 0.012) 40px),
+          repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255, 255, 255, 0.008) 39px, rgba(255, 255, 255, 0.008) 40px),
+          #0a0b0f;
+      }
+      .redirect {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 24px;
+        text-align: center;
+        opacity: 0;
+        animation: appear 0.3s ease-out 0.4s forwards;
+      }
+      .redirect img {
+        height: 44px;
+        width: auto;
+        opacity: 0.9;
+      }
+      .redirect-bar {
+        width: 160px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #c8a96e, transparent) 0 0 / 50% 100% no-repeat #2a2d3e;
+        animation: sweep 1.2s ease-in-out infinite;
+      }
+      .redirect p {
+        margin: 0;
+        font-size: 14px;
+        color: #7a7d94;
+      }
+      .redirect a {
+        color: #c8a96e;
+        text-decoration: none;
+      }
+      .redirect a:hover {
+        text-decoration: underline;
+      }
+      @keyframes appear {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes sweep {
+        from {
+          background-position: -100% 0;
+        }
+        to {
+          background-position: 200% 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .redirect-bar {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="redirect">
+      <img src="/images/nexus_trimmed.png" alt="Lost Ark Nexus" />
+      <div class="redirect-bar" aria-hidden="true"></div>
+      <p>Taking you to <a href={to}>{label}</a></p>
+    </main>
+  </body>
+</html>
