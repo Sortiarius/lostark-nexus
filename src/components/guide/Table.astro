@@ -13,9 +13,14 @@ interface Props {
   labelWidth?: string;
   /** Title bar across the top of the whole table. */
   title?: string;
+  /** Caps the table's width, e.g. `600px` or `75%`. Defaults to the full content width. */
+  maxWidth?: string;
+  /** Centres the table horizontally. Only visible when the table is narrower than the page, e.g. with `maxWidth`. */
+  center?: boolean;
 }
 
-const { labelColumn = false, labelWidth, title } = Astro.props;
+const { labelColumn = false, labelWidth, title, maxWidth, center = false } = Astro.props;
+const wrapperStyle = [maxWidth && `max-width:${maxWidth}`, center && 'margin-inline:auto'].filter(Boolean).join(';') || undefined;
 const content = await Astro.slots.render('default');
 const parts = content.split('data-table-row');
 const headOf = (part: string) => part.slice(0, part.indexOf('>'));
@@ -62,7 +67,7 @@ const rendered = parts
   .join('data-table-row');
 ---
 
-<div class="table-scroll">
+<div class="table-scroll" style={wrapperStyle}>
   <div
     class:list={['table-grid']}
     role="table"

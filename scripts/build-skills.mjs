@@ -49,7 +49,7 @@ const GAME = join(ROOT, 'gamedata');
 const OUT = join(ROOT, 'src', 'data', 'skills.json');
 const ICON_CDN = 'https://cdn.ags.lol/icon';
 
-const EXPECTED_SKILLS = 2658;
+const EXPECTED_SKILLS = 2663;
 const checkCdn = process.argv.includes('--check-cdn');
 
 /** Icons the CDN does not serve (verified 2026-06) — reported, not failures:

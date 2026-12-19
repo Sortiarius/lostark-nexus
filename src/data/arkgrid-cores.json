@@ -2003,7 +2003,7 @@
    "effects": {
     "10": "Shock Skill Damage +1.5%.",
     "14": "On Destiny activation, gain the Destiny: Shockwave effect for 15.0s.\nDestiny: Shockwave: Death Rattle Damage -50%. Chain Destruction Fist consumes active Shock Release, Damage +100.0%.",
-    "17": "While Destiny: Shockwave is active, using Fist of the Wind God activates Destiny: Chain Destruction.\nDestiny: Chain Destruction: Chain Destruction Fist Crit Rate +100.0% and Damage +50.0%.",
+    "17": "While Destiny: Shockwave is active, using Fist of the Wind God activates Destiny: Chain Destruction.\nDestiny: Chain Destruction: Chain Destruction Fist Damage +104.0%.",
     "18": "Shock Skill Crit Damage +0.4%.",
     "19": "Shock Skill Crit Damage +0.4%.",
     "20": "Shock Skill Crit Damage +0.4%."
@@ -2011,7 +2011,7 @@
    "effectsHtml": {
     "10": "Shock Skill Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Shockwave</span> effect for <span style=\"color:#ffff99\">15.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Shockwave</span>: Death Rattle Damage -<span style=\"color:#ff9999\">50%</span>. Chain Destruction Fist consumes active Shock Release, Damage +<span style=\"color:#99ff99\">100.0%</span>.",
-    "17": "While <span style=\"color:#bf9ef6\">Destiny: Shockwave</span> is active, using Fist of the Wind God activates <span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>.<br><span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>: Chain Destruction Fist Crit Rate +<span style=\"color:#99ff99\">100.0%</span> and Damage +<span style=\"color:#99ff99\">50.0%</span>.",
+    "17": "While <span style=\"color:#bf9ef6\">Destiny: Shockwave</span> is active, using Fist of the Wind God activates <span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>.<br><span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>: Chain Destruction Fist Damage +<span style=\"color:#99ff99\">104.0%</span>.",
     "18": "Shock Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Shock Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Shock Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -2561,7 +2561,7 @@
    "effects": {
     "10": "Fusion Skill Damage +1.6%.",
     "14": "During Split Timeline, Pinpoint Strike, Temporal Crush, and Boundary Break Damage -90.0%. Dimensional Break Damage -12%. On Dimensional Break hits, Phase Dial does not accelerate. Each time Destiny activates, Dimensional Break cooldown -3.0s. On using Fusion Skills, Cross Thrust cooldown -10.0s.",
-    "17": "Destiny activation effect is enhanced. Each time Destiny activates, Dimensional Break cooldown -5.0s. Dimensional Break Damage +13.5%.",
+    "17": "Destiny activation effect is enhanced. Each time Destiny activates, Dimensional Break cooldown -5.0s. Dimensional Break Damage +6.5%.",
     "18": "Dimensional Break Damage +0.44%.",
     "19": "Dimensional Break Damage +0.44%.",
     "20": "Dimensional Break Damage +0.44%."
@@ -2569,7 +2569,7 @@
    "effectsHtml": {
     "10": "Fusion Skill Damage +<span style=\"color:#99ff99\">1.6%</span>.",
     "14": "During Split Timeline, Pinpoint Strike, Temporal Crush, and Boundary Break Damage -<span style=\"color:#ff9999\">90.0%</span>. Dimensional Break Damage -<span style=\"color:#ff9999\">12%</span>. On Dimensional Break hits, Phase Dial does not accelerate. Each time <span style=\"color:#bf9ef6\">Destiny</span> activates, Dimensional Break cooldown -<span style=\"color:#99ff99\">3.0s</span>. On using Fusion Skills, Cross Thrust cooldown -<span style=\"color:#99ff99\">10.0s</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny</span> activation effect is enhanced. Each time <span style=\"color:#bf9ef6\">Destiny</span> activates, Dimensional Break cooldown -<span style=\"color:#99ff99\">5.0s</span>. Dimensional Break Damage +<span style=\"color:#99ff99\">13.5%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny</span> activation effect is enhanced. Each time <span style=\"color:#bf9ef6\">Destiny</span> activates, Dimensional Break cooldown -<span style=\"color:#99ff99\">5.0s</span>. Dimensional Break Damage +<span style=\"color:#99ff99\">6.5%</span>.",
     "18": "Dimensional Break Damage +<span style=\"color:#99ff99\">0.44%</span>.",
     "19": "Dimensional Break Damage +<span style=\"color:#99ff99\">0.44%</span>.",
     "20": "Dimensional Break Damage +<span style=\"color:#99ff99\">0.44%</span>."
@@ -3025,7 +3025,7 @@
    ],
    "effects": {
     "10": "Damage to foes +1.5%.",
-    "14": "On Destiny activation, gain the Destiny: Yeon-Style Spear Technique effect.\nDestiny: Yeon-Style Spear Technique: Focus Skill Crit Rate -20.0% for 30.0s. On Focus Skill Crit Hit, Damage to foes +20.0%.",
+    "14": "On Destiny activation, gain the Destiny: Yeon-Style Spear Technique effect.\nDestiny: Yeon-Style Spear Technique: Focus Skill Damage +7.0% for 30.0s.",
     "17": "On Destiny activation, gain the Destiny: Yeon-Style Flurry effect.\nDestiny: Yeon-Style Flurry: Flurry Skill Damage +34.0% for 30.0s.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
@@ -3033,7 +3033,7 @@
    },
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
-    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span>: Focus Skill Crit Rate -<span style=\"color:#ff9999\">20.0%</span> for <span style=\"color:#ffff99\">30.0s</span>. On Focus Skill Crit Hit, Damage to foes +<span style=\"color:#99ff99\">20.0%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span>: Focus Skill Damage +<span style=\"color:#99ff99\">7.0%</span> for <span style=\"color:#ffff99\">30.0s</span>.",
     "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Yeon-Style Flurry</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Yeon-Style Flurry</span>: Flurry Skill Damage +<span style=\"color:#99ff99\">34.0%</span> for <span style=\"color:#ffff99\">30.0s</span>.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
@@ -12326,7 +12326,7 @@
    "effects": {
     "10": "Red Dragon's Horn Damage +5.0%.",
     "14": "With Evolving Technique, Red Dragon's Horn Casting Speed +50.0%.",
-    "17": "With Evolving Technique, Red Dragon's Horn Damage -30.0%. Crit Rate +100%. Focus Skill Damage +1.0%.",
+    "17": "With Evolving Technique, Red Dragon's Horn Damage -30.0%. Every attack is a Crit Hit with +0.6% Damage for each 1% Crit Rate. Focus Skill Damage +1.0%.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
     "20": "Damage to foes +0.2%."
@@ -12334,7 +12334,7 @@
    "effectsHtml": {
     "10": "Red Dragon's Horn Damage +<span style=\"color:#99ff99\">5.0%</span>.",
     "14": "With Evolving Technique, Red Dragon's Horn Casting Speed +<span style=\"color:#99ff99\">50.0%</span>.",
-    "17": "With Evolving Technique, Red Dragon's Horn Damage -<span style=\"color:#ff9999\">30.0%</span>. Crit Rate +<span style=\"color:#99ff99\">100%</span>. Focus Skill Damage +<span style=\"color:#99ff99\">1.0%</span>.",
+    "17": "With Evolving Technique, Red Dragon's Horn Damage -<span style=\"color:#ff9999\">30.0%</span>. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Focus Skill Damage +<span style=\"color:#99ff99\">1.0%</span>.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -14774,7 +14774,7 @@
    ],
    "effects": {
     "10": "Executioner's Sword and Holy Sword Casting Speed +20.0%. MP Cost -70.0%.",
-    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +10% for 5.0s.",
+    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +10% for 10.0s.",
     "17": "With Release Light, Holy Sword's light attack no longer fills the Piety Meter. Instead, it recovers a fixed 9.0% of max Piety Meter. Holy Sword becomes stackable up to 2 times.",
     "18": "Holy Sword cooldown -2.0%.",
     "19": "Holy Sword cooldown -2.0%.",
@@ -14782,7 +14782,7 @@
    },
    "effectsHtml": {
     "10": "Executioner's Sword and Holy Sword Casting Speed +<span style=\"color:#99ff99\">20.0%</span>. MP Cost -<span style=\"color:#99ff99\">70.0%</span>.",
-    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">5.0s</span>.",
+    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>.",
     "17": "With Release Light, Holy Sword's light attack no longer fills the Piety Meter. Instead, it recovers a fixed <span style=\"color:#99ff99\">9.0%</span> of max Piety Meter. Holy Sword becomes stackable up to <span style=\"color:#ffff99\">2</span> times.",
     "18": "Holy Sword cooldown -<span style=\"color:#99ff99\">2.0%</span>.",
     "19": "Holy Sword cooldown -<span style=\"color:#99ff99\">2.0%</span>.",
@@ -19303,7 +19303,7 @@
    "effects": {
     "10": "Shock Skill Damage +1.5%.",
     "14": "On Destiny activation, gain the Destiny: Shockwave effect for 15.0s.\nDestiny: Shockwave: Death Rattle Damage -50%. Chain Destruction Fist consumes active Shock Release, Damage +100.0%.",
-    "17": "While Destiny: Shockwave is active, using Fist of the Wind God activates Destiny: Chain Destruction.\nDestiny: Chain Destruction: Chain Destruction Fist Crit Rate +100.0% and Damage +47.0%.",
+    "17": "While Destiny: Shockwave is active, using Fist of the Wind God activates Destiny: Chain Destruction.\nDestiny: Chain Destruction: Chain Destruction Fist Damage +100.0%.",
     "18": "Shock Skill Crit Damage +0.4%.",
     "19": "Shock Skill Crit Damage +0.4%.",
     "20": "Shock Skill Crit Damage +0.4%."
@@ -19311,7 +19311,7 @@
    "effectsHtml": {
     "10": "Shock Skill Damage +<span style=\"color:#99ff99\">1.5%</span>.",
     "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Shockwave</span> effect for <span style=\"color:#ffff99\">15.0s</span>.<br><span style=\"color:#bf9ef6\">Destiny: Shockwave</span>: Death Rattle Damage -<span style=\"color:#ff9999\">50%</span>. Chain Destruction Fist consumes active Shock Release, Damage +<span style=\"color:#99ff99\">100.0%</span>.",
-    "17": "While <span style=\"color:#bf9ef6\">Destiny: Shockwave</span> is active, using Fist of the Wind God activates <span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>.<br><span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>: Chain Destruction Fist Crit Rate +<span style=\"color:#99ff99\">100.0%</span> and Damage +<span style=\"color:#99ff99\">47.0%</span>.",
+    "17": "While <span style=\"color:#bf9ef6\">Destiny: Shockwave</span> is active, using Fist of the Wind God activates <span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>.<br><span style=\"color:#bf9ef6\">Destiny: Chain Destruction</span>: Chain Destruction Fist Damage +<span style=\"color:#99ff99\">100.0%</span>.",
     "18": "Shock Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "19": "Shock Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>.",
     "20": "Shock Skill Crit Damage +<span style=\"color:#99ff99\">0.4%</span>."
@@ -19861,7 +19861,7 @@
    "effects": {
     "10": "Fusion Skill Damage +1.6%.",
     "14": "During Split Timeline, Pinpoint Strike, Temporal Crush, and Boundary Break Damage -90.0%. Dimensional Break Damage -12%. On Dimensional Break hits, Phase Dial does not accelerate. Each time Destiny activates, Dimensional Break cooldown -3.0s. On using Fusion Skills, Cross Thrust cooldown -10.0s.",
-    "17": "Destiny activation effect is enhanced. Each time Destiny activates, Dimensional Break cooldown -5.0s. Dimensional Break Damage +10.0%.",
+    "17": "Destiny activation effect is enhanced. Each time Destiny activates, Dimensional Break cooldown -5.0s. Dimensional Break Damage +3.0%.",
     "18": "Dimensional Break Damage +0.44%.",
     "19": "Dimensional Break Damage +0.44%.",
     "20": "Dimensional Break Damage +0.44%."
@@ -19869,7 +19869,7 @@
    "effectsHtml": {
     "10": "Fusion Skill Damage +<span style=\"color:#99ff99\">1.6%</span>.",
     "14": "During Split Timeline, Pinpoint Strike, Temporal Crush, and Boundary Break Damage -<span style=\"color:#ff9999\">90.0%</span>. Dimensional Break Damage -<span style=\"color:#ff9999\">12%</span>. On Dimensional Break hits, Phase Dial does not accelerate. Each time <span style=\"color:#bf9ef6\">Destiny</span> activates, Dimensional Break cooldown -<span style=\"color:#99ff99\">3.0s</span>. On using Fusion Skills, Cross Thrust cooldown -<span style=\"color:#99ff99\">10.0s</span>.",
-    "17": "<span style=\"color:#bf9ef6\">Destiny</span> activation effect is enhanced. Each time <span style=\"color:#bf9ef6\">Destiny</span> activates, Dimensional Break cooldown -<span style=\"color:#99ff99\">5.0s</span>. Dimensional Break Damage +<span style=\"color:#99ff99\">10.0%</span>.",
+    "17": "<span style=\"color:#bf9ef6\">Destiny</span> activation effect is enhanced. Each time <span style=\"color:#bf9ef6\">Destiny</span> activates, Dimensional Break cooldown -<span style=\"color:#99ff99\">5.0s</span>. Dimensional Break Damage +<span style=\"color:#99ff99\">3.0%</span>.",
     "18": "Dimensional Break Damage +<span style=\"color:#99ff99\">0.44%</span>.",
     "19": "Dimensional Break Damage +<span style=\"color:#99ff99\">0.44%</span>.",
     "20": "Dimensional Break Damage +<span style=\"color:#99ff99\">0.44%</span>."
@@ -20325,7 +20325,7 @@
    ],
    "effects": {
     "10": "Damage to foes +1.5%.",
-    "14": "On Destiny activation, gain the Destiny: Yeon-Style Spear Technique effect.\nDestiny: Yeon-Style Spear Technique: Focus Skill Crit Rate -20.0% for 30.0s. On Focus Skill Crit Hit, Damage to foes +20.0%.",
+    "14": "On Destiny activation, gain the Destiny: Yeon-Style Spear Technique effect.\nDestiny: Yeon-Style Spear Technique: Focus Skill Damage +7.0% for 30.0s.",
     "17": "On Destiny activation, gain the Destiny: Yeon-Style Flurry effect.\nDestiny: Yeon-Style Flurry: Flurry Skill Damage +28.0% for 30.0s.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
@@ -20333,7 +20333,7 @@
    },
    "effectsHtml": {
     "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
-    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span>: Focus Skill Crit Rate -<span style=\"color:#ff9999\">20.0%</span> for <span style=\"color:#ffff99\">30.0s</span>. On Focus Skill Crit Hit, Damage to foes +<span style=\"color:#99ff99\">20.0%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Yeon-Style Spear Technique</span>: Focus Skill Damage +<span style=\"color:#99ff99\">7.0%</span> for <span style=\"color:#ffff99\">30.0s</span>.",
     "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Yeon-Style Flurry</span> effect.<br><span style=\"color:#bf9ef6\">Destiny: Yeon-Style Flurry</span>: Flurry Skill Damage +<span style=\"color:#99ff99\">28.0%</span> for <span style=\"color:#ffff99\">30.0s</span>.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
@@ -29626,7 +29626,7 @@
    "effects": {
     "10": "Red Dragon's Horn Damage +5.0%.",
     "14": "With Evolving Technique, Red Dragon's Horn Casting Speed +50.0%.",
-    "17": "With Evolving Technique, Red Dragon's Horn Damage -30.0%. Crit Rate +100%.",
+    "17": "With Evolving Technique, Red Dragon's Horn Damage -30.0%. Every attack is a Crit Hit with +0.6% Damage for each 1% Crit Rate.",
     "18": "Damage to foes +0.2%.",
     "19": "Damage to foes +0.2%.",
     "20": "Damage to foes +0.2%."
@@ -29634,7 +29634,7 @@
    "effectsHtml": {
     "10": "Red Dragon's Horn Damage +<span style=\"color:#99ff99\">5.0%</span>.",
     "14": "With Evolving Technique, Red Dragon's Horn Casting Speed +<span style=\"color:#99ff99\">50.0%</span>.",
-    "17": "With Evolving Technique, Red Dragon's Horn Damage -<span style=\"color:#ff9999\">30.0%</span>. Crit Rate +<span style=\"color:#99ff99\">100%</span>.",
+    "17": "With Evolving Technique, Red Dragon's Horn Damage -<span style=\"color:#ff9999\">30.0%</span>. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate.",
     "18": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "19": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>.",
     "20": "Damage to foes +<span style=\"color:#99ff99\">0.2%</span>."
@@ -32074,7 +32074,7 @@
    ],
    "effects": {
     "10": "Executioner's Sword and Holy Sword Casting Speed +20.0%. MP Cost -70.0%.",
-    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +10% for 5.0s.",
+    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +10% for 10.0s.",
     "17": "With Release Light, Holy Sword's light attack no longer fills the Piety Meter. Instead, it recovers a fixed 6.0% of max Piety Meter. Holy Sword becomes stackable up to 2 times.",
     "18": "Holy Sword cooldown -2.0%.",
     "19": "Holy Sword cooldown -2.0%.",
@@ -32082,7 +32082,7 @@
    },
    "effectsHtml": {
     "10": "Executioner's Sword and Holy Sword Casting Speed +<span style=\"color:#99ff99\">20.0%</span>. MP Cost -<span style=\"color:#99ff99\">70.0%</span>.",
-    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">5.0s</span>.",
+    "14": "Gain Push Immunity while Executioner's Sword is active. Holy Sword leaves Light's Vestige on foes. Damage from all party members +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>.",
     "17": "With Release Light, Holy Sword's light attack no longer fills the Piety Meter. Instead, it recovers a fixed <span style=\"color:#99ff99\">6.0%</span> of max Piety Meter. Holy Sword becomes stackable up to <span style=\"color:#ffff99\">2</span> times.",
     "18": "Holy Sword cooldown -<span style=\"color:#99ff99\">2.0%</span>.",
     "19": "Holy Sword cooldown -<span style=\"color:#99ff99\">2.0%</span>.",

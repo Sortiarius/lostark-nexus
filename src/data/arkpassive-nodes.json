@@ -543,8 +543,8 @@
    "image": "images/passive/ark_passive_evolution_20.webp",
    "maxLevel": 2,
    "levels": {
-    "1": "Evolution-Type Damage +<span style=\"color:#99ff99\">7.5%</span>. Crit Rate is capped at a maximum of <span style=\"color:#ff9999\">80%</span>. When attacking, <span style=\"color:#99ff99\">125%</span> of the total amount of Crit Rate above the cap is converted to Evolution-Type Damage. Evolution-Type Damage from this node is capped at <span style=\"color:#99ff99\">52.5%</span>.",
-    "2": "Evolution-Type Damage +<span style=\"color:#99ff99\">15%</span>. Crit Rate is capped at a maximum of <span style=\"color:#ff9999\">80%</span>. When attacking, <span style=\"color:#99ff99\">150%</span> of the total amount of Crit Rate above the cap is converted to Evolution-Type Damage. Evolution-Type Damage from this node is capped at <span style=\"color:#99ff99\">75%</span>."
+    "1": "Evolution-Type Damage +<span style=\"color:#99ff99\">9.5%</span>. Crit Rate is capped at a maximum of <span style=\"color:#ff9999\">80%</span>. When attacking, <span style=\"color:#99ff99\">120%</span> of the total amount of Crit Rate above the cap is converted to Evolution-Type Damage.",
+    "2": "Evolution-Type Damage +<span style=\"color:#99ff99\">19%</span>. Crit Rate is capped at a maximum of <span style=\"color:#ff9999\">80%</span>. When attacking, <span style=\"color:#99ff99\">140%</span> of the total amount of Crit Rate above the cap is converted to Evolution-Type Damage."
    }
   },
   "1040200": {
@@ -769,8 +769,8 @@
    "maxLevel": 3,
    "levels": {
     "1": "Changes to use Bloody Rush up to <span style=\"color:#ffff99\">3</span> times in Burst Mode. With each skill use, Bloody Rush becomes even more powerful. Combine Bloody Rush with another skill for quicker execution. On skill use while in Burst Mode, Bloody Rush Cooldown -<span style=\"color:#99ff99\">9.0s</span>. Burst Mode ends with the <span style=\"color:#ffff99\">3rd</span> Bloody Rush.",
-    "2": "Damage to foes +<span style=\"color:#99ff99\">1.7%</span>. Changes to use Bloody Rush up to <span style=\"color:#ffff99\">3</span> times in Burst Mode. With each skill use, Bloody Rush becomes even more powerful. Bloody Rush Damage +<span style=\"color:#99ff99\">10.0%</span>. Combine Bloody Rush with another skill for quicker execution. On skill use while in Burst Mode, Bloody Rush Cooldown -<span style=\"color:#99ff99\">9.0s</span>. Burst Mode ends with the <span style=\"color:#ffff99\">3rd</span> Bloody Rush.",
-    "3": "Damage to foes +<span style=\"color:#99ff99\">3.4%</span>. Changes to use Bloody Rush up to <span style=\"color:#ffff99\">3</span> times in Burst Mode. With each skill use, Bloody Rush becomes even more powerful. Bloody Rush Damage +<span style=\"color:#99ff99\">20.0%</span>. Combine Bloody Rush with another skill for quicker execution. On skill use while in Burst Mode, Bloody Rush Cooldown -<span style=\"color:#99ff99\">9.0s</span>. Burst Mode ends with the <span style=\"color:#ffff99\">3rd</span> Bloody Rush."
+    "2": "Damage to foes +<span style=\"color:#99ff99\">3.5%</span>. Changes to use Bloody Rush up to <span style=\"color:#ffff99\">3</span> times in Burst Mode. With each skill use, Bloody Rush becomes even more powerful. Bloody Rush Damage +<span style=\"color:#99ff99\">10.0%</span>. Combine Bloody Rush with another skill for quicker execution. On skill use while in Burst Mode, Bloody Rush Cooldown -<span style=\"color:#99ff99\">9.0s</span>. Burst Mode ends with the <span style=\"color:#ffff99\">3rd</span> Bloody Rush.",
+    "3": "Damage to foes +<span style=\"color:#99ff99\">7.0%</span>. Changes to use Bloody Rush up to <span style=\"color:#ffff99\">3</span> times in Burst Mode. With each skill use, Bloody Rush becomes even more powerful. Bloody Rush Damage +<span style=\"color:#99ff99\">20.0%</span>. Combine Bloody Rush with another skill for quicker execution. On skill use while in Burst Mode, Bloody Rush Cooldown -<span style=\"color:#99ff99\">9.0s</span>. Burst Mode ends with the <span style=\"color:#ffff99\">3rd</span> Bloody Rush."
    }
   },
   "2160100": {
@@ -1409,9 +1409,9 @@
    "image": "images/passive/ark_passive_01_8.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Hypergravity Mode Basic Attack and Vortex Gravity Crit Rate +<span style=\"color:#99ff99\">10.0%</span>. Damage to foes +<span style=\"color:#99ff99\">7.0%</span>.",
-    "2": "Hypergravity Mode Basic Attack and Vortex Gravity Crit Rate +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">14.0%</span>.",
-    "3": "Hypergravity Mode Basic Attack and Vortex Gravity Crit Rate +<span style=\"color:#99ff99\">30.0%</span>. Damage to foes +<span style=\"color:#99ff99\">24.0%</span>."
+    "1": "Hypergravity Mode Basic Attack and Vortex Gravity Crit Rate +<span style=\"color:#99ff99\">10.0%</span>. Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.",
+    "2": "Hypergravity Mode Basic Attack and Vortex Gravity Crit Rate +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">17.0%</span>.",
+    "3": "Hypergravity Mode Basic Attack and Vortex Gravity Crit Rate +<span style=\"color:#99ff99\">30.0%</span>. Damage to foes +<span style=\"color:#99ff99\">28.0%</span>."
    }
   },
   "2180070": {
@@ -1802,9 +1802,9 @@
    "image": "images/passive/ark_passive_01_23.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Ruin Skill Damage +<span style=\"color:#99ff99\">6%</span>. Normal Skill and Stacking Skill Cooldown -<span style=\"color:#99ff99\">2%</span>. On landing Ruin Skill on foes with 4 or more stacks, Atk. Speed +<span style=\"color:#99ff99\">8%</span> for <span style=\"color:#ffff99\">6s</span>.",
-    "2": "Ruin Skill Damage +<span style=\"color:#99ff99\">13%</span>. Normal Skill and Stacking Skill Cooldown -<span style=\"color:#99ff99\">4%</span>. On landing Ruin Skill on foes with 4 or more stacks, Atk. Speed +<span style=\"color:#99ff99\">8%</span> for <span style=\"color:#ffff99\">6s</span>.",
-    "3": "Ruin Skill Damage +<span style=\"color:#99ff99\">20%</span>. Normal Skill and Stacking Skill Cooldown -<span style=\"color:#99ff99\">6%</span>. On landing Ruin Skill on foes with 4 or more stacks, Atk. Speed +<span style=\"color:#99ff99\">8%</span> for <span style=\"color:#ffff99\">6s</span>."
+    "1": "Ruin Skill Damage +<span style=\"color:#99ff99\">10%</span>. Normal Skill and Stacking Skill Cooldown -<span style=\"color:#99ff99\">2%</span>. On landing Ruin Skill on foes with 4 or more stacks, Atk. Speed +<span style=\"color:#99ff99\">8%</span> for <span style=\"color:#ffff99\">6s</span>.",
+    "2": "Ruin Skill Damage +<span style=\"color:#99ff99\">17%</span>. Normal Skill and Stacking Skill Cooldown -<span style=\"color:#99ff99\">4%</span>. On landing Ruin Skill on foes with 4 or more stacks, Atk. Speed +<span style=\"color:#99ff99\">8%</span> for <span style=\"color:#ffff99\">6s</span>.",
+    "3": "Ruin Skill Damage +<span style=\"color:#99ff99\">25%</span>. Normal Skill and Stacking Skill Cooldown -<span style=\"color:#99ff99\">6%</span>. On landing Ruin Skill on foes with 4 or more stacks, Atk. Speed +<span style=\"color:#99ff99\">8%</span> for <span style=\"color:#ffff99\">6s</span>."
    }
   },
   "2191000": {
@@ -2473,11 +2473,11 @@
    "image": "images/passive/ark_passive_bd_9.png",
    "maxLevel": 5,
    "levels": {
-    "1": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">8.0s</span>.",
-    "2": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">8.0s</span>. Brand Power +<span style=\"color:#99ff99\">1.0%</span>.",
-    "3": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">8.0s</span>. Brand Power +<span style=\"color:#99ff99\">2.0%</span>.",
-    "4": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">8.0s</span>. Brand Power +<span style=\"color:#99ff99\">3.0%</span>.",
-    "5": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">8.0s</span>. Brand Power +<span style=\"color:#99ff99\">4.0%</span>."
+    "1": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>.",
+    "2": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>. Brand Power +<span style=\"color:#99ff99\">1.0%</span>.",
+    "3": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>. Brand Power +<span style=\"color:#99ff99\">2.0%</span>.",
+    "4": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>. Brand Power +<span style=\"color:#99ff99\">3.0%</span>.",
+    "5": "On using a Serenade of Courage Skill, inflicts a <span style=\"color:#ffff99\">Note Brand</span> on all foes within <span style=\"color:#ffff99\">24 meters</span>. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">10.0s</span>. Brand Power +<span style=\"color:#99ff99\">4.0%</span>."
    }
   },
   "2210900": {
@@ -3113,8 +3113,8 @@
    "maxLevel": 3,
    "levels": {
     "1": "Stamina Skill Damage +<span style=\"color:#99ff99\">40.0%</span>, but Shock Skill Damage -<span style=\"color:#ff9999\">30.0%</span>.",
-    "2": "Stamina Skill Damage +<span style=\"color:#99ff99\">55.0%</span>, but Shock Skill Damage -<span style=\"color:#ff9999\">30.0%</span>.",
-    "3": "Stamina Skill Damage +<span style=\"color:#99ff99\">70.0%</span>, but Shock Skill Damage -<span style=\"color:#ff9999\">30.0%</span>."
+    "2": "Stamina Skill Damage +<span style=\"color:#99ff99\">56.0%</span>, but Shock Skill Damage -<span style=\"color:#ff9999\">30.0%</span>.",
+    "3": "Stamina Skill Damage +<span style=\"color:#99ff99\">73.0%</span>, but Shock Skill Damage -<span style=\"color:#ff9999\">30.0%</span>."
    }
   },
   "2230600": {
@@ -3127,9 +3127,9 @@
    "image": "images/passive/ark_passive_if_2.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Shock Skill Damage +<span style=\"color:#99ff99\">11.0%</span>.",
-    "2": "Shock Skill Damage +<span style=\"color:#99ff99\">22.0%</span>.",
-    "3": "Shock Skill Damage +<span style=\"color:#99ff99\">33.0%</span>."
+    "1": "Shock Skill Damage +<span style=\"color:#99ff99\">12.0%</span>.",
+    "2": "Shock Skill Damage +<span style=\"color:#99ff99\">24.0%</span>.",
+    "3": "Shock Skill Damage +<span style=\"color:#99ff99\">37.0%</span>."
    }
   },
   "2230700": {
@@ -3877,9 +3877,9 @@
    "image": "images/passive/ark_passive_bl_8.png",
    "maxLevel": 3,
    "levels": {
-    "1": "All Damage to foes +<span style=\"color:#99ff99\">7.0%</span>. Deathblade Surge changes to a slashing attack that moves to the target location. All hits are considered Back Attacks regardless of position. Ignore collision with adventurers and Guardian Monsters while moving.",
-    "2": "All Damage to foes +<span style=\"color:#99ff99\">14.0%</span>. Deathblade Surge changes to a slashing attack that moves to the target location. All hits count as Back Attacks. Ignore collision with adventurers and Guardian Monsters while moving.",
-    "3": "All Damage to foes <span style=\"color:#99ff99\">+21.0%</span>. Deathblade Surge changes to a slashing attack that moves to the target location. All hits count as Back Attacks. Ignore collision with adventurers and Guardian Monsters while moving."
+    "1": "All Damage to foes +<span style=\"color:#99ff99\">8.0%</span>. Deathblade Surge changes to a slashing attack that moves to the target location. All hits are considered Back Attacks regardless of position. Ignore collision with adventurers and Guardian Monsters while moving.",
+    "2": "All Damage to foes +<span style=\"color:#99ff99\">16.0%</span>. Deathblade Surge changes to a slashing attack that moves to the target location. All hits count as Back Attacks. Ignore collision with adventurers and Guardian Monsters while moving.",
+    "3": "All Damage to foes <span style=\"color:#99ff99\">+24.0%</span>. Deathblade Surge changes to a slashing attack that moves to the target location. All hits count as Back Attacks. Ignore collision with adventurers and Guardian Monsters while moving."
    }
   },
   "2251100": {
@@ -4223,9 +4223,9 @@
    "image": "images/passive/ark_passive_rp_6.png",
    "maxLevel": 3,
    "levels": {
-    "1": "You can no longer enter Persona Mode, but in Chaos Mode, use <span style=\"color:#ffff99\">Hotkey</span> to activate Fatal Step, flying to the target location with a slashing attack. On Fatal Step use, gain the Slaughterer effect for <span style=\"color:#ffff99\">10.0s</span>. While the effect is active, Dagger, Shadow, Swoop Skill, Corrosive Poison, Bleeding Poison, and Heavy Bleeding Damage +<span style=\"color:#99ff99\">20.0%</span>.",
-    "2": "You can no longer enter Persona Mode, but in Chaos Mode, use <span style=\"color:#ffff99\">Hotkey</span> to activate Fatal Step, flying to the target location with a slashing attack. On Fatal Step use, gain the Slaughterer effect for <span style=\"color:#ffff99\">10.0s</span>. While the effect is active, Dagger, Shadow, Swoop Skill, Corrosive Poison, Bleeding Poison, and Heavy Bleeding Damage +<span style=\"color:#99ff99\">40.0%</span>.",
-    "3": "You can no longer enter Persona Mode, but in Chaos Mode, use <span style=\"color:#ffff99\">Hotkey</span> to activate Fatal Step, flying to the target location with a slashing attack. On Fatal Step use, gain the Slaughterer effect for <span style=\"color:#ffff99\">10.0s</span>. While the effect is active, Dagger, Shadow, Swoop Skill, Corrosive Poison, Bleeding Poison, and Heavy Bleeding Damage +<span style=\"color:#99ff99\">60.0%</span>."
+    "1": "You can no longer enter Persona Mode, but in Chaos Mode, use <span style=\"color:#ffff99\">Hotkey</span> to activate Fatal Step, flying to the target location with a slashing attack. On Fatal Step use, gain the Slaughterer effect for <span style=\"color:#ffff99\">10.0s</span>. While the effect is active, Dagger, Shadow, Swoop Skill, Corrosive Poison, Bleeding Poison, and Heavy Bleeding Damage +<span style=\"color:#99ff99\">24.0%</span>.",
+    "2": "You can no longer enter Persona Mode, but in Chaos Mode, use <span style=\"color:#ffff99\">Hotkey</span> to activate Fatal Step, flying to the target location with a slashing attack. On Fatal Step use, gain the Slaughterer effect for <span style=\"color:#ffff99\">10.0s</span>. While the effect is active, Dagger, Shadow, Swoop Skill, Corrosive Poison, Bleeding Poison, and Heavy Bleeding Damage +<span style=\"color:#99ff99\">45.0%</span>.",
+    "3": "You can no longer enter Persona Mode, but in Chaos Mode, use <span style=\"color:#ffff99\">Hotkey</span> to activate Fatal Step, flying to the target location with a slashing attack. On Fatal Step use, gain the Slaughterer effect for <span style=\"color:#ffff99\">10.0s</span>. While the effect is active, Dagger, Shadow, Swoop Skill, Corrosive Poison, Bleeding Poison, and Heavy Bleeding Damage +<span style=\"color:#99ff99\">66.0%</span>."
    }
   },
   "2261100": {
@@ -5613,9 +5613,9 @@
    "image": "images/passive/ark_passive_bs_5.png",
    "maxLevel": 3,
    "levels": {
-    "1": "All Damage +<span style=\"color:#99ff99\">6.0%</span>. Upon entering Barrage Mode, <span style=\"color:#99ff99\">1</span> A.C.T (Arthetine Combat Turret) appears to attack nearby foes.",
-    "2": "All Damage +<span style=\"color:#99ff99\">12.0%</span>. Upon entering Barrage Mode, <span style=\"color:#99ff99\">2</span> A.C.Ts (Arthetine Combat Turret) appear to attack nearby foes.",
-    "3": "All Damage +<span style=\"color:#99ff99\">18.0%</span>. Upon entering Barrage Mode, <span style=\"color:#99ff99\">3</span> A.C.Ts (Arthetine Combat Turret) appear to attack nearby foes."
+    "1": "All Damage +<span style=\"color:#99ff99\">7.0%</span>. Upon entering Barrage Mode, <span style=\"color:#99ff99\">1</span> A.C.T (Arthetine Combat Turret) appears to attack nearby foes.",
+    "2": "All Damage +<span style=\"color:#99ff99\">14.0%</span>. Upon entering Barrage Mode, <span style=\"color:#99ff99\">2</span> A.C.Ts (Arthetine Combat Turret) appear to attack nearby foes.",
+    "3": "All Damage +<span style=\"color:#99ff99\">21.0%</span>. Upon entering Barrage Mode, <span style=\"color:#99ff99\">3</span> A.C.Ts (Arthetine Combat Turret) appear to attack nearby foes."
    }
   },
   "2301000": {
@@ -5628,9 +5628,9 @@
    "image": "images/passive/ark_passive_bs_7.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Disables switching to Barrage Mode, and activates Barrage Attack skill.<br>Use Barrage Attack by pressing <span style=\"color:#ffff99\">Hotkey</span>.<br>Damage to foes +<span style=\"color:#99ff99\">4.0%</span>.",
-    "2": "Disables switching to Barrage Mode, and activates Barrage Attack skill.<br>Use Barrage Attack by pressing <span style=\"color:#ffff99\">Hotkey</span>.<br>Damage to foes +<span style=\"color:#99ff99\">10.0%</span>, Barrage Attack Damage +<span style=\"color:#99ff99\">30.0%</span>.",
-    "3": "Disables switching to Barrage Mode, and activates Barrage Attack skill.<br>Use Barrage Attack by pressing <span style=\"color:#ffff99\">Hotkey</span>.<br>Damage to foes +<span style=\"color:#99ff99\">16.0%</span>, Barrage Attack Damage +<span style=\"color:#99ff99\">60.0%</span>."
+    "1": "Disables switching to Barrage Mode, and activates Barrage Attack skill.<br>Use Barrage Attack by pressing <span style=\"color:#ffff99\">Hotkey</span>.<br>Damage to foes +<span style=\"color:#99ff99\">5.0%</span>.",
+    "2": "Disables switching to Barrage Mode, and activates Barrage Attack skill.<br>Use Barrage Attack by pressing <span style=\"color:#ffff99\">Hotkey</span>.<br>Damage to foes +<span style=\"color:#99ff99\">12.0%</span>, Barrage Attack Damage +<span style=\"color:#99ff99\">30.0%</span>.",
+    "3": "Disables switching to Barrage Mode, and activates Barrage Attack skill.<br>Use Barrage Attack by pressing <span style=\"color:#ffff99\">Hotkey</span>.<br>Damage to foes +<span style=\"color:#99ff99\">19.0%</span>, Barrage Attack Damage +<span style=\"color:#99ff99\">60.0%</span>."
    }
   },
   "2301100": {
@@ -5878,11 +5878,11 @@
    "image": "images/passive/ark_passive_yy_6.png",
    "maxLevel": 5,
    "levels": {
-    "1": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">6s</span>.",
-    "2": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">6s</span>. Brand Power +<span style=\"color:#99ff99\">1.0%</span>.",
-    "3": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">6s</span>. Brand Power +<span style=\"color:#99ff99\">2.0%</span>.",
-    "4": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">6s</span>. Brand Power +<span style=\"color:#99ff99\">3.0%</span>.",
-    "5": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">6s</span>. Brand Power +<span style=\"color:#99ff99\">4.0%</span>."
+    "1": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">7.0s</span>.",
+    "2": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">7.0s</span>. Brand Power +<span style=\"color:#99ff99\">1.0%</span>.",
+    "3": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">7.0s</span>. Brand Power +<span style=\"color:#99ff99\">2.0%</span>.",
+    "4": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">7.0s</span>. Brand Power +<span style=\"color:#99ff99\">3.0%</span>.",
+    "5": "Using Moonfall, Sunrise, or Rising Moon inflicts an Ink Brand on foes within <span style=\"color:#ffff99\">12 meters</span>. Damage +<span style=\"color:#99ff99\">10%</span> for <span style=\"color:#ffff99\">7.0s</span>. Brand Power +<span style=\"color:#99ff99\">4.0%</span>."
    }
   },
   "2310500": {
@@ -6238,8 +6238,8 @@
    "maxLevel": 3,
    "levels": {
     "1": "Press <span style=\"color:#ffff99\">Hotkey</span> to use Space Cleave. Can be used in Normal and Sun Shower Status.",
-    "2": "Press <span style=\"color:#ffff99\">Hotkey</span> to use Space Cleave. Can be used in Normal and Sun Shower Status. Space Cleave Damage +<span style=\"color:#99ff99\">100.0%</span>.",
-    "3": "Press <span style=\"color:#ffff99\">Hotkey</span> to use Space Cleave. Can be used in Normal and Sun Shower Status. Space Cleave Damage +<span style=\"color:#99ff99\">200.0%</span>."
+    "2": "Press <span style=\"color:#ffff99\">Hotkey</span> to use Space Cleave. Can be used in Normal and Sun Shower Status. Space Cleave Damage +<span style=\"color:#99ff99\">130.0%</span>.",
+    "3": "Press <span style=\"color:#ffff99\">Hotkey</span> to use Space Cleave. Can be used in Normal and Sun Shower Status. Space Cleave Damage +<span style=\"color:#99ff99\">260.0%</span>."
    }
   },
   "2320600": {
@@ -6282,9 +6282,9 @@
    "image": "images/passive/ark_passive_01_21.png",
    "maxLevel": 3,
    "levels": {
-    "1": "While Sun Shower is active, Weather Skill Damage +<span style=\"color:#99ff99\">11.0%</span>.",
-    "2": "While Sun Shower is active, Weather Skill Damage +<span style=\"color:#99ff99\">23.0%</span>.",
-    "3": "While Sun Shower is active, Weather Skill Damage +<span style=\"color:#99ff99\">35.0%</span>."
+    "1": "While Sun Shower is active, Weather Skill Damage +<span style=\"color:#99ff99\">14.0%</span>.",
+    "2": "While Sun Shower is active, Weather Skill Damage +<span style=\"color:#99ff99\">28.0%</span>.",
+    "3": "While Sun Shower is active, Weather Skill Damage +<span style=\"color:#99ff99\">42.0%</span>."
    }
   },
   "2320900": {
@@ -7162,9 +7162,9 @@
    "image": "images/passive/ark_passive_lm_11.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Dash Attack Range of Deadly Red Dragon +<span style=\"color:#99ff99\">4 meters</span>, and Crit Rate +<span style=\"color:#99ff99\">100%</span>. Damage to foes -<span style=\"color:#ff9999\">10.0%</span>.",
-    "2": "Dash Attack Range of Deadly Red Dragon +<span style=\"color:#99ff99\">4 meters</span>, and Crit Rate +<span style=\"color:#99ff99\">100%</span>. Damage to foes +<span style=\"color:#99ff99\">5.0%</span>.",
-    "3": "Dash Attack Range of Deadly Red Dragon +<span style=\"color:#99ff99\">4 meters</span>, and Crit Rate +<span style=\"color:#99ff99\">100%</span>. Damage to foes +<span style=\"color:#99ff99\">20.0%</span>."
+    "1": "Dash Attack Range of Deadly Red Dragon +<span style=\"color:#99ff99\">4 meters</span>. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Damage to foes +<span style=\"color:#ff9999\">-10.0%</span>.",
+    "2": "Dash Attack Range of Deadly Red Dragon +<span style=\"color:#99ff99\">4 meters</span>. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Damage to foes +<span style=\"color:#99ff99\">5.0%</span>.",
+    "3": "Dash Attack Range of Deadly Red Dragon +<span style=\"color:#99ff99\">4 meters</span>. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Damage to foes +<span style=\"color:#99ff99\">20.0%</span>."
    }
   },
   "2345900": {
@@ -7349,8 +7349,8 @@
    "maxLevel": 3,
    "levels": {
     "1": "Crit Rate +<span style=\"color:#99ff99\">3.0%</span>. Damage to foes +<span style=\"color:#99ff99\">5.0%</span>. Battery Capacity +<span style=\"color:#99ff99\">7.0%</span>. When Drone Defense System effect is activated, Core Energy +<span style=\"color:#99ff99\">20.0%</span>.<br>Enchanted Core activates at <span style=\"color:#ffff99\">100%</span> Core Energy.<br>Enchanted Core: Joint Skill Battery consumption -<span style=\"color:#99ff99\">40%</span>.",
-    "2": "Crit Rate +<span style=\"color:#99ff99\">6.0%</span>. Damage to foes +<span style=\"color:#99ff99\">10.0%</span>. Battery Capacity +<span style=\"color:#99ff99\">14.0%</span>. When Drone Defense System effect is activated, Core Energy +<span style=\"color:#99ff99\">20.0%</span>.<br>Enchanted Core activates at <span style=\"color:#ffff99\">100%</span> Core Energy.<br>Enchanted Core: Joint Skill Battery consumption -<span style=\"color:#99ff99\">70%</span>.",
-    "3": "Crit Rate +<span style=\"color:#99ff99\">9.0%</span>. Damage to foes +<span style=\"color:#99ff99\">15.0%</span>. Battery Capacity +<span style=\"color:#99ff99\">21.0%</span>. When Drone Defense System effect is activated, Core Energy +<span style=\"color:#99ff99\">20.0%</span>.<br>Enchanted Core activates at <span style=\"color:#ffff99\">100%</span> Core Energy.<br>Enchanted Core: Joint Skill Battery consumption -<span style=\"color:#99ff99\">100%</span>."
+    "2": "Crit Rate +<span style=\"color:#99ff99\">6.0%</span>. Damage to foes +<span style=\"color:#99ff99\">11.0%</span>. Battery Capacity +<span style=\"color:#99ff99\">14.0%</span>. When Drone Defense System effect is activated, Core Energy +<span style=\"color:#99ff99\">20.0%</span>.<br>Enchanted Core activates at <span style=\"color:#ffff99\">100%</span> Core Energy.<br>Enchanted Core: Joint Skill Battery consumption -<span style=\"color:#99ff99\">70%</span>.",
+    "3": "Crit Rate +<span style=\"color:#99ff99\">9.0%</span>. Damage to foes +<span style=\"color:#99ff99\">17.0%</span>. Battery Capacity +<span style=\"color:#99ff99\">21.0%</span>. When Drone Defense System effect is activated, Core Energy +<span style=\"color:#99ff99\">20.0%</span>.<br>Enchanted Core activates at <span style=\"color:#ffff99\">100%</span> Core Energy.<br>Enchanted Core: Joint Skill Battery consumption -<span style=\"color:#99ff99\">100%</span>."
    }
   },
   "2351100": {
@@ -7705,11 +7705,11 @@
    "image": "images/passive/ark_passive_hk_7.png",
    "maxLevel": 5,
    "levels": {
-    "1": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 8s. All party members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.",
-    "2": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 8s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">1.0%</span>.",
-    "3": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 8s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">2.0%</span>.",
-    "4": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 8s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">3.0%</span>.",
-    "5": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 8s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">4.0%</span>."
+    "1": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 10s. All party members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.",
+    "2": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 10s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">1.0%</span>.",
+    "3": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 10s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">2.0%</span>.",
+    "4": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 10s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">3.0%</span>.",
+    "5": "When using Holy Aura, leaves <span style=\"color:#ffff99\">Light's Vestige</span> on foes within a <span style=\"color:#ffff99\">24.0 meter</span> range for 10s. All Party Members' Damage to foes +<span style=\"color:#99ff99\">10.0%</span>.<br>Brand Power +<span style=\"color:#99ff99\">4.0%</span>."
    }
   },
   "2365000": {
@@ -7972,9 +7972,9 @@
    "image": "images/passive/ark_passive_01_3.png",
    "maxLevel": 3,
    "levels": {
-    "1": "All Skill Damage +<span style=\"color:#99ff99\">24.0%</span> (except Awakening Skills).",
-    "2": "All Skill Damage +<span style=\"color:#99ff99\">35.0%</span> (except Awakening Skills).",
-    "3": "All Skill Damage +<span style=\"color:#99ff99\">47.0%</span> (except Awakening Skills)."
+    "1": "All Skill Damage +<span style=\"color:#99ff99\">28.0%</span> (except Awakening Skills).",
+    "2": "All Skill Damage +<span style=\"color:#99ff99\">39.0%</span> (except Awakening Skills).",
+    "3": "All Skill Damage +<span style=\"color:#99ff99\">52.0%</span> (except Awakening Skills)."
    }
   },
   "2370700": {
@@ -8226,9 +8226,9 @@
    "image": "images/passive/ark_passive_dhf_1.png",
    "maxLevel": 3,
    "levels": {
-    "1": "On switching to Handgun Stance, Atk. Speed +<span style=\"color:#99ff99\">5.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Handgun Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">3.0%</span>.",
-    "2": "On switching to Handgun Stance, Atk. Speed +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Handgun Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">6.0%</span>.",
-    "3": "On switching to Handgun Stance, Atk. Speed +<span style=\"color:#99ff99\">16.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Handgun Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">10.0%</span>."
+    "1": "On switching to Handgun Stance, Atk. Speed +<span style=\"color:#99ff99\">5.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Handgun Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "2": "On switching to Handgun Stance, Atk. Speed +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Handgun Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">6.0%</span>.",
+    "3": "On switching to Handgun Stance, Atk. Speed +<span style=\"color:#99ff99\">16.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Handgun Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">10.0%</span>."
    }
   },
   "2380100": {
@@ -8256,9 +8256,9 @@
    "image": "images/passive/ark_passive_dhf_2.png",
    "maxLevel": 3,
    "levels": {
-    "1": "On switching to Shotgun Stance, Crit Rate +<span style=\"color:#99ff99\">3.0%</span>, Damage to foes +<span style=\"color:#99ff99\">12.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Shotgun Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">3.0%</span>.",
-    "2": "On switching to Shotgun Stance, Crit Rate +<span style=\"color:#99ff99\">6.0%</span>, Damage to foes +<span style=\"color:#99ff99\">20.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Shotgun Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">6.0%</span>.",
-    "3": "On switching to Shotgun Stance, Crit Rate +<span style=\"color:#99ff99\">10.0%</span>, Damage to foes +<span style=\"color:#99ff99\">28.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Shotgun Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">10.0%</span>."
+    "1": "On switching to Shotgun Stance, Crit Rate +<span style=\"color:#99ff99\">3.0%</span>, Damage to foes +<span style=\"color:#99ff99\">12.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Shotgun Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "2": "On switching to Shotgun Stance, Crit Rate +<span style=\"color:#99ff99\">6.0%</span>, Damage to foes +<span style=\"color:#99ff99\">20.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Shotgun Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">6.0%</span>.",
+    "3": "On switching to Shotgun Stance, Crit Rate +<span style=\"color:#99ff99\">10.0%</span>, Damage to foes +<span style=\"color:#99ff99\">28.0%</span> for <span style=\"color:#ffff99\">9s</span>.<br>Shotgun Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">10.0%</span>."
    }
   },
   "2380300": {
@@ -8303,9 +8303,9 @@
    "image": "images/passive/ark_passive_dhf_3.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Damage to foes +<span style=\"color:#99ff99\">13.0%</span> for <span style=\"color:#ffff99\">9s</span> in Rifle Stance.<br>Rifle Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">3.0%</span>.",
-    "2": "Damage to foes +<span style=\"color:#99ff99\">22.0%</span> for <span style=\"color:#ffff99\">9s</span> in Rifle Stance.<br>Rifle Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">6.0%</span>.",
-    "3": "Damage to foes +<span style=\"color:#99ff99\">32.0%</span> for <span style=\"color:#ffff99\">9s</span> in Rifle Stance.<br>Rifle Skill Damage +<span style=\"color:#99ff99\">4.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">10.0%</span>."
+    "1": "Damage to foes +<span style=\"color:#99ff99\">13.0%</span> for <span style=\"color:#ffff99\">9s</span> in Rifle Stance.<br>Rifle Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "2": "Damage to foes +<span style=\"color:#99ff99\">22.0%</span> for <span style=\"color:#ffff99\">9s</span> in Rifle Stance.<br>Rifle Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">6.0%</span>.",
+    "3": "Damage to foes +<span style=\"color:#99ff99\">32.0%</span> for <span style=\"color:#ffff99\">9s</span> in Rifle Stance.<br>Rifle Skill Damage +<span style=\"color:#99ff99\">7.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">10.0%</span>."
    }
   },
   "2380600": {
@@ -8382,9 +8382,9 @@
    "image": "images/passive/ark_passive_dhf_9.png",
    "maxLevel": 3,
    "levels": {
-    "1": "Use the Rose Blossom Skill to fully consume the Quick Scope effect. Damage to foes increases up to <span style=\"color:#99ff99\">40%</span> depending on number of stacks. Adds <span style=\"color:#ffff99\">1</span> Rifle Skill slot.",
-    "2": "Use the Rose Blossom Skill to fully consume the Quick Scope effect. Damage to foes increases up to <span style=\"color:#99ff99\">80%</span> depending on number of stacks. Adds <span style=\"color:#ffff99\">1</span> Rifle Skill slot.",
-    "3": "Use the Rose Blossom Skill to fully consume the Quick Scope effect. Damage to foes increases up to <span style=\"color:#99ff99\">120%</span> depending on number of stacks. Adds <span style=\"color:#ffff99\">1</span> Rifle Skill slot."
+    "1": "Use the Rose Blossom Skill to fully consume the Quick Scope effect. Damage to foes increases up to <span style=\"color:#99ff99\">50%</span> depending on number of stacks. Adds <span style=\"color:#ffff99\">1</span> Rifle Skill slot.",
+    "2": "Use the Rose Blossom Skill to fully consume the Quick Scope effect. Damage to foes increases up to <span style=\"color:#99ff99\">100%</span> depending on number of stacks. Adds <span style=\"color:#ffff99\">1</span> Rifle Skill slot.",
+    "3": "Use the Rose Blossom Skill to fully consume the Quick Scope effect. Damage to foes increases up to <span style=\"color:#99ff99\">150%</span> depending on number of stacks. Adds <span style=\"color:#ffff99\">1</span> Rifle Skill slot."
    }
   },
   "2381100": {
@@ -9032,9 +9032,9 @@
    "image": "images/passive/ark_passive_01_1.png",
    "maxLevel": 3,
    "levels": {
-    "1": "During Burst Mode, Crit Damage +<span style=\"color:#99ff99\">17.0%</span>. When Burst ends, reduces Exhaustion duration according to the number of <span style=\"color:#ffff99\">Fatigue</span> stacks.",
-    "2": "During Burst Mode, Crit Damage +<span style=\"color:#99ff99\">34.0%</span>. When Burst ends, reduces Exhaustion duration according to the number of <span style=\"color:#ffff99\">Fatigue</span> stacks.",
-    "3": "During Burst Mode, Crit Damage +<span style=\"color:#99ff99\">51.0%</span>. When Burst ends, reduces Exhaustion duration according to the number of <span style=\"color:#ffff99\">Fatigue</span> stacks."
+    "1": "During Burst Mode, Crit Damage +<span style=\"color:#99ff99\">19.0%</span>. When Burst ends, reduces Exhaustion duration according to the number of <span style=\"color:#ffff99\">Fatigue</span> stacks.",
+    "2": "During Burst Mode, Crit Damage +<span style=\"color:#99ff99\">38.0%</span>. When Burst ends, reduces Exhaustion duration according to the number of <span style=\"color:#ffff99\">Fatigue</span> stacks.",
+    "3": "During Burst Mode, Crit Damage +<span style=\"color:#99ff99\">57.0%</span>. When Burst ends, reduces Exhaustion duration according to the number of <span style=\"color:#ffff99\">Fatigue</span> stacks."
    }
   },
   "2450070": {
@@ -9083,7 +9083,7 @@
    "levels": {
     "1": "Damage to foes +<span style=\"color:#99ff99\">4.0%</span>. Upon entering Burst Mode, go into <span style=\"color:#ffff99\">Burst Enhancement</span> state. Damage to foes +<span style=\"color:#99ff99\">4.0%</span> and Bloodlust Atk. Speed +<span style=\"color:#99ff99\">20.0%</span>.",
     "2": "Damage to foes +<span style=\"color:#99ff99\">8.0%</span>. Upon entering Burst Mode, go into <span style=\"color:#ffff99\">Burst Enhancement</span> state. Damage to foes +<span style=\"color:#99ff99\">8.0%</span> and Bloodlust Atk. Speed +<span style=\"color:#99ff99\">20.0%</span>.",
-    "3": "Damage to foes +<span style=\"color:#99ff99\">12.0%</span>. Upon entering Burst Mode, go into <span style=\"color:#ffff99\">Burst Enhancement</span> state. Damage to foes +<span style=\"color:#99ff99\">12.0%</span> and Bloodlust Atk. Speed +<span style=\"color:#99ff99\">20.0%</span>."
+    "3": "Damage to foes +<span style=\"color:#99ff99\">13.0%</span>. Upon entering Burst Mode, go into <span style=\"color:#ffff99\">Burst Enhancement</span> state. Damage to foes +<span style=\"color:#99ff99\">13.0%</span> and Bloodlust Atk. Speed +<span style=\"color:#99ff99\">20.0%</span>."
    }
   },
   "2450100": {
@@ -9785,8 +9785,8 @@
    "maxLevel": 3,
    "levels": {
     "1": "Asura War Basic Attack's consecutive strike Casting Speed +<span style=\"color:#99ff99\">10%</span> and Damage +<span style=\"color:#99ff99\">5.0%</span>. Additionally, Asura War's effect is enhanced.<br>Asura War: Become a true Asura, temporarily being enveloped in feral energy, gaining great strength. Atk. Speed and Move Speed +<span style=\"color:#99ff99\">15%</span>.",
-    "2": "Damage to foes +<span style=\"color:#99ff99\">8.0%</span>.<br>Asura War Basic Attack's consecutive strike Casting Speed +<span style=\"color:#99ff99\">10%</span> and Damage +<span style=\"color:#99ff99\">10.0%</span>. Additionally, Asura War's effect is enhanced.<br>Asura War: Become a true Asura, temporarily being enveloped in feral energy, gaining great strength. Atk. Speed and Move Speed +<span style=\"color:#99ff99\">15%</span>.",
-    "3": "Damage to foes +<span style=\"color:#99ff99\">16.0%</span>.<br>Asura War Basic Attack's consecutive strike Casting Speed +<span style=\"color:#99ff99\">10%</span> and Damage +<span style=\"color:#99ff99\">15.0%</span>. Additionally, Asura War's effect is enhanced.<br>Asura War: Become a true Asura, temporarily being enveloped in feral energy, gaining great strength. Atk. Speed and Move Speed +<span style=\"color:#99ff99\">15%</span>."
+    "2": "Damage to foes +<span style=\"color:#99ff99\">9.0%</span>.<br>Asura War Basic Attack's consecutive strike Casting Speed +<span style=\"color:#99ff99\">10%</span> and Damage +<span style=\"color:#99ff99\">10.0%</span>. Additionally, Asura War's effect is enhanced.<br>Asura War: Become a true Asura, temporarily being enveloped in feral energy, gaining great strength. Atk. Speed and Move Speed +<span style=\"color:#99ff99\">15%</span>.",
+    "3": "Damage to foes +<span style=\"color:#99ff99\">18.0%</span>.<br>Asura War Basic Attack's consecutive strike Casting Speed +<span style=\"color:#99ff99\">10%</span> and Damage +<span style=\"color:#99ff99\">15.0%</span>. Additionally, Asura War's effect is enhanced.<br>Asura War: Become a true Asura, temporarily being enveloped in feral energy, gaining great strength. Atk. Speed and Move Speed +<span style=\"color:#99ff99\">15%</span>."
    }
   },
   "2471100": {
@@ -10143,11 +10143,11 @@
    "image": "images/passive/ark_passive_hkf_10.png",
    "maxLevel": 5,
    "levels": {
-    "1": "When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 7s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
-    "2": "Brand Power +<span style=\"color:#99ff99\">1%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 7s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
-    "3": "Brand Power +<span style=\"color:#99ff99\">2%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 7s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
-    "4": "Brand Power +<span style=\"color:#99ff99\">3%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 7s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
-    "5": "Brand Power +<span style=\"color:#99ff99\">4%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 7s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes."
+    "1": "When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 8s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
+    "2": "Brand Power +<span style=\"color:#99ff99\">1%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 8s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
+    "3": "Brand Power +<span style=\"color:#99ff99\">2%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 8s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
+    "4": "Brand Power +<span style=\"color:#99ff99\">3%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 8s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes.",
+    "5": "Brand Power +<span style=\"color:#99ff99\">4%</span>.<br>When using Release Light Skill, imbues Light's Vestige to foes within <span style=\"color:#ffff99\">24 meters</span> for 8s.<br>All Party Members' outgoing Damage +<span style=\"color:#99ff99\">10%</span> against those foes."
    }
   },
   "2485000": {

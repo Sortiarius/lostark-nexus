@@ -4869,7 +4869,7 @@
       "icon": "tripod_tier_1_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_1_4.png",
       "image": "images/tripods/tripod_tier_1_4.png",
-      "effect": "Crit Rate based on skill duration +<span style=\"color:#99ff99\">100.0%</span>. Max of <span style=\"color:#99ff99\">1,000.0%</span>."
+      "effect": "Crit Rate based on skill duration +<span style=\"color:#99ff99\">80.0%</span>. Max of <span style=\"color:#99ff99\">800.0%</span>."
      },
      {
       "slot": 2,
@@ -7367,7 +7367,7 @@
       "icon": "tripod_tier_2_76",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_76.png",
       "image": "images/tripods/tripod_tier_2_76.png",
-      "effect": "Element is now [Holy]. Marks foes hit by Sound Shock with Note Brand for <span style=\"color:#ffff99\">7.0</span>s. Damage received from all Party Members +<span style=\"color:#99ff99\">10.0%</span>."
+      "effect": "Element is now [Holy]. Marks foes hit by Sound Shock with Note Brand for <span style=\"color:#ffff99\">14.0</span>s. Damage received from all Party Members +<span style=\"color:#99ff99\">10.0%</span>."
      },
      {
       "slot": 5,
@@ -7817,7 +7817,7 @@
       "icon": "tripod_tier_2_76",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_76.png",
       "image": "images/tripods/tripod_tier_2_76.png",
-      "effect": "Element is now [Holy]. Marks foes for <span style=\"color:#ffff99\">5.0s</span>. Damage received from all Party Members +<span style=\"color:#99ff99\">10.0%</span>."
+      "effect": "Element is now [Holy]. Marks foes for <span style=\"color:#ffff99\">12.0s</span>. Damage received from all Party Members +<span style=\"color:#99ff99\">10.0%</span>."
      },
      {
       "slot": 6,
@@ -7892,7 +7892,7 @@
       "icon": "tripod_tier_2_76",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_76.png",
       "image": "images/tripods/tripod_tier_2_76.png",
-      "effect": "Element is now [Holy]. Marks the target hit by the Note Bundle for <span style=\"color:#ffff99\">5.0</span>s. Damage received from all party members +<span style=\"color:#99ff99\">10.0%</span>."
+      "effect": "Element is now [Holy]. Marks the target hit by the Note Bundle for <span style=\"color:#ffff99\">12.0</span>s. Damage received from all party members +<span style=\"color:#99ff99\">10.0%</span>."
      },
      {
       "slot": 6,
@@ -8285,7 +8285,7 @@
       "icon": "tripod_tier_3_76",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_76.png",
       "image": "images/tripods/tripod_tier_3_76.png",
-      "effect": "On hit from Note Brand, the Damage the target receives from all party members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">5.0</span>s."
+      "effect": "On hit from Note Brand, the Damage the target receives from all party members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">12.0</span>s."
      },
      {
       "slot": 8,
@@ -8492,7 +8492,7 @@
       "icon": "tripod_tier_2_76",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_76.png",
       "image": "images/tripods/tripod_tier_2_76.png",
-      "effect": "Brand foes hit by Rhapsody of Light for <span style=\"color:#ffff99\">5.0s</span>. Damage to foes dealt by all party members +<span style=\"color:#99ff99\">10.0%</span>."
+      "effect": "Brand foes hit by Rhapsody of Light for <span style=\"color:#ffff99\">12.0s</span>. Damage to foes dealt by all party members +<span style=\"color:#99ff99\">10.0%</span>."
      },
      {
       "slot": 6,
@@ -8650,7 +8650,7 @@
       "icon": "tripod_tier_2_76",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_76.png",
       "image": "images/tripods/tripod_tier_2_76.png",
-      "effect": "Element is now [Holy]. Marks foes hit by Sonatina with Note Brand for <span style=\"color:#ffff99\">10.0s</span>. Damage received from all Party Members +<span style=\"color:#99ff99\">10.0%</span>."
+      "effect": "Element is now [Holy]. Marks foes hit by Sonatina with Note Brand for <span style=\"color:#ffff99\">18.0s</span>. Damage received from all Party Members +<span style=\"color:#99ff99\">10.0%</span>."
      }
     ],
     "3": [
@@ -10543,7 +10543,7 @@
       "icon": "tripod_tier_3_5",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_5.png",
       "image": "images/tripods/tripod_tier_3_5.png",
-      "effect": "Crit Rate +<span style=\"color:#99ff99\">100%</span>."
+      "effect": "Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      }
     ]
    }
@@ -11368,7 +11368,7 @@
       "icon": "tripod_tier_3_49",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_49.png",
       "image": "images/tripods/tripod_tier_3_49.png",
-      "effect": "Crit Rate on Additional Downward Strikes +<span style=\"color:#99ff99\">100%</span>. Crit Damage +<span style=\"color:#99ff99\">100.0%</span>."
+      "effect": "Crit Rate on Additional Downward Strikes +<span style=\"color:#99ff99\">80.0%</span>. Crit Damage +<span style=\"color:#99ff99\">80.0%</span>."
      }
     ]
    }
@@ -13142,7 +13142,7 @@
       "icon": "tripod_tier_2_39",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_39.png",
       "image": "images/tripods/tripod_tier_2_39.png",
-      "effect": "Further strengthens the twister by the 2nd attack, increasing foe-launching height and their airborne duration. Crit Rate +<span style=\"color:#99ff99\">100.0%</span>."
+      "effect": "Further strengthens the twister by the 2nd attack, increasing foe-launching height and their airborne duration. Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      },
      {
       "slot": 6,
@@ -18246,7 +18246,7 @@
       "icon": "tripod_tier_3_9",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_9.png",
       "image": "images/tripods/tripod_tier_3_9.png",
-      "effect": "On arrow hit, knockdown foes. Crit Rate +<span style=\"color:#99ff99\">100%</span>.Crit Damage +<span style=\"color:#99ff99\">44.0%</span>."
+      "effect": "On arrow hit, knock down foes. Crit Rate +<span style=\"color:#99ff99\">44.0%</span>. Crit Damage +<span style=\"color:#99ff99\">44.0%</span>."
      },
      {
       "slot": 8,
@@ -19110,7 +19110,7 @@
       "icon": "tripod_tier_1_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_1_4.png",
       "image": "images/tripods/tripod_tier_1_4.png",
-      "effect": "Upper Kick's Crit Rate +<span style=\"color:#99ff99\">100%</span>. Crit Damage +<span style=\"color:#99ff99\">150.0%</span>."
+      "effect": "Upper Kick's Crit Rate +<span style=\"color:#99ff99\">80%</span>. Crit Damage +<span style=\"color:#99ff99\">150.0%</span>."
      }
     ],
     "2": [
@@ -20312,7 +20312,7 @@
       "icon": "tripod_tier_2_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_4.png",
       "image": "images/tripods/tripod_tier_2_4.png",
-      "effect": "When using Rapid Fire, Crit Rate +<span style=\"color:#99ff99\">100.0%</span>."
+      "effect": "When using Rapid Fire, Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      },
      {
       "slot": 5,
@@ -22187,7 +22187,7 @@
       "icon": "tripod_tier_2_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_4.png",
       "image": "images/tripods/tripod_tier_2_4.png",
-      "effect": "Explosion attack Crit Rate +<span style=\"color:#99ff99\">100.0%</span>."
+      "effect": "Explosion attack Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      },
      {
       "slot": 5,
@@ -22637,7 +22637,7 @@
       "icon": "tripod_tier_2_132",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_132.png",
       "image": "images/tripods/tripod_tier_2_132.png",
-      "effect": "On hit, leave an Ink Brand on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">6.0s</span>."
+      "effect": "On hit, leave an Ink Brand on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">12.0s</span>."
      },
      {
       "slot": 5,
@@ -23103,7 +23103,7 @@
       "icon": "tripod_tier_2_132",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_132.png",
       "image": "images/tripods/tripod_tier_2_132.png",
-      "effect": "On hit, leave an Ink Brand on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">12.0s</span>."
+      "effect": "On hit, leave an Ink Brand on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">18.0s</span>."
      }
     ],
     "3": [
@@ -23263,7 +23263,7 @@
       "icon": "tripod_tier_3_127",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_127.png",
       "image": "images/tripods/tripod_tier_3_127.png",
-      "effect": "Creates a deeper swamp that pulls foes toward its center. Crit Rate +<span style=\"color:#99ff99\">95.0%</span>."
+      "effect": "Creates a deeper swamp that pulls foes toward its center. Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      },
      {
       "slot": 8,
@@ -23395,7 +23395,7 @@
       "icon": "tripod_tier_2_132",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_132.png",
       "image": "images/tripods/tripod_tier_2_132.png",
-      "effect": "On hit, leave an Ink Brand on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">10.0s</span>."
+      "effect": "On hit, leave an Ink Brand on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">18.0s</span>."
      },
      {
       "slot": 6,
@@ -27072,7 +27072,7 @@
       "icon": "tripod_tier_3_77",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_77.png",
       "image": "images/tripods/tripod_tier_3_77.png",
-      "effect": "Perform an upward attack before striking down with your spear to slam foes down. The downward strike attack inflicts the same amount of Damage as the upward strike and is always a Crit Hit."
+      "effect": "Perform an upward attack before striking down with your spear to slam foes down. The downward strike attack inflicts the same amount of Damage as the upward strike and is always a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate."
      }
     ]
    }
@@ -27774,11 +27774,11 @@
      },
      {
       "slot": 3,
-      "name": "Vital Point Hit",
-      "icon": "tripod_tier_1_4",
-      "cdn": "https://cdn.ags.lol/icon/tripod_tier_1_4.png",
-      "image": "images/tripods/tripod_tier_1_4.png",
-      "effect": "Crit Rate +<span style=\"color:#99ff99\">40.0%</span>."
+      "name": "Sturdy Armor",
+      "icon": "tripod_tier_1_25",
+      "cdn": "https://cdn.ags.lol/icon/tripod_tier_1_25.png",
+      "image": "images/tripods/tripod_tier_1_25.png",
+      "effect": "During skill use, incoming Damage -<span style=\"color:#99ff99\">40.8%</span>."
      }
     ],
     "2": [
@@ -27804,7 +27804,7 @@
       "icon": "tripod_tier_2_88",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_88.png",
       "image": "images/tripods/tripod_tier_2_88.png",
-      "effect": "Allows you to move after thrusting <span style=\"color:#ffff99\">1</span> time. An afterimage remains to continue thrusting. Crit Rate +<span style=\"color:#99ff99\">60.0%</span>."
+      "effect": "Allows you to move after thrusting <span style=\"color:#ffff99\">1</span> time. An afterimage remains behind to continue thrusting. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate."
      }
     ],
     "3": [
@@ -27863,7 +27863,7 @@
       "icon": "tripod_tier_2_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_4.png",
       "image": "images/tripods/tripod_tier_2_4.png",
-      "effect": "Crit Rate +<span style=\"color:#99ff99\">60.0%</span>. Crit Damage +<span style=\"color:#99ff99\">60.0%</span>."
+      "effect": "Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Crit Damage +<span style=\"color:#99ff99\">60.0%</span>."
      },
      {
       "slot": 5,
@@ -27871,7 +27871,7 @@
       "icon": "tripod_tier_2_33",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_33.png",
       "image": "images/tripods/tripod_tier_2_33.png",
-      "effect": "Damage to Push-Immune foes +<span style=\"color:#99ff99\">50.0%</span>."
+      "effect": "Damage to Push-Immune foes +<span style=\"color:#99ff99\">96.0%</span>."
      },
      {
       "slot": 6,
@@ -27889,7 +27889,7 @@
       "icon": "tripod_tier_3_42",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_42.png",
       "image": "images/tripods/tripod_tier_3_42.png",
-      "effect": "Changes to Charge Mode. When fully charged, Damage to foes +<span style=\"color:#99ff99\">83.0%</span>. Crit Rate +<span style=\"color:#99ff99\">0.2%</span>."
+      "effect": "Changes to Charge Mode. When fully charged, Damage to foes +<span style=\"color:#99ff99\">83.0%</span>."
      },
      {
       "slot": 8,
@@ -27964,7 +27964,7 @@
       "icon": "tripod_tier_3_0",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_0.png",
       "image": "images/tripods/tripod_tier_3_0.png",
-      "effect": "Run even faster and strike down even harder. Crit Rate on Push-Immune foes +<span style=\"color:#99ff99\">[…]%</span>. Crit Damage +<span style=\"color:#99ff99\">60.0%</span>."
+      "effect": "Run even faster and strike down even harder. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Crit Damage +<span style=\"color:#99ff99\">60.0%</span>."
      },
      {
       "slot": 8,
@@ -28021,7 +28021,7 @@
       "icon": "tripod_tier_2_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_4.png",
       "image": "images/tripods/tripod_tier_2_4.png",
-      "effect": "Crit Rate of stabbing attacks +<span style=\"color:#99ff99\">100%</span>."
+      "effect": "Every thrusting attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate."
      },
      {
       "slot": 6,
@@ -28104,7 +28104,7 @@
       "icon": "tripod_tier_2_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_4.png",
       "image": "images/tripods/tripod_tier_2_4.png",
-      "effect": "Spear thrust attack width -<span style=\"color:#ff9999\">50%</span>. Crit Rate +<span style=\"color:#99ff99\">100%</span>. Crit Damage +<span style=\"color:#99ff99\">60.0%</span>."
+      "effect": "Spear thrust attack width -<span style=\"color:#ff9999\">50%</span>. Every attack is a Crit Hit with +<span style=\"color:#99ff99\">0.6%</span> Damage for each <span style=\"color:#99ff99\">1%</span> Crit Rate. Crit Damage +<span style=\"color:#99ff99\">60.0%</span>."
      }
     ],
     "3": [
@@ -29846,7 +29846,7 @@
       "icon": "tripod_tier_2_107",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_107.png",
       "image": "images/tripods/tripod_tier_2_107.png",
-      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">8.0s</span>."
+      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">16.0s</span>."
      }
     ],
     "3": [
@@ -30055,7 +30055,7 @@
       "icon": "tripod_tier_2_107",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_107.png",
       "image": "images/tripods/tripod_tier_2_107.png",
-      "effect": "Element is now [Holy]. On falling sword hit, leaves Light's Vestige on foes. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">10.0s</span>."
+      "effect": "Element is now [Holy]. On falling sword hit, leaves Light's Vestige on foes. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">18.0s</span>."
      },
      {
       "slot": 5,
@@ -30205,7 +30205,7 @@
       "icon": "tripod_tier_2_107",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_107.png",
       "image": "images/tripods/tripod_tier_2_107.png",
-      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">15.0s</span>."
+      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\">24.0s</span>."
      },
      {
       "slot": 5,
@@ -30588,7 +30588,7 @@
       "icon": "tripod_tier_2_107",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_107.png",
       "image": "images/tripods/tripod_tier_2_107.png",
-      "effect": "Element is now [Holy]. On hit, leaves Light's Vestige on foes. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\"><span style=\"color:#ffff99\">12</span>s</span>."
+      "effect": "Element is now [Holy]. On hit, leaves Light's Vestige on foes. Damage from all Party Members +<span style=\"color:#99ff99\">10.0%</span> for <span style=\"color:#ffff99\"><span style=\"color:#ffff99\">20</span>s</span>."
      },
      {
       "slot": 6,
@@ -32820,7 +32820,7 @@
       "icon": "tripod_tier_1_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_1_4.png",
       "image": "images/tripods/tripod_tier_1_4.png",
-      "effect": "When using Rapid Fire, Crit Rate +<span style=\"color:#99ff99\">83.0%</span>."
+      "effect": "When using Rapid Fire, Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      }
     ],
     "2": [
@@ -40346,7 +40346,7 @@
       "icon": "tripod_tier_2_107",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_107.png",
       "image": "images/tripods/tripod_tier_2_107.png",
-      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all party members +<span style=\"color:#99ff99\">10.0%</span> for 5s."
+      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all party members +<span style=\"color:#99ff99\">10.0%</span> for 12s."
      }
     ],
     "3": [
@@ -40421,7 +40421,7 @@
       "icon": "tripod_tier_2_107",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_107.png",
       "image": "images/tripods/tripod_tier_2_107.png",
-      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all party members +<span style=\"color:#99ff99\">10.0%</span> for 10s."
+      "effect": "On hit, inflict Light's Vestige on the foe. Damage from all party members +<span style=\"color:#99ff99\">10.0%</span> for 16s."
      }
     ],
     "3": [
@@ -44668,7 +44668,7 @@
       "icon": "tripod_tier_3_49",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_3_49.png",
       "image": "images/tripods/tripod_tier_3_49.png",
-      "effect": "Crit Rate on Additional Downward Strikes +<span style=\"color:#99ff99\">100%</span>. Crit Damage +<span style=\"color:#99ff99\">100.0%</span>."
+      "effect": "Crit Rate on Additional Downward Strikes +<span style=\"color:#99ff99\">80.0%</span>. Crit Damage +<span style=\"color:#99ff99\">80.0%</span>."
      }
     ]
    }
@@ -45084,7 +45084,7 @@
       "icon": "tripod_tier_2_4",
       "cdn": "https://cdn.ags.lol/icon/tripod_tier_2_4.png",
       "image": "images/tripods/tripod_tier_2_4.png",
-      "effect": "Explosion attack Crit Rate +<span style=\"color:#99ff99\">100.0%</span>."
+      "effect": "Explosion attack Crit Rate +<span style=\"color:#99ff99\">80.0%</span>."
      },
      {
       "slot": 5,

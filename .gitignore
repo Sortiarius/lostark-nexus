@@ -32,3 +32,6 @@ data/tierlist/
 # python cache for tier list scripts
 scripts/tierlist/__pycache__/
 scripts/tierlist/
+
+# mockups, don't commit this
+public/mockups/
