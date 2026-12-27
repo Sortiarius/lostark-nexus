@@ -6,9 +6,9 @@ traits:
   - Transformation
   - Armor Destruction
 order: 2
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: bombardier-tank
+editors: ISWAR
 arkPassive: "Barrage Enhancement"
-tagline: "Lives in Barrage Mode, planting the cannon and burying the target in heavy fire."
+tagline: "Build Barrage Meter with normal skills, then enter Barrage mode to unload your burst before exiting to rebuild. Rewards precise meter generation and skill sequencing."
 showcase:
   video: artillerist/barrage-enhancement

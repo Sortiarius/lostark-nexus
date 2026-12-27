@@ -1,0 +1,253 @@
+---
+spec: artillerist/firepower-enhancement
+label: Jumper Kindle
+title: Firepower Enhancement Artillerist Guide
+subtitle: Artillerist
+icon: Pressurized Heatbomb
+summary: "Spammy, speedy gameplay with near-permanent push immunity around a Kindle burst. [[core:Jumper]], [[core:Momentous Leap]] and [[core:Auto Lock-On]]."
+order: 1
+description: Jumper Kindle Firepower Enhancement Artillerist guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: July 18, 2026
+showcase:
+  signatureSkills: ["Pressurized Heatbomb", "Missile Launcher", "Barrage Attack", "Multi-Rocket Launcher"]
+---
+
+<Section id="overview" title="Overview">
+Deals damage in human form using normal skills. Ranged <Engraving name="Hit Master" />, tanky, and provides great push and paralysis immunity with high stagger, at the cost of higher investment.
+
+Focuses on the <Skill name="Kindle" /> burst cycle when <Skill name="Missile Launcher" /> (T) and <Skill name="Barrage Attack" /> (Z) are up every 50 seconds. Spammy, speedy gameplay with mobility and near-permanent push immunity, utilizing normal skills outside the Kindle burst. Max attack speed and movement speed with the support <ArkPassive name="Goddess of Blessings" /> ark passive.
+
+<Sub id="identity" title="How does my identity work?">
+Artillerist fills a Firepower Meter (left bar) and a Barrage Meter (right bar) by hitting enemies with any skill.
+
+- **Firepower Meter:** grants 10% damage per level, up to 30% at level 3. <ArkPassive name="Overheat" /> provides an additional 57% normal skill damage from meter level 1.
+- **<Skill name="Kindle" />:** can be activated at level 3 for 25% normal skill damage and 35% MP recovery for 8 seconds, after which the meter resets.
+- **Barrage mode:** replaced by <Skill name="Barrage Attack" /> when running Firepower Enhancement.
+</Sub>
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_98.png"
+  label="Defense Reduction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Enhanced Shell', name: 'Enhanced Shell', duration: '11s' },
+  ]}
+>
+
+On hit, foe Defense **-12%**
+
+</SynergyBox>
+
+<NoteBox>
+
+- Applied through the <Tripod skill="Enhanced Shell" name="Armor Destruction" /> tripod. <Tripod skill="Enhanced Shell" name="Internal Ignition" /> reapplies it after 3 seconds, which increases the duration from 8 to 11 seconds.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Swiftness" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Master" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Standing Striker" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Firepower Enhancement" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Sustained Firepower" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Overheat" value="3/3" />
+      <ArkItem label="Maintain Firepower" value="1/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Barrage Attack" value="3/3" />
+      <ArkItem label="Kindle" value="1/5" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Artillerist" value="5/5" />
+      <ArkItem label="Release Potential" class="Artillerist" value="4/5" />
+      <ArkItem label="Instant Spell" class="Artillerist" value="2/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Launcher Acceleration" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- If your crit rate is above 88.67% before <ArkPassive name="Master" />, go <ArkPassive name="Critical" /> instead.
+- Azena's Blessing or food is a requirement, as this is a mana-intensive build.
+- Swap <ArkPassive name="Limit Break" /> points into <ArkPassive name="Illicit Spell" /> if still having mana issues.
+- If choosing to play Jumper Piano (not Kindling), drop <ArkPassive name="Kindle" /> and take <ArkPassive name="Maintain Firepower" value="2/5" /> 2/5 instead.
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Raid Captain', 'Keen Blunt Weapon', 'Cursed Doll']} />
+
+<Engraving name="Raid Captain" /> is used because movement speed is capped with the support <ArkPassive name="Goddess of Blessings" /> buff.
+
+### Alternative
+
+<Engravings engravings={['Hit Master']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Pressurized Heatbomb" level="Lvl 14" tripods="2-2-2" runes={['Galewind@Legendary']}>
+
+Main Damage Skill, High Stagger Skill, Weak Point Destruction.
+
+- Strongest damaging skill.
+
+</SkillCard>
+
+<SkillCard name="Multi-Rocket Launcher" level="Lvl 14" tripods="1-3-2" runes={['Vision@Legendary']}>
+
+Main Damage Skill, High Stagger Skill.
+
+- Highest single cast stagger skill you have.
+
+</SkillCard>
+
+<SkillCard name="Homing Barrage" level="Lvl 14" tripods="2-3-2" runes={['Bleed@Legendary']}>
+
+Main Damage Skill, Weak Point Destruction.
+
+- Delayed landing; pair with <Skill name="Air Raid" />.
+
+</SkillCard>
+
+<SkillCard name="Air Raid" level="Lvl 14" tripods="1-1-2" runes={['Galewind@Legendary']}>
+
+Main Damage Skill.
+
+- Delayed landing; pair with <Skill name="Homing Barrage" />.
+
+</SkillCard>
+
+<SkillCard name="Summon Turret" level="Lvl 14" tripods="2-1-2" runes={['Poison@Legendary']}>
+
+Secondary Damage Skill.
+
+- Three turrets can be on the field at the same time.
+
+</SkillCard>
+
+<SkillCard name="Enhanced Shell" level="Lvl 14" tripods="1-1-2" runes={['Quick Recharge@Legendary']}>
+
+Filler Damage Skill, Synergy Application, High Stagger Skill.
+
+- 11 second duration increased from <Tripod skill="Enhanced Shell" name="Internal Ignition" /> reapplication.
+- Second highest stagger contributor in the fight.
+
+</SkillCard>
+
+<SkillCard name="Jump Barrage" level="Lvl 10" tripods="1-3-2" runes={['Focus@Legendary']}>
+
+Destiny Activation.
+
+- 4 second push immunity and mobility skill.
+
+</SkillCard>
+
+<SkillCard name="Forward Barrage" level="Lvl 3" runes={['Quick Recharge@Epic']}>
+
+Counter.
+
+- Low cooldown.
+- Filler skill to spam to reduce the cooldown of <Skill name="Jump Barrage" />.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Missile Launcher" level="T Skill">
+
+Main Damage Skill.
+
+- You can re-aim each missile shot on your mouse cursor.
+
+</SkillCard>
+
+<SkillCard name="Heavy Turret" level="Awakening / Hyper Awakening: A.C.O.M. Attack" />
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Pressurized Heatbomb', 'Multi-Rocket Launcher', 'Homing Barrage', 'Air Raid', 'Summon Turret']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Pressurized Heatbomb', 'Multi-Rocket Launcher', 'Jump Barrage', { skill: 'Homing Barrage', sep: '>' }, 'Air Raid', { skill: 'Summon Turret', sep: '>' }]}>
+
+- <Skill name="Pressurized Heatbomb" />, <Skill name="Multi-Rocket Launcher" />, and <Skill name="Jump Barrage" /> need to be on the same cooldown gem level to prevent desync.
+- <Skill name="Homing Barrage" /> and <Skill name="Air Raid" /> need to be on the same cooldown gem level to prevent desync.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Jumper' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Momentous Leap' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Auto Lock-On' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** 17 in all three Order cores to play the build.
+
+- <Skill name="Jump Barrage" /> on cast provides push immunity for 4 seconds, a 20% movement speed bonus, a 20% max HP shield, and reduces the cooldown of <Skill name="Multi-Rocket Launcher" /> and <Skill name="Pressurized Heatbomb" /> by 20%.
+- Destiny activation buffs the damage of <Skill name="Multi-Rocket Launcher" /> and <Skill name="Pressurized Heatbomb" />.
+- Very little animation lock thanks to <Core name="Auto Lock-On" /> combined with the <Tripod skill="Pressurized Heatbomb" name="Swiftness Barrage" /> tripod on <Skill name="Pressurized Heatbomb" /> and <Skill name="Multi-Rocket Launcher" />'s cast speed increase.
+
+</NoteBox>
+</ArkCores>
+</Section>
+
+<Section id="rotation" title="Rotation">
+<Rotation>
+<RotationCard
+  phase="Kindle Burst"
+  steps={['Summon Turret', 'Jump Barrage', 'Homing Barrage', 'Air Raid', 'Enhanced Shell', 'Kindle', 'Pressurized Heatbomb', 'Barrage Attack', 'Jump Barrage', 'Missile Launcher', 'Multi-Rocket Launcher']}
+  highlight={5}
+/>
+</Rotation>
+
+- The burst rotation is used when <Skill name="Missile Launcher" /> (T) and <Skill name="Barrage Attack" /> (Z) are up. You generally cast it all back to back to maximize damage.
+- <Skill name="Pressurized Heatbomb" /> is your primary damage skill. Prioritize casting it over <Skill name="Multi-Rocket Launcher" /> during Destiny activation.
+- <Skill name="Missile Launcher" /> is your highest single cast skill, 2nd in the damage spread.
+- <Skill name="Barrage Attack" /> is the 3rd highest single cast inside the <Skill name="Kindle" /> window.
+- Utilize <Skill name="Multi-Rocket Launcher" />, <Skill name="Homing Barrage" />, and <Skill name="Air Raid" /> for rebuilding FPE meter after <Skill name="Kindle" /> ends.
+- If opting to play Jumper Piano (no Kindle), cast skills as they come up, prioritizing <Skill name="Pressurized Heatbomb" />.
+</Section>
