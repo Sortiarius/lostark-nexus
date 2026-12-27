@@ -1,0 +1,316 @@
+---
+spec: gunslinger/peacemaker
+label: Eye of the Tigress
+title: Peacemaker Gunslinger Guide
+subtitle: Gunslinger
+icon: "Focused Shot"
+summary: "General damage increase across all skills, plays the same as base Peacemaker. [[core:Eye of the Tigress]], [[core:Jack-of-All-Trades]] and [[core:All-Rounder]]."
+order: 1
+description: Eye of the Tigress Peacemaker Gunslinger guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: September 21, 2026
+showcase:
+  signatureSkills: ["Sharpshooter#38110", "Focused Shot", "Dual Buckshot", "Target Down"]
+---
+
+<Section id="overview" title="Overview">
+Standard Peacemaker but better! The <Core name="Eye of the Tigress" /> core is a general damage increase across all skills and plays the same as base Peacemaker.
+
+Swap between Handgun, Shotgun, and Rifle stances. Weave Handgun utility skills between your Shotgun and Rifle damage skills to keep synergy and bleed uptime while landing your primary damage skills.
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_99.png"
+  label="Crit Rate Increase"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Spiral Tracker#38180', duration: '6s' },
+    { icon: 'Dexterous Shot#38200', duration: '8s' },
+    { icon: 'AT02 Grenade#38120', duration: '8s' },
+  ]}
+>
+
+On hit, foe Crit Resistance to attacks by all party members **-10%**
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Spiral Tracker#38180" />, <Skill name="Dexterous Shot#38200" /> and <Skill name="AT02 Grenade#38120" /> apply it through their first-row Weakness Exposure tripods. Run at least two of the three as synergy skills, or <Skill name="AT02 Grenade#38120" /> at level 10 as a solo synergy.
+- <Skill name="Spiral Tracker#38180" /> lasts on the ground for around ~1.5s to reapply synergy/bleed, with a 6 second duration and 8 second cooldown.
+- <Skill name="Dexterous Shot#38200" /> requires you to glide near the boss to ensure the skill hits.
+- <Skill name="AT02 Grenade#38120" /> at level 10 can take <Tripod skill="AT02 Grenade#38120" name="Internal Ignition" />, which reapplies the synergy and bleed/poison effects for an effective ~12 second duration.
+
+</NoteBox>
+{/* TODO (editor): the tripod texts give 8s, plus a reapply after 3s, so 11s instead of ~12s for a solo AT02 Grenade. */}
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<Box class="ark-passives-box">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="20/30" />
+      <ArkItem label="Specialization" value="20/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Unlimited Magick" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Pulverize" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="MP Furnace" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Peacemaker: Handgun" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Peacemaker: Shotgun" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Secret Bullet" value="1/5" />
+      <ArkItem label="Peacemaker: Rifle" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Gun Replacement Skill" value="1/5" />
+      <ArkItem label="Pacifist" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Gunslinger" value="5/5" />
+      <ArkItem label="Release Potential" class="Gunslinger" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Aerial Stunt" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+
+- Your <ArkPassive name="Crit" /> and <ArkPassive name="Specialization" /> stats are subject to change depending on gearing. Aim to have 95%+ crit after synergy (10), <ArkPassive name="Pacifist" /> (15), and <Engraving name="Adrenaline" /> (14-20). Adjust the crit stat as necessary, then put the remainder into spec.
+- If you find yourself having lower uptime on DPS, go <ArkPassive name="Unlimited Magick" /> 1 and <ArkPassive name="Zealous Smite" /> 1.
+</Box>
+{/* TODO (editor): since the Crit the Halls patch, Crit Rate above 100% can trigger Stacked Crit Hits. Check whether the 95%+ target still holds. The game data also gives Adrenaline 15% before relic books, not 14%. */}
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon', 'Cursed Doll']} />
+
+### Pick One
+
+<Engraving name="Hit Master" /> is recommended.
+
+<Engravings engravings={['Hit Master', 'MP Efficiency Increase']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="handgun-skills" title="Handgun Skills">
+<SkillGrid>
+<SkillCard name="Spiral Tracker#38180" level="Lvl 4" tripods="2" runes={['Bleed@Legendary']}>
+
+Synergy Skill.
+
+- Lasts on the ground for around ~1.5s to reapply synergy/bleed, with a 6 second duration and 8 second cooldown.
+
+</SkillCard>
+
+<SkillCard name="AT02 Grenade#38120" level="Lvl 4" tripods="3" runes={['Quick Recharge@Epic']}>
+
+Synergy Skill.
+
+- At level 10, take <Tripod skill="AT02 Grenade#38120" name="Enhanced Grenade" /> and <Tripod skill="AT02 Grenade#38120" name="Internal Ignition" />. The latter reapplies the synergy and bleed/poison effects, letting it act as a solo synergy on an effective ~12 second duration.
+- <Tripod skill="AT02 Grenade#38120" name="Firework" /> can be taken for extra stagger.
+
+</SkillCard>
+
+<SkillCard name="Dexterous Shot#38200" level="Lvl 4" tripods="1" runes={['Poison@Legendary']}>
+
+Mobility Skill, Synergy Skill.
+
+- Can be left at level 1.
+- Requires you to glide near the boss to ensure the skill hits.
+
+</SkillCard>
+
+<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2">
+
+Mobility Skill, Counter.
+
+</SkillCard>
+
+<SkillCard name="Quick Step" level="Lvl 4" tripods="1">
+
+- Can be left at level 1. Run at 4 for the <Tripod skill="Quick Step" name="Life Absorption" /> self buff.
+
+</SkillCard>
+
+<SkillCard name="Somersault Shot#38210" level="Lvl 4" tripods="2">
+
+Mobility Skill.
+
+- Can be left at level 1.
+- <Tripod skill="Somersault Shot#38210" name="Agile Movement" /> can be taken for faster movement.
+
+</SkillCard>
+
+<SkillCard name="Death Fire#38090" level="Lvl 4" tripods="2">
+
+- Can be left at level 1.
+- <Tripod skill="Death Fire#38090" name="Tenacity" /> can be taken for on-demand push immunity.
+
+</SkillCard>
+
+<SkillCard name="Bullet Rain" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Epic']}>
+
+Filler damage skill.
+
+- Level 10+, add more points if available.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="shotgun-skills" title="Shotgun Skills">
+<SkillGrid>
+<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-1" runes={['Galewind@Epic']}>
+
+Primary Damage Skill.
+
+- Lvl. 1 weak point.
+
+</SkillCard>
+
+<SkillCard name="Sharpshooter#38110" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Legendary']}>
+
+Primary Damage Skill.
+
+- Can be canceled by weapon swapping.
+
+</SkillCard>
+
+<SkillCard name="Last Request#38230" level="Lvl 1">
+
+Filler skill, Counter.
+
+- Lvl. 1 weak point.
+- High stagger.
+
+</SkillCard>
+
+<SkillCard name="Hour of Judgment" level="Lvl 1">
+
+Filler skill.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="rifle-skills" title="Rifle Skills">
+<SkillGrid>
+<SkillCard name="Focused Shot" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Legendary']}>
+
+Primary Damage Skill.
+
+- Lvl. 1 weak point.
+
+</SkillCard>
+
+<SkillCard name="Target Down" level="Lvl 14" tripods="1-3-1" runes={['Vision@Epic']}>
+
+Primary Damage Skill.
+
+</SkillCard>
+
+<SkillCard name="Catastrophe#38080" level="Lvl 13" tripods="1-1-2">
+
+Filler damage skill.
+
+- Push immunity.
+- Lvl. 1 weak point.
+- High stagger.
+
+</SkillCard>
+
+<SkillCard name="Spiral Flame#38060" level="Lvl 10" tripods="3-3-1" runes={['Bleed@Legendary']}>
+
+Filler damage skill, Stagger.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Seven Shotguns" level="T Skill">
+
+- Personal preference between <Skill name="Bullseye" /> and <Skill name="Seven Shotguns" />. <Skill name="Seven Shotguns" /> is slightly stronger.
+
+</SkillCard>
+
+<SkillCard name="Bullseye" level="T Skill">
+
+- Personal preference between <Skill name="Bullseye" /> and <Skill name="Seven Shotguns" />.
+
+</SkillCard>
+
+<SkillCard name="Eye of Twilight" level="Awakening / Hyper Awakening: Dead End">
+
+- Standard damage awakening.
+
+</SkillCard>
+</SkillGrid>
+{/* TODO (editor): the Aerial Stunt leap node only buffs Seven Shotguns. The source doesn't say which leap node to take with Bullseye. */}
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Sharpshooter#38110', 'Focused Shot', 'Dual Buckshot', 'Target Down', 'Bullet Rain', 'Catastrophe#38080', 'Spiral Flame#38060']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Target Down', { skill: 'Sharpshooter#38110', sep: '>' }, { skill: 'Dual Buckshot', sep: '>' }, { skill: 'Focused Shot', sep: '>' }]} />
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Eye of the Tigress' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Jack-of-All-Trades' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'All-Rounder' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+Standard Peacemaker but better! General damage increase across all skills, plays the same.
+
+</NoteBox>
+</ArkCores>
+{/* TODO (editor): the Mokokompendium guide gives no minimum points or core priority for this build. */}
+</Section>
+
+<Section id="rotation" title="Rotation">
+<Rotation>
+<RotationCard
+  phase="General DPS Rotation"
+  steps={['Dexterous Shot#38200', 'Focused Shot', 'Seven Shotguns', 'Sharpshooter#38110', 'Dual Buckshot', 'AT02 Grenade#38120', 'Target Down', 'Catastrophe#38080', 'Spiral Flame#38060', 'Bullet Rain', 'Spiral Tracker#38180']}
+/>
+</Rotation>
+
+- This is **not** a strict rotation. Gunslinger works on a skill priority system, weaving Synergy > Damage > Synergy.
+- Prioritize your T skill, <Skill name="Focused Shot" />, <Skill name="Sharpshooter#38110" />, <Skill name="Dual Buckshot" />, and <Skill name="Target Down" /> as the situation allows.
+- Weave pistol skills in between DPS skills to maintain synergy, bleed, and <Tripod skill="Quick Step" name="Life Absorption" /> uptime.
+- Pre-stack <Engraving name="Adrenaline" /> before entering the raid with filler pistol skills.
+- Always enter the raid having cast 2 pistol skills to activate Destiny.
+- Make sure to swap weapons and back to maintain the Peacemaker buff if dodging. All damage should be done under the Peacemaker buff.
+</Section>
