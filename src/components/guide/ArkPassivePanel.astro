@@ -1,0 +1,116 @@
+---
+/**
+ * The reworked Ark Passive window: the class's passives (one per build) and, optionally,
+ * the class-neutral combat stats beside them. Written like the other Ark components:
+ *
+ *   <ArkPassivePanel>
+ *     <ArkPassiveBuild name="Celestial Bow" icon="/images/tracer/engraving-celestial-bow.webp" active>
+ *       <ArkItem label="Death Strike" />
+ *       ...
+ *     </ArkPassiveBuild>
+ *     <ArkPassiveBuild name="Quasar Protocol" icon="...">...</ArkPassiveBuild>
+ *     <ArkPassiveStats>
+ *       <ArkItem label="Crit" />
+ *       ...
+ *     </ArkPassiveStats>
+ *   </ArkPassivePanel>
+ *
+ * One build is lit (the one marked `active`, else the first); clicking another lights it
+ * instead. Items show the usual Ark Passive tooltip. Colors follow each build's `accent`,
+ * else the page's `--accent`, else the site gold.
+ */
+interface Props {
+  /** Title bar text. */
+  title?: string;
+}
+
+const { title = 'Ark Passive' } = Astro.props;
+---
+
+<div class="ap-panel" data-ap-panel>
+  <div class="ap-titlebar">
+    <span class="ap-title">{title}</span>
+  </div>
+  <div class="ap-body">
+    <slot />
+  </div>
+</div>
+
+<script>
+  function initPanels() {
+    document.querySelectorAll<HTMLElement>('[data-ap-panel]:not([data-ap-ready])').forEach((panel) => {
+      panel.dataset.apReady = '';
+      const builds = Array.from(panel.querySelectorAll<HTMLElement>('[data-ap-build]'));
+      const select = (target: HTMLElement) => {
+        for (const build of builds) {
+          const on = build === target;
+          build.dataset.active = String(on);
+          build.querySelector('[data-ap-select]')?.setAttribute('aria-pressed', String(on));
+        }
+      };
+      // no build marked active: light the first
+      if (builds.length && !builds.some((build) => build.dataset.active === 'true')) select(builds[0]);
+      for (const build of builds) {
+        build.querySelector('[data-ap-select]')?.addEventListener('click', () => select(build));
+      }
+    });
+  }
+
+  initPanels();
+</script>
+
+<style>
+  .ap-panel {
+    --ap-accent: var(--accent, var(--gold));
+    background: linear-gradient(180deg, #12141c, #0c0d12);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+  }
+
+  .ap-titlebar {
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #1c1e28, #14161e);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .ap-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-bright);
+  }
+
+  /* Builds stack in the left column; the stats (wherever they sit among the children) take
+     the right column across every row. Spacing is margins, so the empty implicit rows the
+     span creates stay zero-height. */
+  .ap-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding-bottom: 14px;
+  }
+  .ap-body:has(> :global(.ap-stats)) {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  }
+  .ap-body > :global(.ap-build) {
+    grid-column: 1;
+    margin: 14px 14px 0;
+  }
+  .ap-body > :global(.ap-stats) {
+    grid-column: 2;
+    grid-row: 1 / span 24;
+    align-self: stretch;
+    margin-bottom: -14px;
+  }
+
+  @media (max-width: 860px) {
+    .ap-body:has(> :global(.ap-stats)) { grid-template-columns: minmax(0, 1fr); }
+    .ap-body > :global(.ap-stats) { grid-column: 1; grid-row: auto; margin: 14px 0 -14px; }
+  }
+  @media (max-width: 560px) {
+    .ap-body { padding-bottom: 10px; }
+    .ap-body > :global(.ap-build) { margin: 10px 10px 0; }
+  }
+</style>

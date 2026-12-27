@@ -6,6 +6,8 @@
  * array + 1 is the option number (Mokokompendium's `tripodnumber(slot)`).
  */
 import data from '../data/tripods.json';
+// Classes not in the global data yet (Tracer), from the KR client, in English.
+import krData from '../data/kr/tripods.en.json';
 import { img, resolveSkill, type SkillRef } from './skills';
 
 export interface Tripod {
@@ -29,7 +31,8 @@ export interface TripodSkill {
 }
 
 const payload = data as unknown as { skills: Record<string, TripodSkill> };
-export const tripodSkills = payload.skills;
+const kr = krData as unknown as typeof payload;
+export const tripodSkills: Record<string, TripodSkill> = { ...payload.skills, ...kr.skills };
 
 export interface ResolvedTripodSkill {
   skillId?: string;

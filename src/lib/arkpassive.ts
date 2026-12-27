@@ -7,6 +7,8 @@
  * (regenerate with `npm run data:arkgrid`'s sibling, `npm run data:arkpassive`).
  */
 import data from '../data/arkpassive-nodes.json';
+// Classes not in the global data yet (Tracer), from the KR client, in English.
+import krData from '../data/kr/arkpassive.en.json';
 import { img } from './skills';
 
 export type ArkPassiveTree = 'evolution' | 'enlightenment' | 'leap';
@@ -34,9 +36,13 @@ const payload = data as unknown as {
   classes: Record<string, string>;
   nodes: Record<string, ArkPassiveNode>;
 };
+const kr = krData as unknown as {
+  classes: Record<string, string>;
+  nodes: Record<string, ArkPassiveNode>;
+};
 
-export const arkPassiveNodes = payload.nodes;
-export const arkPassiveClasses = payload.classes;
+export const arkPassiveNodes: Record<string, ArkPassiveNode> = { ...payload.nodes, ...kr.nodes };
+export const arkPassiveClasses: Record<string, string> = { ...payload.classes, ...kr.classes };
 
 let index: Map<string, string[]> | undefined;
 

@@ -16,7 +16,7 @@ const { name, id, grade = 'ancient' } = Astro.props;
 const match = resolveArkGridCore({ label: name, id, grade });
 if (match.warning) console.warn(`[Core] ${match.warning}`);
 
-const tip = match.key && match.entry ? coreTip(match.entry) : undefined;
+const tip = match.key && match.entry ? coreTip(match.entry, match.id!) : undefined;
 ---
 
 <InlineChip

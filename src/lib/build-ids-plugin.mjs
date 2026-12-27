@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
  *    builds of one spec (or articles) can share a page without duplicate anchors;
  *  - sets the heading `level` of every <Sub> from how deeply it is nested: 3 directly
  *    under a <Section>, 4 under that, and so on up to 6;
- *  - records each section and sub-section (unprefixed id, title, level) in the
- *    frontmatter as `sections`, which the spec and article pages use to build the
+ *  - records each section and sub-section (unprefixed id, title, level, and the
+ *    `icon` prop when given) in the frontmatter as `sections`, which the spec and article pages use to build the
  *    table of contents.
  * Must stay in sync with BUILD_SCOPE_SEPARATOR in `src/lib/builds.ts`.
  */
@@ -47,6 +47,14 @@ export default function buildIdsPlugin(ctx) {
     }
     const title = node.attributes.find((attr) => attr.type === 'mdxJsxAttribute' && attr.name === 'title');
     const level = node.name === SUB ? subLevel(node, context, id.value) : 2;
+    // icon="Chaos Dungeon" names an icon; icon={false} turns the automatic class icon off.
+    const iconAttr = node.attributes.find((attr) => attr.type === 'mdxJsxAttribute' && attr.name === 'icon');
+    const icon =
+      typeof iconAttr?.value === 'string'
+        ? iconAttr.value
+        : iconAttr?.value?.value?.trim() === 'false'
+          ? false
+          : undefined;
 
     const frontmatter = context.data.astro.frontmatter;
     frontmatter.sections ??= [];
@@ -54,6 +62,7 @@ export default function buildIdsPlugin(ctx) {
       id: id.value,
       title: typeof title?.value === 'string' ? title.value : id.value,
       level,
+      ...(icon !== undefined && { icon }),
     });
 
     context.setAttribute(node, 'id', `${buildId}${SEPARATOR}${id.value}`);

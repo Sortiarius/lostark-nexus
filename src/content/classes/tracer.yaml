@@ -1,0 +1,17 @@
+title: Tracer
+baseClass: Gunners
+subtitle: Lost Ark Nexus Guide
+description: Tracer guides for every specialization and Ark Grid build.
+icon: images/ClassIcons/Gunner/Gunner_Tracer.png
+heroImage: images/tracer/keyart-bow.webp
+note: >-
+  Tracer is out in Korea only. These guides are built from the KR client data and early community theorycrafting,
+  and are still being written. See the <a href="/tracer/">Tracer showcase</a> for clips of every build.
+# Character cutout from the KR class page:
+# https://cdn-lostark.game.onstove.com/2018/obt/assets/images/common/information/class/tracer/class_character.webp
+background: images/ClassBackgrounds/Gunner/BG_Tracer.webp
+showcase:
+  accent: "#e05aa8"
+  particles: sparks
+  portrait: { x: 0.3, y: 0.3, size: 0.16 }
+  signatureSkills: ["Gungnir", "Fusillade", "Tri-Vector", "Stellar Trace"]

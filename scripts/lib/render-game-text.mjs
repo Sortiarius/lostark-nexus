@@ -108,6 +108,14 @@ export function createRenderer({
   tables = {},
   skillBuffDb,
   msgDb,
+  /** Table in msgDb that holds the text: GameMsg_English (global), GameMsg (KR). */
+  msgTable = 'GameMsg_English',
+  /**
+   * For unlabelled $TABLE_SKILLFEATURE values: when some of a tripod's rows carry a
+   * TargetModeType, skip the rows without one. Off for the global data, whose output it
+   * would change; the KR build turns it on.
+   */
+  preferModedSkillFeatureRows = false,
   convention = 'placeholder',
   onWarning = () => {},
   dynamic = new Set(),
@@ -243,13 +251,18 @@ export function createRenderer({
         if (byLabel && byLabel.v) value = byLabel.v;
       }
       if (value === undefined) {
+        // preferModedSkillFeatureRows: when some rows carry a TargetModeType, rows without one
+        // hold other values under the same label and are skipped (KR Tracer's Precise Timing:
+        // its last rows are the -99% Draw 1/2 penalty, its moded rows the Draw 3 bonus).
+        const modeCol = preferModedSkillFeatureRows && pickColumn(db, table, 'TargetModeType');
         const unlabelled = db
           .prepare(
-            `SELECT "${colName}" AS v ${where} AND "${colName}" != 0 AND ABS("${colName}") < 100000 ` +
-              `AND (ParamName0 = '' OR ParamName0 IS NULL) ORDER BY SourceRow DESC LIMIT 1`
+            `SELECT "${colName}" AS v${modeCol ? `, "${modeCol}" AS mode` : ''} ${where} AND "${colName}" != 0 ` +
+              `AND ABS("${colName}") < 100000 AND (ParamName0 = '' OR ParamName0 IS NULL) ORDER BY SourceRow DESC`
           )
-          .get(id, slot);
-        if (unlabelled) value = unlabelled.v;
+          .all(id, slot);
+        const pick = unlabelled.find((r) => r.mode) ?? unlabelled[0];
+        if (pick) value = pick.v;
       }
     }
     valCache.set(cacheKey, value);
@@ -292,7 +305,7 @@ export function createRenderer({
   function macroTemplate(name) {
     if (!msgDb) return undefined;
     if (macroCache.has(name)) return macroCache.get(name);
-    const row = msgDb.prepare('SELECT MSG FROM GameMsg_English WHERE KEY = ? COLLATE NOCASE').get(name);
+    const row = msgDb.prepare(`SELECT MSG FROM "${msgTable}" WHERE KEY = ? COLLATE NOCASE`).get(name);
     const template = row && row.MSG ? row.MSG : undefined;
     macroCache.set(name, template);
     return template;

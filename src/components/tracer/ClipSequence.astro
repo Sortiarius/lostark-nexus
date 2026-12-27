@@ -1,0 +1,94 @@
+---
+/**
+ * Clips played back to back, then from the top, with a crossfade at each change: shortly
+ * before a clip ends the next one starts and fades in over it, and the old one is hidden
+ * once the fade is done. Fills its parent (position it yourself).
+ *
+ *   <ClipSequence clips={[clip('a'), clip('b')]} fades={[400, 900]} eager />
+ *
+ * Use clips cut without the loop blend (scripts/encode-showcase.mjs blends every clip's end
+ * into its start, which shows during a short fade). Playback still follows tracerClient:
+ * the visible clip plays only while it is on screen.
+ */
+import LoopVideo from './LoopVideo.astro';
+import type { Clip } from '../../lib/tracer';
+
+interface Props {
+  clips: Clip[];
+  /** Per clip, how many ms the crossfade out of it lasts. Default 900. */
+  fades?: number[];
+  /** Load straight away: for a sequence that is visible on page load. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { clips, fades = [], eager = false, class: className } = Astro.props;
+---
+
+<div class:list={['clip-seq', className]} data-clip-seq>
+  {
+    clips.map((clip, k) => (
+      <div class="clip-seq-item" hidden={k > 0} data-fade-out={fades[k]}>
+        {/* every clip loads up front so each hand-off is instant */}
+        <LoopVideo clip={clip} eager={eager} loop={clips.length === 1} />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const FADE_MS = 900;
+
+  function initSequences() {
+    document.querySelectorAll<HTMLElement>('[data-clip-seq]:not([data-clip-seq-ready])').forEach((seq) => {
+      seq.dataset.clipSeqReady = '';
+      const items = Array.from(seq.querySelectorAll<HTMLElement>(':scope > .clip-seq-item'));
+      if (items.length < 2) return;
+      let fading = false;
+      const fadeOf = (item: HTMLElement) => Number(item.dataset.fadeOut) || FADE_MS;
+
+      const advance = (from: number) => {
+        if (fading) return;
+        fading = true;
+        const outgoing = items[from];
+        const incoming = items[(from + 1) % items.length];
+        const duration = fadeOf(outgoing);
+        const video = incoming.querySelector('video')!;
+        video.preload = 'auto';
+        video.currentTime = 0;
+        incoming.classList.add('is-entering');
+        incoming.hidden = false;
+        void video.play().catch(() => {});
+        // hide the old clip only once the fade has really finished, so there is never a gap
+        const fade = incoming.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: 'ease-in-out' });
+        // a tab that isn't being drawn never advances animations: finish it rather than stall
+        const stall = setTimeout(() => fade.finish(), duration + 400);
+        void fade.finished.then(() => {
+          clearTimeout(stall);
+          outgoing.hidden = true;
+          outgoing.querySelector('video')?.pause();
+          incoming.classList.remove('is-entering');
+          fading = false;
+        });
+      };
+
+      items.forEach((item, k) => {
+        const video = item.querySelector('video')!;
+        video.addEventListener('timeupdate', () => {
+          if (!item.hidden && video.duration && video.duration - video.currentTime <= fadeOf(item) / 1000 + 0.15) advance(k);
+        });
+        video.addEventListener('ended', () => advance(k)); // fallback if timeupdate came too late
+      });
+    });
+  }
+
+  initSequences();
+</script>
+
+<style>
+  .clip-seq { position: absolute; inset: 0; }
+  .clip-seq-item { position: absolute; inset: 0; }
+  .clip-seq-item[hidden] { display: none; }
+  /* the clip fading in sits on top of the one finishing */
+  .clip-seq-item.is-entering { z-index: 1; }
+</style>

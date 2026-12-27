@@ -20,6 +20,8 @@ export interface ArkGridCoreTip {
   category: string;
   type: string;
   grade: string;
+  /** Spec the core belongs to, e.g. "Punisher"; absent for Chaos cores. */
+  spec?: string;
   points: number[];
   effectsHtml: Record<string, string>;
   image: string;
@@ -122,7 +124,7 @@ function renderCore(core: ArkGridCoreTip): string {
     `<div class="ark-tip-head">` +
     `<img class="ark-tip-icon" src="${esc(core.image)}" alt="" />` +
     `<div><div class="ark-tip-name">${esc(core.name)}</div>` +
-    `<div class="ark-tip-cat">${esc(core.category)} · ${esc(core.grade)}</div></div></div>` +
+    `<div class="ark-tip-cat">${[core.category, core.grade, core.spec].filter(Boolean).map(esc).join(' · ')}</div></div></div>` +
     `<div class="ark-tip-rows">${rows}</div>`
   );
 }

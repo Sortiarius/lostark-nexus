@@ -17,6 +17,8 @@ export interface ShowcaseBuild {
   id: string;
   label: string;
   summary?: string;
+  /** Ark Grid cores, the build's `cores` field. */
+  cores?: (string | string[])[];
   icon?: string;
   ratings?: Ratings;
   recommended: boolean;
@@ -49,6 +51,8 @@ export interface ShowcaseClass {
   baseClass: string;
   /** Class page of the guides; undefined until the class is published. */
   href?: string;
+  /** Small class icon, as in the guide lists. */
+  icon?: string;
   accent: string;
   particles: string;
   art?: string;
@@ -101,6 +105,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
         title: cls.data.title,
         baseClass: cls.data.baseClass,
         href: isPublished(cls) ? `/guides/${cls.id}/` : undefined,
+        icon: cls.data.icon ? img(cls.data.icon) : undefined,
         accent: look?.accent ?? DEFAULT_ACCENT,
         particles: look?.particles ?? 'motes',
         art: cls.data.background ? img(cls.data.background) : undefined,
@@ -136,6 +141,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
               id: leafIdOf(build),
               label: build.data.label,
               summary: build.data.summary,
+              cores: build.data.cores,
               icon: build.data.icon ? skillIcon(build.data.icon) : undefined,
               ratings: build.data.ratings,
               recommended: build === recommended,

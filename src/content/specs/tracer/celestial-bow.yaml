@@ -1,0 +1,14 @@
+class: tracer
+label: "Celestial Bow"
+traits:
+  - Focus
+  - Draw Skills
+  - Burst
+  - Repositioning
+order: 1
+defaultBuild: 111-divine-archer
+arkPassive: "Celestial Bow"
+tagline: "Builds Focus to raise the damage of Draw Skills, then wipes out the foes ahead with an even more powerful blow from [[skill:Gungnir]]."
+showcase:
+  video: tracer/celestial-bow-over-draw
+  signatureSkills: ["Gungnir", "Fusillade", "Tri-Vector", "Chasing Bolt"]

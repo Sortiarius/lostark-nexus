@@ -1,23 +1,26 @@
 ---
 /**
- * Sub-builds of one spec with the details of the selected one, and the link to
- * its guide. Specs without a published guide show a short note instead.
+ * Sub-builds of one spec with the details of the selected one, then two links:
+ * the guide of the selected build and the overview of the whole class. Specs
+ * without a published guide show a short note instead of the guide link.
  */
 import BuildRatings from '../guide/BuildRatings.astro';
 import RichText from '../guide/RichText.astro';
-import type { ShowcaseSpec } from '../../lib/showcase';
+import BuildCores from '../guide/BuildCores.astro';
+import type { ShowcaseClass, ShowcaseSpec } from '../../lib/showcase';
 
 interface Props {
   spec: ShowcaseSpec;
+  cls: ShowcaseClass;
 }
 
-const { spec } = Astro.props;
+const { spec, cls } = Astro.props;
 const current = spec.builds.find((build) => build.recommended);
 ---
 
-{
-  current ? (
-    <div class="builds">
+<div class="builds">
+  {
+    current ? (
       <div class="build-list" role="group" aria-label={`${spec.label} builds`}>
         {spec.builds.map((build) => (
           <button
@@ -34,33 +37,57 @@ const current = spec.builds.find((build) => build.recommended);
           </button>
         ))}
       </div>
+    ) : (
+      <p class="coming-soon">Guide coming soon</p>
+    )
+  }
+  {
+    (current || cls.href) && (
       <div class="build-row">
-        {spec.builds.map((build) => (
-          <div class="build-detail" data-build-detail={build.id} hidden={build !== current}>
-            {build.summary && (
-              <p class="build-summary">
-                <RichText text={build.summary} />
-              </p>
-            )}
-            <BuildRatings ratings={build.ratings} />
-          </div>
-        ))}
-        <a class="guide-link" href={current.href} data-guide-link>
-          <span>View guide</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        {current &&
+          spec.builds.map((build) => (
+            <div class="build-detail" data-build-detail={build.id} hidden={build !== current}>
+              {build.summary && (
+                <p class="build-summary">
+                  <RichText text={build.summary} />
+                </p>
+              )}
+              {build.cores && build.cores.length > 0 && <BuildCores cores={build.cores} variant="pills" />}
+              <BuildRatings ratings={build.ratings} />
+            </div>
+          ))}
+        <div class="build-actions">
+          {cls.href && (
+            <a class="action action-class" href={cls.href}>
+              <span class="action-inner">
+                {cls.icon && <img class="action-icon" src={cls.icon} alt="" width="20" height="20" loading="lazy" />}
+                <span class="action-text">
+                  <span class="action-kicker">Class overview</span>
+                  <span class="action-name">{cls.title}</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+          {current && (
+            <a class="action action-guide" href={current.href} data-guide-link>
+              <span class="action-inner">
+                <span class="action-name">View Guide</span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
       </div>
-    </div>
-  ) : (
-    <p class="coming-soon">Guide coming soon</p>
-  )
-}
+    )
+  }
+</div>
 
 <style>
   .builds {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   .build-list {
     display: flex;
@@ -102,16 +129,19 @@ const current = spec.builds.find((build) => build.recommended);
   .build-star {
     color: var(--gold);
   }
-  .build-btn:focus-visible,
-  .guide-link:focus-visible {
+  .build-btn:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
   }
+  .build-detail[hidden] {
+    display: none;
+  }
   .build-row {
+    container: build-row / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 12px 28px;
+    gap: 14px 20px;
   }
   .build-detail {
     flex: 1 1 280px;
@@ -121,6 +151,9 @@ const current = spec.builds.find((build) => build.recommended);
     font-size: 14px;
     line-height: 1.6;
     color: var(--text);
+  }
+  .build-detail :global(.cores-pills) {
+    margin-top: 10px;
   }
   .build-detail :global(.build-ratings) {
     margin-top: 0;
@@ -133,32 +166,98 @@ const current = spec.builds.find((build) => build.recommended);
   .build-detail :global(.build-rating-track) {
     background: rgba(255, 255, 255, 0.14);
   }
-  .guide-link {
+  /* Stacked beside the build summary; side by side on their own line when the
+     panel is too narrow for both (based on the panel's width, not the screen's). */
+  .build-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 5px;
+  }
+  /* 280px summary + 20px gap + ~200px of buttons no longer fit side by side */
+  @container build-row (max-width: 499px) {
+    .build-actions {
+      flex-basis: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+  .action {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    position: relative;
     min-height: 48px;
-    margin: 4px 5px 0;
-    padding: 0 28px;
-    background: var(--gold);
-    color: #14110a;
+    padding: 0 40px 0 14px;
     font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 800;
     text-decoration: none;
     transform: skewX(var(--slant));
-    transition: background 0.15s, box-shadow 0.2s;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.2s;
   }
-  .guide-link > * {
+  .action-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     transform: skewX(calc(var(--slant) * -1));
+  }
+  .action-name {
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  /* Two lines fit the 48px height of a one-line button. */
+  .action-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .action-text .action-kicker {
+    color: color-mix(in srgb, var(--accent) 50%, var(--text));
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .action-text .action-name {
+    font-size: 15px;
+    line-height: 1.1;
+  }
+  .action-icon {
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  /* Pinned to the right edge of the button, so it sits in the same spot on every button. */
+  .action-arrow {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%) skewX(calc(var(--slant) * -1));
     transition: transform 0.2s;
   }
-  .guide-link:hover {
+  .action:hover .action-arrow {
+    transform: translateY(-50%) skewX(calc(var(--slant) * -1)) translateX(5px);
+  }
+  .action:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .action-guide {
+    background: var(--gold);
+    color: #14110a;
+  }
+  .action-guide:hover {
     background: #dcc08a;
     box-shadow: 0 0 28px rgba(200, 169, 110, 0.4);
   }
-  .guide-link:hover > :last-child {
-    transform: skewX(calc(var(--slant) * -1)) translateX(5px);
+  .action-class {
+    background: rgba(10, 11, 15, 0.62);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border-bright));
+    color: var(--text-bright);
+  }
+  .action-class:hover {
+    background: color-mix(in srgb, var(--accent) 18%, rgba(10, 11, 15, 0.7));
+    border-color: var(--accent);
+    color: var(--white);
   }
   .coming-soon {
     align-self: flex-start;

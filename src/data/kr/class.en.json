@@ -1,0 +1,29 @@
+{
+ "513": {
+  "name": "Tracer",
+  "description": "Tracer is a hunter who aims a mechanical bow with precision, seeking a single powerful strike. She handles any situation with her secondary weapon, a crossbow, and keeps changing position with nimble movement. From afar, she spots openings in the enemy and drives powerful arrows home with precise aim.",
+  "specs": {
+   "celestial-bow": {
+    "summary": "Builds Focus to raise the damage of Draw Skills, then wipes out the foes ahead with an even more powerful blow from Gungnir.",
+    "identity": [
+     "Hitting foes with skills recovers the Silver Gauge.",
+     "When the Silver Gauge is full, press <span style=\"color:#ffff99\">Z</span> to use Gungnir.",
+     "Using a Longbow Skill other than a Draw Skill grants <span style=\"color:#99ff99\">1</span> Focus. (Up to <span style=\"color:#ffff99\">5</span> stacks)",
+     "Using a Draw Skill consumes up to <span style=\"color:#ffff99\">3</span> Focus stacks. Per stack, the Draw Skill's Cast Speed +<span style=\"color:#99ff99\">5.0%</span> and Damage +<span style=\"color:#99ff99\">5.0%</span>.",
+     "Focus is refunded when a Draw Skill Recalibrates: you get back as many stacks as were spent."
+    ]
+   },
+   "quasar-protocol": {
+    "summary": "Chains Longbow and Crossbow skills, then switches to Quasar Stance to unleash rapid-fire Quasar Bow attacks.",
+    "identity": [
+     "Gain <span style=\"color:#99ff99\">1</span> Solar Energy per hit of a skill other than Basic Attack.",
+     "With <span style=\"color:#ffff99\">30</span> or more Solar Energy, press <span style=\"color:#ffff99\">Z</span> to use Quasar Shift.",
+     "Quasar Shift switches to Quasar Stance and moves you to a target location <span style=\"color:#ffff99\">3.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away, converting your Solar Energy into the same number of Photon Arrows.",
+     "In Quasar Stance you cannot use Awakening or Longbow Skills; instead, Crossbow Skills are enhanced into <span style=\"color:#ffff99\">'Quasar Bow Skills'</span>, each consuming <span style=\"color:#ffff99\">8</span> Photon Arrows.",
+     "In Quasar Stance, Basic Attack becomes the enhanced <span style=\"color:#ffff99\">Quasar: Basic Attack</span>, which consumes <span style=\"color:#ffff99\">4</span> of your Photon Arrows.",
+     "Quasar Stance ends when you press <span style=\"color:#ffff99\">Z</span> or run out of Photon Arrows."
+    ]
+   }
+  }
+ }
+}

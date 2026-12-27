@@ -1,0 +1,543 @@
+---
+/**
+ * Tracer class showcase: a short cinematic banner, then the two builds as large live tiles.
+ * The chosen build opens below with its description and clip picker. A sticky bar jumps
+ * between sections.
+ */
+import TracerShell from '../../components/tracer/TracerShell.astro';
+import ClipSequence from '../../components/tracer/ClipSequence.astro';
+import LoopVideo from '../../components/tracer/LoopVideo.astro';
+import LinkedText from '../../components/tracer/LinkedText.astro';
+import Wordmark from '../../components/tracer/Wordmark.astro';
+import GridBuilds from '../../components/tracer/GridBuilds.astro';
+import Skill from '../../components/guide/Skill.astro';
+import Engraving from '../../components/guide/Engraving.astro';
+import { TRACER_ICON, builds, clip, gridBuilds, tracer } from '../../lib/tracer';
+import { skillIcon } from '../../lib/skills';
+
+/**
+ * The banner's background: three trailer shots back to back, crossfading. The -once and
+ * -cinematic clips are cut without the loop blend, since they play once: tracer-video2 at
+ * 19.8–23.6 s (bridge charge, up to where the next shot begins) and 79.5–83.18 s
+ * (awakening, ending just before the arrow rain).
+ */
+const HERO_CLIPS = [clip('trailer-bridge-charge-once'), clip('trailer-awakening-cinematic'), clip('trailer-desert-skirmish')];
+/** ms of crossfade out of each clip: the first is short so the bridge charge plays out. */
+const HERO_FADES = [400, 900, 900];
+
+/** A build linked from the Theorycrafting overview: its spec's accent, icon, title and showcase anchor. */
+const build = (specId: string, code: string) => {
+  const spec = builds.find((s) => s.id === specId)!;
+  const grid = gridBuilds[specId].find((b) => b.code === code)!;
+  return {
+    accent: spec.accent,
+    icon: skillIcon(grid.icon),
+    title: `${code} ${grid.name}`,
+    href: `#theorycrafting-${specId}-${code}`,
+  };
+};
+const nameless = build('celestial-bow', '333');
+const repeater = build('quasar-protocol', '222');
+const divine = build('celestial-bow', '111');
+---
+
+<TracerShell>
+  <Fragment slot="hero">
+    <section class="hero-c bleed">
+      <div class="hero-c-bg">
+        <ClipSequence clips={HERO_CLIPS} fades={HERO_FADES} eager />
+      </div>
+      <div class="hero-c-text">
+        <p class="tracer-kicker hero-c-kicker">
+          <img src={TRACER_ICON} alt="" width="28" height="28" />
+          New Class · KR {tracer.release.kr}
+        </p>
+        <h1>
+          <span class="visually-hidden">Tracer</span>
+          <Wordmark decorative />
+        </h1>
+        <p class="hero-c-epithet">{tracer.epithet}</p>
+      </div>
+    </section>
+
+    <nav class="hero-c-tabs bleed" aria-label="Sections">
+      <a href="#builds">Builds</a>
+      <a href="#skills">Skills</a>
+      <a href="#ark-passive">Ark Passive</a>
+      <a href="#ark-grid">Ark Grid</a>
+      <a href="#theorycrafting">Theorycrafting</a>
+    </nav>
+  </Fragment>
+
+  <section class="section builds-c" id="builds" data-build-switch>
+   
+    <div class="builds-c-tiles" role="group" aria-label="Build">
+      {
+        builds.map((build, i) => (
+          <button
+            type="button"
+            class="build-tile"
+            data-build-btn={build.id}
+            data-accent={build.accent}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            style={`--card: ${build.accent}`}
+          >
+            <span class="build-tile-video">
+              <LoopVideo clip={build.clips[0]} />
+            </span>
+            <span class="build-tile-label">
+              <img src={build.icon} alt="" width="52" height="52" />
+              <span>
+                <span class="build-tile-name">{build.name}</span>
+                <span class="build-tile-ko" lang="ko">{build.korean}</span>
+              </span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      builds.map((build, i) => (
+        <article class="build-detail" data-build-panel={build.id} hidden={i > 0} data-tabs>
+          <div class="build-detail-text">
+            <h3>
+              <img src={build.icon} alt="" width="32" height="32" />
+              {build.name}
+            </h3>
+            <p><LinkedText html={build.summary} /></p>
+            <ul>
+              {build.points.map((point) => (
+                <li><LinkedText html={point} /></li>
+              ))}
+            </ul>
+            <div class="build-detail-clips" role="group" aria-label="Clips">
+              {build.clips.map((clip, n) => (
+                <button type="button" data-tab={String(n)} aria-pressed={n === 0 ? 'true' : 'false'}>
+                  {clip.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="build-detail-media">
+            {build.clips.map((clip, n) => (
+              <div data-tab-panel={String(n)} hidden={n > 0}>
+                <LoopVideo clip={clip} label={`${build.name}: ${clip.label}`} />
+              </div>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <!-- Theorycrafting descriptions: one slot per build, named "<spec>-<code>". -->
+  <GridBuilds slot="end">
+    <Fragment slot="overview">
+      <div class="gb-warning" role="note">
+        <strong>Take this with a grain of salt.</strong> While Koreans are typically correct about the broad overview of
+        classes, they don't have meter, and the recent update is so massive it's hard to make comparisons to class
+        balance before.
+      </div>
+      <p class="gb-lead">
+        Quasar Protocol is about twice as popular as Celestial Bow. While Celestial Bow has higher Trixion parses, it's
+        far more punishing to play in actual raids due to being extremely slow and methodical. Quasar offers a lot of
+        quality of life and is easier to play, but most seem to agree that Celestial Bow offers a higher ceiling.
+      </p>
+      <p class="gb-lead">
+        The most popular builds in KR among the general playerbase are{' '}
+        <a class="gb-build-link" href={nameless.href} style={`--accent: ${nameless.accent}`}><img src={nameless.icon} alt="" width="22" height="22" />{nameless.title}</a>{' '}
+        for Celestial Bow, and{' '}
+        <a class="gb-build-link" href={repeater.href} style={`--accent: ${repeater.accent}`}><img src={repeater.icon} alt="" width="22" height="22" />{repeater.title}</a>{' '}
+        for Quasar Protocol.
+      </p>
+      <p class="gb-lead">
+        The 240 highest combat power Tracers on Loawa are split almost evenly between{' '}
+        <a class="gb-build-link" href={divine.href} style={`--accent: ${divine.accent}`}><img src={divine.icon} alt="" width="22" height="22" />{divine.title}</a>{' '}
+        and{' '}
+        <a class="gb-build-link" href={repeater.href} style={`--accent: ${repeater.accent}`}><img src={repeater.icon} alt="" width="22" height="22" />{repeater.title}</a>,
+        with Photon Repeater holding the top four spots. Since launch, many players originally running Celestial Bow are
+        moving to Quasar Protocol.
+      </p>
+      <p class="gb-lead">For more details on each build, check out the resources below.</p>
+    </Fragment>
+    <Fragment slot="celestial-bow-111">
+      Elevate <Skill name="Gungnir" /> to its maximum potential. One shot, one kill. Slow, methodical playstyle requiring
+      you to carefully aim your spells.
+    </Fragment>
+    <Fragment slot="celestial-bow-111-details">
+      <p>
+        This build is entirely focused around maximizing <Skill name="Gungnir" />'s damage, with it doing upwards of 75%
+        of your total damage. It plays very similarly to DPS Valkyrie, slowly building up a massive attack and then
+        hitting restart when the boss teleports out of it.
+      </p>
+      <p>
+        This build has the highest Trixion DPS of any Tracer build (1.47), but is described as extremely clunky in real
+        raids. You are a slow spec class with almost no mobility, on top of taking a very long time to fill your gauge
+        (~28 seconds).
+      </p>
+      <dl class="gb-details">
+        <dt>Stats</dt>
+        <dd>Specialization / Prowess / Swiftness (most run 16 / 10 / 6)</dd>
+        <dt>Engravings</dt>
+        <dd class="gb-icons">
+          <Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="All-Out Attack" /><Engraving name="Adrenaline" /><span class="gb-alt"><Engraving name="Hit Master" /><span>/</span><Engraving name="Cursed Doll" /></span>
+        </dd>
+        <dt>Skills</dt>
+        <dd class="gb-icons">
+          <Skill name="Stellar Trace" /><Skill name="Tri-Vector" /><Skill name="Arrow Slam" /><Skill
+            name="Crosscut"
+          /><Skill name="Piercing Gale" /><Skill name="Fusillade" /><Skill name="Blitz Shot" /><Skill
+            name="Rolling Spiral"
+          />
+        </dd>
+      </dl>
+    </Fragment>
+    <Fragment slot="celestial-bow-222">
+      Reduce all your Crossbow skills' cooldown to 5 seconds. Builder-spender playstyle focused on empowering your other
+      holding skills.
+    </Fragment>
+    <Fragment slot="celestial-bow-222-details">
+      <p>
+        This build splits its damage distribution among <Skill name="Gungnir" />, <Skill name="Ignition Draw" />,{' '}
+        <Skill name="Stellar Trace" />, and <Skill name="Tri-Vector" />. This build has to hit the boss with Crossbow skills
+        to build gauge, but compensates for this by having a much faster building cycle.
+      </p>
+      <p>
+        This build parses slightly lower in Trixion than the other Celestial Archer builds, but seems to offer more utility
+        than the other builds.
+      </p>
+      <dl class="gb-details">
+        <dt>Stats</dt>
+        <dd>Specialization / Prowess</dd>
+        <dt>Engravings</dt>
+        <dd class="gb-icons">
+          <Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="All-Out Attack" /><Engraving name="Adrenaline" /><span class="gb-alt"><Engraving name="Cursed Doll" /><span>/</span><Engraving name="Raid Captain" /></span>
+        </dd>
+        <dt>Skills</dt>
+        <dd class="gb-icons">
+          <Skill name="Resonance Bolt" /><Skill name="Bolt Storm" /><Skill name="Chasing Bolt" /><Skill
+            name="Stellar Trace"
+          /><Skill name="Tri-Vector" /><Skill name="Crosscut" /><Skill name="Arrow Slam" /><span
+            class="gb-alt"><Skill name="Fusillade" /><span>/</span><Skill name="Rolling Spiral" /></span
+          >
+        </dd>
+      </dl>
+    </Fragment>
+    <Fragment slot="celestial-bow-333-details">
+      <p>
+        This build revolves around <Skill name="Chasing Bolt" /> resetting <Skill name="Fusillade" />'s cooldown, turning it
+        into a major damage source and greatly increasing the speed of building <Skill name="Gungnir" />. It offers a lot
+        more mobility than the other Celestial Bow builds, and has almost no downtime.
+      </p>
+      <p>
+        This is the most popular Celestial Bow build in Korea. Most users believe it to have the highest ceiling in actual
+        raids, though it parses noticeably lower than 111 in Trixion (1.4).
+      </p>
+      <p>
+        We don't know the optimal stat spread yet. Most players max both Swiftness and Specialization, which balances{' '}
+        <Skill name="Fusillade" /> and <Skill name="Gungnir" /> damage.
+      </p>
+      <dl class="gb-details">
+        <dt>Stats</dt>
+        <dd>Specialization / Swiftness</dd>
+        <dt>Engravings</dt>
+        <dd class="gb-icons">
+          <Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="Raid Captain" /><Engraving
+            name="Adrenaline"
+          /><span class="gb-alt"><Engraving name="Cursed Doll" /><span>/</span><Engraving name="All-Out Attack" /><span>/</span><Engraving name="Hit Master" /></span>
+        </dd>
+        <dt>Skills</dt>
+        <dd class="gb-icons">
+          <Skill name="Chasing Bolt" /><Skill name="Fusillade" /><Skill name="Tri-Vector" /><Skill
+            name="Stellar Trace"
+          /><Skill name="Crosscut" /><Skill name="Arrow Slam" /><Skill name="Rolling Spiral" /><span class="gb-alt"
+            ><Skill name="Blitz Shot" /><span>/</span><Skill name="Resonance Bolt" /></span
+          >
+        </dd>
+      </dl>
+    </Fragment>
+    <Fragment slot="celestial-bow-333">
+      Constantly reset <Skill name="Fusillade" />'s cooldown with <Skill name="Chasing Bolt" />. Faster and more mobile
+      than other Celestial Bow options.
+    </Fragment>
+    <Fragment slot="quasar-protocol-111-details">
+      <p>
+        This build is all about chaining Quasar skills while in form, with <Skill name="Quasar: Chasing Glow" label="Chasing Glow" />
+        being the highest damage skill. A full cycle including T skill gives you ~17 casts per form, with each cast reducing
+        the cooldowns of your other skills thanks to Photon Acceleration.
+      </p>
+      <p>
+        This is a flashy, APM heavy piano build that requires near constant uptime and casting to reach its maximum
+        potential. Its Trixion and Raid results seem to be slightly higher than 222, but most KR players find 222 to be much
+        less punishing and easier to play.
+      </p>
+      <dl class="gb-details">
+        <dt>Stats</dt>
+        <dd>Crit / Prowess / Swiftness (most run 16 / 10 / 6)</dd>
+        <dt>Engravings</dt>
+        <dd class="gb-icons">
+          <Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="Adrenaline" /><Engraving name="Cursed Doll" /><span class="gb-alt"
+            ><Engraving name="Hit Master" /><span>/</span><Engraving name="Raid Captain" /></span
+          >
+        </dd>
+        <dt>Skills</dt>
+        <dd class="gb-icons">
+          <Skill name="Chasing Bolt" /><Skill name="Bolt Storm" /><Skill name="Resonance Bolt" /><Skill name="Rolling Spiral" /><Skill name="2051050" /><Skill name="Stellar Trace" /><Skill name="Piercing Gale" /><Skill name="Blitz Shot" />
+        </dd>
+      </dl>
+    </Fragment>
+    <Fragment slot="quasar-protocol-222-details">
+      <p>
+        This build focuses entirely around basic attacks. If you like spacegliding and kiting, you will love this build. You
+        build up your gauge, then enter Quasar form and unload them all over five seconds. Unlike Breaker, you have no
+        damage ramp up and can freely toggle in and out of form based on boss patterns, making this build extremely forgiving
+        to play.
+      </p>
+      <p>
+        This is the most popular Tracer build in Korea by a significant margin. It's simple, extremely forgiving, and fast.
+        Most people report being able to easily hit the same performance in raid, so it's probably your best bet if you're
+        looking for a chill build for an alt.
+      </p>
+      <p>
+        There are two ways to build 222. The most popular setup drops Swiftness entirely, running Crit / Prowess with{' '}
+        <Engraving name="Cursed Doll" /> and <Engraving name="Hit Master" />. This stat spread has a much higher ceiling in
+        Trixion and a looser rotation that involves shooting when not fully maxed out on arrows. The original setup runs
+        Crit / Swiftness / Prowess with <Engraving name="Raid Captain" />, focusing on a faster cycling speed. Players are
+        still testing both in raids to see which performs better.
+      </p>
+      <p>
+        Dropping <Skill name="Rolling Spiral" /> to run both <Skill name="Blitz Shot" /> and <Skill name="Stellar Trace" /> is
+        also a viable option that slightly increases damage, at the cost of losing a counter and a mobility skill.
+      </p>
+      <dl class="gb-details">
+        <dt>Stats</dt>
+        <dd>Crit / Prowess (most popular) <span class="gb-or">or</span> Crit / Swiftness / Prowess</dd>
+        <dt>Engravings</dt>
+        <dd class="gb-setups">
+          <span class="gb-setup"
+            ><span class="gb-setup-label">Crit / Prowess</span><span class="gb-icons"
+              ><Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="Adrenaline" /><Engraving
+                name="Cursed Doll"
+              /><Engraving name="Hit Master" /></span
+            ></span
+          >
+          <span class="gb-setup"
+            ><span class="gb-setup-label">Crit / Swiftness / Prowess</span><span class="gb-icons"
+              ><Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="Adrenaline" /><Engraving
+                name="Raid Captain"
+              /><span class="gb-alt"
+                ><Engraving name="Mass Increase" /><span>/</span><Engraving name="Cursed Doll" /><span>/</span><Engraving
+                  name="Hit Master"
+                /></span
+              ></span
+            ></span
+          >
+        </dd>
+        <dt>Skills</dt>
+        <dd class="gb-icons">
+          <Skill name="Chasing Bolt" /><Skill name="Bolt Storm" /><Skill name="Resonance Bolt" /><Skill name="Rolling Spiral" /><Skill name="Crosscut" /><Skill name="2051050" /><Skill name="Piercing Gale" /><span class="gb-alt"><Skill name="Blitz Shot" /><span>/</span><Skill name="Stellar Trace" /></span>
+        </dd>
+      </dl>
+    </Fragment>
+    <Fragment slot="quasar-protocol-333-details">
+      <p>
+        This is a double builder playstyle. You first build up 180 Photon Arrows, then enter form and use them to stack 23
+        Stellar Recharge stacks. You then dump everything to empower a massive <Skill name="Stellar Trace" />.
+      </p>
+      <p>
+        Due to the length of the build cycle and its similarity to Celestial Bow builds, this is the least popular Quasar
+        Protocol build. There is relatively little info about it in KR, but reports show that it has a similar Trixion DPS to
+        111, if not higher. This section will be updated when we have more details about the build.
+      </p>
+      <dl class="gb-details">
+        <dt>Stats</dt>
+        <dd>Crit / Swiftness / Prowess</dd>
+        <dt>Engravings</dt>
+        <dd class="gb-icons">
+          <Engraving name="Grudge" /><Engraving name="Keen Blunt Weapon" /><Engraving name="Adrenaline" /><Engraving
+            name="Raid Captain"
+          /><span class="gb-alt"
+            ><Engraving name="Mass Increase" /><span>/</span><Engraving name="Cursed Doll" /><span>/</span><Engraving
+              name="Hit Master"
+            /></span
+          >
+        </dd>
+        <dt>Skills</dt>
+        <dd class="gb-icons">
+          <Skill name="Chasing Bolt" /><Skill name="Bolt Storm" /><Skill name="Resonance Bolt" /><Skill name="Rolling Spiral" /><Skill name="Stellar Trace" /><Skill name="2051050" /><Skill name="Piercing Gale" /><Skill name="Blitz Shot" />
+        </dd>
+      </dl>
+    </Fragment>
+    <Fragment slot="quasar-protocol-111">
+      Rapidly chain together Quasar skills while in form. Extremely spammy, high APM playstyle.
+    </Fragment>
+    <Fragment slot="quasar-protocol-222">
+      Ranged Asura Breaker. Unleash a shower of arrows while Quasar Stance. Very chill ranged playstyle.
+    </Fragment>
+    <Fragment slot="quasar-protocol-333">
+      Using Quasar skills while in form builds stacks. Once charged, expend them all to empower a massive
+      <Skill name="Stellar Trace" />.
+    </Fragment>
+  </GridBuilds>
+</TracerShell>
+
+<style>
+  .hero-c {
+    position: relative;
+    height: min(70vh, 700px);
+    min-height: 480px;
+    display: grid;
+    place-items: end center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-c-bg { position: absolute; inset: 0; z-index: -2; }
+  .hero-c::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(0deg, var(--bg) 0%, rgba(10, 11, 15, 0.35) 28%, rgba(10, 11, 15, 0.1) 70%, rgba(10, 11, 15, 0.25) 100%),
+      radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%);
+  }
+  .hero-c-text { text-align: center; padding-bottom: 36px; }
+  .hero-c-kicker { display: inline-flex; align-items: center; gap: 10px; }
+  .hero-c-kicker img { width: 28px; height: 28px; }
+  .hero-c h1 { width: min(620px, 88vw); margin: 10px auto 8px; }
+  .hero-c-epithet { color: var(--text-bright); margin: 0; text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 16px rgb(0 0 0 / 0.7); }
+
+  .hero-c-tabs {
+    position: sticky;
+    top: 57px;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    background: rgba(10, 11, 15, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-c-tabs a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-c-tabs a:hover { color: var(--text-bright); background: var(--bg3); }
+
+  .builds-c-intro { color: var(--text); margin: -6px 0 18px; }
+  .builds-c-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .build-tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, filter 0.25s;
+    filter: saturate(0.55) brightness(0.7);
+  }
+  .build-tile:hover { filter: saturate(0.85) brightness(0.9); }
+  .build-tile[aria-pressed='true'] {
+    filter: none;
+    border-color: var(--card);
+    box-shadow: 0 0 0 1px var(--card), 0 16px 50px color-mix(in srgb, var(--card) 30%, transparent);
+    transform: translateY(-3px);
+  }
+  .build-tile-video { position: absolute; inset: 0; }
+  .build-tile-label {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 40px 16px 14px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
+  }
+  .build-tile-label img { width: 52px; height: 52px; border-radius: 8px; border: 1px solid var(--card); }
+  .build-tile-name { display: block; font-family: var(--font-display); font-size: 22px; color: var(--white); }
+  .build-tile-ko { display: block; font-size: 12px; color: var(--text-dim); }
+
+  .build-detail {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: 8px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--bg2)), var(--bg2));
+  }
+  .build-detail h3 {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text-bright);
+    margin: 0 0 10px;
+  }
+  .build-detail h3 img { border-radius: 6px; }
+  .build-detail p { color: var(--text); line-height: 1.6; margin: 0 0 12px; }
+  .build-detail ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13px; }
+  .build-detail li::before { content: '◆ '; color: var(--accent); }
+  .build-detail-clips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .build-detail-clips button {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-bright);
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .build-detail-clips button[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--text-bright);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .build-detail-media > div {
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 800px) {
+    .builds-c-tiles,
+    .build-detail { grid-template-columns: 1fr; }
+  }
+  /* Phones: the tabs sit in place under the banner instead of following the scroll, as five
+     columns on one line, each as wide as its label. */
+  @media (max-width: 700px) {
+    .hero-c-tabs {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(5, auto);
+      justify-content: space-between;
+      gap: 2px;
+      padding: 6px 4px;
+    }
+    .hero-c-tabs a {
+      padding: 8px 6px;
+      border-radius: 6px;
+      text-align: center;
+      white-space: nowrap;
+      font-size: clamp(9px, 2.6vw, 12px);
+      letter-spacing: 0.04em;
+    }
+  }
+</style>

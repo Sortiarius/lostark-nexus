@@ -2,8 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import GuideLayout from '../../../layouts/GuideLayout.astro';
 import Hero from '../../../components/guide/Hero.astro';
+import ClassInfo from '../../../components/guide/ClassInfo.astro';
 import * as guide from '../../../components/guide';
-import { buildHref, leafIdOf, recommendedBuild } from '../../../lib/builds';
+import { buildHref, leafIdOf, recommendedBuild, type BuildContents } from '../../../lib/builds';
+import { classArkPassive, classCode } from '../../../lib/classInfo';
 import { skillIcon } from '../../../lib/skills';
 import {
   getPublishedBuilds,
@@ -13,6 +15,7 @@ import {
 } from '../../../lib/published';
 import { classHasRoles, roleOf } from '../../../lib/specRoles';
 import { arkPassiveIconSrc } from '../../../lib/specIcon';
+import { classOgImage } from '../../../lib/ogImage';
 
 export async function getStaticPaths() {
   const classes = await getPublishedClasses();
@@ -39,6 +42,11 @@ const classSpecs = specs
   .sort((a, b) => a.data.order - b.data.order);
 const showRoles = classHasRoles(classSpecs);
 
+const code = classCode(entry.data.title);
+// Class Info (skills + Ark Grid) needs the class in the skill data (global, or KR for Tracer).
+const showClassInfo = code !== undefined;
+const passives = code !== undefined ? classArkPassive(code) : [];
+
 const cards = classSpecs.map((spec) => {
   const href = `${classHref}${leafIdOf(spec)}/`;
   const specEntries = builds
@@ -49,12 +57,17 @@ const cards = classSpecs.map((spec) => {
     label: build.data.label,
     href: buildHref(href, leafIdOf(build)),
     summary: build.data.summary,
+    cores: build.data.cores,
     icon: build.data.icon ? skillIcon(build.data.icon) : undefined,
     recommended: build === defaultEntry,
     ratings: build.data.ratings,
   }));
   return {
+    id: `spec-${leafIdOf(spec)}`,
     href,
+    arkPassive:
+      passives.find((passive) => passive.name === spec.data.label) ??
+      passives.find((passive) => passive.name === spec.data.arkPassive),
     label: spec.data.label,
     icon: arkPassiveIconSrc(spec.data.arkPassive, entry.data.title),
     tagline: spec.data.tagline,
@@ -63,12 +76,39 @@ const cards = classSpecs.map((spec) => {
     builds: specBuilds,
   };
 });
+
+/** Side nav: the page's sections, the spec cards under Specializations. */
+const showIdentity = !!(identityEntry && identity && !identityEntry.data.hidden);
+const contents: BuildContents[] = [
+  {
+    id: entry.id,
+    label: entry.data.title,
+    sections: [
+      ...(showIdentity ? [{ id: 'identity', title: identityEntry!.data.label, href: '#identity', level: 2 }] : []),
+      { id: 'specs', title: 'Specializations', href: '#specs', level: 2 },
+      ...cards.map((card) => ({ id: card.id, title: card.label, href: `#${card.id}`, level: 3, icon: card.icon ?? false })),
+      ...(chaosEntry && chaos ? [{ id: 'chaos', title: chaosEntry.data.label, href: '#chaos', level: 2 }] : []),
+      ...(showClassInfo
+        ? [
+            { id: 'class-info', title: 'Class Info', href: '#class-info', level: 2, icon: entry.data.title },
+            { id: 'class-info-skills', title: 'Skills', href: '#class-info-skills', level: 3, icon: false as const },
+            { id: 'class-info-ark-grid', title: 'Ark Grid', href: '#class-info-ark-grid', level: 3, icon: false as const },
+          ]
+        : []),
+    ],
+  },
+];
+const heading = { label: entry.data.title, icon: entry.data.icon ? `/${entry.data.icon.replace(/^\//, '')}` : undefined };
 ---
 
 <GuideLayout
   title={entry.data.title}
   description={entry.data.description}
+  image={classOgImage(entry.id, entry.data.title)}
   parent={{ href: '/', label: 'All Guides' }}
+  contents={contents}
+  defaultId={entry.id}
+  contentsHeading={heading}
 >
   <Hero
     title={entry.data.title}
@@ -98,7 +138,7 @@ const cards = classSpecs.map((spec) => {
   }
 
   <guide.Section id="specs" title="Specializations">
-    <guide.ClassComparison specs={cards} showRoles={showRoles} />
+    <guide.ClassComparison specs={cards} showRoles={showRoles} accent={entry.data.showcase?.accent} />
   </guide.Section>
 
   {
@@ -116,6 +156,8 @@ const cards = classSpecs.map((spec) => {
       </guide.Section>
     )
   }
+
+  {showClassInfo && <ClassInfo entry={entry} />}
 </GuideLayout>
 
 <style>
