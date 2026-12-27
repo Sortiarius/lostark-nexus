@@ -508,6 +508,7 @@ plus the name, with the same tooltip. They all share `InlineChip.astro`:
 <ArkPassive name="Soul Guide" value="2/5" />
 ```
 
+- Skill names shared by several classes take an id after the name wherever a skill is referenced: `Last Request#38230`. Find it in `src/data/skills.json`.
 - `Skill` shows max level unless `level` is given (`"Lvl 7"`). `label` overrides the chip text.
 - `ArkPassive` shows max level unless `value` is given (`"2/5"` → level 2). Pass `class` or `id` for shared names.
 - `Core` and `Engraving` only show their max-level tooltip. Pass `id` when a name is ambiguous.

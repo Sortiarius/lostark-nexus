@@ -56,7 +56,9 @@ if (!resolved.skill && level) {
 }
 if (resolved.warning) console.warn(`[SkillCard] ${resolved.warning}`);
 
-const src = skillIcon(icon ?? (resolved.skill ? resolved.skill.name : name));
+// a pinned name ("Last Request#38230") is shown without its id
+const title = name.replace(/#\d+$/, '');
+const src = icon ? skillIcon(icon) : resolved.skill ? resolved.skill.cdn : skillIcon(name);
 const alt = icon ? skillName(icon, name) : (resolved.skill ? resolved.skill.name : name);
 const tip =
   resolved.skill && resolved.id ? skillTip(resolved.id, resolved.skill, skillLevelFrom(level)) : undefined;
@@ -116,7 +118,7 @@ for (const item of selected) tripodPayload[item.key] = tripodTip(item.tripod, it
         data-arktip-kind="skill"
         tabindex={tip ? '0' : undefined}
       >
-        {name}
+        {title}
       </h3>
       {
         runeChips.length > 0 && (

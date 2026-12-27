@@ -101,6 +101,12 @@ function displayNameOf(ref: SkillRef): { name: string; quiet: boolean } | null {
   return { name: known ? known.name : ref, quiet: false };
 }
 
+/** "Last Request#38230" → the name and the database id it is pinned to. */
+function splitPinnedId(name: string): { name: string; id?: string } {
+  const match = name.match(/^(.+)#(\d+)$/);
+  return match ? { name: match[1], id: match[2] } : { name };
+}
+
 export interface ResolvedSkill {
   name: string;
   id?: string;
@@ -113,13 +119,20 @@ export interface ResolvedSkill {
  * Resolve a skill reference (registry id, display name or icon path) to its
  * database entry. Names are unique per class, so a name shared by several
  * skills ("Dash", "Stand Up", …) is resolved to a real skill-sheet icon and
- * reported as ambiguous.
+ * reported as ambiguous. Append the id to pin it: "Last Request#38230".
  */
 export function resolveSkill(ref: SkillRef): ResolvedSkill {
   const display = displayNameOf(ref);
   if (!display) return { name: typeof ref === 'string' ? ref : (ref.label ?? '') };
-  const { name, quiet } = display;
+  const { name: fullName, quiet } = display;
+  const { name, id: pinned } = splitPinnedId(fullName);
   if (!name) return { name: '' };
+  if (pinned) {
+    const skill = allSkills[pinned];
+    return skill?.name === name
+      ? { name, id: pinned, skill }
+      : { name, warning: `no skill "${name}" with id ${pinned}` };
+  }
 
   const miss = (): ResolvedSkill => (quiet ? { name } : { name, warning: `no skill named "${name}"` });
 
@@ -134,7 +147,7 @@ export function resolveSkill(ref: SkillRef): ResolvedSkill {
     name,
     id: ranked[0],
     skill: picked,
-    warning: `${ids.length} skills named "${name}" — using ${picked.icon} (pass a different name/id to override)`,
+    warning: `${ids.length} skills named "${name}" — using ${picked.icon} (pin it with "Name#id")`,
   };
 }
 
@@ -172,7 +185,7 @@ export function skillName(ref: SkillRef, fallback?: string): string {
     const base = ref.split('/').pop() ?? ref;
     return fallback ?? base.replace(/\.\w+$/, '');
   }
-  return fallback ?? ref;
+  return fallback ?? splitPinnedId(ref).name;
 }
 
 /** Prefix a relative asset path with /images (leaves absolute URLs alone). Optimized assets from `image()` return their URL. */
