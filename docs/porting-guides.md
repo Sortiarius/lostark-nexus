@@ -117,6 +117,6 @@ Some passives exist in several classes, such as Instant Spell, Unleashed Power, 
 | Wardancer, Shadowhunter | On Mokokompendium, do not port |
 | Valkyrie, Artillerist | Complete in the archive |
 | Paladin | Blessed Aura is complete, Judgment has no skills |
-| Gunslinger | Peacemaker ported from Mokokompendium, not from the archive (Eye of the Tigress, Echoes of the Banquet). Time to Hunt is empty in both. The archive's chaos build has no tripods and is not ported |
+| Gunslinger | Peacemaker ported from Mokokompendium, not from the archive (Echoes of the Banquet only, Eye of the Tigress was removed on request). Time to Hunt is empty in both. The archive's chaos build has no tripods and is not ported |
 | Glaivier | No skills for either spec |
 | Soulfist, Destroyer | Only a link to a legacy Google Doc |

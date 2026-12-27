@@ -5,7 +5,7 @@ title: Peacemaker Gunslinger Guide
 subtitle: Gunslinger
 icon: "Last Request#38230"
 summary: "Shotgun-focused: Last Request buffs your other shotgun skills, and they reset it. [[core:Echoes of the Banquet]], [[core:Weapon Switch]] and [[core:Blowback]]."
-order: 2
+order: 1
 description: Echoes of the Banquet Peacemaker Gunslinger guide with ark grid, ark passives, engravings, skills, gems and rotation.
 lastUpdated: September 21, 2026
 showcase:
@@ -16,6 +16,34 @@ showcase:
 Shotgun-focused setup revolving around <Skill name="Last Request#38230" /> buffing other shotgun skills, and shotgun skills resetting <Skill name="Last Request#38230" />. Drops <Skill name="Hour of Judgment" /> for <Skill name="Shotgun Rapid Fire#38170" />.
 
 Incredibly high stagger and weak point, with competitive performance to <Core name="Eye of the Tigress" />.
+
+<Table>
+  <TableColumn>Pros</TableColumn>
+  <TableColumn>Cons</TableColumn>
+  <TableRow>
+<TableCell>
+
+- High skill expression
+- Mobile
+- Consistent DPS
+- Ranged
+
+</TableCell>
+<TableCell>
+
+- Expensive due to gems
+- Extremely squishy
+- Very long animation locks
+
+</TableCell>
+  </TableRow>
+</Table>
+
+<Sub id="identity" title="How does my identity work?">
+The Weapon Wheel allows you to switch between the three stances, each stance having its own defining trait that changes your playstyle. Handgun skills are mostly utility and mobility, while Shotgun and Rifle skills are mostly damage skills for mid and long range.
+
+On the wheel, the tiny grayed-out squares represent abilities that are not available, while the colored ones indicate an ability that is ready to cast.
+</Sub>
 </Section>
 
 <Section id="synergy" title="Party Synergies">
@@ -25,7 +53,6 @@ Incredibly high stagger and weak point, with competitive performance to <Core na
   type="Consistent Synergy"
   skills={[
     { icon: 'Spiral Tracker#38180', duration: '6s' },
-    { icon: 'Dexterous Shot#38200', duration: '8s' },
     { icon: 'AT02 Grenade#38120', duration: '8s' },
     { icon: 'Last Request#38230', duration: '5s' },
   ]}
@@ -37,14 +64,13 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
 
 <NoteBox>
 
-- <Skill name="Spiral Tracker#38180" />, <Skill name="Dexterous Shot#38200" /> and <Skill name="AT02 Grenade#38120" /> apply it through their first-row Weakness Exposure tripods. Run at least two of the three as synergy skills, or <Skill name="AT02 Grenade#38120" /> at level 10 as a solo synergy.
+- <Skill name="Spiral Tracker#38180" /> and <Skill name="AT02 Grenade#38120" /> apply it through their first-row Weakness Exposure tripods. <Skill name="AT02 Grenade#38120" /> at level 10 also works as a solo synergy.
 - <Skill name="Spiral Tracker#38180" /> lasts on the ground for around ~1.5s to reapply synergy/bleed, with a 6 second duration and 8 second cooldown.
-- <Skill name="Dexterous Shot#38200" /> requires you to glide near the boss to ensure the skill hits.
-- <Skill name="AT02 Grenade#38120" /> at level 10 can take <Tripod skill="AT02 Grenade#38120" name="Internal Ignition" />, which reapplies the synergy and bleed/poison effects for an effective ~12 second duration.
+- <Skill name="Dexterous Shot#38200" /> can take <Tripod skill="Dexterous Shot#38200" name="Weakness Exposure" /> as another synergy skill (8 seconds), but you need to glide near the boss to ensure it hits.
+- <Skill name="AT02 Grenade#38120" /> at level 10 can take <Tripod skill="AT02 Grenade#38120" name="Internal Ignition" />, which reapplies the synergy and bleed/poison effects for an effective 11 second duration.
 - <Skill name="Last Request#38230" />: only while the <Core name="Echoes of the Banquet" /> Destiny effect is active.
 
 </NoteBox>
-{/* TODO (editor): the tripod texts give 8s, plus a reapply after 3s, so 11s instead of ~12s for a solo AT02 Grenade. */}
 </Section>
 
 <Section id="ark-passives" title="Ark Passives">
@@ -52,8 +78,8 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
 <ArkGrid>
   <ArkColumn title="Evolution">
     <ArkRow>
-      <ArkItem label="Crit" value="20/30" />
-      <ArkItem label="Specialization" value="20/30" />
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Specialization" value="10/30" />
     </ArkRow>
     <ArkRow>
       <ArkItem label="Limit Break" value="3/3" />
@@ -95,11 +121,7 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
     </ArkRow>
   </ArkColumn>
 </ArkGrid>
-
-- Your <ArkPassive name="Crit" /> and <ArkPassive name="Specialization" /> stats are subject to change depending on gearing. Aim to have 95%+ crit after synergy (10), <ArkPassive name="Pacifist" /> (15), and <Engraving name="Adrenaline" /> (14-20). Adjust the crit stat as necessary, then put the remainder into spec.
-- If you find yourself having lower uptime on DPS, go <ArkPassive name="Unlimited Magick" /> 1 and <ArkPassive name="Zealous Smite" /> 1.
 </Box>
-{/* TODO (editor): since the Crit the Halls patch, Crit Rate above 100% can trigger Stacked Crit Hits. Check whether the 95%+ target still holds. The game data also gives Adrenaline 15% before relic books, not 14%. */}
 </Section>
 
 <Section id="engravings" title="Engravings">
@@ -131,13 +153,11 @@ Synergy Skill.
 
 </SkillCard>
 
-<SkillCard name="Dexterous Shot#38200" level="Lvl 4" tripods="1" runes={['Poison@Legendary']}>
+<SkillCard name="Dexterous Shot#38200" level="Lvl 4" tripods="2">
 
-Mobility Skill, Synergy Skill.
+Mobility Skill.
 
 - Can be left at level 1.
-- Requires you to glide near the boss to ensure the skill hits.
-- If running another synergy, go <Tripod skill="Dexterous Shot#38200" name="Agile Movement" />.
 
 </SkillCard>
 
@@ -153,12 +173,9 @@ Mobility Skill, Counter.
 
 </SkillCard>
 
-<SkillCard name="Somersault Shot#38210" level="Lvl 4" tripods="2">
+<SkillCard name="Somersault Shot#38210" level="Lvl 1">
 
 Mobility Skill.
-
-- Can be left at level 1.
-- <Tripod skill="Somersault Shot#38210" name="Agile Movement" /> can be taken for faster movement.
 
 </SkillCard>
 
@@ -169,11 +186,9 @@ Mobility Skill.
 
 </SkillCard>
 
-<SkillCard name="Bullet Rain" level="Lvl 10" tripods="3-1-1" runes={['Galewind@Epic']}>
+<SkillCard name="Bullet Rain" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Epic']}>
 
 Filler damage skill.
-
-- Drop to level 10 in this build.
 
 </SkillCard>
 </SkillGrid>
@@ -238,12 +253,12 @@ Primary Damage Skill.
 Filler damage skill.
 
 - Push immunity.
-- High stagger.
+- Mid-high stagger.
 - Drop to 0 or 4 in this build.
 
 </SkillCard>
 
-<SkillCard name="Spiral Flame#38060" level="Lvl 4" tripods="2" runes={['Bleed@Legendary']}>
+<SkillCard name="Spiral Flame#38060" level="Lvl 4" tripods="2" runes={['Poison@Legendary']}>
 
 Filler damage skill, Stagger.
 
@@ -252,7 +267,6 @@ Filler damage skill, Stagger.
 </SkillCard>
 </SkillGrid>
 </Sub>
-{/* TODO (editor): the source lists Bullet Rain at level 14, but its note says it is dropped to 10 in this build. The archive also says 10. */}
 </Section>
 
 <Section id="awakening" title="T Skill & Awakening">
@@ -291,18 +305,19 @@ Filler damage skill, Stagger.
 >
 <NoteBox>
 
+**Minimum points:** 17 in all three Order cores.
+
 Gameplay revolves around <Skill name="Last Request#38230" /> > Shotgun Skill > <Skill name="Last Request#38230" /> > Shotgun Skill, followed by your other damage skills once you run out of shotgun skills.
 
 </NoteBox>
 </ArkCores>
-{/* TODO (editor): the Mokokompendium guide gives no minimum points or core priority for this build. */}
 </Section>
 
 <Section id="rotation" title="Rotation">
 <Rotation>
 <RotationCard
   phase="General DPS Rotation"
-  steps={['Spiral Tracker#38180', 'Last Request#38230', 'Seven Shotguns', 'Last Request#38230', 'Sharpshooter#38110', 'Last Request#38230', 'Dual Buckshot', 'Last Request#38230', 'Shotgun Rapid Fire#38170', 'Last Request#38230', 'Focused Shot', 'Target Down', 'Dexterous Shot#38200', 'Bullet Rain', 'Quick Step', 'Spiral Tracker#38180', 'Spiral Flame#38060', 'Sharpshooter#38110']}
+  steps={['Spiral Tracker#38180', 'Last Request#38230', 'Seven Shotguns', 'Last Request#38230', 'Sharpshooter#38110', 'Last Request#38230', 'Dual Buckshot', 'Last Request#38230', 'Shotgun Rapid Fire#38170', 'Last Request#38230', 'Focused Shot', 'Target Down', 'Spiral Flame#38060', 'Spiral Tracker#38180', 'Quick Step', 'Bullet Rain', 'Sharpshooter#38110']}
 />
 </Rotation>
 

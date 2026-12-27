@@ -6,7 +6,7 @@ traits:
   - Mobility
   - Weakness Exposure
 order: 1
-defaultBuild: eye-of-the-tigress
+defaultBuild: echoes-of-the-banquet
 editors: ISWAR
 arkPassive: "Peacemaker: Handgun"
 tagline: "Focuses on stance swapping to utilize both Shotgun and Rifle skills."
