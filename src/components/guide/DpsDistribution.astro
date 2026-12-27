@@ -19,6 +19,8 @@ interface Props {
 }
 
 const { data = [], height = 280, note } = Astro.props;
+// a pinned label ("Last Request#38230") is shown without its id
+const shown = (label: string) => label.replace(/#\d+$/, '');
 const dataId = `dps-${crypto.randomUUID()}`;
 
 // explicit icons win; otherwise the skill is looked up by its label so the
@@ -29,7 +31,7 @@ const items = data.map((item) => {
   if (!match.skill && item.icon) match = resolveSkill(item.icon);
   const tip = match.skill && match.id ? skillTip(match.id, match.skill) : undefined;
   return {
-    label: item.label,
+    label: shown(item.label),
     value: item.value,
     color: item.color,
     icon: item.icon ? skillIcon(item.icon) : match.skill ? match.skill.cdn : undefined,
@@ -52,7 +54,7 @@ const serial = items.map(({ tip: _tip, ...rest }) => rest);
         {data.map((item) => (
           <span class="dps-legend-item">
             <span class="dps-swatch" style={`background:${item.color};`} />
-            {item.label} ~{item.value}%
+            {shown(item.label)} ~{item.value}%
           </span>
         ))}
       </div>
