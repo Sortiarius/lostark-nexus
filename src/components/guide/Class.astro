@@ -6,10 +6,10 @@
  *   <Class name="Paladin" />
  *   <Class name="Paladin" bold={false} />
  */
-import { getCollection } from 'astro:content';
 import ClassIcon from './ClassIcon.astro';
 import { isPublished } from '../../lib/published';
 import { classIconOffset as iconOffset } from '../../lib/classIconOffset';
+import { findClass } from '../../lib/classLookup';
 
 interface Props {
   /** Class title or file id, e.g. "Paladin" or "guardianknight". Case-insensitive. */
@@ -19,10 +19,7 @@ interface Props {
 }
 
 const { name, bold = true } = Astro.props;
-const key = name.trim().toLowerCase();
-const cls = (await getCollection('classes')).find(
-  (entry) => entry.data.title.toLowerCase() === key || entry.id.toLowerCase() === key,
-);
+const cls = await findClass(name);
 if (!cls) console.warn(`[Class] no class named "${name}"`);
 
 const label = cls?.data.title ?? name;

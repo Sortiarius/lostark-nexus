@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import GuideLayout from '../../../../layouts/GuideLayout.astro';
+import { classOgImage } from '../../../../lib/ogImage';
 import Hero from '../../../../components/guide/Hero.astro';
 import * as guide from '../../../../components/guide';
 import RichText from '../../../../components/guide/RichText.astro';
@@ -113,6 +114,7 @@ const showRole = classHasRoles(classSpecs);
 <GuideLayout
   title={pageTitle}
   description={plainText(spec.data.tagline ?? pageTitle)}
+  image={classOgImage(cls.id, cls.data.title)}
   parent={{ href: `/guides/${cls.id}/`, label: cls.data.title, icon: cls.data.icon }}
   siblings={siblings}
   contents={contents}

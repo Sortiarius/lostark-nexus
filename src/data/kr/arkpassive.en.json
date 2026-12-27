@@ -1,0 +1,227 @@
+{
+ "classes": {
+  "513": "Tracer"
+ },
+ "specs": {
+  "tracer/celestial-bow": {
+   "name": "Celestial Bow",
+   "class": 513,
+   "description": "Builds Focus to strengthen Draw skills,\nand unleashes a powerful blow with Over Draw, the final Draw stage.",
+   "base": {
+    "crit": 0,
+    "spec": 16,
+    "swift": 6,
+    "prowess": 10
+   },
+   "nodes": [
+    "220600000",
+    "220600200",
+    "220600400",
+    "220600500",
+    "220600800",
+    "220600900"
+   ]
+  },
+  "tracer/quasar-protocol": {
+   "name": "Quasar Protocol",
+   "class": 513,
+   "description": "Chains Longbow and Crossbow skills,\nthen switches to Quasar Stance to unleash rapid-fire Quasar Bow attacks.",
+   "base": {
+    "crit": 16,
+    "spec": 0,
+    "swift": 6,
+    "prowess": 10
+   },
+   "nodes": [
+    "220600100",
+    "220600300",
+    "220600600",
+    "220600700",
+    "220601000",
+    "220601100"
+   ]
+  }
+ },
+ "nodes": {
+  "220600000": {
+   "name": "Celestial Bow",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 0,
+   "icon": "ark_passive_hef_1",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_1.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Draw Skill Damage +<span style=\"color:#99ff99\">18.0%</span>.<br>Using a Longbow Skill other than a Draw Skill grants <span style=\"color:#99ff99\">1</span> Focus. (Up to <span style=\"color:#ffff99\">5</span> stacks)<br>Focus: Using a Draw Skill consumes up to <span style=\"color:#ffff99\">3</span> stacks. Per stack, the Draw Skill's Cast Speed +<span style=\"color:#99ff99\">5.0%</span> and Damage +<span style=\"color:#99ff99\">5.0%</span>.<br><span style=\"color:#ffff99\">※ Focus is refunded by Recalibrate.</span>"
+   },
+   "spec": "tracer/celestial-bow",
+   "learnLevel": 50
+  },
+  "220600100": {
+   "name": "Quasar Protocol",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 0,
+   "icon": "ark_passive_hef_5",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_5.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "The Silver Gauge becomes Solar Energy.<br>Gain <span style=\"color:#99ff99\">1</span> Solar Energy per hit of a skill other than Basic Attack, up to <span style=\"color:#ffff99\">120</span>.<br>Astra Echo and Zenith Arrow: Nova grant <span style=\"color:#99ff99\">30</span> and <span style=\"color:#99ff99\">60</span> Solar Energy.<br>The <span style=\"color:#ffff99\">Z</span> skill becomes 'Quasar Shift', usable with <span style=\"color:#ffff99\">30</span> or more Solar Energy. It switches to Quasar Stance and moves you to a target location <span style=\"color:#ffff99\">3.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away, converting your Solar Energy into the same number of Photon Arrows.<br>In Quasar Stance you cannot use Awakening or Longbow Skills; instead, Crossbow Skills are enhanced into <span style=\"color:#ffff99\">'Quasar Bow Skills'</span>, each consuming <span style=\"color:#ffff99\">8</span> Photon Arrows.<br>Basic Attack also becomes the enhanced <span style=\"color:#ffff99\">Quasar: Basic Attack</span>, which consumes <span style=\"color:#ffff99\">4</span> Photon Arrows.<br>Quasar Stance ends when you press <span style=\"color:#ffff99\">Z</span> or run out of Photon Arrows."
+   },
+   "spec": "tracer/quasar-protocol",
+   "learnLevel": 50
+  },
+  "220600200": {
+   "name": "Perfect Release",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 1,
+   "icon": "ark_passive_hef_2",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_2.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Crit Damage -<span style=\"color:#ff9999\">60.0%</span>, but Draw Skills deal +<span style=\"color:#99ff99\">0.7%</span> Damage to foes per <span style=\"color:#99ff99\">1.0%</span> of total Crit Rate, and always land Critical Hits regardless of Crit Rate.<br>Reaching <span style=\"color:#ffff99\">5</span> Focus stacks grants the Perfect Release effect.<br>Perfect Release: When a Draw Skill fires its arrow, gain <span style=\"color:#99ff99\">1</span> Focus stack and remove this effect."
+   },
+   "spec": "tracer/celestial-bow",
+   "learnLevel": 52
+  },
+  "220600300": {
+   "name": "Solar Infusion",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 1,
+   "icon": "ark_passive_hef_6",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_6.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Uses Solar Energy to empower the body: Damage to foes on Critical Hits +<span style=\"color:#99ff99\">40.0%</span>, and Atk. Speed and Move Speed +<span style=\"color:#99ff99\">15.0%</span>.<br>Using a Quasar Bow Skill other than Quasar Shift and Quasar Revert grants the 'Solar Infusion' effect for <span style=\"color:#ffff99\">10.0</span>s.<br>Solar Infusion: Consumed by <span style=\"color:#ffff99\">Quasar: Basic Attack</span>, reducing the remaining cooldown of Quasar Bow Skills by <span style=\"color:#99ff99\">2.0</span>s."
+   },
+   "spec": "tracer/quasar-protocol",
+   "learnLevel": 52
+  },
+  "220600400": {
+   "name": "Repositioning",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 2,
+   "icon": "ark_passive_hef_3",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_3.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Enter a move while at Draw stage <span style=\"color:#ffff99\">1, 2, 3</span> to cast Repositioning and move <span style=\"color:#ffff99\">7.0m</span> toward the cursor. Incoming Damage while moving -<span style=\"color:#99ff99\">50.0%</span>, and grants Push Immunity.<br>Repositioning applies <span style=\"color:#ffff99\">Recalibrate</span>, refunding the skill resources and Focus spent, and grants the Catch Breath effect.<br>Catch Breath: While you steady your breath after the sudden movement, you cannot use Repositioning, but the next Draw Skill's Draw stage <span style=\"color:#ffff99\">2</span> Cast Speed +<span style=\"color:#99ff99\">50.0%</span>. The effect is removed when the Draw Skill ends.<br>Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+   },
+   "spec": "tracer/celestial-bow",
+   "learnLevel": 54
+  },
+  "220600500": {
+   "name": "Longbow Mastery",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 3,
+   "icon": "ark_passive_01_39",
+   "cdn": "https://cdn.ags.lol/icon/ark_passive_01_39.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Longbow Skill Cast Speed +<span style=\"color:#99ff99\">10.0%</span>, Damage +<span style=\"color:#99ff99\">10.0%</span> and Stagger Damage +<span style=\"color:#99ff99\">40.0%</span>."
+   },
+   "spec": "tracer/celestial-bow",
+   "learnLevel": 56
+  },
+  "220600600": {
+   "name": "Cross Chain",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 2,
+   "icon": "ark_passive_hef_7",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_7.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Damage to foes +<span style=\"color:#99ff99\">20.0%</span>, and Crossbow Skill Damage +<span style=\"color:#99ff99\">40.0%</span>.<br>Using a Longbow Skill grants the 'Cross Chain' effect.<br>Cross Chain: Consumed when you use a Crossbow Skill, firing <span style=\"color:#ffff99\">3</span> more energy-guided bolts that track the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, dealing <span style=\"color:#99ff99\">30.0%</span> of that skill's Damage and granting <span style=\"color:#99ff99\">3</span> Solar Energy.<br>Entering Quasar Stance removes Cross Chain.<br>Alternating Longbow and Crossbow Skills lets you cancel quickly into the next skill to chain them."
+   },
+   "spec": "tracer/quasar-protocol",
+   "learnLevel": 54
+  },
+  "220600700": {
+   "name": "Sharp Movement",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 3,
+   "icon": "ark_passive_hef_8",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_8.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Using a movement skill in Quasar Stance grants the 'Solar Infusion' effect.<br>Damage to foes +<span style=\"color:#99ff99\">10.0%</span>."
+   },
+   "spec": "tracer/quasar-protocol",
+   "learnLevel": 56
+  },
+  "220600800": {
+   "name": "Over Draw",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 4,
+   "icon": "ark_passive_hef_4",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_4.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Gungnir can no longer enter the Recalibrate stage; instead, holding the key at Draw stage <span style=\"color:#ffff99\">3</span> enters the final <span style=\"color:#ffff99\">'Over Draw'</span> stage.<br>At the Over Draw stage, Gungnir's attack is further enhanced: Attack Width +<span style=\"color:#99ff99\">25.0%</span> over Draw stage <span style=\"color:#ffff99\">3</span>, and Damage +<span style=\"color:#99ff99\">40.0%</span>.<br>Gungnir Damage +<span style=\"color:#99ff99\">30.0%</span>, and entering the Over Draw stage grants <span style=\"color:#99ff99\">5</span> Focus stacks.<br><span style=\"color:#ffff99\">※ Repositioning cannot be used at the Over Draw stage.</span>"
+   },
+   "spec": "tracer/celestial-bow",
+   "learnLevel": 58
+  },
+  "220600900": {
+   "name": "Target Obsession",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 5,
+   "icon": "ark_passive_01_19",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_01/ark_passive_01_19.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Grants Debuff Immunity while using Gungnir.<br>Damage to foes +<span style=\"color:#99ff99\">10.0%</span>."
+   },
+   "spec": "tracer/celestial-bow",
+   "learnLevel": 60
+  },
+  "220601000": {
+   "name": "Limit Release",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 4,
+   "icon": "ark_passive_hef_9",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_9.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "Releases the limit on Solar Energy, raising its maximum to <span style=\"color:#99ff99\">180</span>. Quasar Bow Skill Damage, except <span style=\"color:#ffff99\">Quasar: Basic Attack</span>, +<span style=\"color:#99ff99\">50.0%</span>.<br><span style=\"color:#ffff99\">Quasar: Basic Attack</span> is enhanced: it consumes <span style=\"color:#ff9999\">4</span> more Photon Arrows, but can be used continuously by holding the mouse button, and its Damage +<span style=\"color:#99ff99\">100.0%</span>.<br>After a Quasar Bow Skill, you can also cancel quickly into <span style=\"color:#ffff99\">Quasar: Basic Attack</span>."
+   },
+   "spec": "tracer/quasar-protocol",
+   "learnLevel": 58
+  },
+  "220601100": {
+   "name": "Afterimage Archer",
+   "class": 513,
+   "tree": "enlightenment",
+   "tier": 5,
+   "icon": "ark_passive_01_25",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_01/ark_passive_01_25.png",
+   "image": null,
+   "maxLevel": 1,
+   "levels": {
+    "1": "<span style=\"color:#ffff99\">Quasar: Basic Attack</span> and Quasar Bow Skill Cast Speed +<span style=\"color:#99ff99\">10.0%</span>, Damage +<span style=\"color:#99ff99\">20.0%</span>."
+   },
+   "spec": "tracer/quasar-protocol",
+   "learnLevel": 60
+  }
+ }
+}

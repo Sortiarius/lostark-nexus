@@ -5,17 +5,25 @@
  * `experimental.redirectPage`. In a static build the meta refresh *is* the
  * redirect, so it must stay; the inline script only leaves sooner.
  *
+ * A redirect to one of the site's pages that has a link preview (see previewForPath)
+ * carries that page's preview tags, so a short link such as /bard/ shares like
+ * /guides/bard/.
+ *
  * Styles are inline so the page paints in the site's colours without waiting
  * for /css/style.css, and the text fades in late, so a fast redirect only ever
  * shows the background.
  */
 import type { RedirectPageProps } from 'astro';
+import OpenGraph from '../components/OpenGraph.astro';
+import { previewForPath } from '../lib/ogImage';
 
 // Astro also builds this file as a plain page (/3xx) with no props; send that one home.
 const { to = '/', delay = 0 } = Astro.props as Partial<RedirectPageProps>;
 const absolute = /^https?:\/\//.test(to);
 const label = absolute ? new URL(to).hostname.replace(/^www\./, '') : to;
 const canonical = absolute || !Astro.site ? to : new URL(to, Astro.site).href;
+// A short link to one of the site's own pages shares like that page (title, description, image).
+const preview = absolute ? undefined : await previewForPath(to);
 ---
 
 <!doctype html>
@@ -28,7 +36,15 @@ const canonical = absolute || !Astro.site ? to : new URL(to, Astro.site).href;
     <meta http-equiv="refresh" content={`${delay};url=${to}`} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
-    <title>Redirecting to {label}</title>
+    <title>{preview ? preview.title : `Redirecting to ${label}`}</title>
+    {
+      preview && (
+        <>
+          <meta name="description" content={preview.description} />
+          <OpenGraph title={preview.title} description={preview.description} path={to} image={preview.image} />
+        </>
+      )
+    }
     {delay === 0 && <script is:inline define:vars={{ to }}>location.replace(to);</script>}
     <style is:inline>
       html {

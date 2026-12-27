@@ -1,0 +1,45 @@
+---
+/**
+ * Class Info section of a class page: the class's skills in the skill window, with the Ark
+ * Grid cores that name each skill, then each spec's Ark Grid core sets (ArkSpecCores). (Each spec's reworked Ark Passive is in its card under
+ * Specializations, see ClassComparison.)
+ *
+ *   <ClassInfo entry={entry} />
+ *
+ * Data from src/lib/classInfo.ts.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Section from './Section.astro';
+import Sub from './Sub.astro';
+import ArkSpecCores from './ArkSpecCores.astro';
+import SkillWindow from '../tracer/SkillWindow.astro';
+import { classCode, classSkills } from '../../lib/classInfo';
+
+interface Props {
+  entry: CollectionEntry<'classes'>;
+}
+
+const { entry } = Astro.props;
+const title = entry.data.title;
+const code = classCode(title);
+if (code === undefined) throw new Error(`ClassInfo: no skill data class for "${title}"`);
+
+const { skills, linkNames } = classSkills(code);
+const accent = entry.data.showcase?.accent;
+---
+
+<Section id="class-info" title="Class Info" icon={title}>
+  <div class="class-info" style={accent ? `--accent: ${accent}` : undefined}>
+    <Sub id="class-info-skills" title="Skills" icon={false}>
+      <SkillWindow skills={skills} linkNames={linkNames} splitBySubtype />
+    </Sub>
+
+    <Sub id="class-info-ark-grid" title="Ark Grid" icon={false}>
+      <ArkSpecCores classId={entry.id} toggle />
+    </Sub>
+  </div>
+</Section>
+
+<style>
+  .class-info :global(.sub-section + .sub-section) { margin-top: 28px; }
+</style>

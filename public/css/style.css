@@ -595,6 +595,7 @@ body:has(.site-search[open]) { overflow: hidden; }
   padding-left: calc(8px + (var(--level, 2) - 2) * 12px);
 }
 .contents-sections-flush { padding: 0; }
+.contents-icon { display: inline-block; vertical-align: middle; object-fit: contain; border-radius: 3px; margin: -2px 6px 0 0; }
 .build-panel { scroll-margin-top: 100px; }
 .section,
 .sub-section { scroll-margin-top: 90px; }
@@ -823,6 +824,10 @@ h3 {
 .sub-section h4 { font-size: 15px; }
 .sub-section h5 { font-size: 14px; }
 .sub-section h6 { font-size: 13px; }
+/* Icon before a <Section>/<Sub> heading (`icon` prop or class title). h2 is already flex. */
+.heading-icon { flex-shrink: 0; object-fit: contain; border-radius: 4px; }
+h2 .heading-icon { margin-right: -2px; }
+.heading-with-icon { display: flex; align-items: center; gap: 8px; }
 
 /* ─── TABS ─── */
 .tabs {
@@ -1241,6 +1246,40 @@ h3 {
 .ark-grade-btn[aria-pressed="true"] { color: var(--gold); background: var(--bg5, rgba(255, 255, 255, 0.06)); }
 .ark-grade-btn:hover { color: var(--text-bright); }
 .ark-grade-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+/* Spec toggle of a class page's Ark Grid (ArkSpecCores toggle): the grade toggle's look, with icons. */
+.ark-spec-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--bg4);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ark-spec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px 7px 10px;
+  background: transparent;
+  border: 0;
+  color: var(--text-dim);
+  font-family: var(--font-display);
+  font-size: 16px;
+  cursor: pointer;
+}
+.ark-spec-toggle-btn + .ark-spec-toggle-btn { border-left: 1px solid var(--border-bright); }
+.ark-spec-toggle-btn img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  filter: grayscale(0.8) brightness(0.7);
+  transition: filter 0.15s;
+}
+.ark-spec-toggle-btn[aria-pressed="true"] { color: var(--gold); background: var(--bg5, rgba(255, 255, 255, 0.06)); }
+.ark-spec-toggle-btn[aria-pressed="true"] img,
+.ark-spec-toggle-btn:hover img { filter: none; }
+.ark-spec-toggle-btn:hover { color: var(--text-bright); }
+.ark-spec-toggle-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 html:not([data-ark-core-grade="ancient"]) .ark-spec-grid[data-grade-grid="ancient"],
 html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { display: none; }
 .ark-spec-trigger {
@@ -1579,6 +1618,18 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
   border-radius: 6px;
   border: 1px solid var(--border-bright);
   background: var(--bg4);
+}
+.ark-item-fallback {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg4);
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text-dim);
 }
 .ark-item .label {
   font-size: 16px;

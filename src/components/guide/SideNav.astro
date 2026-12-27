@@ -7,9 +7,12 @@ interface Props {
   /** Contents of every build; only the active build's sections are expanded. */
   builds: BuildContents[];
   defaultId?: string;
+  /** Icon and label in place of "Contents" (a class page's class). Hides the lone build's
+   *  own title, which would repeat it. */
+  heading?: { label: string; icon?: string };
 }
 
-const { builds, defaultId } = Astro.props;
+const { builds, defaultId, heading } = Astro.props;
 ---
 
 <nav class="side-nav" id="sideNav">
@@ -17,7 +20,16 @@ const { builds, defaultId } = Astro.props;
     <span class="side-nav-arrow" id="sideNavArrow">‹</span>
   </button>
   <div class="side-nav-inner">
-    <div class="side-nav-title">Contents</div>
+    {
+      heading ? (
+        <a class="side-nav-title side-nav-heading" href="#">
+          {heading.icon && <img src={heading.icon} alt="" width="28" height="28" />}
+          {heading.label}
+        </a>
+      ) : (
+        <div class="side-nav-title">Contents</div>
+      )
+    }
     {
       builds.length > 1 && (
         <div class="side-nav-builds" role="group" aria-label="Builds">
@@ -39,10 +51,21 @@ const { builds, defaultId } = Astro.props;
     <div class="side-nav-links">
       <a class="side-nav-link side-nav-top" href="#">↑ Back to Top</a>
       <hr class="side-nav-divider" />
-      <ContentsList builds={builds} defaultId={defaultId} />
+      <ContentsList builds={builds} defaultId={defaultId} hideTitle={!!heading} />
     </div>
   </div>
 </nav>
+
+<style>
+  .side-nav-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .side-nav-heading:hover { color: var(--gold); }
+  .side-nav-heading img { width: 28px; height: 28px; flex: none; }
+</style>
 
 <script>
   import { activeSectionLinks, currentSectionLink } from '../../lib/currentSection';

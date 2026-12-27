@@ -1,0 +1,1161 @@
+{
+ "classes": {
+  "513": "Tracer"
+ },
+ "cores": {
+  "673000173": {
+   "name": "Divine Archer",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Gungnir Damage +3.0%.",
+    "14": "On Destiny activation, gain the Destiny: Divine Archer effect for 30.0s.\nDestiny: Divine Archer: Gungnir Damage +22.0%.",
+    "17": "Gungnir Damage at the Over Draw stage +18.0%.",
+    "18": "Gungnir Damage +0.3%.",
+    "19": "Gungnir Damage +0.3%.",
+    "20": "Gungnir Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Gungnir Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Divine Archer</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Divine Archer</span>: Gungnir Damage +<span style=\"color:#99ff99\">22.0%</span>.",
+    "17": "Gungnir Damage at the Over Draw stage +<span style=\"color:#99ff99\">18.0%</span>.",
+    "18": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673001173": {
+   "name": "Street Huntress",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Longbow Skill Silver Gauge gain -30.0%, but Crossbow Skill cooldowns become 5.0s and their MP Cost -60.0%.\nOn Destiny activation, gain the Destiny: Street Huntress effect for 30.0s.\nDestiny: Street Huntress: Damage to foes +8.0%. Using a Crossbow Skill grants 120.0 Silver Gauge and 1 Focus.",
+    "17": "With the Destiny: Street Huntress effect, using a Crossbow Skill grants 1 stack of the Destiny: Hunting Prey effect for 30.0s. (Up to 4 stacks)\nDestiny: Hunting Prey: At 4 stacks, gain the Destiny: Immersion effect for 30.0s.\nDestiny: Immersion: Consumed by a Draw Skill other than Gungnir. Ignition Draw, Stellar Trace and Tri-Vector Damage +14.0%.\n※ Destiny: Immersion is not refunded by Recalibrate or Repositioning.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Longbow Skill Silver Gauge gain -<span style=\"color:#ff9999\">30.0%</span>, but Crossbow Skill cooldowns become <span style=\"color:#99ff99\">5.0</span>s and their MP Cost -<span style=\"color:#99ff99\">60.0%</span>.<br>On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Street Huntress</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Street Huntress</span>: Damage to foes +<span style=\"color:#99ff99\">8.0%</span>. Using a Crossbow Skill grants <span style=\"color:#99ff99\">120.0</span> Silver Gauge and <span style=\"color:#99ff99\">1</span> Focus.",
+    "17": "With the <span style=\"color:#bf9ef6\">Destiny: Street Huntress</span> effect, using a Crossbow Skill grants <span style=\"color:#99ff99\">1</span> stack of the <span style=\"color:#bf9ef6\">Destiny: Hunting Prey</span> effect for <span style=\"color:#ffff99\">30.0</span>s. (Up to <span style=\"color:#ffff99\">4</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Hunting Prey</span>: At <span style=\"color:#ffff99\">4</span> stacks, gain the <span style=\"color:#bf9ef6\">Destiny: Immersion</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Immersion</span>: Consumed by a Draw Skill other than Gungnir. Ignition Draw, Stellar Trace and Tri-Vector Damage +<span style=\"color:#99ff99\">14.0%</span>.<br><span style=\"color:#ffff99\">※ Destiny: Immersion is not refunded by Recalibrate or Repositioning.</span>",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673002173": {
+   "name": "Nameless Archer",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Fusillade Damage -20.0% and Stagger Damage and Silver Gauge gain -65.0%, but MP Cost -80.0%.\nDestiny activation resets Fusillade's cooldown.",
+    "17": "Fusillade deals +0.7% Damage to foes per 1.0% of total Crit Rate, and always lands Critical Hits regardless of Crit Rate.\nDamage to foes +1.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Fusillade Damage -<span style=\"color:#ff9999\">20.0%</span> and Stagger Damage and Silver Gauge gain -<span style=\"color:#ff9999\">65.0%</span>, but MP Cost -<span style=\"color:#99ff99\">80.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny</span> activation resets Fusillade's cooldown.",
+    "17": "Fusillade deals +<span style=\"color:#99ff99\">0.7%</span> Damage to foes per <span style=\"color:#99ff99\">1.0%</span> of total Crit Rate, and always lands Critical Hits regardless of Crit Rate.<br>Damage to foes +<span style=\"color:#99ff99\">1.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673003173": {
+   "name": "Photon Acceleration",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +2.5%.",
+    "14": "On Destiny activation, gain the Destiny: Photon Acceleration effect for 30.0s.\nDestiny: Photon Acceleration: Using a Quasar Bow Skill other than Quasar: Basic Attack consumes Solar Infusion at once, reducing Quasar Bow Skill cooldowns by 2s.\nQuasar Bow Skill Damage, except Quasar: Basic Attack, +4.0%.",
+    "17": "Enhanced effectiveness for Destiny: Photon Acceleration: Quasar Bow Skill Damage, except Quasar: Basic Attack, +12.0%.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%."
+   },
+   "effectsHtml": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">2.5%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Photon Acceleration</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Photon Acceleration</span>: Using a Quasar Bow Skill other than Quasar: Basic Attack consumes Solar Infusion at once, reducing Quasar Bow Skill cooldowns by <span style=\"color:#99ff99\">2</span>s.<br>Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">4.0%</span>.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Photon Acceleration</span>: Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">12.0%</span>.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>."
+   }
+  },
+  "673004173": {
+   "name": "Photon Repeater",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar: Basic Attack Damage +3.0%.",
+    "14": "Grants Paralysis Immunity while using Crosscut. Quasar: Basic Attack applies Target Weak Point on hit: foes hit take 8.0% more damage from Critical Hits by you and your party for 5.0s.\nDestiny activation resets Crosscut's cooldown.",
+    "17": "On Destiny activation, gain the Destiny: Photon Repeater effect for 30.0s.\nDestiny: Photon Repeater: Quasar: Basic Attack Damage +35.0%.",
+    "18": "Quasar: Basic Attack Damage +0.3%.",
+    "19": "Quasar: Basic Attack Damage +0.3%.",
+    "20": "Quasar: Basic Attack Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "Grants Paralysis Immunity while using Crosscut. Quasar: Basic Attack applies Target Weak Point on hit: foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">5.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny</span> activation resets Crosscut's cooldown.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Photon Repeater</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Photon Repeater</span>: Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">35.0%</span>.",
+    "18": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673005173": {
+   "name": "Aurora Archer",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "On Destiny activation, gain the Destiny: Aurora Archer effect for 60.0s.\nDestiny: Aurora Archer: Atk. Speed +10.0%. Using a Quasar Bow Skill, Quasar: Basic Attack included, grants 1 stack of the Destiny: Stellar Recharge effect for 60.0s. (Up to 23 stacks)\nDestiny: Stellar Recharge: Consumed by Stellar Trace. Stellar Trace Damage +4.5% per stack.",
+    "17": "Enhanced effectiveness for Destiny: Stellar Recharge: Stellar Trace Damage per stack becomes 8.0%.",
+    "18": "Stellar Trace Damage +0.6%.",
+    "19": "Stellar Trace Damage +0.6%.",
+    "20": "Stellar Trace Damage +0.6%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Aurora Archer</span> effect for <span style=\"color:#ffff99\">60.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Aurora Archer</span>: Atk. Speed +<span style=\"color:#99ff99\">10.0%</span>. Using a Quasar Bow Skill, Quasar: Basic Attack included, grants <span style=\"color:#99ff99\">1</span> stack of the <span style=\"color:#bf9ef6\">Destiny: Stellar Recharge</span> effect for <span style=\"color:#ffff99\">60.0</span>s. (Up to <span style=\"color:#ffff99\">23</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Stellar Recharge</span>: Consumed by Stellar Trace. Stellar Trace Damage +<span style=\"color:#99ff99\">4.5%</span> per stack.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Stellar Recharge</span>: Stellar Trace Damage per stack becomes <span style=\"color:#99ff99\">8.0%</span>.",
+    "18": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "19": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "20": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>."
+   }
+  },
+  "673010173": {
+   "name": "Heavy Bowstring",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Gungnir Damage +3.0%.",
+    "14": "Using Arrow Slam activates Destiny.",
+    "17": "Longbow Skill Damage +5.0%.",
+    "18": "Gungnir Damage +0.3%.",
+    "19": "Gungnir Damage +0.3%.",
+    "20": "Gungnir Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Gungnir Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "Using Arrow Slam activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Longbow Skill Damage +<span style=\"color:#99ff99\">5.0%</span>.",
+    "18": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673011173": {
+   "name": "Hunting Weapon",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Using Bolt Storm activates Destiny.",
+    "17": "Ignition Draw, Stellar Trace and Tri-Vector Damage +10.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Using Bolt Storm activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Ignition Draw, Stellar Trace and Tri-Vector Damage +<span style=\"color:#99ff99\">10.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673012173": {
+   "name": "Restrained Movement",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Using Chasing Bolt activates Destiny.",
+    "17": "Fusillade Cast Speed +12.0%, Damage +42.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Using Chasing Bolt activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Fusillade Cast Speed +<span style=\"color:#99ff99\">12.0%</span>, Damage +<span style=\"color:#99ff99\">42.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673013173": {
+   "name": "Afterburner - Omega",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +2.5%.",
+    "14": "Using Quasar Shift activates Destiny.",
+    "17": "Quasar Bow Skills other than Quasar: Basic Attack consume 2 more Photon Arrows, but their Damage +26.0%.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%."
+   },
+   "effectsHtml": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">2.5%</span>.",
+    "14": "Using Quasar Shift activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Quasar Bow Skills other than Quasar: Basic Attack consume <span style=\"color:#ff9999\">2</span> more Photon Arrows, but their Damage +<span style=\"color:#99ff99\">26.0%</span>.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>."
+   }
+  },
+  "673014173": {
+   "name": "Afterburner - Alpha",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar: Basic Attack Damage +3.0%.",
+    "14": "Using Piercing Gale activates Destiny.",
+    "17": "Quasar: Basic Attack consumes 2 more Photon Arrows, but its Damage +28.0%.",
+    "18": "Quasar: Basic Attack Damage +0.3%.",
+    "19": "Quasar: Basic Attack Damage +0.3%.",
+    "20": "Quasar: Basic Attack Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "Using Piercing Gale activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Quasar: Basic Attack consumes <span style=\"color:#ff9999\">2</span> more Photon Arrows, but its Damage +<span style=\"color:#99ff99\">28.0%</span>.",
+    "18": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673015173": {
+   "name": "Star Cluster",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Using Quasar Shift activates Destiny.",
+    "17": "Stellar Trace Cast Speed +20.0%, Damage +30.0%.",
+    "18": "Stellar Trace Damage +0.6%.",
+    "19": "Stellar Trace Damage +0.6%.",
+    "20": "Stellar Trace Damage +0.6%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Using Quasar Shift activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Stellar Trace Cast Speed +<span style=\"color:#99ff99\">20.0%</span>, Damage +<span style=\"color:#99ff99\">30.0%</span>.",
+    "18": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "19": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "20": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>."
+   }
+  },
+  "673020173": {
+   "name": "Final Shot",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Gungnir Damage +2.0%.",
+    "14": "Longbow Skill Damage +1.5%.",
+    "17": "Gungnir Draw stage 3 Cast Speed +10.0%.\nGungnir Damage +7.0%.",
+    "18": "Gungnir Damage +0.3%.",
+    "19": "Gungnir Damage +0.3%.",
+    "20": "Gungnir Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Gungnir Damage +<span style=\"color:#99ff99\">2.0%</span>.",
+    "14": "Longbow Skill Damage +<span style=\"color:#99ff99\">1.5%</span>.",
+    "17": "Gungnir Draw stage 3 Cast Speed +<span style=\"color:#99ff99\">10.0%</span>.<br>Gungnir Damage +<span style=\"color:#99ff99\">7.0%</span>.",
+    "18": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673021173": {
+   "name": "Urgent Aim",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "With Ignition Draw's Flint Strike, Damage +15.0%.",
+    "14": "With Stellar Trace's Skilled Aim, Damage +20.0%.",
+    "17": "With Tri-Vector's Skilled Aim, Damage +30.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "With Ignition Draw's Flint Strike, Damage +<span style=\"color:#99ff99\">15.0%</span>.",
+    "14": "With Stellar Trace's Skilled Aim, Damage +<span style=\"color:#99ff99\">20.0%</span>.",
+    "17": "With Tri-Vector's Skilled Aim, Damage +<span style=\"color:#99ff99\">30.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673022173": {
+   "name": "Momentum Shooter",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "With Fusillade's Skilled Defender, Silver Gauge gain +75.0% and Damage +50.0%.",
+    "14": "With Fusillade's Steady Shot, Damage +16.0%.",
+    "17": "With Fusillade's Pinpoint Shot, Damage +22.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "With Fusillade's Skilled Defender, Silver Gauge gain +<span style=\"color:#99ff99\">75.0%</span> and Damage +<span style=\"color:#99ff99\">50.0%</span>.",
+    "14": "With Fusillade's Steady Shot, Damage +<span style=\"color:#99ff99\">16.0%</span>.",
+    "17": "With Fusillade's Pinpoint Shot, Damage +<span style=\"color:#99ff99\">22.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673023173": {
+   "name": "Mirage Walker",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +2.0%.",
+    "14": "Blitz Shot and Piercing Gale Damage +15.0%.",
+    "17": "Grants Push Immunity while using Quasar: Chasing Glow. Damage +9.0%.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%."
+   },
+   "effectsHtml": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">2.0%</span>.",
+    "14": "Blitz Shot and Piercing Gale Damage +<span style=\"color:#99ff99\">15.0%</span>.",
+    "17": "Grants Push Immunity while using Quasar: Chasing Glow. Damage +<span style=\"color:#99ff99\">9.0%</span>.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>."
+   }
+  },
+  "673024173": {
+   "name": "Cascade",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Crosscut Cast Speed +20.0%, Cooldown -3.0s and MP Cost -50.0%.",
+    "14": "Resonance Bolt Damage -50.0%, but Cooldown -5.0s and MP Cost -50.0%.",
+    "17": "Quasar: Basic Attack Cast Speed +30.0%, Damage +6.0%.",
+    "18": "Quasar: Basic Attack Damage +0.3%.",
+    "19": "Quasar: Basic Attack Damage +0.3%.",
+    "20": "Quasar: Basic Attack Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Crosscut Cast Speed +<span style=\"color:#99ff99\">20.0%</span>, Cooldown -<span style=\"color:#99ff99\">3.0</span>s and MP Cost -<span style=\"color:#99ff99\">50.0%</span>.",
+    "14": "Resonance Bolt Damage -<span style=\"color:#ff9999\">50.0%</span>, but Cooldown -<span style=\"color:#99ff99\">5.0</span>s and MP Cost -<span style=\"color:#99ff99\">50.0%</span>.",
+    "17": "Quasar: Basic Attack Cast Speed +<span style=\"color:#99ff99\">30.0%</span>, Damage +<span style=\"color:#99ff99\">6.0%</span>.",
+    "18": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673025173": {
+   "name": "Starfilled Sky",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Ancient",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Stellar Trace Damage +7.0%.",
+    "14": "With Stellar Trace's Optical Sight, Damage +6.0%, and hits grant 100.0% more Solar Energy.",
+    "17": "Grants Push Immunity while using Stellar Trace. Damage +20.0%.",
+    "18": "Stellar Trace Damage +0.6%.",
+    "19": "Stellar Trace Damage +0.6%.",
+    "20": "Stellar Trace Damage +0.6%."
+   },
+   "effectsHtml": {
+    "10": "Stellar Trace Damage +<span style=\"color:#99ff99\">7.0%</span>.",
+    "14": "With Stellar Trace's Optical Sight, Damage +<span style=\"color:#99ff99\">6.0%</span>, and hits grant <span style=\"color:#99ff99\">100.0%</span> more Solar Energy.",
+    "17": "Grants Push Immunity while using Stellar Trace. Damage +<span style=\"color:#99ff99\">20.0%</span>.",
+    "18": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "19": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "20": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>."
+   }
+  }
+ },
+ "relicCores": {
+  "673000173": {
+   "name": "Divine Archer",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Gungnir Damage +3.0%.",
+    "14": "On Destiny activation, gain the Destiny: Divine Archer effect for 30.0s.\nDestiny: Divine Archer: Gungnir Damage +22.0%.",
+    "17": "Gungnir Damage at the Over Draw stage +16.0%.",
+    "18": "Gungnir Damage +0.3%.",
+    "19": "Gungnir Damage +0.3%.",
+    "20": "Gungnir Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Gungnir Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Divine Archer</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Divine Archer</span>: Gungnir Damage +<span style=\"color:#99ff99\">22.0%</span>.",
+    "17": "Gungnir Damage at the Over Draw stage +<span style=\"color:#99ff99\">16.0%</span>.",
+    "18": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673001173": {
+   "name": "Street Huntress",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Longbow Skill Silver Gauge gain -30.0%, but Crossbow Skill cooldowns become 5.0s and their MP Cost -60.0%.\nOn Destiny activation, gain the Destiny: Street Huntress effect for 30.0s.\nDestiny: Street Huntress: Damage to foes +8.0%. Using a Crossbow Skill grants 120.0 Silver Gauge and 1 Focus.",
+    "17": "With the Destiny: Street Huntress effect, using a Crossbow Skill grants 1 stack of the Destiny: Hunting Prey effect for 30.0s. (Up to 4 stacks)\nDestiny: Hunting Prey: At 4 stacks, gain the Destiny: Immersion effect for 30.0s.\nDestiny: Immersion: Consumed by a Draw Skill other than Gungnir. Ignition Draw, Stellar Trace and Tri-Vector Damage +12.0%.\n※ Destiny: Immersion is not refunded by Recalibrate or Repositioning.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Longbow Skill Silver Gauge gain -<span style=\"color:#ff9999\">30.0%</span>, but Crossbow Skill cooldowns become <span style=\"color:#99ff99\">5.0</span>s and their MP Cost -<span style=\"color:#99ff99\">60.0%</span>.<br>On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Street Huntress</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Street Huntress</span>: Damage to foes +<span style=\"color:#99ff99\">8.0%</span>. Using a Crossbow Skill grants <span style=\"color:#99ff99\">120.0</span> Silver Gauge and <span style=\"color:#99ff99\">1</span> Focus.",
+    "17": "With the <span style=\"color:#bf9ef6\">Destiny: Street Huntress</span> effect, using a Crossbow Skill grants <span style=\"color:#99ff99\">1</span> stack of the <span style=\"color:#bf9ef6\">Destiny: Hunting Prey</span> effect for <span style=\"color:#ffff99\">30.0</span>s. (Up to <span style=\"color:#ffff99\">4</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Hunting Prey</span>: At <span style=\"color:#ffff99\">4</span> stacks, gain the <span style=\"color:#bf9ef6\">Destiny: Immersion</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Immersion</span>: Consumed by a Draw Skill other than Gungnir. Ignition Draw, Stellar Trace and Tri-Vector Damage +<span style=\"color:#99ff99\">12.0%</span>.<br><span style=\"color:#ffff99\">※ Destiny: Immersion is not refunded by Recalibrate or Repositioning.</span>",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673002173": {
+   "name": "Nameless Archer",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Fusillade Damage -20.0% and Stagger Damage and Silver Gauge gain -65.0%, but MP Cost -80.0%.\nDestiny activation resets Fusillade's cooldown.",
+    "17": "Fusillade deals +0.7% Damage to foes per 1.0% of total Crit Rate, and always lands Critical Hits regardless of Crit Rate.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Fusillade Damage -<span style=\"color:#ff9999\">20.0%</span> and Stagger Damage and Silver Gauge gain -<span style=\"color:#ff9999\">65.0%</span>, but MP Cost -<span style=\"color:#99ff99\">80.0%</span>.<br><span style=\"color:#bf9ef6\">Destiny</span> activation resets Fusillade's cooldown.",
+    "17": "Fusillade deals +<span style=\"color:#99ff99\">0.7%</span> Damage to foes per <span style=\"color:#99ff99\">1.0%</span> of total Crit Rate, and always lands Critical Hits regardless of Crit Rate.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673003173": {
+   "name": "Photon Acceleration",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +2.5%.",
+    "14": "On Destiny activation, gain the Destiny: Photon Acceleration effect for 30.0s.\nDestiny: Photon Acceleration: Using a Quasar Bow Skill other than Quasar: Basic Attack consumes Solar Infusion at once, reducing Quasar Bow Skill cooldowns by 2s.\nQuasar Bow Skill Damage, except Quasar: Basic Attack, +4.0%.",
+    "17": "Enhanced effectiveness for Destiny: Photon Acceleration: Quasar Bow Skill Damage, except Quasar: Basic Attack, +10.0%.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%."
+   },
+   "effectsHtml": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">2.5%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Photon Acceleration</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Photon Acceleration</span>: Using a Quasar Bow Skill other than Quasar: Basic Attack consumes Solar Infusion at once, reducing Quasar Bow Skill cooldowns by <span style=\"color:#99ff99\">2</span>s.<br>Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">4.0%</span>.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Photon Acceleration</span>: Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">10.0%</span>.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>."
+   }
+  },
+  "673004173": {
+   "name": "Photon Repeater",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar: Basic Attack Damage +3.0%.",
+    "14": "Grants Paralysis Immunity while using Crosscut. Quasar: Basic Attack applies Target Weak Point on hit: foes hit take 8.0% more damage from Critical Hits by you and your party for 5.0s.\nDestiny activation resets Crosscut's cooldown.",
+    "17": "On Destiny activation, gain the Destiny: Photon Repeater effect for 30.0s.\nDestiny: Photon Repeater: Quasar: Basic Attack Damage +32.0%.",
+    "18": "Quasar: Basic Attack Damage +0.3%.",
+    "19": "Quasar: Basic Attack Damage +0.3%.",
+    "20": "Quasar: Basic Attack Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "Grants Paralysis Immunity while using Crosscut. Quasar: Basic Attack applies Target Weak Point on hit: foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">5.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny</span> activation resets Crosscut's cooldown.",
+    "17": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Photon Repeater</span> effect for <span style=\"color:#ffff99\">30.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Photon Repeater</span>: Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">32.0%</span>.",
+    "18": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673005173": {
+   "name": "Aurora Archer",
+   "category": "Order Sun",
+   "type": "sun",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "On Destiny activation, gain the Destiny: Aurora Archer effect for 60.0s.\nDestiny: Aurora Archer: Atk. Speed +10.0%. Using a Quasar Bow Skill, Quasar: Basic Attack included, grants 1 stack of the Destiny: Stellar Recharge effect for 60.0s. (Up to 23 stacks)\nDestiny: Stellar Recharge: Consumed by Stellar Trace. Stellar Trace Damage +4.5% per stack.",
+    "17": "Enhanced effectiveness for Destiny: Stellar Recharge: Stellar Trace Damage per stack becomes 7.5%.",
+    "18": "Stellar Trace Damage +0.6%.",
+    "19": "Stellar Trace Damage +0.6%.",
+    "20": "Stellar Trace Damage +0.6%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "On <span style=\"color:#bf9ef6\">Destiny</span> activation, gain the <span style=\"color:#bf9ef6\">Destiny: Aurora Archer</span> effect for <span style=\"color:#ffff99\">60.0</span>s.<br><span style=\"color:#bf9ef6\">Destiny: Aurora Archer</span>: Atk. Speed +<span style=\"color:#99ff99\">10.0%</span>. Using a Quasar Bow Skill, Quasar: Basic Attack included, grants <span style=\"color:#99ff99\">1</span> stack of the <span style=\"color:#bf9ef6\">Destiny: Stellar Recharge</span> effect for <span style=\"color:#ffff99\">60.0</span>s. (Up to <span style=\"color:#ffff99\">23</span> stacks)<br><span style=\"color:#bf9ef6\">Destiny: Stellar Recharge</span>: Consumed by Stellar Trace. Stellar Trace Damage +<span style=\"color:#99ff99\">4.5%</span> per stack.",
+    "17": "Enhanced effectiveness for <span style=\"color:#bf9ef6\">Destiny: Stellar Recharge</span>: Stellar Trace Damage per stack becomes <span style=\"color:#99ff99\">7.5%</span>.",
+    "18": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "19": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "20": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>."
+   }
+  },
+  "673010173": {
+   "name": "Heavy Bowstring",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Gungnir Damage +3.0%.",
+    "14": "Using Arrow Slam activates Destiny.",
+    "17": "Longbow Skill Damage +4.0%.",
+    "18": "Gungnir Damage +0.3%.",
+    "19": "Gungnir Damage +0.3%.",
+    "20": "Gungnir Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Gungnir Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "Using Arrow Slam activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Longbow Skill Damage +<span style=\"color:#99ff99\">4.0%</span>.",
+    "18": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673011173": {
+   "name": "Hunting Weapon",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Using Bolt Storm activates Destiny.",
+    "17": "Ignition Draw, Stellar Trace and Tri-Vector Damage +8.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Using Bolt Storm activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Ignition Draw, Stellar Trace and Tri-Vector Damage +<span style=\"color:#99ff99\">8.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673012173": {
+   "name": "Restrained Movement",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Using Chasing Bolt activates Destiny.",
+    "17": "Fusillade Cast Speed +12.0%, Damage +35.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Using Chasing Bolt activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Fusillade Cast Speed +<span style=\"color:#99ff99\">12.0%</span>, Damage +<span style=\"color:#99ff99\">35.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673013173": {
+   "name": "Afterburner - Omega",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +2.5%.",
+    "14": "Using Quasar Shift activates Destiny.",
+    "17": "Quasar Bow Skills other than Quasar: Basic Attack consume 2 more Photon Arrows, but their Damage +24.0%.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%."
+   },
+   "effectsHtml": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">2.5%</span>.",
+    "14": "Using Quasar Shift activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Quasar Bow Skills other than Quasar: Basic Attack consume <span style=\"color:#ff9999\">2</span> more Photon Arrows, but their Damage +<span style=\"color:#99ff99\">24.0%</span>.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>."
+   }
+  },
+  "673014173": {
+   "name": "Afterburner - Alpha",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar: Basic Attack Damage +3.0%.",
+    "14": "Using Piercing Gale activates Destiny.",
+    "17": "Quasar: Basic Attack consumes 2 more Photon Arrows, but its Damage +26.0%.",
+    "18": "Quasar: Basic Attack Damage +0.3%.",
+    "19": "Quasar: Basic Attack Damage +0.3%.",
+    "20": "Quasar: Basic Attack Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">3.0%</span>.",
+    "14": "Using Piercing Gale activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Quasar: Basic Attack consumes <span style=\"color:#ff9999\">2</span> more Photon Arrows, but its Damage +<span style=\"color:#99ff99\">26.0%</span>.",
+    "18": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673015173": {
+   "name": "Star Cluster",
+   "category": "Order Moon",
+   "type": "moon",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Damage to foes +1.5%.",
+    "14": "Using Quasar Shift activates Destiny.",
+    "17": "Stellar Trace Cast Speed +20.0%, Damage +24.0%.",
+    "18": "Stellar Trace Damage +0.6%.",
+    "19": "Stellar Trace Damage +0.6%.",
+    "20": "Stellar Trace Damage +0.6%."
+   },
+   "effectsHtml": {
+    "10": "Damage to foes +<span style=\"color:#99ff99\">1.5%</span>.",
+    "14": "Using Quasar Shift activates <span style=\"color:#bf9ef6\">Destiny</span>.",
+    "17": "Stellar Trace Cast Speed +<span style=\"color:#99ff99\">20.0%</span>, Damage +<span style=\"color:#99ff99\">24.0%</span>.",
+    "18": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "19": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "20": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>."
+   }
+  },
+  "673020173": {
+   "name": "Final Shot",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Gungnir Damage +2.0%.",
+    "14": "Longbow Skill Damage +1.5%.",
+    "17": "Gungnir Draw stage 3 Cast Speed +10.0%.\nGungnir Damage +5.0%.",
+    "18": "Gungnir Damage +0.3%.",
+    "19": "Gungnir Damage +0.3%.",
+    "20": "Gungnir Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Gungnir Damage +<span style=\"color:#99ff99\">2.0%</span>.",
+    "14": "Longbow Skill Damage +<span style=\"color:#99ff99\">1.5%</span>.",
+    "17": "Gungnir Draw stage 3 Cast Speed +<span style=\"color:#99ff99\">10.0%</span>.<br>Gungnir Damage +<span style=\"color:#99ff99\">5.0%</span>.",
+    "18": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Gungnir Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673021173": {
+   "name": "Urgent Aim",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "With Ignition Draw's Flint Strike, Damage +15.0%.",
+    "14": "With Stellar Trace's Skilled Aim, Damage +20.0%.",
+    "17": "With Tri-Vector's Skilled Aim, Damage +26.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "With Ignition Draw's Flint Strike, Damage +<span style=\"color:#99ff99\">15.0%</span>.",
+    "14": "With Stellar Trace's Skilled Aim, Damage +<span style=\"color:#99ff99\">20.0%</span>.",
+    "17": "With Tri-Vector's Skilled Aim, Damage +<span style=\"color:#99ff99\">26.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673022173": {
+   "name": "Momentum Shooter",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "With Fusillade's Skilled Defender, Silver Gauge gain +75.0% and Damage +50.0%.",
+    "14": "With Fusillade's Steady Shot, Damage +16.0%.",
+    "17": "With Fusillade's Pinpoint Shot, Damage +16.0%.",
+    "18": "Damage to foes +0.17%.",
+    "19": "Damage to foes +0.17%.",
+    "20": "Damage to foes +0.17%."
+   },
+   "effectsHtml": {
+    "10": "With Fusillade's Skilled Defender, Silver Gauge gain +<span style=\"color:#99ff99\">75.0%</span> and Damage +<span style=\"color:#99ff99\">50.0%</span>.",
+    "14": "With Fusillade's Steady Shot, Damage +<span style=\"color:#99ff99\">16.0%</span>.",
+    "17": "With Fusillade's Pinpoint Shot, Damage +<span style=\"color:#99ff99\">16.0%</span>.",
+    "18": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "19": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>.",
+    "20": "Damage to foes +<span style=\"color:#99ff99\">0.17%</span>."
+   }
+  },
+  "673023173": {
+   "name": "Mirage Walker",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +2.0%.",
+    "14": "Blitz Shot and Piercing Gale Damage +15.0%.",
+    "17": "Grants Push Immunity while using Quasar: Chasing Glow. Damage +6.0%.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +0.25%."
+   },
+   "effectsHtml": {
+    "10": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">2.0%</span>.",
+    "14": "Blitz Shot and Piercing Gale Damage +<span style=\"color:#99ff99\">15.0%</span>.",
+    "17": "Grants Push Immunity while using Quasar: Chasing Glow. Damage +<span style=\"color:#99ff99\">6.0%</span>.",
+    "18": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "19": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>.",
+    "20": "Quasar Bow Skill Damage, except Quasar: Basic Attack, +<span style=\"color:#99ff99\">0.25%</span>."
+   }
+  },
+  "673024173": {
+   "name": "Cascade",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Crosscut Cast Speed +20.0%, Cooldown -3.0s and MP Cost -50.0%.",
+    "14": "Resonance Bolt Damage -50.0%, but Cooldown -5.0s and MP Cost -50.0%.",
+    "17": "Quasar: Basic Attack Cast Speed +30.0%, Damage +4.0%.",
+    "18": "Quasar: Basic Attack Damage +0.3%.",
+    "19": "Quasar: Basic Attack Damage +0.3%.",
+    "20": "Quasar: Basic Attack Damage +0.3%."
+   },
+   "effectsHtml": {
+    "10": "Crosscut Cast Speed +<span style=\"color:#99ff99\">20.0%</span>, Cooldown -<span style=\"color:#99ff99\">3.0</span>s and MP Cost -<span style=\"color:#99ff99\">50.0%</span>.",
+    "14": "Resonance Bolt Damage -<span style=\"color:#ff9999\">50.0%</span>, but Cooldown -<span style=\"color:#99ff99\">5.0</span>s and MP Cost -<span style=\"color:#99ff99\">50.0%</span>.",
+    "17": "Quasar: Basic Attack Cast Speed +<span style=\"color:#99ff99\">30.0%</span>, Damage +<span style=\"color:#99ff99\">4.0%</span>.",
+    "18": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "19": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>.",
+    "20": "Quasar: Basic Attack Damage +<span style=\"color:#99ff99\">0.3%</span>."
+   }
+  },
+  "673025173": {
+   "name": "Starfilled Sky",
+   "category": "Order Star",
+   "type": "star",
+   "class": 513,
+   "grade": "Relic",
+   "points": [
+    10,
+    14,
+    17,
+    18,
+    19,
+    20
+   ],
+   "effects": {
+    "10": "Stellar Trace Damage +7.0%.",
+    "14": "With Stellar Trace's Optical Sight, Damage +6.0%, and hits grant 100.0% more Solar Energy.",
+    "17": "Grants Push Immunity while using Stellar Trace. Damage +14.0%.",
+    "18": "Stellar Trace Damage +0.6%.",
+    "19": "Stellar Trace Damage +0.6%.",
+    "20": "Stellar Trace Damage +0.6%."
+   },
+   "effectsHtml": {
+    "10": "Stellar Trace Damage +<span style=\"color:#99ff99\">7.0%</span>.",
+    "14": "With Stellar Trace's Optical Sight, Damage +<span style=\"color:#99ff99\">6.0%</span>, and hits grant <span style=\"color:#99ff99\">100.0%</span> more Solar Energy.",
+    "17": "Grants Push Immunity while using Stellar Trace. Damage +<span style=\"color:#99ff99\">14.0%</span>.",
+    "18": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "19": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>.",
+    "20": "Stellar Trace Damage +<span style=\"color:#99ff99\">0.6%</span>."
+   }
+  }
+ },
+ "sets": {
+  "tracer/celestial-bow": [
+   [
+    "673000173",
+    "673010173",
+    "673020173"
+   ],
+   [
+    "673001173",
+    "673011173",
+    "673021173"
+   ],
+   [
+    "673002173",
+    "673012173",
+    "673022173"
+   ]
+  ],
+  "tracer/quasar-protocol": [
+   [
+    "673003173",
+    "673013173",
+    "673023173"
+   ],
+   [
+    "673004173",
+    "673014173",
+    "673024173"
+   ],
+   [
+    "673005173",
+    "673015173",
+    "673025173"
+   ]
+  ]
+ }
+}

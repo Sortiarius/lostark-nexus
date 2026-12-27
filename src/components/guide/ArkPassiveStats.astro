@@ -1,0 +1,71 @@
+---
+/**
+ * The class-neutral combat stats inside <ArkPassivePanel>, shown beside the builds.
+ *
+ *   <ArkPassiveStats>
+ *     <ArkItem label="Crit" />
+ *     <ArkItem label="Specialization" />
+ *   </ArkPassiveStats>
+ */
+interface Props {
+  title?: string;
+}
+
+const { title = 'Combat Stats' } = Astro.props;
+---
+
+<aside class="ap-stats" aria-label={title}>
+  <div class="ap-stats-title">{title}</div>
+  <div class="ap-stat-grid">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .ap-stats {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 14px;
+    border-left: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent);
+  }
+  .ap-stats-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .ap-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .ap-stat-grid > :global(.ark-item) {
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 12px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg2);
+    transition: border-color 0.2s;
+  }
+  .ap-stat-grid > :global(.ark-item[data-arktip-id]:hover),
+  .ap-stat-grid > :global(.ark-item[data-arktip-id]:focus-visible) {
+    border-color: var(--border-bright);
+  }
+  .ap-stat-grid > :global(.ark-item) :global(img),
+  .ap-stat-grid > :global(.ark-item) :global(.ark-item-fallback) {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-bright);
+  }
+  .ap-stat-grid > :global(.ark-item) :global(.label) {
+    font-size: 13px;
+    color: var(--text-bright);
+  }
+
+  @media (max-width: 860px) {
+    .ap-stats { border-left: 0; border-top: 1px solid var(--border); }
+    .ap-stat-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  }
+</style>

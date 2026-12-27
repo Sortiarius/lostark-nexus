@@ -115,6 +115,12 @@ const SUBTYPES: Record<number, Record<number, SkillSubtype>> = {
     24: NORMAL,
     25: { label: 'Silverhawk', color: '#FF00FF' },
   },
+  // Tracer (KR client: tip.name.enum_identitycategory_hawkeye_*)
+  513: {
+    81: { label: 'Longbow Skill', color: '#FE9A2E' },
+    82: { label: 'Crossbow Skill', color: '#83DCB7' },
+    83: { label: 'Quasar Bow Skill', color: '#0EB4FC' },
+  },
   // Deadeye
   503: {
     18: NORMAL,
@@ -180,6 +186,14 @@ const SUBTYPES: Record<number, Record<number, SkillSubtype>> = {
     61: { label: 'Stygian Skill', color: '#14F5C8' },
     62: { label: 'Ghast Skill', color: '#A89BFF' },
     63: { label: 'Deathlord Skill', color: '#B549FA' },
+  },
+  // Dimensionalist (tip.name.enum_identitycategory_dimension_master_*; codes matched to the
+  // game's help text: Hour Hand opens space, teleports and stops time, Minute Hand is the fast
+  // attacks, Fusion the combined ones)
+  612: {
+    76: { label: 'Hour Hand Skill', color: '#FFFF00' },
+    77: { label: 'Minute Hand Skill', color: '#FF00FF' },
+    78: { label: 'Fusion Skill', color: '#8181F7' },
   },
   // Guardianknight
   702: {

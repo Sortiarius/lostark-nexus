@@ -1,0 +1,84 @@
+---
+/**
+ * One class passive inside <ArkPassivePanel>: the build's emblem, name and summary, then
+ * its nodes as <ArkItem>s on a line (two rows on phones). Clicking the header lights this build.
+ *
+ *   <ArkPassiveBuild name="Celestial Bow" icon="/images/tracer/engraving-celestial-bow.webp" active>
+ *     <ArkItem label="Death Strike" />
+ *   </ArkPassiveBuild>
+ */
+import ArkPassiveTrack from './ArkPassiveTrack.astro';
+import { img } from '../../lib/skills';
+
+interface Props {
+  name: string;
+  /** Emblem beside the name (usually the class engraving). Path relative to /images, or a full URL. */
+  icon?: string;
+  /** One-line summary under the name. */
+  description?: string;
+  /** Lit when the page loads. Without one, the panel lights its first build. */
+  active?: boolean;
+  /** Glow color when lit. Defaults to the page's --accent, else the site gold. */
+  accent?: string;
+}
+
+const { name, icon, description, active = false, accent } = Astro.props;
+---
+
+<section
+  class="ap-build"
+  data-ap-build
+  data-active={active ? 'true' : undefined}
+  style={accent ? `--ap-accent: ${accent}` : undefined}
+>
+  <button type="button" class="ap-build-head" data-ap-select aria-pressed={active ? 'true' : 'false'}>
+    {icon && <img class="ap-build-icon" src={img(icon)} alt="" width="40" height="40" loading="lazy" />}
+    <span class="ap-build-text">
+      <span class="ap-build-name">{name}</span>
+      {description && <span class="ap-build-desc">{description}</span>}
+    </span>
+  </button>
+  <ArkPassiveTrack>
+    <slot />
+  </ArkPassiveTrack>
+</section>
+
+<style>
+  .ap-build {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(255, 255, 255, 0.03), transparent 70%),
+      var(--bg2);
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .ap-build[data-active='true'] {
+    border-color: color-mix(in srgb, var(--ap-accent) 55%, transparent);
+    background:
+      radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--ap-accent) 22%, transparent), transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--ap-accent) 8%, var(--bg2)), var(--bg2));
+  }
+
+  .ap-build-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px 4px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ap-build-head:focus-visible { outline: 2px solid var(--ap-accent); outline-offset: -2px; border-radius: 6px; }
+  .ap-build-icon { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+  .ap-build-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .ap-build-name { font-family: var(--font-display); font-size: 17px; color: var(--text-bright); }
+  .ap-build-desc { font-size: 13px; line-height: 1.5; color: var(--text); }
+
+  @media (max-width: 560px) {
+    .ap-build-head { padding: 10px 10px 2px; }
+  }
+</style>

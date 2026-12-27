@@ -1,0 +1,46 @@
+---
+/**
+ * A muted looping clip from public/media/showcase/tracer. It plays only while it is
+ * visible (see src/lib/tracerClient.ts); phones get the small encode.
+ */
+import type { Clip } from '../../lib/tracer';
+
+interface Props {
+  clip: Clip;
+  class?: string;
+  /** Load straight away: only for the clip that is visible on page load. */
+  eager?: boolean;
+  label?: string;
+  /** Repeat on its own. Off for clips played back to back, which move on when they end. */
+  loop?: boolean;
+}
+
+const { clip, class: className, eager = false, label, loop = true } = Astro.props;
+---
+
+<video
+  class:list={['loop-video', className]}
+  data-loop
+  muted
+  loop={loop}
+  playsinline
+  disablepictureinpicture
+  preload={eager ? 'auto' : 'none'}
+  poster={clip.poster}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <source src={clip.small} type="video/mp4" media="(max-width: 700px)" />
+  <source src={clip.webm} type="video/webm" />
+  <source src={clip.mp4} type="video/mp4" />
+</video>
+
+<style>
+  .loop-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+  }
+</style>

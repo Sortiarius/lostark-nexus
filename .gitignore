@@ -24,6 +24,7 @@ pnpm-debug.log*
 .idea/
 .dist/
 gamedata/
+kr_gamedata/
 .wrangler/
 .vscode/
 

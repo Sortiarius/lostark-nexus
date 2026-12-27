@@ -26,7 +26,7 @@ const used: Record<string, ReturnType<typeof coreTip>> = {};
 const resolved = cores.map((core) => {
   const match = resolveArkGridCore({ label: core.label, id: core.id, grade });
   if (match.warning) console.warn(`[ArkCores] ${match.warning}`);
-  if (match.key && match.entry) used[match.key] = coreTip(match.entry);
+  if (match.key && match.entry) used[match.key] = coreTip(match.entry, match.id!);
   return { ...core, tipId: match.key && match.entry ? match.key : undefined };
 });
 ---

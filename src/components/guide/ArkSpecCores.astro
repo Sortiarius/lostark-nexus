@@ -13,16 +13,57 @@
  * Both Relic and Ancient cores are rendered; a Relic/Ancient toggle beside the
  * picker shows one and the choice is saved in localStorage (`ark-core-grade`).
  * The choice is applied to <html> by an inline script before first paint.
+ *
+ * With `toggle` (class pages, one class), the specs are buttons with their icons beside
+ * the grade toggle instead of the dropdown:
+ *
+ *   <ArkSpecCores classId="sorceress" toggle />
  */
 import { getCollection } from 'astro:content';
 import { img } from '../../lib/skills';
 import { arkGridEntry, arkGridSets, coreTip, coreTipKey, type ArkGridGrade } from '../../lib/arkgrid';
+import { arkPassiveIconSrc } from '../../lib/specIcon';
 import { baseClasses } from '../../lib/baseClasses';
 import type { ArkGridCoreTip } from '../../lib/arkTooltip';
 
+interface ExtraClass {
+  id: string;
+  title: string;
+  /** Path relative to /images, as in the classes collection. */
+  icon?: string;
+  /** Spec ids are keys of arkGridSets, e.g. "tracer/quasar-protocol". `icon` is a URL, for
+   *  the toggle. */
+  specs: { id: string; label: string; icon?: string }[];
+}
+
+interface Props {
+  /** Only list this class's specs, e.g. "sharpshooter". Lists every class when omitted. */
+  classId?: string;
+  /** Classes that are not in the content collections yet (Tracer), listed after the rest. */
+  extraClasses?: ExtraClass[];
+  /** Spec buttons with icons instead of the dropdown; for a single class (`classId`). */
+  toggle?: boolean;
+}
+
+const { classId, extraClasses = [], toggle = false } = Astro.props;
+
 const [classEntries, specEntries] = await Promise.all([getCollection('classes'), getCollection('specs')]);
 
+const extraOptions = extraClasses
+  .filter((cls) => !classId || cls.id === classId)
+  .map((cls) => ({
+    id: cls.id,
+    title: cls.title,
+    icon: cls.icon,
+    specs: cls.specs.map((spec) => {
+      const sets = arkGridSets[spec.id];
+      if (!sets) console.warn(`[ArkSpecCores] no ark grid sets for spec "${spec.id}"`);
+      return { value: spec.id, label: spec.label, specIcon: spec.icon, sets: sets ?? [] };
+    }),
+  }));
+
 const specOptions = classEntries
+  .filter((cls) => !classId || cls.id === classId)
   .filter((cls) => specEntries.some((spec) => spec.data.class === cls.id))
   .sort(
     (a, b) =>
@@ -39,9 +80,15 @@ const specOptions = classEntries
       .map((spec) => {
         const sets = arkGridSets[spec.id];
         if (!sets) console.warn(`[ArkSpecCores] no ark grid sets for spec "${spec.id}"`);
-        return { value: spec.id, label: spec.data.label, sets: sets ?? [] };
+        return {
+          value: spec.id,
+          label: spec.data.label,
+          specIcon: arkPassiveIconSrc(spec.data.arkPassive, cls.data.title),
+          sets: sets ?? [],
+        };
       }),
-  }));
+  }))
+  .concat(extraOptions);
 
 const GRADES: ArkGridGrade[] = ['relic', 'ancient'];
 const GRADE_LABELS: Record<ArkGridGrade, string> = { relic: 'Relic', ancient: 'Ancient' };
@@ -52,7 +99,7 @@ for (const group of specOptions) {
     for (const id of spec.sets.flat()) {
       for (const grade of GRADES) {
         const entry = arkGridEntry(id, grade);
-        if (entry) used[coreTipKey(id, grade)] = coreTip(entry);
+        if (entry) used[coreTipKey(id, grade)] = coreTip(entry, id);
         else console.warn(`[ArkSpecCores] no ${grade} ark grid core "${id}"`);
       }
     }
@@ -76,6 +123,16 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
 
 <div class="ark-spec-cores" data-ark-spec-cores>
   <div class="ark-spec-bar">
+    {toggle ? (
+      <div class="ark-spec-toggle" role="group" aria-label="Specialization">
+        {panels.map((spec) => (
+          <button type="button" class="ark-spec-toggle-btn" data-spec-btn={spec.value} aria-pressed={spec.value === first.value ? 'true' : 'false'}>
+            {spec.specIcon && <img src={spec.specIcon} alt="" width="26" height="26" loading="lazy" />}
+            <span>{spec.label}</span>
+          </button>
+        ))}
+      </div>
+    ) : (
     <div class="ark-spec-picker" data-ark-spec-picker>
       <button type="button" class="ark-spec-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="ark-spec-menu">
         {first.icon && <img src={img(first.icon)} alt="" width="24" height="24" />}
@@ -116,6 +173,7 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
         <div class="ark-spec-empty" hidden>No matches</div>
       </div>
     </div>
+    )}
 
     <div class="ark-grade-toggle" role="group" aria-label="Core grade">
       {GRADES.map((grade) => (
@@ -174,11 +232,6 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
     const triggerText = root.querySelector<HTMLElement>('.ark-spec-trigger-text');
     const search = root.querySelector<HTMLInputElement>('.ark-spec-search-input');
     const empty = root.querySelector<HTMLElement>('.ark-spec-empty');
-    if (!picker || !trigger || !menu || !triggerText || !search || !empty) return;
-
-    const triggerIcon = trigger.querySelector<HTMLImageElement>('img');
-    const options = Array.from(menu.querySelectorAll<HTMLElement>('[role="option"]'));
-    const groups = Array.from(menu.querySelectorAll<HTMLElement>('[role="group"]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-spec-panel]'));
 
     const phone = window.matchMedia('(max-width: 480px)');
@@ -213,80 +266,6 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
         span.style.fontSize = `${size}px`;
       });
     };
-    const visibleOptions = () => options.filter((option) => !option.hidden);
-
-    const filter = (query: string) => {
-      const needle = query.trim().toLowerCase();
-      for (const option of options) {
-        option.hidden = needle !== '' && !(option.dataset.label ?? '').toLowerCase().includes(needle);
-      }
-      for (const group of groups) {
-        group.hidden = !Array.from(group.querySelectorAll<HTMLElement>('[role="option"]')).some((o) => !o.hidden);
-      }
-      empty.hidden = visibleOptions().length > 0;
-    };
-
-    const openMenu = () => {
-      menu.hidden = false;
-      trigger.setAttribute('aria-expanded', 'true');
-      search.focus();
-    };
-
-    const closeMenu = (returnFocus: boolean) => {
-      if (menu.hidden) return;
-      menu.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
-      search.value = '';
-      filter('');
-      if (returnFocus) trigger.focus();
-    };
-
-    const choose = (option: HTMLElement) => {
-      options.forEach((o) => o.setAttribute('aria-selected', String(o === option)));
-      triggerText.textContent = option.dataset.label ?? '';
-      if (triggerIcon) triggerIcon.src = option.dataset.icon ?? '';
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.specPanel !== option.dataset.value;
-      });
-      fitText();
-      closeMenu(true);
-    };
-
-    let typed = '';
-    let typedTimer: ReturnType<typeof setTimeout> | undefined;
-
-    trigger.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu(true)));
-    trigger.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        openMenu();
-        return;
-      }
-      if (event.key.length !== 1 || !/\S/.test(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
-      event.preventDefault();
-
-      clearTimeout(typedTimer);
-      typedTimer = setTimeout(() => {
-        typed = '';
-      }, 800);
-      typed += event.key.toLowerCase();
-
-      // repeating one letter cycles through the specs starting with it, like a native select
-      const repeated = typed.length > 1 && [...typed].every((c) => c === typed[0]);
-      const needle = repeated ? typed[0] : typed;
-      const selected = options.findIndex((o) => o.getAttribute('aria-selected') === 'true');
-      const from = repeated ? selected + 1 : 0;
-      const ordered = [...options.slice(from), ...options.slice(0, from)];
-      const match = ordered.find((o) =>
-        [o.dataset.label, o.dataset.spec].some((name) => (name ?? '').toLowerCase().startsWith(needle))
-      );
-      if (match) choose(match);
-    });
-
-    search.addEventListener('input', () => filter(search.value));
-
-    options.forEach((option) => option.addEventListener('click', () => choose(option)));
-
     const gradeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('.ark-grade-btn'));
     const setGrade = (grade: string) => {
       document.documentElement.dataset.arkCoreGrade = grade;
@@ -310,70 +289,164 @@ const TYPE_LABELS = ['Sun', 'Moon', 'Star'];
     document.fonts?.ready.then(fitText);
     requestAnimationFrame(fitText);
 
-    menu.addEventListener('keydown', (event) => {
-      if (event.key === 'Tab') {
-        closeMenu(false);
-        return;
-      }
+    const showPanel = (value: string | undefined) => {
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.specPanel !== value;
+      });
+      fitText();
+    };
 
-      const visible = visibleOptions();
-      if (document.activeElement === search) {
-        if (event.key === 'ArrowDown') {
-          event.preventDefault();
-          visible[0]?.focus();
-        } else if (event.key === 'Enter') {
-          event.preventDefault();
-          if (visible[0]) choose(visible[0]);
-        } else if (event.key === 'Escape') {
-          event.preventDefault();
-          if (search.value) {
-            search.value = '';
-            filter('');
-          } else {
-            closeMenu(true);
-          }
+    // Spec toggle (class pages)
+    const specButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-spec-btn]'));
+    specButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        specButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        showPanel(button.dataset.specBtn);
+      })
+    );
+
+    // Dropdown of every class's specs
+    if (picker && trigger && menu && triggerText && search && empty) {
+      const triggerIcon = trigger.querySelector<HTMLImageElement>('img');
+      const options = Array.from(menu.querySelectorAll<HTMLElement>('[role="option"]'));
+      const groups = Array.from(menu.querySelectorAll<HTMLElement>('[role="group"]'));
+
+      const visibleOptions = () => options.filter((option) => !option.hidden);
+
+      const filter = (query: string) => {
+        const needle = query.trim().toLowerCase();
+        for (const option of options) {
+          option.hidden = needle !== '' && !(option.dataset.label ?? '').toLowerCase().includes(needle);
         }
-        return;
-      }
-
-      const index = visible.indexOf(document.activeElement as HTMLElement);
-      if (index < 0) return;
-      const focusAt = (next: number) => {
-        event.preventDefault();
-        visible[(next + visible.length) % visible.length].focus();
+        for (const group of groups) {
+          group.hidden = !Array.from(group.querySelectorAll<HTMLElement>('[role="option"]')).some((o) => !o.hidden);
+        }
+        empty.hidden = visibleOptions().length > 0;
       };
-      switch (event.key) {
-        case 'ArrowDown':
-          focusAt(index + 1);
-          break;
-        case 'ArrowUp':
-          if (index === 0) {
-            event.preventDefault();
-            search.focus();
-          } else {
-            focusAt(index - 1);
-          }
-          break;
-        case 'Home':
-          focusAt(0);
-          break;
-        case 'End':
-          focusAt(visible.length - 1);
-          break;
-        case 'Enter':
-        case ' ':
-          event.preventDefault();
-          choose(visible[index]);
-          break;
-        case 'Escape':
-          event.preventDefault();
-          closeMenu(true);
-          break;
-      }
-    });
 
-    document.addEventListener('click', (event) => {
-      if (!picker.contains(event.target as Node)) closeMenu(false);
-    });
+      const openMenu = () => {
+        menu.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        search.focus();
+      };
+
+      const closeMenu = (returnFocus: boolean) => {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        search.value = '';
+        filter('');
+        if (returnFocus) trigger.focus();
+      };
+
+      const choose = (option: HTMLElement) => {
+        options.forEach((o) => o.setAttribute('aria-selected', String(o === option)));
+        triggerText.textContent = option.dataset.label ?? '';
+        if (triggerIcon) triggerIcon.src = option.dataset.icon ?? '';
+        showPanel(option.dataset.value);
+        closeMenu(true);
+      };
+
+      let typed = '';
+      let typedTimer: ReturnType<typeof setTimeout> | undefined;
+
+      trigger.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu(true)));
+      trigger.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          openMenu();
+          return;
+        }
+        if (event.key.length !== 1 || !/\S/.test(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
+        event.preventDefault();
+
+        clearTimeout(typedTimer);
+        typedTimer = setTimeout(() => {
+          typed = '';
+        }, 800);
+        typed += event.key.toLowerCase();
+
+        // repeating one letter cycles through the specs starting with it, like a native select
+        const repeated = typed.length > 1 && [...typed].every((c) => c === typed[0]);
+        const needle = repeated ? typed[0] : typed;
+        const selected = options.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+        const from = repeated ? selected + 1 : 0;
+        const ordered = [...options.slice(from), ...options.slice(0, from)];
+        const match = ordered.find((o) =>
+          [o.dataset.label, o.dataset.spec].some((name) => (name ?? '').toLowerCase().startsWith(needle))
+        );
+        if (match) choose(match);
+      });
+
+      search.addEventListener('input', () => filter(search.value));
+
+      options.forEach((option) => option.addEventListener('click', () => choose(option)));
+
+      menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') {
+          closeMenu(false);
+          return;
+        }
+
+        const visible = visibleOptions();
+        if (document.activeElement === search) {
+          if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            visible[0]?.focus();
+          } else if (event.key === 'Enter') {
+            event.preventDefault();
+            if (visible[0]) choose(visible[0]);
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            if (search.value) {
+              search.value = '';
+              filter('');
+            } else {
+              closeMenu(true);
+            }
+          }
+          return;
+        }
+
+        const index = visible.indexOf(document.activeElement as HTMLElement);
+        if (index < 0) return;
+        const focusAt = (next: number) => {
+          event.preventDefault();
+          visible[(next + visible.length) % visible.length].focus();
+        };
+        switch (event.key) {
+          case 'ArrowDown':
+            focusAt(index + 1);
+            break;
+          case 'ArrowUp':
+            if (index === 0) {
+              event.preventDefault();
+              search.focus();
+            } else {
+              focusAt(index - 1);
+            }
+            break;
+          case 'Home':
+            focusAt(0);
+            break;
+          case 'End':
+            focusAt(visible.length - 1);
+            break;
+          case 'Enter':
+          case ' ':
+            event.preventDefault();
+            choose(visible[index]);
+            break;
+          case 'Escape':
+            event.preventDefault();
+            closeMenu(true);
+            break;
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!picker.contains(event.target as Node)) closeMenu(false);
+      });
+    }
   });
 </script>

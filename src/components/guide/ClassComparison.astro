@@ -5,11 +5,17 @@
  * `[[skill:…]]` / `[[core:…]]` references.
  *
  *   <ClassComparison specs={[{ href, label, tagline, traits, builds: [{ label, href, summary }] }]} />
+ *
+ * A card with `arkPassive` lists the spec's reworked Ark Passive (src/lib/classInfo.ts)
+ * under its builds.
  */
 import RichText from './RichText.astro';
 import BuildCard from './BuildCard.astro';
 import BuildRatings from './BuildRatings.astro';
 import SpecRole from './SpecRole.astro';
+import ArkItem from './ArkItem.astro';
+import ArkPassiveTrack from './ArkPassiveTrack.astro';
+import type { ClassArkSpec } from '../../lib/classInfo';
 import type { Ratings } from '../../lib/ratings';
 import type { SpecRole as Role } from '../../lib/specRoles';
 
@@ -23,6 +29,8 @@ interface BuildLink {
 }
 
 interface SpecCard {
+  /** Anchor id of the card, for the table of contents. */
+  id?: string;
   href: string;
   label: string;
   /** Spec icon URL, shown before the name. */
@@ -31,15 +39,19 @@ interface SpecCard {
   traits: string[];
   role: Role;
   builds: BuildLink[];
+  /** The spec's reworked Ark Passive, when it has been built. */
+  arkPassive?: ClassArkSpec;
 }
 
 interface Props {
   specs: SpecCard[];
   /** Colour and label specs by DPS / Support. Set only on classes that have a support spec. */
   showRoles?: boolean;
+  /** Lit color of the Ark Passive tracks (the class color). Defaults to the site gold. */
+  accent?: string;
 }
 
-const { specs, showRoles = false } = Astro.props;
+const { specs, showRoles = false, accent } = Astro.props;
 ---
 
 {
@@ -53,7 +65,7 @@ const { specs, showRoles = false } = Astro.props;
 <div class="spec-grid">
   {
     specs.map((spec) => (
-      <article class:list={['spec-card', showRoles && `spec-card-${spec.role}`]}>
+      <article id={spec.id} class:list={['spec-card', showRoles && `spec-card-${spec.role}`]}>
         <div class="spec-card-head">
           <a class="spec-card-title" href={spec.href}>
             {spec.icon && <img class="spec-card-icon" src={spec.icon} alt="" width="52" height="52" loading="lazy" />}
@@ -95,6 +107,19 @@ const { specs, showRoles = false } = Astro.props;
             <span class="spec-empty">No builds yet</span>
           )}
         </div>
+        {spec.arkPassive && (
+          <div class="spec-passive">
+            <div class="spec-builds-label">
+              Ark Passive
+              <span class="spec-passive-tag" title="The reworked Ark Passive from the Korean client, not yet on global. Translated; names may change.">KR</span>
+            </div>
+            <ArkPassiveTrack lit accent={accent}>
+              {spec.arkPassive.nodes.map((node) => (
+                <ArkItem label={node.name} node={node} tipId={`kr-${node.id}`} />
+              ))}
+            </ArkPassiveTrack>
+          </div>
+        )}
       </article>
     ))
   }
@@ -224,5 +249,22 @@ const { specs, showRoles = false } = Astro.props;
   .spec-empty {
     color: var(--text-dim);
     font-style: italic;
+  }
+  .spec-passive {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .spec-passive-tag {
+    margin-left: 6px;
+    padding: 1px 5px;
+    border: 1px solid var(--border-bright);
+    border-radius: 3px;
+    font-size: 10px;
+    color: var(--gold-dim);
+    cursor: help;
   }
 </style>

@@ -1,0 +1,919 @@
+{
+ "classes": {
+  "513": "Tracer"
+ },
+ "skills": {
+  "2051011": {
+   "name": "Quasar: Basic Attack",
+   "class": 513,
+   "icon": "hef_skill_01_29",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_29.png",
+   "maxLevel": 1,
+   "cooldown": 0,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Holds the Quasar Bow sideways and rapidly fires a volley of Photon Arrows ahead, inflicting <span style=\"color:#ffbb00\">866,691</span> Damage."
+   ]
+  },
+  "2051020": {
+   "name": "Fast Step",
+   "class": 513,
+   "icon": "hef_skill_01_0",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_0.png",
+   "maxLevel": 1,
+   "cooldown": 6,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Slides quickly toward the cursor."
+   ]
+  },
+  "2051030": {
+   "name": "Stand Up",
+   "class": 513,
+   "icon": "hef_skill_01_1",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_1.png",
+   "maxLevel": 1,
+   "cooldown": 22,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Somersaults to get up quickly after being knocked down."
+   ]
+  },
+  "2051040": {
+   "name": "Blitz Shot",
+   "class": 513,
+   "icon": "hef_skill_01_2",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_2.png",
+   "maxLevel": 20,
+   "cooldown": 5,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">201,125</span>, <span style=\"color:#ffbb00\">201,125</span> and <span style=\"color:#ffbb00\">268,074</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">220,932</span>, <span style=\"color:#ffbb00\">220,932</span> and <span style=\"color:#ffbb00\">294,484</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">231,474</span>, <span style=\"color:#ffbb00\">231,474</span> and <span style=\"color:#ffbb00\">308,542</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">238,929</span>, <span style=\"color:#ffbb00\">238,929</span> and <span style=\"color:#ffbb00\">318,528</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">244,695</span>, <span style=\"color:#ffbb00\">244,695</span> and <span style=\"color:#ffbb00\">326,264</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">249,336</span>, <span style=\"color:#ffbb00\">249,336</span> and <span style=\"color:#ffbb00\">332,453</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">253,135</span>, <span style=\"color:#ffbb00\">253,135</span> and <span style=\"color:#ffbb00\">337,658</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">256,372</span>, <span style=\"color:#ffbb00\">256,372</span> and <span style=\"color:#ffbb00\">342,021</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">259,184</span>, <span style=\"color:#ffbb00\">259,184</span> and <span style=\"color:#ffbb00\">345,679</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">261,576</span>, <span style=\"color:#ffbb00\">261,576</span> and <span style=\"color:#ffbb00\">348,916</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">284,536</span>, <span style=\"color:#ffbb00\">284,536</span> and <span style=\"color:#ffbb00\">379,576</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">298,676</span>, <span style=\"color:#ffbb00\">298,676</span> and <span style=\"color:#ffbb00\">398,476</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">309,736</span>, <span style=\"color:#ffbb00\">309,736</span> and <span style=\"color:#ffbb00\">413,176</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">319,536</span>, <span style=\"color:#ffbb00\">319,536</span> and <span style=\"color:#ffbb00\">426,336</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">335,356</span>, <span style=\"color:#ffbb00\">335,356</span> and <span style=\"color:#ffbb00\">447,476</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">364,756</span>, <span style=\"color:#ffbb00\">364,756</span> and <span style=\"color:#ffbb00\">486,816</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">369,516</span>, <span style=\"color:#ffbb00\">369,516</span> and <span style=\"color:#ffbb00\">493,116</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">374,276</span>, <span style=\"color:#ffbb00\">374,276</span> and <span style=\"color:#ffbb00\">499,556</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">407,176</span>, <span style=\"color:#ffbb00\">407,176</span> and <span style=\"color:#ffbb00\">543,376</span> Damage.",
+    "Aims the bow and fires <span style=\"color:#ffff99\">3</span> arrows in a row, inflicting <span style=\"color:#ffbb00\">442,876</span>, <span style=\"color:#ffbb00\">442,876</span> and <span style=\"color:#ffbb00\">591,116</span> Damage."
+   ]
+  },
+  "2051050": {
+   "name": "Multishot",
+   "class": 513,
+   "icon": "hef_skill_01_3",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_3.png",
+   "maxLevel": 20,
+   "cooldown": 6,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">869,773</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">955,326</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,000,873</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,033,363</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,058,263</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,078,516</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,095,396</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,109,329</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,121,566</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,132,123</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,231,243</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,292,563</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,340,443</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,382,863</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,451,743</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,579,003</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,599,583</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,620,163</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,762,543</span> Damage.",
+    "Holds the bow sideways and fires several arrows at once. Hitting with <span style=\"color:#ffff99\">3</span> arrows inflicts a total of <span style=\"color:#ffbb00\">1,917,103</span> Damage."
+   ]
+  },
+  "2051060": {
+   "name": "Arrow Rain",
+   "class": 513,
+   "icon": "hef_skill_01_4",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_4.png",
+   "maxLevel": 20,
+   "cooldown": 18,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">2,609,317</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">2,865,690</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,002,045</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,099,790</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,175,040</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,235,517</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,285,455</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,327,677</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,363,545</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,395,210</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,693,409</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">3,876,810</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">4,020,310</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">4,147,710</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">4,354,210</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">4,736,410</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">4,798,010</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">4,860,310</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">5,287,310</span> Damage.",
+    "Shoots a volley of arrows into the sky above the cursor that rains down for <span style=\"color:#ffff99\">1.5</span>s. Hitting with <span style=\"color:#ffff99\">5</span> arrows inflicts a total of <span style=\"color:#ffbb00\">5,751,410</span> Damage."
+   ]
+  },
+  "2051070": {
+   "name": "Piercing Gale",
+   "class": 513,
+   "icon": "hef_skill_01_5",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_5.png",
+   "maxLevel": 20,
+   "cooldown": 20,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">1,926,525</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,115,892</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,216,404</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,288,414</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,343,975</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,388,702</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,425,701</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,456,806</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,483,530</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,506,753</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,726,693</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,862,213</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">2,968,333</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">3,062,553</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">3,214,733</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">3,496,833</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">3,542,193</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">3,588,113</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">3,903,113</span> Damage to foes ahead and pushing them back.",
+    "Puts a strong spin on an arrow and fires <span style=\"color:#ffff99\">1</span> huge whirlwind arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">4,245,693</span> Damage to foes ahead and pushing them back."
+   ]
+  },
+  "2051080": {
+   "name": "Fusillade",
+   "class": 513,
+   "icon": "hef_skill_01_6",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_6.png",
+   "maxLevel": 20,
+   "cooldown": 20,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 2,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">716,406</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">786,786</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">824,180</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">850,902</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">871,579</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">888,175</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">901,962</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">913,503</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">923,489</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">932,074</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,013,834</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,064,234</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,103,714</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,138,714</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,195,274</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,300,134</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,317,074</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,334,154</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,451,334</span> Damage and pushes the foe back.",
+    "Holds the bow sideways, gathers energy at its tip and fires <span style=\"color:#ffff99\">10</span> arrows at once. Up to <span style=\"color:#ffff99\">3</span> arrows can hit the same foe; each arrow inflicts <span style=\"color:#ffbb00\">1,578,734</span> Damage and pushes the foe back."
+   ]
+  },
+  "2051090": {
+   "name": "Backstep Scatter",
+   "class": 513,
+   "icon": "hef_skill_01_7",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_7.png",
+   "maxLevel": 20,
+   "cooldown": 16,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">2,531,584</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">2,780,374</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">2,912,516</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,007,030</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,080,033</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,138,824</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,187,359</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,228,315</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,263,338</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,293,880</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,582,840</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,760,920</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">3,900,360</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">4,024,260</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">4,224,320</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">4,595,040</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">4,654,680</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">4,715,160</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">5,129,140</span> Damage.",
+    "Backsteps <span style=\"color:#ffff99\">5m</span> while firing arrows in a fan ahead, inflicting <span style=\"color:#ffbb00\">5,579,380</span> Damage."
+   ]
+  },
+  "2051100": {
+   "name": "Arrow Slam",
+   "class": 513,
+   "icon": "hef_skill_01_8",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_8.png",
+   "maxLevel": 20,
+   "cooldown": 25,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 3,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,131,684</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,242,944</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,301,986</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,344,320</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,376,953</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,403,254</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,424,919</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,443,215</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,458,968</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,472,620</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,601,840</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,681,500</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,743,800</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,799,240</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">1,888,700</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">2,054,460</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">2,081,060</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">2,108,080</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">2,293,160</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s.",
+    "Fires a heavy arrow in an arc at the cursor, <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">12.0m</span> away, inflicting <span style=\"color:#ffbb00\">2,494,480</span> Damage and knocking foes down.<br>Enter again to retarget and fire up to <span style=\"color:#ffff99\">3</span> times in a row, aiming each shot for up to <span style=\"color:#ffff99\">2.0</span>s."
+   ]
+  },
+  "2051110": {
+   "name": "Crosscut",
+   "class": 513,
+   "icon": "hef_skill_01_9",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_9.png",
+   "maxLevel": 20,
+   "cooldown": 24,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 2,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">2,741,673</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,010,974</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,153,940</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,256,470</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,335,383</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,399,096</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,451,849</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,496,183</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,534,160</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,567,096</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">3,879,996</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">4,072,776</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">4,223,556</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">4,357,536</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">4,574,256</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">4,975,776</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">5,040,456</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">5,105,976</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">5,554,536</span> Damage.",
+    "Fires <span style=\"color:#ffff99\">4</span> arrows joined by special wires toward the cursor. The wires advance in a cross, slicing foes up to <span style=\"color:#ffff99\">3</span> times for a total of <span style=\"color:#ffbb00\">6,042,156</span> Damage."
+   ]
+  },
+  "2051120": {
+   "name": "Tri-Vector",
+   "class": 513,
+   "icon": "hef_skill_01_10",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_10.png",
+   "maxLevel": 20,
+   "cooldown": 27,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 1,
+    "stagger": 3,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,135,746</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">2,839,436</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">5,678,733</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,247,428</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,118,570</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,236,860</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,306,751</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,266,739</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,533,196</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,349,225</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,372,785</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,745,290</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,382,000</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,454,651</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,909,021</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,408,302</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,520,475</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,040,810</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,430,108</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,574,919</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,149,698</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,448,545</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,620,802</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,241,604</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,464,299</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,660,184</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,320,370</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,477,952</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,694,386</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,388,915</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,607,592</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,018,486</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">8,037,115</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,687,531</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,218,266</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">8,436,675</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,750,112</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,374,646</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">8,749,295</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,805,692</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,513,666</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">9,027,195</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,895,432</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,737,946</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">9,475,895</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,061,752</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,153,746</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">10,307,635</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,088,492</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,220,666</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">10,441,475</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,115,652</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,288,426</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">10,576,995</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,301,432</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,752,806</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">11,505,755</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>",
+    "Aim within an <span style=\"color:#ffff99\">80</span>° fan ahead and hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire <span style=\"color:#ffff99\">3</span> arrows, loaded overlapping in a triangle, toward the cursor at once. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,503,452</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">6,257,786</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">12,515,575</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.<br><span style=\"color:#ffff99\">※ The damage of each of the 3 arrows is shown separately, but they count as a single hit.</span>"
+   ]
+  },
+  "2051130": {
+   "name": "Stellar Trace",
+   "class": 513,
+   "icon": "hef_skill_01_11",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_11.png",
+   "maxLevel": 20,
+   "cooldown": 27,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 3,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,092,048</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">2,730,190</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">5,460,239</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,199,374</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">2,998,506</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">5,997,011</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,256,309</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,141,052</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,281,961</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,297,096</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,243,020</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,485,896</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,328,604</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,321,651</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,643,298</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,353,921</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,384,943</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,770,022</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,374,882</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,437,276</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,874,829</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,392,615</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,481,471</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">6,963,216</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,407,805</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,519,306</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,038,888</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,421,035</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,552,242</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,104,759</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,545,635</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">3,863,882</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">7,728,039</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,622,495</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,055,962</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">8,112,339</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,682,555</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,206,322</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">8,412,919</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,736,035</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,339,882</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">8,680,179</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,822,275</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,555,622</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">9,111,659</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">1,982,155</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">4,955,462</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">9,911,339</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,007,915</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,019,722</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">10,039,999</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,033,955</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,084,822</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">10,170,339</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,212,595</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,531,282</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">11,063,399</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded.",
+    "Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire one arrow that soars into the sky tracing <span style=\"color:#ffff99\">7</span> stars, then splits into <span style=\"color:#ffff99\">7</span> arrows that fall together at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away. They hit foes <span style=\"color:#ffff99\">1</span> time, inflicting <span style=\"color:#ffbb00\">2,406,775</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">6,016,802</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">12,034,439</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knock foes down.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded."
+   ]
+  },
+  "2051200": {
+   "name": "Resonance Bolt",
+   "class": 513,
+   "icon": "hef_skill_01_12",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_12.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 1,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">235,721</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">942,884</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">258,900</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,035,600</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">271,270</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,085,080</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">280,130</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,120,520</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">286,882</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,147,528</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">292,368</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,169,472</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">296,870</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,187,480</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">300,670</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,202,680</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">303,905</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,215,622</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">306,721</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,226,884</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">333,601</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,334,404</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">350,121</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,400,484</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">363,141</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,452,564</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">374,621</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,498,484</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">393,241</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,572,964</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">427,821</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,711,284</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">433,421</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,733,684</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">439,021</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,756,084</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">477,521</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">1,910,084</span> Damage.",
+    "Fires a resonating bolt that inflicts <span style=\"color:#ffbb00\">519,381</span> Damage and sticks to the foe hit. The bolt resonates <span style=\"color:#ffff99\">4 times</span> over <span style=\"color:#ffff99\">2.0</span>s, inflicting a total of <span style=\"color:#ffbb00\">2,077,524</span> Damage."
+   ]
+  },
+  "2051210": {
+   "name": "Bolt Storm",
+   "class": 513,
+   "icon": "hef_skill_01_13",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_13.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 1
+   },
+   "levels": [
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,010,844</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,208,499</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,313,794</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,388,617</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,446,710</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,492,987</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,531,396</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,563,904</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,591,477</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,616,110</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,845,430</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">2,986,550</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">3,097,290</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">3,195,290</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">3,354,050</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">3,648,050</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">3,695,090</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">3,743,110</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">4,071,410</span> Damage.",
+    "Rapidly fires <span style=\"color:#ffff99\">7</span> bolts ahead, inflicting a total of <span style=\"color:#ffbb00\">4,429,110</span> Damage."
+   ]
+  },
+  "2051220": {
+   "name": "Rolling Spiral",
+   "class": 513,
+   "icon": "hef_skill_01_14",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_14.png",
+   "maxLevel": 20,
+   "cooldown": 13,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 1
+   },
+   "levels": [
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,243,760</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,464,032</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,580,992</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,664,813</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,729,516</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,781,836</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,824,604</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,860,636</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,891,578</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">2,918,600</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">3,174,520</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">3,332,440</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">3,456,200</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">3,565,960</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">3,743,480</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">4,072,200</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">4,124,840</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">4,178,600</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">4,545,400</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip.",
+    "Flips through the air to a target location within <span style=\"color:#ffff99\">10.0m</span>, then spins rapidly on the ground spraying bolts, hitting nearby foes <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">4,944,120</span> Damage.<br>Ignores collision with adventurers and normal monsters during the flip."
+   ]
+  },
+  "2051230": {
+   "name": "Chasing Bolt",
+   "class": 513,
+   "icon": "hef_skill_01_15",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_15.png",
+   "maxLevel": 20,
+   "cooldown": 6,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">525,226</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">577,063</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">604,476</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">624,306</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">639,496</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">651,733</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">661,863</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">670,309</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">677,484</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">683,816</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">743,877</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">780,837</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">809,817</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">835,437</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">877,017</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">953,877</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">966,057</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">978,657</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">1,064,757</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">5.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away. While moving, fires <span style=\"color:#ffff99\">3</span> bolts in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">1,158,416</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving."
+   ]
+  },
+  "2051400": {
+   "name": "Gungnir",
+   "class": 513,
+   "icon": "hef_skill_01_16",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_16.png",
+   "maxLevel": 1,
+   "cooldown": 0,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 2,
+    "stagger": 5,
+    "superArmor": 2,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Summons a giant winged bow ahead and rises into the air, loading Gungnir, the ultimate spear-like arrow. Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>; you can turn up to <span style=\"color:#ffff99\">60</span>° while drawing. Release to fire Gungnir ahead, inflicting <span style=\"color:#ffbb00\">2,219,391</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span>, <span style=\"color:#ffbb00\">5,548,476</span> at Lv. <span style=\"color:#ffff99\">2</span> and <span style=\"color:#ffbb00\">11,096,954</span> at Lv. <span style=\"color:#ffff99\">3</span>, and knocking foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded."
+   ]
+  },
+  "2051410": {
+   "name": "Quasar Shift",
+   "class": 513,
+   "icon": "hef_skill_01_17",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_17.png",
+   "maxLevel": 1,
+   "cooldown": 12,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Flips through the air to a target location <span style=\"color:#ffff99\">3.0m</span> to <span style=\"color:#ffff99\">9.0m</span> away, joining the crossbow and longbow in midair to switch to <span style=\"color:#ffff99\">Quasar Stance</span>."
+   ]
+  },
+  "2051411": {
+   "name": "Quasar Revert",
+   "class": 513,
+   "icon": "hef_skill_01_18",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_18.png",
+   "maxLevel": 1,
+   "cooldown": 2,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Leaves <span style=\"color:#ffff99\">Quasar Stance</span> at once and returns to the base stance."
+   ]
+  },
+  "2051420": {
+   "name": "Quasar: Resonance Hole",
+   "class": 513,
+   "icon": "hef_skill_01_19",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_19.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 1,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>",
+    "Fires a Photon Arrow at the cursor, up to <span style=\"color:#ffff99\">16.0m</span> away, creating a resonance. It keeps pulling in foes within <span style=\"color:#ffff99\">6.0m</span> and inflicts a total of <span style=\"color:#ffbb00\">2,773,190</span> Damage over <span style=\"color:#ffff99\">1.2</span>s. Foes within <span style=\"color:#ffff99\">3.0m</span> of its center take stronger damage instead, a total of <span style=\"color:#ffbb00\">3,466,482</span>.<br>Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s.<br><span style=\"color:#ff9999\">Replaces Resonance Bolt in Quasar Stance.</span>"
+   ]
+  },
+  "2051430": {
+   "name": "Quasar: Divide Storm",
+   "class": 513,
+   "icon": "hef_skill_01_20",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_20.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>",
+    "Spreads several curving Photon Arrows wide toward the cursor, up to <span style=\"color:#ffff99\">18.0m</span> away, then converges them all at once, inflicting a total of <span style=\"color:#ffbb00\">3,466,485</span> Damage and knocking foes down.<br><span style=\"color:#ff9999\">Replaces Bolt Storm in Quasar Stance.</span>"
+   ]
+  },
+  "2051440": {
+   "name": "Quasar: Impact Spiral",
+   "class": 513,
+   "icon": "hef_skill_01_21",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_21.png",
+   "maxLevel": 20,
+   "cooldown": 13,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 1
+   },
+   "levels": [
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>",
+    "Slides <span style=\"color:#ffff99\">8.0m</span> toward the cursor and fires Photon Arrows in a fan ahead <span style=\"color:#ffff99\">3</span> times, inflicting a total of <span style=\"color:#ffbb00\">1,155,495</span> Damage.<br><span style=\"color:#ff9999\">Replaces Rolling Spiral in Quasar Stance.</span>"
+   ]
+  },
+  "2051450": {
+   "name": "Quasar: Chasing Glow",
+   "class": 513,
+   "icon": "hef_skill_01_22",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_22.png",
+   "maxLevel": 20,
+   "cooldown": 6,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>",
+    "Dashes instantly to a target location <span style=\"color:#ffff99\">4.0m</span> to <span style=\"color:#ffff99\">10.0m</span> away. While moving, fires <span style=\"color:#ffff99\">6</span> Photon Arrows in a row that home in on the highest-grade foe within <span style=\"color:#ffff99\">14.0m</span>, inflicting a total of <span style=\"color:#ffbb00\">3,466,488</span> Damage.<br>Ignores collision with adventurers and normal monsters while moving.<br><span style=\"color:#ff9999\">Replaces Chasing Bolt in Quasar Stance.</span>"
+   ]
+  },
+  "2051500": {
+   "name": "Ignition Draw",
+   "class": 513,
+   "icon": "hef_skill_01_23",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_23.png",
+   "maxLevel": 1,
+   "cooldown": 40,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 2,
+    "stagger": 5,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Strikes the arrow swiftly across the bow; the sparks set bow and arrow ablaze. Hold the skill key to draw up to Lv. <span style=\"color:#ffff99\">3</span>. Release to fire a fire arrow toward the cursor, inflicting <span style=\"color:#ffbb00\">5,870,334</span> Damage at Draw Lv. <span style=\"color:#ffff99\">1</span> and <span style=\"color:#ffbb00\">14,675,906</span> at Lv. <span style=\"color:#ffff99\">2</span>, and knocking foes down.<br>At Lv. <span style=\"color:#ffff99\">3</span>, the arrow burrows into the foe it hits <span style=\"color:#ffff99\">4</span> times for a total of <span style=\"color:#ffbb00\">14,676,048</span> Damage; after the last hit it pierces <span style=\"color:#ffff99\">20.0m</span> ahead, inflicting <span style=\"color:#ffbb00\">14,675,906</span> Damage and knocking foes into the air.<br>Hold Draw Lv. <span style=\"color:#ffff99\">3</span> for <span style=\"color:#ffff99\">2.0</span>s to <span style=\"color:#ffff99\">Recalibrate</span>: the cooldown resets and <span style=\"color:#99ff99\">100.0%</span> of the resources spent are refunded."
+   ]
+  },
+  "2051510": {
+   "name": "Exceed Barrage",
+   "class": 513,
+   "icon": "hef_skill_01_24",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_24.png",
+   "maxLevel": 1,
+   "cooldown": 45,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 4,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Rises into the air and deploys dozens of small arrows around you. While loading the central arrow, fires a stream of spinning arrows ahead, hitting foes <span style=\"color:#ffff99\">24</span> times for a total of <span style=\"color:#ffbb00\">15,677,760</span> Damage. Then fires the loaded arrow together with all the deployed arrows, hitting foes <span style=\"color:#ffff99\">2</span> times for a total of <span style=\"color:#ffbb00\">15,679,156</span> Damage."
+   ]
+  },
+  "2051520": {
+   "name": "Impaler Phalanx",
+   "class": 513,
+   "icon": "hef_skill_01_25",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_25.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 4,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Countless energy shields deploy densely around you, forming a vast phalanx, each with a giant arrow at its center. Drawing the bowstring pulls every arrow in the phalanx back at once; on release they all fire in their own directions across a fan ahead, inflicting <span style=\"color:#ffbb00\">29,561,764</span> Damage and knocking foes into the air."
+   ]
+  },
+  "2051530": {
+   "name": "Astra Echo",
+   "class": 513,
+   "icon": "hef_skill_01_26",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_26.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 2,
+    "stagger": 3,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Leaps rapidly left and right, firing arrows <span style=\"color:#ffff99\">4</span> times and leaving vivid starlight afterimages where they pass. The arrows inflict <span style=\"color:#ffbb00\">2,630,326</span>, <span style=\"color:#ffbb00\">2,630,326</span>, <span style=\"color:#ffbb00\">2,630,326</span> and <span style=\"color:#ffbb00\">2,630,326</span> Damage.<br>Then fires a final arrow that pierces the afterimages in turn, inflicting <span style=\"color:#ffbb00\">5,260,653</span> Damage and knocking foes down. <span style=\"color:#ffff99\">1.0</span>s later, the pierced afterimages explode in an erratic chain, hitting foes <span style=\"color:#ffff99\">8</span> times for a total of <span style=\"color:#ffbb00\">10,521,308</span> Damage and knocking them down."
+   ]
+  },
+  "2051540": {
+   "name": "A.I.B.A: Daybreak",
+   "class": 513,
+   "icon": "hef_skill_01_27",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_27.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 5,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "Fires the A.I.B.A (Arthetine Intercontinental Ballistic Arrow) into the sky. It climbs endlessly, parting the clouds in an instant, and bursts at the edge of the sky into a brilliant light that spreads wide and splits into countless arrows of light. They pour down over the target area like a storm for <span style=\"color:#ffff99\">2.0</span>s, hitting foes <span style=\"color:#ffff99\">10</span> times for a total of <span style=\"color:#ffbb00\">1,351,041,165</span> Damage and knocking them down."
+   ]
+  },
+  "2051550": {
+   "name": "Zenith Arrow: Nova",
+   "class": 513,
+   "icon": "hef_skill_01_28",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_28.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 3,
+    "stagger": 4,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "As you aim, a giant energy sphere appears behind you, built with high-output energy control technology born of past artificial sun research. Its immense power is focused into the arrow at your shoulder, completing the Zenith Arrow: Nova. The moment all the energy condenses, darkness deepens as if even the light around you had vanished, and you fire an extremely dense energy arrow ahead. The Zenith Arrow: Nova strikes foes across a wide area ahead <span style=\"color:#ffff99\">1</span> time with a brilliant flash like an exploding star, inflicting <span style=\"color:#ffbb00\">1,221,282,583</span> Damage and knocking them into the air."
+   ]
+  }
+ }
+}

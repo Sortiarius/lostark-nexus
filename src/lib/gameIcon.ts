@@ -67,7 +67,7 @@ export function resolveGameIcon({ name, kind, skill, class: classRef, id }: Game
     core: () => {
       const match = resolveArkGridCore({ label: name });
       if (!match.key || !match.entry) return undefined;
-      const tip = coreTip(match.entry);
+      const tip = coreTip(match.entry, match.id!);
       return {
         src: tip.image,
         alt: tip.name,
