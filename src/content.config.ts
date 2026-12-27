@@ -122,6 +122,14 @@ const builds = defineCollection({
     label: z.string(),
     /** One-line description shown on the class comparison card. Supports inline `[[skill:…]]`, `[[core:…]]`, `[[engraving:…]]`, `[[passive:…]]` and `[[tripod:…]]` tooltips. */
     summary: z.string().optional(),
+    /**
+     * Ark Grid cores, shown under the summary on the class card and the showcase. One entry
+     * per slot, by name as in the game ("Soul Core", or "Soul Core#673012433" for a shared
+     * name); a list in place of a name gives alternatives for that slot. Sorted Sun, Moon, Star.
+     *
+     *   cores: ["Wind Blade", "Swift", ["Gale Slash", "Driving Hit"]]
+     */
+    cores: z.array(z.union([z.string(), z.array(z.string()).min(2)])).optional(),
     /** Icon on the class comparison card: a skill name or registry id (e.g. "Astaros"), or an image path. */
     icon: z.string().optional(),
     /** Ratings 0–10 (decimals allowed) shown as bars on the class comparison card. Each one is optional. */

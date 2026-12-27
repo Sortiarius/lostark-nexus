@@ -23,6 +23,7 @@ interface BuildLink {
   label: string;
   href: string;
   summary?: string;
+  cores?: (string | string[])[];
   icon?: string;
   recommended?: boolean;
   ratings?: Ratings;
@@ -97,6 +98,7 @@ const { specs, showRoles = false, accent } = Astro.props;
                 size="md"
                 label={build.label}
                 summary={build.summary}
+                cores={build.cores}
                 icon={build.icon}
                 recommended={build.recommended}
               >

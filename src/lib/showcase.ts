@@ -17,6 +17,8 @@ export interface ShowcaseBuild {
   id: string;
   label: string;
   summary?: string;
+  /** Ark Grid cores, the build's `cores` field. */
+  cores?: (string | string[])[];
   icon?: string;
   ratings?: Ratings;
   recommended: boolean;
@@ -139,6 +141,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
               id: leafIdOf(build),
               label: build.data.label,
               summary: build.data.summary,
+              cores: build.data.cores,
               icon: build.data.icon ? skillIcon(build.data.icon) : undefined,
               ratings: build.data.ratings,
               recommended: build === recommended,

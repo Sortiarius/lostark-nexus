@@ -47,7 +47,7 @@ const articleGroups = await getArticleNavGroups();
   <div class="nav-left">
     {
       parent && (
-        <a class="nav-back" href={parent.href}>
+        <a class="nav-back" href={parent.href} aria-label={`Back to ${parent.label}`} title={parent.label}>
           <span class="nav-back-arrow">←</span>
           {parent.icon && <ClassIcon icon={parent.icon} size={20} />}
           <span class="nav-back-label">{parent.label}</span>
@@ -210,6 +210,35 @@ const articleGroups = await getArticleNavGroups();
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenus();
   });
+
+  // Collapse the left-side nav into the hamburger menu when it can't fit its column.
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const navLeft = nav?.querySelector<HTMLElement>('.nav-left');
+  const hasLocalMenu = Boolean(nav?.querySelector('.nav-local'));
+  const phone = window.matchMedia('(max-width: 700px)');
+
+  function updateCompact() {
+    if (!nav || !navLeft || !hasLocalMenu) return;
+    // Measure the full layout synchronously (no paint in between, so no flicker).
+    nav.classList.remove('nav-compact');
+    if (phone.matches) return;
+    const overflows = navLeft.scrollWidth > navLeft.clientWidth + 1;
+    nav.classList.toggle('nav-compact', overflows);
+  }
+
+  if (nav && navLeft && hasLocalMenu) {
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      updateCompact();
+    }).observe(nav);
+    document.fonts?.ready.then(updateCompact);
+    nav.querySelectorAll('img').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', updateCompact, { once: true });
+    });
+  }
 
   document.querySelectorAll<HTMLSelectElement>('[data-spec-select]').forEach((select) => {
     select.addEventListener('change', () => {

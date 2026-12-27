@@ -6,6 +6,7 @@
  */
 import BuildRatings from '../guide/BuildRatings.astro';
 import RichText from '../guide/RichText.astro';
+import BuildCores from '../guide/BuildCores.astro';
 import type { ShowcaseClass, ShowcaseSpec } from '../../lib/showcase';
 
 interface Props {
@@ -51,6 +52,7 @@ const current = spec.builds.find((build) => build.recommended);
                   <RichText text={build.summary} />
                 </p>
               )}
+              {build.cores && build.cores.length > 0 && <BuildCores cores={build.cores} variant="pills" />}
               <BuildRatings ratings={build.ratings} />
             </div>
           ))}
@@ -135,6 +137,7 @@ const current = spec.builds.find((build) => build.recommended);
     display: none;
   }
   .build-row {
+    container: build-row / inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -149,6 +152,9 @@ const current = spec.builds.find((build) => build.recommended);
     line-height: 1.6;
     color: var(--text);
   }
+  .build-detail :global(.cores-pills) {
+    margin-top: 10px;
+  }
   .build-detail :global(.build-ratings) {
     margin-top: 0;
     padding-top: 8px;
@@ -160,15 +166,18 @@ const current = spec.builds.find((build) => build.recommended);
   .build-detail :global(.build-rating-track) {
     background: rgba(255, 255, 255, 0.14);
   }
-  /* Stacked beside the build summary; side by side once the row wraps on narrow screens. */
+  /* Stacked beside the build summary; side by side on their own line when the
+     panel is too narrow for both (based on the panel's width, not the screen's). */
   .build-actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 0 5px;
   }
-  @media (max-width: 640px) {
+  /* 280px summary + 20px gap + ~200px of buttons no longer fit side by side */
+  @container build-row (max-width: 499px) {
     .build-actions {
+      flex-basis: 100%;
       flex-direction: row;
       flex-wrap: wrap;
     }

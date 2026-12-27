@@ -1,0 +1,13 @@
+class: tracer
+label: "Quasar Protocol"
+traits:
+  - Stance
+  - Basic Attacks
+  - Mobility
+order: 2
+defaultBuild: 222-photon-repeater
+arkPassive: "Quasar Protocol"
+tagline: "Chains Longbow and Crossbow skills, then switches to Quasar Stance to unleash rapid-fire Quasar Bow attacks."
+showcase:
+  video: tracer/quasar-photon-arrows
+  signatureSkills: ["Quasar Shift", "Quasar: Basic Attack", "Quasar: Chasing Glow", "Stellar Trace"]

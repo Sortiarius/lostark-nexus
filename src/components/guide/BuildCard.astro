@@ -2,18 +2,21 @@
 /**
  * One build as a card: icon, bold name and description. `md` is the class page
  * card, `sm` the compact picker on spec pages, `xs` a one-line card for the side nav. Renders as a link (`as="a"`) or
- * a switch button (`as="button"`). Extra content, such as rating bars, goes in
- * the default slot.
+ * a switch button (`as="button"`). `cores` adds the Ark Grid core list, on `md` cards only.
+ * Extra content, such as rating bars, goes in the default slot.
  *
  *   <BuildCard as="a" href="/guides/souleater/full-moon/" size="md" label="333 Possession" icon="…" recommended />
  */
 import RichText from './RichText.astro';
+import BuildCores from './BuildCores.astro';
 
 interface Props {
   as?: 'a' | 'button';
   size?: 'md' | 'sm' | 'xs';
   label: string;
   summary?: string;
+  /** Ark Grid cores, the build's `cores` field. */
+  cores?: (string | string[])[];
   icon?: string;
   recommended?: boolean;
   active?: boolean;
@@ -22,7 +25,7 @@ interface Props {
   [attr: `data-${string}`]: string | undefined;
 }
 
-const { as: Tag = 'a', size = 'md', label, summary, icon, recommended = false, active = false, ...attrs } = Astro.props;
+const { as: Tag = 'a', size = 'md', label, summary, cores, icon, recommended = false, active = false, ...attrs } = Astro.props;
 ---
 
 <Tag {...attrs} class:list={['build-card', `build-card-${size}`, recommended && 'recommended', active && 'active']}>
@@ -42,6 +45,7 @@ const { as: Tag = 'a', size = 'md', label, summary, icon, recommended = false, a
       </span>
     )
   }
+  {size === 'md' && cores && cores.length > 0 && <BuildCores cores={cores} />}
   <slot />
 </Tag>
 

@@ -164,7 +164,7 @@ body::before {
   border-bottom: 1px solid var(--border);
   padding: 12px 24px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
 }
@@ -173,8 +173,11 @@ body::before {
   align-items: center;
   gap: 16px;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   justify-self: start;
 }
+.nav-left > * { flex-shrink: 0; }
 .nav-right {
   display: flex;
   align-items: center;
@@ -554,6 +557,54 @@ body:has(.site-search[open]) { overflow: hidden; }
   .site-search-option { min-height: 44px; }
   .site-search-foot { display: none; }
 }
+
+/* ─── NAV: tablet ─── */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .site-nav { padding: 12px 16px; gap: 12px; }
+  .nav-left { gap: 12px; }
+  .nav-right { gap: 8px; }
+  .nav-back-label { display: none; }
+  .search-pill {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .search-pill-label,
+  .search-pill-kbd { display: none; }
+}
+
+/* ─── NAV: compact (set by TopNav's script when the left side can't fit) ─── */
+.site-nav.nav-compact .nav-left { display: none; }
+.site-nav.nav-compact .nav-start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1;
+  justify-self: start;
+}
+.site-nav.nav-compact .nav-local {
+  display: block;
+  position: relative;
+}
+.site-nav.nav-compact .nav-local summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-bright);
+  cursor: pointer;
+  list-style: none;
+}
+.site-nav.nav-compact .nav-local summary::-webkit-details-marker { display: none; }
+.site-nav.nav-compact .nav-local[open] summary,
+.site-nav.nav-compact .nav-local summary:hover { border-color: var(--gold-dim); color: var(--gold); }
+.site-nav.nav-compact .nav-panel-local { left: 0; right: auto; }
+.site-nav.nav-compact .nav-logo-link { grid-column: 2; }
+.site-nav.nav-compact .nav-right { grid-column: 3; }
+.site-nav.nav-compact .search-pill { display: none; }
 
 /* ─── CONTENTS (side nav + mobile) ─── */
 .contents-list {

@@ -1,0 +1,158 @@
+---
+/**
+ * A build's Ark Grid cores (the `cores` frontmatter field), with the core tooltip on each.
+ * `list` (default): one row per slot (slot, icon, name) under a divider, for the class page cards.
+ * `pills`: one slanted tag per slot, for the homepage showcase.
+ *
+ *   <BuildCores cores={['Divine Archer', 'Heavy Bowstring', 'Final Shot']} />
+ *
+ * Slots are sorted Sun, Moon, Star. An entry that is a list shows its cores as alternatives.
+ */
+import { coreTip, resolveArkGridCore } from '../../lib/arkgrid';
+import type { ArkGridCoreTip } from '../../lib/arkTooltip';
+
+interface Props {
+  cores: (string | string[])[];
+  variant?: 'list' | 'pills';
+}
+
+const { cores, variant = 'list' } = Astro.props;
+
+const SLOTS = ['sun', 'moon', 'star'];
+const payload: Record<string, ArkGridCoreTip> = {};
+
+const slots = cores
+  .map((entry) => {
+    const options = (Array.isArray(entry) ? entry : [entry]).map((ref) => {
+      const hash = ref.indexOf('#');
+      const name = (hash >= 0 ? ref.slice(0, hash) : ref).trim();
+      const match = resolveArkGridCore({ label: name, id: hash >= 0 ? ref.slice(hash + 1).trim() : undefined });
+      if (match.warning) console.warn(`[BuildCores] ${match.warning}`);
+      if (!match.key || !match.entry) return { name };
+      const tip = coreTip(match.entry, match.id!);
+      payload[match.key] = tip;
+      return { name, key: match.key, image: tip.image, type: match.entry.type };
+    });
+    const type = options.find((option) => option.type)?.type ?? '';
+    return { type, label: type ? type[0].toUpperCase() + type.slice(1) : '', options };
+  })
+  .sort((a, b) => (SLOTS.indexOf(a.type) + 1 || 9) - (SLOTS.indexOf(b.type) + 1 || 9));
+---
+
+{
+  slots.length > 0 &&
+    (variant === 'pills' ? (
+      <ul class="cores-pills" aria-label="Ark Grid cores">
+        {slots.map((slot) => (
+          <li class="cores-pill" data-slot={slot.type}>
+            <span class="cores-pill-inner">
+              {slot.options[0].image && <img src={slot.options[0].image} alt="" loading="lazy" />}
+              {slot.options.map((option, n) => (
+                <>
+                  {n > 0 && <span class="cores-or">or</span>}
+                  <b data-arktip-id={option.key} data-arktip-kind={option.key && 'core'} tabindex={option.key && '0'}>
+                    {option.name}
+                  </b>
+                </>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="cores-list" aria-label="Ark Grid cores">
+        {slots.map((slot) => (
+          <li class="cores-row" data-slot={slot.type}>
+            <small>{slot.label}</small>
+            {slot.options[0].image ? <img src={slot.options[0].image} alt="" loading="lazy" /> : <span class="cores-noimg" />}
+            <span class="cores-names">
+              {slot.options.map((option, n) => (
+                <>
+                  {n > 0 && <span class="cores-or">or</span>}
+                  <b data-arktip-id={option.key} data-arktip-kind={option.key && 'core'} tabindex={option.key && '0'}>
+                    {option.name}
+                  </b>
+                </>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    ))
+}
+
+{
+  Object.keys(payload).length > 0 && (
+    <script type="application/json" data-arktip="core" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  initArkTooltip();
+</script>
+
+<style>
+  /* Slot colours for the Sun / Moon / Star labels and pill tints. */
+  [data-slot] { --slot: var(--text-dim); }
+  [data-slot='sun'] { --slot: #f0b35a; }
+  [data-slot='moon'] { --slot: #8fb4ff; }
+  [data-slot='star'] { --slot: #d79cff; }
+
+  [data-arktip-id] { cursor: help; }
+  [data-arktip-id]:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+  .cores-or { font-size: 10px; color: var(--text-dim); }
+
+  /* ----- list ----- */
+  .cores-list {
+    /* Pushed to the bottom of the card, so lists line up across cards of one row. */
+    margin: auto 0 0;
+    align-self: stretch;
+    display: grid;
+    gap: 0;
+    padding: 8px 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    text-align: left;
+  }
+  .cores-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  .cores-row:hover { background: rgb(255 255 255 / 0.04); }
+  .cores-row small {
+    width: 34px;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slot);
+  }
+  .cores-row img, .cores-noimg { width: 24px; height: 24px; flex: none; }
+  .cores-names { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
+  .cores-row b { font-size: 13.5px; line-height: 1.3; font-weight: 600; color: var(--text-bright); }
+  .cores-row b[data-arktip-id]:hover { color: var(--white); }
+
+  /* ----- pills (homepage, slanted like the build buttons) ----- */
+  .cores-pills { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0 0 0 5px; list-style: none; }
+  .cores-pill {
+    padding: 2px 8px 2px 5px;
+    border: 1px solid color-mix(in srgb, var(--slot) 45%, rgb(255 255 255 / 0.12));
+    background: color-mix(in srgb, var(--slot) 10%, rgba(10, 11, 15, 0.62));
+    transform: skewX(var(--slant, 0deg));
+  }
+  .cores-pill-inner {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transform: skewX(calc(var(--slant, 0deg) * -1));
+  }
+  .cores-pill img { width: 18px; height: 18px; flex: none; }
+  .cores-pill b { font-size: 12px; font-weight: 600; color: var(--text-bright); white-space: nowrap; }
+  .cores-pill:has(b[data-arktip-id]:hover) { border-color: var(--slot); }
+</style>
