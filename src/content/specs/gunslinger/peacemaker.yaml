@@ -6,7 +6,7 @@ traits:
   - Mobility
   - Weakness Exposure
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: echoes-of-the-banquet
+editors: ISWAR
 arkPassive: "Peacemaker: Handgun"
-tagline: "Cycles through handguns, shotgun and rifle, rewarded for every stance swap."
+tagline: "Focuses on stance swapping to utilize both Shotgun and Rifle skills."

@@ -206,7 +206,7 @@ function newSkillCards() {
       const attr = (name) => attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? '';
       return {
         file: path.relative(base, file).replace(/\\/g, '/'),
-        name: attr('name'),
+        name: attr('name').replace(/#\d+$/, ''), // without a pinned id
         level: attr('level').match(/^Lvl (\d+)$/)?.[1] ?? '',
         tripods: attr('tripods'),
         runes: [...(attrs.match(/runes=\{([\s\S]*?)\}/)?.[1] ?? '').matchAll(/['"]([^'"]+@[^'"]+)['"]/g)].map((m) => m[1]).sort(),
