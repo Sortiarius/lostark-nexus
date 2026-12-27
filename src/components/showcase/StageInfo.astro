@@ -26,13 +26,6 @@ function skillSets(spec: ShowcaseSpec) {
 <section class="stage-info" data-class-panel={cls.id} aria-labelledby={`name-${cls.id}`} hidden={!active}>
   <div class="info-top" data-enter>
     <p class="info-group">{cls.baseClass}</p>
-    {/* Links the whole class; the button further down opens the guide of the chosen spec. */}
-    {cls.href && (
-      <a class="class-link" href={cls.href} aria-label={`Class overview: ${cls.title}`}>
-        <span>Class overview</span>
-        <span class="class-link-arrow" aria-hidden="true">→</span>
-      </a>
-    )}
   </div>
   {/* The visible name is the large one on the stage, behind the character; the emblem sits in front of it. */}
   <div class="info-title">
@@ -73,7 +66,7 @@ function skillSets(spec: ShowcaseSpec) {
             ))}
           </p>
         </div>
-        <BuildPicker spec={spec} />
+        <BuildPicker spec={spec} cls={cls} />
       </div>
     ))
   }
@@ -98,39 +91,6 @@ function skillSets(spec: ShowcaseSpec) {
     font-family: var(--font-display);
     font-size: 16px;
     font-weight: 600;
-  }
-  .class-link {
-    position: relative;
-    display: inline-flex;
-    gap: 6px;
-    padding-left: 14px;
-    border-left: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border-bright));
-    color: var(--text-bright);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 18px;
-    text-decoration: none;
-    text-shadow: 0 1px 8px var(--bg), 0 0 2px var(--bg);
-    transition: color 0.15s;
-  }
-  /* Larger area to tap than the text. */
-  .class-link::after {
-    content: '';
-    position: absolute;
-    inset: -13px -10px -13px 0;
-  }
-  .class-link-arrow {
-    transition: transform 0.2s;
-  }
-  .class-link:hover {
-    color: var(--gold);
-  }
-  .class-link:hover .class-link-arrow {
-    transform: translateX(4px);
-  }
-  .class-link:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 4px;
   }
   .info-title {
     position: relative;

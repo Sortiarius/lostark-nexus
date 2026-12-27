@@ -1,24 +1,105 @@
 ---
-import { DISCORD_URL } from '../../lib/home';
+import { CONTRIBUTORS, REPO_URL, SHOW_CONTRIBUTORS } from '../../lib/home';
 ---
 
 <footer class="home-footer">
   <div class="home-footer-inner">
-    <a href="/" class="home-footer-logo" aria-label="Lost Ark Nexus home">
-      <img src="/images/nexus_trimmed.png" alt="Lost Ark Nexus" />
+    <div class="home-footer-brand">
+      <a href="/" class="home-footer-logo" aria-label="Lost Ark Nexus home">
+        <img src="/images/nexus_trimmed.png" alt="Lost Ark Nexus" />
+      </a>
+      <p class="home-footer-note">
+        © {new Date().getFullYear()} Lost Ark Nexus. A fan-made site, not affiliated with or endorsed by Lost Ark,
+        Smilegate or Amazon Games.
+      </p>
+    </div>
+
+    <div class="home-footer-actions">
+    <a
+      href={REPO_URL}
+      class="home-footer-repo"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View the source on GitHub"
+      title="View the source on GitHub"
+    >
+      <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+        />
+      </svg>
     </a>
-    <nav class="home-footer-links" aria-label="Footer">
-      <a href="/">Classes</a>
-      <a href="/tier-list/">Tier List</a>
-      <a href="/ark-grid/">Ark Grid</a>
-      <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord</a>
-    </nav>
-    <p class="home-footer-note">
-      © {new Date().getFullYear()} Lost Ark Nexus. A fan-made site, not affiliated with or endorsed by Lost Ark,
-      Smilegate or Amazon Games.
-    </p>
+
+    <!-- Contributors: a small non-modal panel that opens above its button. Hidden while SHOW_CONTRIBUTORS is false. -->
+    {SHOW_CONTRIBUTORS && (
+    <div class="home-footer-credits">
+      <button
+        type="button"
+        class="home-footer-credits-btn"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="footerContributors"
+      >
+        Contributors
+      </button>
+      <dialog id="footerContributors" class="home-footer-credits-panel" aria-labelledby="footerContributorsTitle">
+        <div class="home-footer-credits-head">
+          <h2 id="footerContributorsTitle">Contributors</h2>
+          <button type="button" class="home-footer-credits-close" aria-label="Close contributors">×</button>
+        </div>
+        <p class="home-footer-credits-lead">Thanks to everyone who helps build Lost Ark Nexus.</p>
+        <ul>
+          {
+            CONTRIBUTORS.map((c) => (
+              <li>
+                {c.href ? (
+                  <a href={c.href} target="_blank" rel="noopener noreferrer">
+                    {c.name}
+                  </a>
+                ) : (
+                  <span class="home-footer-credits-name">{c.name}</span>
+                )}
+                {c.role && <span class="home-footer-credits-role">{c.role}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </dialog>
+    </div>
+    )}
+    </div>
   </div>
 </footer>
+
+<script>
+  const wrap = document.querySelector<HTMLDivElement>('.home-footer-credits');
+  const btn = wrap?.querySelector<HTMLButtonElement>('.home-footer-credits-btn');
+  const panel = wrap?.querySelector<HTMLDialogElement>('dialog');
+  const close = wrap?.querySelector<HTMLButtonElement>('.home-footer-credits-close');
+
+  if (wrap && btn && panel && close) {
+    const setOpen = (open: boolean) => {
+      if (open) panel.show();
+      else panel.close();
+      btn.setAttribute('aria-expanded', String(open));
+    };
+
+    btn.addEventListener('click', () => setOpen(!panel.open));
+    close.addEventListener('click', () => {
+      setOpen(false);
+      btn.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.open) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (panel.open && !wrap.contains(e.target as Node)) setOpen(false);
+    });
+  }
+</script>
 
 <style>
   .home-footer {
@@ -27,45 +108,168 @@ import { DISCORD_URL } from '../../lib/home';
     background: var(--bg2);
   }
   .home-footer-inner {
-    display: grid;
-    grid-template-columns: auto 1fr;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 16px 32px;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 32px 24px;
+    padding: 14px 24px;
+  }
+  .home-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+  .home-footer-logo {
+    flex-shrink: 0;
   }
   .home-footer-logo img {
     display: block;
     height: 28px;
     width: auto;
   }
-  .home-footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px 24px;
+  .home-footer-note {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.5;
   }
-  .home-footer-links a {
+
+  .home-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ─── Contributors ─── */
+  .home-footer-credits {
+    position: relative;
+    flex-shrink: 0;
+  }
+  /* Square buttons, matching the header's Discord and search buttons. */
+  .home-footer-repo,
+  .home-footer-credits-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-bright);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .home-footer-repo {
+    width: 36px;
+  }
+  .home-footer-credits-btn {
+    padding: 0 12px;
+  }
+  .home-footer-repo:hover,
+  .home-footer-repo:focus-visible,
+  .home-footer-credits-btn:hover,
+  .home-footer-credits-btn[aria-expanded='true'] {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+  }
+  .home-footer-credits-panel {
+    position: absolute;
+    inset: auto 0 calc(100% + 10px) auto;
+    width: 260px;
+    max-height: 320px;
+    margin: 0;
+    padding: 14px 16px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    z-index: 20;
+  }
+  .home-footer-credits-panel[open] {
+    animation: credits-in 0.15s ease-out;
+  }
+  .home-footer-credits-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .home-footer-credits-head h2 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .home-footer-credits-close {
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--text-dim);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .home-footer-credits-close:hover {
+    color: var(--text);
+  }
+  .home-footer-credits-lead {
+    margin: 6px 0 10px;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+  .home-footer-credits-panel ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .home-footer-credits-panel li {
+    display: flex;
+    flex-direction: column;
+  }
+  .home-footer-credits-panel li a,
+  .home-footer-credits-name {
     color: var(--text);
     font-size: 14px;
     text-decoration: none;
   }
-  .home-footer-links a:hover {
+  .home-footer-credits-panel li a:hover {
     color: var(--gold);
   }
-  .home-footer-note {
-    grid-column: 1 / -1;
-    margin: 0;
+  .home-footer-credits-role {
     color: var(--text-dim);
-    font-size: 13px;
+    font-size: 12px;
   }
+  @keyframes credits-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
   @media (max-width: 640px) {
     .home-footer-inner {
-      grid-template-columns: 1fr;
+      flex-direction: column;
+      align-items: flex-start;
     }
-    .home-footer-links {
-      justify-content: flex-start;
+    .home-footer-brand {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .home-footer-credits-panel {
+      inset: auto auto calc(100% + 10px) 0;
     }
   }
 </style>

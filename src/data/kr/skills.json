@@ -1,0 +1,919 @@
+{
+ "classes": {
+  "513": "트레이서"
+ },
+ "skills": {
+  "2051011": {
+   "name": "퀘이사 : 기본 공격",
+   "class": 513,
+   "icon": "hef_skill_01_29",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_29.png",
+   "maxLevel": 1,
+   "cooldown": 0,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "퀘이사 보우를 수평으로 들고 전방으로 여러 발의 포톤 애로우를 빠르게 발사하여 <span style=\"color:#ffbb00\">866,691</span>의 피해를 준다."
+   ]
+  },
+  "2051020": {
+   "name": "패스트 스텝",
+   "class": 513,
+   "icon": "hef_skill_01_0",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_0.png",
+   "maxLevel": 1,
+   "cooldown": 6,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "마우스 방향으로 빠르게 미끄러지듯 이동한다."
+   ]
+  },
+  "2051030": {
+   "name": "기상기",
+   "class": 513,
+   "icon": "hef_skill_01_1",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_1.png",
+   "maxLevel": 1,
+   "cooldown": 22,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "넘어진 상태에서 공중제비를 하며 빠르게 일어난다."
+   ]
+  },
+  "2051040": {
+   "name": "블리츠 샷",
+   "class": 513,
+   "icon": "hef_skill_01_2",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_2.png",
+   "maxLevel": 20,
+   "cooldown": 5,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">201,125</span>, <span style=\"color:#ffbb00\">201,125</span>, <span style=\"color:#ffbb00\">268,074</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">220,932</span>, <span style=\"color:#ffbb00\">220,932</span>, <span style=\"color:#ffbb00\">294,484</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">231,474</span>, <span style=\"color:#ffbb00\">231,474</span>, <span style=\"color:#ffbb00\">308,542</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">238,929</span>, <span style=\"color:#ffbb00\">238,929</span>, <span style=\"color:#ffbb00\">318,528</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">244,695</span>, <span style=\"color:#ffbb00\">244,695</span>, <span style=\"color:#ffbb00\">326,264</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">249,336</span>, <span style=\"color:#ffbb00\">249,336</span>, <span style=\"color:#ffbb00\">332,453</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">253,135</span>, <span style=\"color:#ffbb00\">253,135</span>, <span style=\"color:#ffbb00\">337,658</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">256,372</span>, <span style=\"color:#ffbb00\">256,372</span>, <span style=\"color:#ffbb00\">342,021</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">259,184</span>, <span style=\"color:#ffbb00\">259,184</span>, <span style=\"color:#ffbb00\">345,679</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">261,576</span>, <span style=\"color:#ffbb00\">261,576</span>, <span style=\"color:#ffbb00\">348,916</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">284,536</span>, <span style=\"color:#ffbb00\">284,536</span>, <span style=\"color:#ffbb00\">379,576</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">298,676</span>, <span style=\"color:#ffbb00\">298,676</span>, <span style=\"color:#ffbb00\">398,476</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">309,736</span>, <span style=\"color:#ffbb00\">309,736</span>, <span style=\"color:#ffbb00\">413,176</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">319,536</span>, <span style=\"color:#ffbb00\">319,536</span>, <span style=\"color:#ffbb00\">426,336</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">335,356</span>, <span style=\"color:#ffbb00\">335,356</span>, <span style=\"color:#ffbb00\">447,476</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">364,756</span>, <span style=\"color:#ffbb00\">364,756</span>, <span style=\"color:#ffbb00\">486,816</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">369,516</span>, <span style=\"color:#ffbb00\">369,516</span>, <span style=\"color:#ffbb00\">493,116</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">374,276</span>, <span style=\"color:#ffbb00\">374,276</span>, <span style=\"color:#ffbb00\">499,556</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">407,176</span>, <span style=\"color:#ffbb00\">407,176</span>, <span style=\"color:#ffbb00\">543,376</span>의 피해를 준다.",
+    "활을 조준한 뒤 연속으로 <span style=\"color:#ffff99\">3</span>개의 화살을 쏘아 각 <span style=\"color:#ffbb00\">442,876</span>, <span style=\"color:#ffbb00\">442,876</span>, <span style=\"color:#ffbb00\">591,116</span>의 피해를 준다."
+   ]
+  },
+  "2051050": {
+   "name": "멀티 샷",
+   "class": 513,
+   "icon": "hef_skill_01_3",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_3.png",
+   "maxLevel": 20,
+   "cooldown": 6,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">869,773</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">955,326</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,000,873</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,033,363</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,058,263</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,078,516</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,095,396</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,109,329</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,121,566</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,132,123</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,231,243</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,292,563</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,340,443</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,382,863</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,451,743</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,579,003</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,599,583</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,620,163</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,762,543</span>의 피해를 준다.",
+    "활을 수평으로 들고 여러 발의 화살을 한 번에 발사하고 <span style=\"color:#ffff99\">3</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">1,917,103</span>의 피해를 준다."
+   ]
+  },
+  "2051060": {
+   "name": "애로우 레인",
+   "class": 513,
+   "icon": "hef_skill_01_4",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_4.png",
+   "maxLevel": 20,
+   "cooldown": 18,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">2,609,317</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">2,865,690</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,002,045</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,099,790</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,175,040</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,235,517</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,285,455</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,327,677</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,363,545</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,395,210</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,693,409</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">3,876,810</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">4,020,310</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">4,147,710</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">4,354,210</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">4,736,410</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">4,798,010</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">4,860,310</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">5,287,310</span>의 피해를 준다.",
+    "마우스 위치 하늘에 여러 개의 화살을 한 번에 쏘아 올려 <span style=\"color:#ffff99\">1.5</span>초간 화살이 쏟아지고 <span style=\"color:#ffff99\">5</span>발의 화살을 적중하여 총 <span style=\"color:#ffbb00\">5,751,410</span>의 피해를 준다."
+   ]
+  },
+  "2051070": {
+   "name": "피어싱 게일",
+   "class": 513,
+   "icon": "hef_skill_01_5",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_5.png",
+   "maxLevel": 20,
+   "cooldown": 20,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">1,926,525</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,115,892</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,216,404</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,288,414</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,343,975</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,388,702</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,425,701</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,456,806</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,483,530</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,506,753</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,726,693</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,862,213</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">2,968,333</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">3,062,553</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">3,214,733</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">3,496,833</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">3,542,193</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">3,588,113</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">3,903,113</span>의 피해를 주며 적중된 대상을 밀어낸다.",
+    "화살에 강한 회전력을 더한 뒤 마우스 방향으로 거대한 회오리 화살 <span style=\"color:#ffff99\">1</span>발을 발사하여 전방의 적에게 <span style=\"color:#ffbb00\">4,245,693</span>의 피해를 주며 적중된 대상을 밀어낸다."
+   ]
+  },
+  "2051080": {
+   "name": "퓨실레이드",
+   "class": 513,
+   "icon": "hef_skill_01_6",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_6.png",
+   "maxLevel": 20,
+   "cooldown": 20,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 2,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">716,406</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">786,786</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">824,180</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">850,902</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">871,579</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">888,175</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">901,962</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">913,503</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">923,489</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">932,074</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,013,834</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,064,234</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,103,714</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,138,714</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,195,274</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,300,134</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,317,074</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,334,154</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,451,334</span>의 피해를 입고 뒤로 밀려난다.",
+    "활을 수평으로 들고 활 끝에 기를 모아 <span style=\"color:#ffff99\">10</span>발의 화살을 한 번에 발사한다. <span style=\"color:#ffff99\">1</span>명의 적에게 최대 <span style=\"color:#ffff99\">3</span>발의 화살을 적중시킬 수 있으며, 화살에 적중된 적은 <span style=\"color:#ffff99\">1</span>발당 <span style=\"color:#ffbb00\">1,578,734</span>의 피해를 입고 뒤로 밀려난다."
+   ]
+  },
+  "2051090": {
+   "name": "백스텝 스캐터",
+   "class": 513,
+   "icon": "hef_skill_01_7",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_7.png",
+   "maxLevel": 20,
+   "cooldown": 16,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">2,531,584</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">2,780,374</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">2,912,516</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,007,030</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,080,033</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,138,824</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,187,359</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,228,315</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,263,338</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,293,880</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,582,840</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,760,920</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">3,900,360</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">4,024,260</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">4,224,320</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">4,595,040</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">4,654,680</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">4,715,160</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">5,129,140</span>의 피해를 준다.",
+    "뒤로 <span style=\"color:#ffff99\">5m</span> 거리를 백스탭으로 이동하며 전방 부채꼴 범위에 화살을 발사하여 <span style=\"color:#ffbb00\">5,579,380</span>의 피해를 준다."
+   ]
+  },
+  "2051100": {
+   "name": "애로우 슬램",
+   "class": 513,
+   "icon": "hef_skill_01_8",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_8.png",
+   "maxLevel": 20,
+   "cooldown": 25,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 3,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,131,684</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,242,944</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,301,986</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,344,320</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,376,953</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,403,254</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,424,919</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,443,215</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,458,968</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,472,620</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,601,840</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,681,500</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,743,800</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,799,240</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">1,888,700</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">2,054,460</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">2,081,060</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">2,108,080</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">2,293,160</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다.",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">12.0m</span> 범위 내 마우스 위치에 포물선 궤적을 그리며 날아가는 무거운 화살을 발사하여 <span style=\"color:#ffbb00\">2,494,480</span>의 피해를 주고 넘어뜨린다. <br>추가 입력 시 마우스 위치를 다시 지정하여 최대 <span style=\"color:#ffff99\">3</span>회까지 연속으로 발사할 수 있고, 각 사격마다 <span style=\"color:#ffff99\">2.0</span>초 동안 조준할 수 있다."
+   ]
+  },
+  "2051110": {
+   "name": "크로스컷",
+   "class": 513,
+   "icon": "hef_skill_01_9",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_9.png",
+   "maxLevel": 20,
+   "cooldown": 24,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 2,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">2,741,673</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,010,974</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,153,940</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,256,470</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,335,383</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,399,096</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,451,849</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,496,183</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,534,160</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,567,096</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">3,879,996</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">4,072,776</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">4,223,556</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">4,357,536</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">4,574,256</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">4,975,776</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">5,040,456</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">5,105,976</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">5,554,536</span>의 피해를 준다.",
+    "마우스 방향으로 특수 와이어가 연결된 <span style=\"color:#ffff99\">4</span>발의 화살을 발사한다. 화살 사이의 와이어가 크로스 형태로 전진하면서 적을 베고 최대 <span style=\"color:#ffff99\">3</span>회 피해를 주며, 총 <span style=\"color:#ffbb00\">6,042,156</span>의 피해를 준다."
+   ]
+  },
+  "2051120": {
+   "name": "트라이 벡터",
+   "class": 513,
+   "icon": "hef_skill_01_10",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_10.png",
+   "maxLevel": 20,
+   "cooldown": 27,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 1,
+    "stagger": 3,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,135,746</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">2,839,436</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">5,678,733</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,247,428</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,118,570</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,236,860</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,306,751</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,266,739</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,533,196</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,349,225</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,372,785</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,745,290</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,382,000</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,454,651</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,909,021</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,408,302</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,520,475</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,040,810</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,430,108</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,574,919</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,149,698</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,448,545</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,620,802</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,241,604</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,464,299</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,660,184</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,320,370</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,477,952</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,694,386</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,388,915</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,607,592</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,018,486</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">8,037,115</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,687,531</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,218,266</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">8,436,675</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,750,112</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,374,646</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">8,749,295</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,805,692</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,513,666</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">9,027,195</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,895,432</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,737,946</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">9,475,895</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,061,752</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,153,746</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">10,307,635</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,088,492</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,220,666</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">10,441,475</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,115,652</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,288,426</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">10,576,995</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,301,432</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,752,806</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">11,505,755</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>",
+    "전방 <span style=\"color:#ffff99\">80</span>도 부채꼴 범위 내에서 조준이 가능하며, 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 삼각형 형태로 겹쳐 장전한 <span style=\"color:#ffff99\">3</span>발의 화살을 마우스 방향으로 동시에 발사하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,503,452</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">6,257,786</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">12,515,575</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.<br><span style=\"color:#ffff99\">※3개의 화살에 의한 피해량은 각각 표시되지만, 타격 판정은 1회만 발생한다.</span>"
+   ]
+  },
+  "2051130": {
+   "name": "스텔라 트레이스",
+   "class": 513,
+   "icon": "hef_skill_01_11",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_11.png",
+   "maxLevel": 20,
+   "cooldown": 27,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 3,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,092,048</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">2,730,190</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">5,460,239</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,199,374</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">2,998,506</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">5,997,011</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,256,309</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,141,052</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,281,961</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,297,096</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,243,020</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,485,896</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,328,604</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,321,651</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,643,298</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,353,921</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,384,943</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,770,022</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,374,882</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,437,276</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,874,829</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,392,615</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,481,471</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">6,963,216</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,407,805</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,519,306</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,038,888</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,421,035</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,552,242</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,104,759</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,545,635</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">3,863,882</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">7,728,039</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,622,495</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,055,962</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">8,112,339</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,682,555</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,206,322</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">8,412,919</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,736,035</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,339,882</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">8,680,179</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,822,275</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,555,622</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">9,111,659</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">1,982,155</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">4,955,462</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">9,911,339</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,007,915</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,019,722</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">10,039,999</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,033,955</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,084,822</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">10,170,339</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,212,595</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,531,282</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">11,063,399</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다.",
+    "스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 한 발의 화살이 <span style=\"color:#ffff99\">7</span>개의 별을 잇는 궤적을 그리며 하늘로 솟아오른 뒤 <span style=\"color:#ffff99\">7</span>발로 갈라져, 최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 일제히 낙하하여 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,406,775</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">6,016,802</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">12,034,439</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다."
+   ]
+  },
+  "2051200": {
+   "name": "레조넌스 볼트",
+   "class": 513,
+   "icon": "hef_skill_01_12",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_12.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 1,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">235,721</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">942,884</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">258,900</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,035,600</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">271,270</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,085,080</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">280,130</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,120,520</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">286,882</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,147,528</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">292,368</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,169,472</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">296,870</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,187,480</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">300,670</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,202,680</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">303,905</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,215,622</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">306,721</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,226,884</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">333,601</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,334,404</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">350,121</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,400,484</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">363,141</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,452,564</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">374,621</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,498,484</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">393,241</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,572,964</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">427,821</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,711,284</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">433,421</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,733,684</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">439,021</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,756,084</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">477,521</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">1,910,084</span>의 피해를 준다.",
+    "공명하는 볼트를 발사하여 적중된 대상에게 <span style=\"color:#ffbb00\">519,381</span>의 피해를 주고 볼트를 부착한다. 부착된 볼트는 <span style=\"color:#ffff99\">2.0</span>초 동안 공진을 <span style=\"color:#ffff99\">4회</span> 일으켜 총 <span style=\"color:#ffbb00\">2,077,524</span>의 피해를 준다."
+   ]
+  },
+  "2051210": {
+   "name": "볼트 스톰",
+   "class": 513,
+   "icon": "hef_skill_01_13",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_13.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 1
+   },
+   "levels": [
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,010,844</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,208,499</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,313,794</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,388,617</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,446,710</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,492,987</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,531,396</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,563,904</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,591,477</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,616,110</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,845,430</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">2,986,550</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">3,097,290</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">3,195,290</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">3,354,050</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">3,648,050</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">3,695,090</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">3,743,110</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">4,071,410</span>의 피해를 준다.",
+    "전방을 향해 <span style=\"color:#ffff99\">7</span>발의 볼트를 빠르게 연속 발사하여 총 <span style=\"color:#ffbb00\">4,429,110</span>의 피해를 준다."
+   ]
+  },
+  "2051220": {
+   "name": "롤링 스파이럴",
+   "class": 513,
+   "icon": "hef_skill_01_14",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_14.png",
+   "maxLevel": 20,
+   "cooldown": 13,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 1
+   },
+   "levels": [
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,243,760</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,464,032</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,580,992</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,664,813</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,729,516</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,781,836</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,824,604</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,860,636</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,891,578</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">2,918,600</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">3,174,520</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">3,332,440</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">3,456,200</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">3,565,960</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">3,743,480</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">4,072,200</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">4,124,840</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">4,178,600</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">4,545,400</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "<span style=\"color:#ffff99\">10.0m</span> 범위 내의 지정된 위치를 향해 공중회전 이동한 뒤, 지면에서 빠르게 회전하며 볼트를 난사하여 주변의 적을 <span style=\"color:#ffff99\">4</span>회 타격하고, 총 <span style=\"color:#ffbb00\">4,944,120</span>의 피해를 준다.<br>공중회전 이동 중 모험가 및 일반 몬스터와 충돌이 무시된다."
+   ]
+  },
+  "2051230": {
+   "name": "체이싱 볼트",
+   "class": 513,
+   "icon": "hef_skill_01_15",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_15.png",
+   "maxLevel": 20,
+   "cooldown": 6,
+   "subtype": 82,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">525,226</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">577,063</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">604,476</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">624,306</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">639,496</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">651,733</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">661,863</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">670,309</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">677,484</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">683,816</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">743,877</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">780,837</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">809,817</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">835,437</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">877,017</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">953,877</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">966,057</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">978,657</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">1,064,757</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.",
+    "최소 <span style=\"color:#ffff99\">5.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 볼트를 <span style=\"color:#ffff99\">3</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">1,158,416</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다."
+   ]
+  },
+  "2051400": {
+   "name": "궁니르",
+   "class": 513,
+   "icon": "hef_skill_01_16",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_16.png",
+   "maxLevel": 1,
+   "cooldown": 0,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 2,
+    "stagger": 5,
+    "superArmor": 2,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "전방에 날개 형상의 거대한 활을 생성함과 동시에 공중으로 떠오르며, 창의 형태와 유사한 궁극의 화살인 궁니르를 장전한다. 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우하며, 드로우 중 최대 <span style=\"color:#ffff99\">60</span>도까지 방향을 전환할 수 있다. 버튼을 놓으면 전방으로 궁니르를 발사하여, 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">2,219,391</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">5,548,476</span>, <span style=\"color:#ffff99\">3</span>단계 <span style=\"color:#ffbb00\">11,096,954</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다."
+   ]
+  },
+  "2051410": {
+   "name": "퀘이사 시프트",
+   "class": 513,
+   "icon": "hef_skill_01_17",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_17.png",
+   "maxLevel": 1,
+   "cooldown": 12,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "최소 <span style=\"color:#ffff99\">3.0m</span>에서 최대 <span style=\"color:#ffff99\">9.0m</span> 범위 내 지정된 위치를 향해 공중회전을 하며 이동함과 동시에 공중에서 크로스 보우와 롱 보우를 결합하여 <span style=\"color:#ffff99\">퀘이사 스탠스</span>로 전환한다."
+   ]
+  },
+  "2051411": {
+   "name": "퀘이사 리버트",
+   "class": 513,
+   "icon": "hef_skill_01_18",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_18.png",
+   "maxLevel": 1,
+   "cooldown": 2,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "<span style=\"color:#ffff99\">퀘이사 스탠스</span>를 즉시 해제하여 기본 스탠스로 전환한다."
+   ]
+  },
+  "2051420": {
+   "name": "퀘이사 : 레조넌스 홀",
+   "class": 513,
+   "icon": "hef_skill_01_19",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_19.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 1,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">16.0m</span> 범위 내 마우스 위치에 포톤 애로우를 발사하여 공진을 발생시킨다. 공진은 최대 <span style=\"color:#ffff99\">6.0m</span> 범위 내 적을 지속적으로 끌어당기며 <span style=\"color:#ffff99\">1.2</span>초 동안 총 <span style=\"color:#ffbb00\">2,773,190</span>의 피해를 준다. 적이 공진의 중심으로부터 <span style=\"color:#ffff99\">3.0m</span> 이내에 있을 경우 기존 피해 대신 더 강한 피해를 주어, 총 <span style=\"color:#ffbb00\">3,466,482</span>의 피해를 준다.<br>공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 레조넌스 볼트가 해당 스킬로 변경됩니다.</span>"
+   ]
+  },
+  "2051430": {
+   "name": "퀘이사 : 디바이드 스톰",
+   "class": 513,
+   "icon": "hef_skill_01_20",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_20.png",
+   "maxLevel": 20,
+   "cooldown": 11,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 0,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>",
+    "최대 <span style=\"color:#ffff99\">18.0m</span> 범위 내 마우스 위치를 향해 곡선으로 휘어지는 여러 발의 포톤 애로우를 넓게 퍼뜨린 뒤 일제히 집중시켜 총 <span style=\"color:#ffbb00\">3,466,485</span>의 피해를 주고 적을 넘어뜨린다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 볼트 스톰이 해당 스킬로 변경됩니다.</span>"
+   ]
+  },
+  "2051440": {
+   "name": "퀘이사 : 임팩트 스파이럴",
+   "class": 513,
+   "icon": "hef_skill_01_21",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_21.png",
+   "maxLevel": 20,
+   "cooldown": 13,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 1,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 1
+   },
+   "levels": [
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>",
+    "마우스 방향으로 <span style=\"color:#ffff99\">8.0m</span> 슬라이딩하며 전방 부채꼴 범위에 포톤 애로우를 <span style=\"color:#ffff99\">3</span>번 발사하여 총 <span style=\"color:#ffbb00\">1,155,495</span>의 피해를 준다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 롤링 스파이럴이 해당 스킬로 변경됩니다.</span>"
+   ]
+  },
+  "2051450": {
+   "name": "퀘이사 : 체이싱 글로우",
+   "class": 513,
+   "icon": "hef_skill_01_22",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_22.png",
+   "maxLevel": 20,
+   "cooldown": 6,
+   "subtype": 83,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 0,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>",
+    "최소 <span style=\"color:#ffff99\">4.0m</span>에서 최대 <span style=\"color:#ffff99\">10.0m</span> 범위 내 지정된 위치를 향해 순식간에 이동하며, 이동하는 동안 자신으로부터 <span style=\"color:#ffff99\">14.0m</span> 범위 내의 가장 등급이 높은 적을 자동으로 추적하는 포톤 애로우를 <span style=\"color:#ffff99\">6</span>회 연속 발사하여 총 <span style=\"color:#ffbb00\">3,466,488</span>의 피해를 준다.<br>이동 중 모험가 및 일반 몬스터와 충돌이 무시된다.<br><span style=\"color:#ff9999\">퀘이사 스탠스 진입 시 체이싱 볼트가 해당 스킬로 변경됩니다.</span>"
+   ]
+  },
+  "2051500": {
+   "name": "이그니션 드로우",
+   "class": 513,
+   "icon": "hef_skill_01_23",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_23.png",
+   "maxLevel": 1,
+   "cooldown": 40,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 2,
+    "stagger": 5,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "화살을 활에 빠르게 그어 마찰을 일으키고, 발생한 불꽃으로 활과 화살에 불을 붙인다. 스킬 버튼을 지속 입력하여 최대 <span style=\"color:#ffff99\">3</span>단계까지 드로우한다. 버튼을 놓으면 마우스 방향으로 불화살을 발사하여 드로우 단계에 따라 <span style=\"color:#ffff99\">1</span>단계 <span style=\"color:#ffbb00\">5,870,334</span>, <span style=\"color:#ffff99\">2</span>단계 <span style=\"color:#ffbb00\">14,675,906</span>의 피해를 주며 적을 넘어뜨린다.<br><span style=\"color:#ffff99\">3</span>단계에서 발사한 화살은 적에게 적중한 뒤 <span style=\"color:#ffff99\">4</span>회에 걸쳐 파고들며 총 <span style=\"color:#ffbb00\">14,676,048</span>의 피해를 주고, 마지막 타격 후 전방 <span style=\"color:#ffff99\">20.0m</span>를 관통하며 지나가 <span style=\"color:#ffbb00\">14,675,906</span>의 피해를 주며 적을 날려버린다.<br><span style=\"color:#ffff99\">3</span>단계 드로우 상태를 <span style=\"color:#ffff99\">2.0</span>초 동안 유지하면 <span style=\"color:#ffff99\">재정비</span>하여 재사용 대기시간이 초기화되고, 소모한 자원을 <span style=\"color:#99ff99\">100.0%</span> 돌려받는다."
+   ]
+  },
+  "2051510": {
+   "name": "익시드 배러지",
+   "class": 513,
+   "icon": "hef_skill_01_24",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_24.png",
+   "maxLevel": 1,
+   "cooldown": 45,
+   "subtype": 81,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 4,
+    "superArmor": 1,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "공중으로 떠오르며 수십 개의 작은 화살을 주위에 전개한다. 중앙의 화살을 장전하는 동안 전방으로 회전하는 다수의 화살을 연속 발사하여 적을 <span style=\"color:#ffff99\">24</span>회 타격하고, 총 <span style=\"color:#ffbb00\">15,677,760</span>의 피해를 준다. 이후 장전한 화살과 주변에 전개된 화살을 일제히 발사하여 적을 <span style=\"color:#ffff99\">2</span>회 타격하고, 총 <span style=\"color:#ffbb00\">15,679,156</span>의 피해를 준다."
+   ]
+  },
+  "2051520": {
+   "name": "임페일러 팔랑크스",
+   "class": 513,
+   "icon": "hef_skill_01_25",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_25.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 4,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "주변을 촘촘하게 둘러싸듯 수많은 에너지 방패가 전개되어 거대한 방진을 형성하고, 각 방패의 중앙에는 거대한 화살이 함께 전개된다. 활시위를 당기면 방진에 전개된 모든 화살이 일제히 뒤로 당겨지며 장전되고, 활시위를 놓는 순간 전방 부채꼴 범위를 향해 각각의 방향으로 일제히 발사되어 <span style=\"color:#ffbb00\">29,561,764</span>의 피해를 주고 날려버린다."
+   ]
+  },
+  "2051530": {
+   "name": "아스트라 에코",
+   "class": 513,
+   "icon": "hef_skill_01_26",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_26.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 2,
+    "stagger": 3,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "좌우로 빠르게 도약하며 <span style=\"color:#ffff99\">4</span>번에 걸쳐 화살을 연속 발사하고, 화살이 지나간 자리에 선명한 별빛 잔상을 남긴다. 각각의 화살은 <span style=\"color:#ffbb00\">2,630,326</span>, <span style=\"color:#ffbb00\">2,630,326</span>, <span style=\"color:#ffbb00\">2,630,326</span>, <span style=\"color:#ffbb00\">2,630,326</span>의 피해를 준다.<br>이후 마지막 화살을 발사하여 남겨진 별빛 잔상을 차례로 꿰뚫으며 지나가 <span style=\"color:#ffbb00\">5,260,653</span>의 피해를 주고 적을 넘어뜨린다. 관통당한 별빛 잔상은 <span style=\"color:#ffff99\">1.0</span>초 후 불규칙하게 연쇄 폭발하여 적을 <span style=\"color:#ffff99\">8</span>회 타격하고, 총 <span style=\"color:#ffbb00\">10,521,308</span>의 피해를 주며 적을 넘어뜨린다."
+   ]
+  },
+  "2051540": {
+   "name": "A.I.B.A : 데이브레이크",
+   "class": 513,
+   "icon": "hef_skill_01_27",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_27.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 0,
+    "stagger": 5,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "A.I.B.A (Arthetine Intercontinental Ballistic Arrow)를 하늘을 향해 발사한다. A.I.B.A는 하늘을 꿰뚫듯 끝없이 솟아올라 일순간 구름을 가르고, 하늘 끝에서 터져 나온 찬란한 빛이 넓게 퍼지며 수많은 빛의 화살로 분열된다. 분열된 화살은 지정한 범위를 뒤덮으며 폭우처럼 쏟아져 <span style=\"color:#ffff99\">2.0</span>초 동안 적을 <span style=\"color:#ffff99\">10</span>회 타격하고, 총 <span style=\"color:#ffbb00\">1,351,041,165</span>의 피해를 주며 적을 넘어뜨린다."
+   ]
+  },
+  "2051550": {
+   "name": "제니스 애로우 : 노바",
+   "class": 513,
+   "icon": "hef_skill_01_28",
+   "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/hef_skill/hef_skill_01_28.png",
+   "maxLevel": 1,
+   "cooldown": 300,
+   "subtype": 0,
+   "combat": {
+    "weakPoint": 3,
+    "stagger": 4,
+    "superArmor": 3,
+    "directionalAttack": 0,
+    "counterAttack": 0
+   },
+   "levels": [
+    "화살을 조준하는 동안 과거 인공태양 연구에서 파생된 고출력 에너지 제어 기술로 구현된 거대한 에너지 구체가 등 뒤에 모습을 드러내고, 방출된 막대한 힘이 견착한 화살을 향해 집중되며 제니스 애로우 : 노바를 완성한다. 모든 에너지가 응축되는 순간 주위의 빛마저 사라지듯 어둠이 짙어지고, 극도로 밀집된 에너지 화살을 전방으로 발사한다. 발사된 제니스 애로우 : 노바는 별의 폭발을 연상시키는 찬란한 섬광과 함께 전방 넓은 범위의 적을 <span style=\"color:#ffff99\">1</span>회 타격하고, <span style=\"color:#ffbb00\">1,221,282,583</span>의 피해를 주며 적을 날려버린다."
+   ]
+  }
+ }
+}

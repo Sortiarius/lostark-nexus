@@ -9,6 +9,23 @@ import { getShowcaseGroups, type ShowcaseClass, type ShowcaseGroup } from './sho
 import { img } from './skills';
 
 export const DISCORD_URL = 'https://discord.com/invite/pszZK9pEaf';
+export const REPO_URL = 'https://github.com/Sortiarius/lostark-nexus';
+
+/** Show the Contributors button in the footer. Off for now; flip to bring it back. */
+export const SHOW_CONTRIBUTORS = false;
+
+export interface Contributor {
+  name: string;
+  /** What they worked on, shown under the name, e.g. "Guides". */
+  role?: string;
+  /** Optional profile link (Discord, YouTube, Twitch…). */
+  href?: string;
+}
+
+/** People credited in the footer's Contributors panel, in display order. */
+export const CONTRIBUTORS: Contributor[] = [
+  { name: 'Vanguard', role: 'Site & guides' },
+];
 
 export interface HomeArticle {
   href: string;

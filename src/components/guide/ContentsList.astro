@@ -1,5 +1,6 @@
 ---
 import type { BuildContents } from '../../lib/builds';
+import { headingIconSrc } from '../../lib/headingIcon';
 
 /**
  * Table of contents for every build of a spec; only the active build's sections
@@ -9,17 +10,26 @@ import type { BuildContents } from '../../lib/builds';
 interface Props {
   builds: BuildContents[];
   defaultId?: string;
+  /** Leave out the lone build's title (the side nav heads the list itself). */
+  hideTitle?: boolean;
 }
 
-const { builds, defaultId } = Astro.props;
+const { builds, defaultId, hideTitle = false } = Astro.props;
 const single = builds.length === 1;
+// Icon per section, the same one its heading shows (see <Section>).
+const icons = new Map<string, string | undefined>();
+for (const build of builds) {
+  for (const section of build.sections) {
+    icons.set(section.href, await headingIconSrc(section.title, section.icon));
+  }
+}
 ---
 
 <div class="contents-list">
   {
     builds.map((build) => (
       <div class="contents-build">
-        {single && (
+        {single && !hideTitle && (
           <button
             type="button"
             class:list={['contents-build-title', build.id === defaultId && 'active']}
@@ -38,6 +48,9 @@ const single = builds.length === 1;
               data-section-id={section.id}
               data-section-level={section.level}
             >
+              {icons.get(section.href) && (
+                <img class="contents-icon" src={icons.get(section.href)} alt="" width="16" height="16" loading="lazy" />
+              )}
               {section.title}
             </a>
           ))}

@@ -1,0 +1,481 @@
+---
+/**
+ * Theorycrafting section of the Tracer showcase: each spec in turn, in its own accent. A
+ * spec shows its Ark Grid builds as video tiles (a gameplay loop behind the name and a short
+ * subheading, like the Builds tiles). A tile is also the tab that opens the build's showcase
+ * below: a large clip player, then the description, cores and text. Data: gridBuilds in
+ * src/lib/tracer.ts. Each build's description is passed in from the page as a named slot,
+ * "<spec>-<code>", e.g. <Fragment slot="quasar-protocol-222">…</Fragment>. The "overview"
+ * slot goes above the specs: the community's view on the builds as a whole.
+ */
+import YouTubeClip from './YouTubeClip.astro';
+import LoopVideo from './LoopVideo.astro';
+import { skillIcon } from '../../lib/skills';
+import { builds, gridBuilds } from '../../lib/tracer';
+import { arkGridEntry, arkGridSets, coreTip, coreTipKey } from '../../lib/arkgrid';
+import type { ArkGridCoreTip } from '../../lib/arkTooltip';
+
+const GRADE = 'relic';
+const SLOTS = ['Sun', 'Moon', 'Star'];
+
+/** Tooltip payload for every core shown here. */
+const used: Record<string, ArkGridCoreTip> = {};
+const coresOf = (specId: string, set: number) =>
+  (arkGridSets[`tracer/${specId}`]?.[set] ?? []).map((id, slot) => {
+    const entry = arkGridEntry(id, GRADE);
+    if (!entry) return { slot: SLOTS[slot] };
+    const key = coreTipKey(id, GRADE);
+    used[key] = coreTip(entry, id);
+    return { slot: SLOTS[slot], key, name: entry.name, image: used[key].image };
+  });
+
+/**
+ * HTML from the page's slots, by slot name. Per build "<spec>-<code>": the description, and
+ * "<spec>-<code>-details": the side column below the cores (else placeholder copy).
+ */
+const slotted = new Map<string, string>();
+for (const spec of builds) {
+  for (const build of gridBuilds[spec.id] ?? []) {
+    for (const suffix of ['', '-details']) {
+      const name = `${spec.id}-${build.code}${suffix}`;
+      if (Astro.slots.has(name)) slotted.set(name, await Astro.slots.render(name));
+    }
+  }
+}
+
+const specs = builds.map((spec) => ({
+  ...spec,
+  /** The build open on page load: the one marked default, else the first. */
+  open: Math.max(0, (gridBuilds[spec.id] ?? []).findIndex((build) => build.default)),
+  grid: (gridBuilds[spec.id] ?? []).map((build) => ({
+    ...build,
+    title: `${build.code} ${build.name}`,
+    iconSrc: skillIcon(build.icon),
+    cores: coresOf(spec.id, build.set),
+    description: slotted.get(`${spec.id}-${build.code}`),
+    detailsHtml: slotted.get(`${spec.id}-${build.code}-details`),
+  })),
+}));
+---
+
+<section class="section tracer-section grid-builds" id="theorycrafting">
+  <h2>Theorycrafting</h2>
+  {
+    Astro.slots.has('overview') && (
+      <div class="gb-overview">
+        <slot name="overview" />
+      </div>
+    )
+  }
+
+  {
+    specs.map((spec) => (
+      <div class="gb-spec" id={`theorycrafting-${spec.id}`} style={`--accent: ${spec.accent}`} data-tabs>
+        <h3 class="gb-spec-title">
+          <img src={spec.icon} alt="" width="32" height="32" />
+          {spec.name}
+        </h3>
+        <div class="gb-compare" role="group" aria-label={`${spec.name} builds`}>
+          {spec.grid.map((build, n) => (
+            <button type="button" class="gb-tile" style={`--n: ${n}`} data-tab={String(n)} aria-pressed={n === spec.open ? 'true' : 'false'}>
+              <span class="gb-tile-video">
+                <LoopVideo clip={build.tile} />
+              </span>
+              <span class="gb-tile-label">
+                <img src={build.iconSrc} alt="" width="44" height="44" />
+                <span>
+                  <span class="gb-tile-name">{build.title}</span>
+                  <span class="gb-tile-sub">{build.tagline}</span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {spec.grid.map((build, n) => (
+          <article class="gb-card" style={`--n: ${n}`} id={`theorycrafting-${spec.id}-${build.code}`} data-tab-panel={String(n)} hidden={n !== spec.open}>
+            <div class="gb-text">
+              <h4>
+                <img src={build.iconSrc} alt="" width="36" height="36" />
+                {build.title}
+              </h4>
+
+              {build.description && <p class="gb-summary" set:html={build.description} />}
+
+              <div class="gb-cores">
+                {build.cores.map((core) =>
+                  core.key ? (
+                    <div class="gb-core" data-arktip-id={core.key} data-arktip-kind="core" tabindex="0">
+                      <img src={core.image} alt="" loading="lazy" />
+                      <span>
+                        <small>{core.slot}</small>
+                        {core.name}
+                      </span>
+                    </div>
+                  ) : (
+                    <div class="gb-core" />
+                  )
+                )}
+              </div>
+
+              {build.detailsHtml ? (
+                <div class="gb-slotted" set:html={build.detailsHtml} />
+              ) : (
+                <>
+                  <p>{build.overview}</p>
+
+                  <dl class="gb-details">
+                    {build.details.map((row) => (
+                      <>
+                        <dt>{row.label}</dt>
+                        <dd>{row.value}</dd>
+                      </>
+                    ))}
+                  </dl>
+
+                  <ul>
+                    {build.points.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+
+            <div class="gb-media" data-gb-clips>
+              {build.clips.map((clip, c) => (
+                <div data-gb-clip-panel={String(c)} hidden={c > 0}>
+                  <YouTubeClip clip={clip} />
+                </div>
+              ))}
+              {build.clips.length > 1 && (
+                <div class="gb-clip-picker" role="group" aria-label="Clips">
+                  {build.clips.map((clip, c) => (
+                    <button type="button" data-gb-clip={String(c)} aria-pressed={c === 0 ? 'true' : 'false'}>
+                      {clip.label}
+                      <small>{clip.creator}</small>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+          </article>
+        ))}
+      </div>
+    ))
+  }
+</section>
+
+{
+  Object.keys(used).length > 0 && (
+    <script type="application/json" data-arktip="core" set:html={JSON.stringify(used).replace(/</g, '\\u003c')} />
+  )
+}
+
+<script>
+  import { initArkTooltip } from '../../lib/arkTooltip';
+  import { initTracer } from '../../lib/tracerClient';
+  initArkTooltip();
+  initTracer();
+
+  const root = document.getElementById('theorycrafting');
+
+  /** Put every embed that is no longer visible back to its thumbnail, which stops it. */
+  const accordion = window.matchMedia('(max-width: 900px)');
+  const resetHidden = () => {
+    root?.querySelectorAll<HTMLElement>('[data-yt-button]').forEach((frame) => {
+      if (frame.offsetParent !== null) return;
+      frame.innerHTML = frame.dataset.ytButton!;
+      delete frame.dataset.ytButton;
+    });
+  };
+
+  root?.querySelectorAll<HTMLElement>('[data-gb-clips]').forEach((media) => {
+    const buttons = Array.from(media.querySelectorAll<HTMLButtonElement>('[data-gb-clip]'));
+    const panels = Array.from(media.querySelectorAll<HTMLElement>('[data-gb-clip-panel]'));
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        for (const panel of panels) panel.hidden = panel.dataset.gbClipPanel !== button.dataset.gbClip;
+        resetHidden();
+      });
+    }
+  });
+
+  /**
+   * Links to a build's showcase (#theorycrafting-<spec>-<code>) open its tab first: the panel
+   * is hidden until then, so the browser alone can't scroll to it.
+   */
+  const openBuild = (hash: string, smooth: boolean) => {
+    const card = hash.startsWith('#theorycrafting-') ? document.getElementById(hash.slice(1)) : null;
+    if (!card?.matches('[data-tab-panel]')) return false;
+    const tab = card.closest('[data-tabs]')?.querySelector<HTMLElement>(`[data-tab="${card.dataset.tabPanel}"]`);
+    if (card.hidden) tab?.click();
+    card.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    return true;
+  };
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#theorycrafting-"]');
+    if (link && openBuild(link.hash, true)) {
+      event.preventDefault();
+      history.pushState(null, '', link.hash);
+    }
+  });
+  if (location.hash) openBuild(location.hash, false);
+
+  // build tabs are switched by tracerClient; reset after its handlers ran
+  document.addEventListener('click', (event) => {
+    const tile = (event.target as Element).closest<HTMLElement>('[data-tab]');
+    if (!tile) return;
+    setTimeout(() => {
+      resetHidden();
+      // Accordion layout: closing the card above can push the tile off screen.
+      if (accordion.matches && tile.getBoundingClientRect().top < 0) {
+        tile.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+<style>
+  /* Overview: written in the page, so its contents are styled with :global(). */
+  .gb-overview { margin-bottom: 40px; }
+  .gb-overview :global(.gb-warning) {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border: 1px solid rgba(192, 80, 80, 0.45);
+    border-left: 3px solid var(--red-bright);
+    border-radius: 4px;
+    background: rgba(192, 80, 80, 0.08);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .gb-overview :global(.gb-warning strong) { color: var(--red-bright); }
+  .gb-overview :global(.gb-lead) { margin: 0 0 12px; color: var(--text); line-height: 1.7; }
+  .gb-overview :global(.gb-lead:last-child) { margin-bottom: 0; }
+  /* Build name with its icon, linking down to the build's showcase. */
+  .gb-overview :global(.gb-build-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: -5px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dotted color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  .gb-overview :global(.gb-build-link:hover) { border-bottom-style: solid; }
+  .gb-overview :global(.gb-build-link img) { border-radius: 4px; border: 1px solid var(--accent); }
+
+  .gb-spec + .gb-spec { margin-top: 40px; }
+  .gb-spec-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text-bright);
+  }
+  .gb-spec-title img { border-radius: 50%; border: 1px solid var(--accent); }
+
+  .gb-compare {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gb-tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  /* Dim only the clip on unselected tiles, so the label stays readable. */
+  .gb-tile .gb-tile-video { filter: saturate(0.55) brightness(0.7); transition: filter 0.25s; }
+  .gb-tile:hover .gb-tile-video { filter: saturate(0.85) brightness(0.9); }
+  .gb-tile[aria-pressed='true'] .gb-tile-video { filter: none; }
+  .gb-tile[aria-pressed='true'] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 12px 36px color-mix(in srgb, var(--accent) 28%, transparent);
+    transform: translateY(-2px);
+  }
+  .gb-tile-video { position: absolute; inset: 0; }
+  .gb-tile-label {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 56px 12px 10px;
+    /* Eased fade: solid behind the text, gone by the top of the label. */
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.82) 35%,
+      rgba(0, 0, 0, 0.45) 70%,
+      transparent 100%
+    );
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6);
+  }
+  .gb-tile-label img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  }
+  .gb-tile-name { display: block; font-family: var(--font-display); font-size: 17px; color: var(--white); }
+  .gb-tile-sub { display: block; font-size: 12px; line-height: 1.35; color: rgba(255, 255, 255, 0.78); }
+
+  .gb-card {
+    margin-top: 12px;
+    display: grid;
+    /* One column at every width: text first, then the clip, capped so it does not dominate. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: 8px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--bg2)), var(--bg2));
+  }
+  .gb-card h4 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text-bright);
+  }
+  .gb-card h4 img { border-radius: 6px; }
+  .gb-card p { color: var(--text); line-height: 1.6; margin: 0 0 14px; }
+  .gb-card .gb-summary { color: var(--text-bright); }
+
+  .gb-cores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .gb-core {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.25);
+    font-size: 12px;
+    color: var(--text-bright);
+    cursor: help;
+  }
+  .gb-core img { width: 32px; height: 32px; flex: none; }
+  .gb-core small { display: block; font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .gb-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 0 0 14px;
+    font-size: 13px;
+  }
+  .gb-details dt { color: var(--text-dim); }
+  .gb-details dd { margin: 0; color: var(--text-bright); }
+
+  .gb-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 13px; }
+  .gb-card li::before { content: '◆ '; color: var(--accent); }
+
+  /* Details written in the page (set:html), so styled with :global(). */
+  .gb-slotted :global(p) { color: var(--text); line-height: 1.6; margin: 0 0 14px; }
+  .gb-slotted :global(.gb-details) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 0 0 14px;
+    font-size: 13px;
+  }
+  .gb-slotted :global(.gb-details dt) { color: var(--text-dim); }
+  .gb-slotted :global(.gb-details dd) { margin: 0; color: var(--text-bright); }
+  .gb-slotted > :global(:last-child) { margin-bottom: 0; }
+
+  /* Icon-only chips (engravings, skills): names stay for screen readers, tooltips on hover. */
+  .gb-slotted :global(.gb-details dd) { align-self: center; }
+  .gb-slotted :global(.gb-icons) { display: flex; flex-wrap: wrap; gap: 4px; }
+  .gb-slotted :global(.gb-icons .inline-chip) { padding: 0; margin: 0; background: none; border: 0; }
+  .gb-slotted :global(.gb-icons .inline-chip img) {
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 4px;
+    border: 1px solid var(--border-bright);
+  }
+  .gb-slotted :global(.gb-icons .inline-chip:hover img),
+  .gb-slotted :global(.gb-icons .inline-chip:focus-visible img) { border-color: var(--accent); }
+  /* Either engraving: "A / B" grouped in one slot. */
+  .gb-slotted :global(.gb-alt) {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 4px;
+    border: 1px dashed var(--border-bright);
+    border-radius: 6px;
+  }
+  .gb-slotted :global(.gb-alt > span) { color: var(--text-dim); font-size: 13px; }
+  /* Two setups in one row: each line is a small label, then its icons. */
+  .gb-slotted :global(.gb-or) { color: var(--text-dim); margin: 0 4px; }
+  .gb-slotted :global(.gb-setups) { display: grid; gap: 6px; }
+  .gb-slotted :global(.gb-setup) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .gb-slotted :global(.gb-setup-label) { min-width: 170px; color: var(--text-dim); font-size: 12px; }
+  .gb-slotted :global(.gb-icons .inline-chip b) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gb-clip-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .gb-clip-picker button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-bright);
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .gb-clip-picker small { font-size: 10px; opacity: 0.7; }
+  .gb-clip-picker button[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--text-bright);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .gb-media { width: 100%; max-width: 560px; justify-self: center; }
+
+  /* Mobile and tablet: one tile per row, wider than tall, and the open card sits right under its
+     tile like an accordion. The tile row is flattened into the spec column so tiles and cards can
+     be interleaved by order. */
+  @media (max-width: 900px) {
+    .gb-spec { display: flex; flex-direction: column; gap: 8px; }
+    .gb-spec-title { margin-bottom: 4px; }
+    .gb-compare { display: contents; }
+    .gb-tile { order: calc(var(--n) * 2); aspect-ratio: 21 / 9; scroll-margin-top: 96px; }
+    .gb-card { order: calc(var(--n) * 2 + 1); margin-top: 0; }
+  }
+  @media (max-width: 560px) {
+    .gb-text .gb-cores { grid-template-columns: 1fr; }
+  }
+</style>

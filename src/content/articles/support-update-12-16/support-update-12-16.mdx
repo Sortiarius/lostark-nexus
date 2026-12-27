@@ -27,18 +27,91 @@ heroImage: ./assets/hero.jpg
     The [Crit The Halls](https://www.playlostark.com/en-us/game/releases/crit-the-halls) update brought a large set of changes for supports,
     aimed at increasing the floor of support performance. Brand duration has been buffed across the board, and all supports have had their AP skills reworked.
     <br />
-    Now that a few days have passed, we've had time to test the changes. In general, most of them are QoL, but there is room to run heavier spec builds on much lower investment than used to be possible.
-    <br />
+    Now that a few days have passed, we've had time to test the changes. Most of them are QoL, but most players will benefit from making some slight adjustments to their builds.
+
+
+    <Reveal title={"Quick Changes"} variant={"note"}>
+        - <Class name="Bard" /> - Reallocate your Enlightenment points to put at least 20 points into Spec. You can run 23 Swift for more comfortable gameplay.
+        - <Class name="Paladin" /> - Reallocate your Enlightenment points to put at least 15 points into Spec.
+        - <Class name="Artist" /> - Reallocate your Enlightenment points to put at least 18 points into Spec.
+        - <Class name="Valkyrie" /> - Change your brand to <Skill name="Truth's Decree" /> with Quick Recharge. Change your Enlightenment setup to 26 Swift, 14 Spec.
+
+        If you want a more detailed overview of the changes, you can read below for more details, as well as tables for each level of cooldown gem.
+    </Reveal>
 
     ![Part 2 Ark Passive](./assets/arkpassivenew.webp)
 
-    These changes are clearly intended to be a temporary fix until the full set of changes announced with Part 2 are implemented.
-    The new Ark Passive allows up to 16 points to be allocated into both Swiftness and Specialization, as well as the new Precision stat, whose effect on support buffs is currently unknown.
+    These changes are intended to be temporary until Lost Ark Part Two.
+    The new Ark Passive allows up to 16 points to be allocated into both Swiftness and Specialization, as well as the new stat, which will increase support buffs.
+    We will see the results of these changes on Wednesday, December 23rd.
 
 
 </Section>
 
 <Section id="bard" title="Bard">
+
+    ### Brand Changes
+    - <Skill name="Sound Shock" /> - <Tripod skill="Sound Shock" name="Sacred Shock" /> brand duration increased from 7s => 14s
+    - <Skill name="Stigma" label="Stigma Balls"/> - <Tripod skill="Stigma" name="Brilliant Stigma" /> brand duration increased from 5s => 12s
+    - <Skill name="Note Bundle" /> - <Tripod skill="Note Bundle" name="Sacred Note" /> brand duration increased from 5s => 12s
+    - <Skill name="Rhapsody of Light" /> - <Tripod skill="Rhapsody of Light" name="Note Brand" /> brand duration increased from 5s => 12s (nobody should be using this)
+    - <Skill name="Sonatina" /> - <Tripod skill="Sonatina" name="Note Brand" /> brand duration increased from 10s => 18s
+    - <Skill name="Harp of Rhythm" /> - <Tripod skill="Harp of Rhythm" name="Note Brand" /> brand duration increased from 5s => 12s
+    - <ArkPassive name="Serenade of Branding" /> brand duration increased from 8s => 10s
+
+    Bard has the least amount of changes to its branding options.
+    - <Skill name="Sonatina" /> is still the default option, due to its high meter generation and consistency.
+    - <Skill name="Sound Shock" /> is an option for content with high stagger requirements, but its long animation results in lower overall meter generation.
+
+    ### AP Changes
+
+    <Skill name="Sonic Vibration" /> has been reworked. It no longer constantly re-applies its buff to all the targets within it. Instead, the first time a party member walks into the AoE, they get a buff for the remaining duration of the skill.
+
+    <br />
+
+    This is effectively a huge buff to Bard - previously, if a boss turned or moved out of your buff, it would greatly reduce your AP uptime. Higher Swiftness on Bard was previously recommended to ensure you could fill those gaps with <Skill name="Heavenly Tune" />.
+
+    <br />
+    Bard could already run very high Spec builds thanks to <ArkPassive name="Perfect Harmony" />'s CDR, but these were hard to play and not recommended for most players. With these changes, running higher amounts of spec has become a lot more accessible.
+    <Table maxWidth="600px" center>
+        <TableColumn width="1fr">Gem Levels</TableColumn>
+        <TableColumn width="1.3fr">Minimum Swiftness</TableColumn>
+        <TableColumn width="1.3fr">Comfortable</TableColumn>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 7 Blazing Gem" label="Level 7"/></TableCell>
+            <TableCell>845</TableCell>
+            <TableCell>1045</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 8 Blazing Gem" label="Level 8"/></TableCell>
+            <TableCell>750</TableCell>
+            <TableCell>955</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 9 Blazing Gem" label="Level 9"/></TableCell>
+            <TableCell>650</TableCell>
+            <TableCell>860</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 10 Blazing Gem" label="Level 10"/></TableCell>
+            <TableCell>583</TableCell>
+            <TableCell>760</TableCell>
+        </TableRow>
+    </Table>
+    <br />
+    <Reveal variant="faq" title="Attack Speed">
+        Extremely low swiftness builds will leave you without capping attack speed, which you will likely want to address.
+
+        - You should drop an engraving for <Engraving name="Spirit Absorption" /> to reach the attack speed cap.
+
+        - Use a 5% attack speed feast and the 3% from <Item name="Ealyn's Blessing" /> to .
+
+        Remember that <ArkPassive name="Goddess of Blessings" /> grants you 9% attack speed. You need to be at 131% in town to hit the cap in raid.
+
+        <br />**Minimum Swift to cap out Attack Speed with all buffs:** 583
+    </Reveal>
+    <br />
+    With the AP buff changes, **It's recommended to run at least 20 Spec on most Bard builds, even with Level 7 Gems.** If you are looking for a more comfortable playstyle, 23 Swiftness and 17 Spec is extremely comfortable while not sacrificing much buff uptime.
 
 
 
@@ -51,10 +124,15 @@ heroImage: ./assets/hero.jpg
     - <Skill name="Sword of Justice" /> - <Tripod skill="Sword of Justice" name="Summon Holy Sword" /> brand duration increased from 10s => 18s
     - <Skill name="Holy Explosion" /> - <Tripod skill="Holy Explosion" name="Light's Vestige" /> brand duration increased from 15s => 24s
     - <Skill name="God's Decree" /> - <Tripod skill="God's Decree" name="Brilliant Law" /> brand duration increased from 12s => 20s (nobody should be using this)
-    - <ArkPassive name="Light's Vestige" /> brand duration increased from
+    - <ArkPassive name="Light's Vestige" /> brand duration increased from 8s => 10s
     - <Core name="Sword's Prayer" /> - 14p effect brand duration increased from 5s => 10s
 
-    Due to the increase in brand time for the skill, it is recommended to default to <Skill name="Light Shock" />, only using <Skill name="Holy Explosion" /> if you choose to run <Core name="Prayer of Divine Surge" /> over Sword's Prayer.
+    Due to the increase in brand duration, it now viable to run either <Skill name="Holy Explosion" /> or <Skill name="Light Shock" /> as your primary brand.
+    - <Skill name="Holy Explosion" /> is still an excellent brand option, providing great utility and range.
+    - <Skill name="Light Shock" /> provides more Quick Recharge procs due to a shorter cooldown.
+
+
+
     <br />
     ### AP Changes
 
@@ -62,47 +140,187 @@ heroImage: ./assets/hero.jpg
 
     <br />
     ### High Spec Paladin Build
-    The AP Buff change has opened the door to higher spec paladin builds. Paladin has always had great spec scaling, which we can now take full advantage of.
+    The AP Buff change has opened the door to higher spec Paladin builds. Paladin has always had great spec scaling, which we can now take full advantage of.
 
     <Table maxWidth="600px" center>
       <TableColumn width="1fr">Gem Levels</TableColumn>
       <TableColumn width="1.3fr">Minimum Swiftness</TableColumn>
-      <TableColumn width="1.3fr">Recommended</TableColumn>
+      <TableColumn width="1.3fr">Comfortable</TableColumn>
       <TableRow>
         <TableCell shaded><Item name="Lv. 7 Blazing Gem" label="Level 7"/></TableCell>
-        <TableCell>tbd</TableCell>
-        <TableCell>tbd</TableCell>
+        <TableCell>1259</TableCell>
+        <TableCell>1520</TableCell>
       </TableRow>
       <TableRow>
         <TableCell shaded><Item name="Lv. 8 Blazing Gem" label="Level 8"/></TableCell>
-        <TableCell>tbd</TableCell>
-        <TableCell>tbd</TableCell>
+        <TableCell>1173 </TableCell>
+        <TableCell>1430</TableCell>
       </TableRow>
       <TableRow>
         <TableCell shaded><Item name="Lv. 9 Blazing Gem" label="Level 9"/></TableCell>
-        <TableCell>tbd</TableCell>
-        <TableCell>tbd</TableCell>
+        <TableCell>1083 </TableCell>
+        <TableCell>1315</TableCell>
       </TableRow>
       <TableRow>
         <TableCell shaded><Item name="Lv. 10 Blazing Gem" label="Level 10"/></TableCell>
-        <TableCell>tbd</TableCell>
-        <TableCell>tbd</TableCell>
+        <TableCell>990</TableCell>
+        <TableCell>1100</TableCell>
       </TableRow>
     </Table>
 
     <br />
-    This build will leave you without capping attack speed, which you will likely want to address.
 
-    - You can drop an engraving for <Engraving name="Spirit Absorption" /> to reach the attack speed cap.
+    <Reveal variant="faq" title="Attack Speed">
+        This build will leave you without capping attack speed, which you will likely want to address.
 
-    - If you aren't running super high spec, you can cap out your attack speed with the 5% from an attack speed feast and the 3% from <Item name="Ealyn's Blessing" />. This is achievable at <ArkPassive name="Swiftness" value="21"/> level 21. It's unlikely you will be able to tell the difference on a 50/50 build, which hits 139.4%.
+        - You can drop an engraving for <Engraving name="Spirit Absorption" /> to reach the attack speed cap.
+
+        - If you aren't running super high spec, you can cap out your attack speed with the 5% from an attack speed feast and the 3% from <Item name="Ealyn's Blessing" />. This is achievable at <ArkPassive name="Swiftness" value="21"/> level 21. It's unlikely you will be able to tell the difference on a 50/50 build, which hits 139.4%.
+
+        Remember that <ArkPassive name="Goddess of Blessings" /> grants you 9% attack speed. You need to be at 131% in town to hit the cap in raid.
+    </Reveal>
+
+    <br />
+    It's recommended to start with 15 spec, and slowly reduce your swiftness over time as you get comfortable with the new AP buffs.
+
 
 </Section>
 
 <Section id="artist" title="Artist">
 
+    ### Brand Changes
+    - <Skill name="Stroke: Ink Shower" /> - <Tripod skill="Stroke: Ink Shower" name="Ink Brand" /> brand duration increased from 6s => 12s
+    - <Skill name="Paint: Drawing Orchids" /> - <Tripod skill="Paint: Drawing Orchids" name="Ink Brand" /> brand duration increased from 12s => 18s
+    - <Skill name="Paint: Butterfly Dream" /> - <Tripod skill="Paint: Butterfly Dream" name="Ink Brand" /> brand duration increased from 10s => 18s
+    - <ArkPassive name="Brand Enhancement" /> brand duration increased from 6s => 7s
+
+    <Skill name="Paint: Drawing Orchids" /> still remains the best option for branding.
+
+    ### AP Changes
+
+    <Skill name="Paint: Sun Well" /> has been reworked. It no longer constantly re-applies its buff to all the targets within it. Instead, the first time a party member walks into the AoE, they get a buff for the remaining duration of the skill.
+
+    <br />
+
+    This is effectively a huge buff to Artist - previously, if a boss turned or moved out of your buff, it would greatly reduce your AP uptime. Higher Swiftness on Artist was previously recommended to ensure that you could fill those gaps with <Skill name="Paint: Sunsketch" />.
+
+    <br />
+    Unlike Bard, Artist's <Tripod skill="Paint: Sun Well" name="Quick Prep" /> tripod is on Sun Well instead of Sun Sketch, which changes how the cooldown interacts with <ArkPassive name="Paint: Combat Technique" />'s cooldown reduction.
+
+    <Table maxWidth="600px" center>
+        <TableColumn width="1fr">Gem Levels</TableColumn>
+        <TableColumn width="1.3fr">Minimum Swiftness</TableColumn>
+        <TableColumn width="1.3fr">Comfortable</TableColumn>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 7 Blazing Gem" label="Level 7"/></TableCell>
+            <TableCell>1368</TableCell>
+            <TableCell>1570</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 8 Blazing Gem" label="Level 8"/></TableCell>
+            <TableCell>1285 </TableCell>
+            <TableCell>1480</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 9 Blazing Gem" label="Level 9"/></TableCell>
+            <TableCell>1200 </TableCell>
+            <TableCell>1365</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 10 Blazing Gem" label="Level 10"/></TableCell>
+            <TableCell>1107</TableCell>
+            <TableCell>1250</TableCell>
+        </TableRow>
+    </Table>
+
+    <br />
+
+    <Reveal variant="faq" title="Attack Speed">
+        This build will leave you without capping attack speed, which you will likely want to address.
+
+        - You can drop an engraving for <Engraving name="Spirit Absorption" /> to reach the attack speed cap.
+
+        - If you aren't running super high spec, you can cap out your attack speed with the 5% from an attack speed feast and the 3% from <Item name="Ealyn's Blessing" />. This is achievable at <ArkPassive name="Swiftness" value="21"/> level 21. It's unlikely you will be able to tell the difference on a 50/50 build, which hits 139.4%.
+
+        Remember that <ArkPassive name="Goddess of Blessings" /> grants you 9% attack speed. You need to be at 131% in town to hit the cap in raid.
+    </Reveal>
+
+    <br />
+    With the AP buff changes, It’s recommended to run at least 18 Spec on most Artist builds, even with Level 7 Gems. If you are looking for a more comfortable playstyle, 24 Swiftness and 16 Spec is extremely comfortable while not sacrificing much buff uptime.
+
+
+
 </Section>
 
 <Section id="valkyrie" title="Valkyrie">
 
+    ### Brand Changes
+    - <Skill name="Truth's Decree" /> - <Tripod skill="Truth's Decree" name="Light's Vestige" /> brand duration increased from 5s => 12s
+    - <Skill name="Circle of Truth" /> - <Tripod skill="Circle of Truth" name="Light's Vestige" /> brand duration increased from 10s => 16s
+    - <ArkPassive name="Liberator's Sign" /> brand duration increased from 7s => 8s
+
+    <Skill name="Truth's Decree" /> is recommended as the new default brand due to the long duration buff, though <Skill name="Circle of Truth" /> is still viable as an option if you hate aiming.
+    - <Tripod skill="Truth's Decree" name="Double Shield" /> can be taken over <Tripod skill="Truth's Decree" name="Resonance" /> now, as the lingering duration is much less effective.
+
+    ### AP Changes
+
+    <Skill name="Seraphic Oath" /> and <Skill name="Seraphic Leap" /> have had their cooldowns both set to 30s. Previously, Seraphic Leap had a 36s CD, which limited how much spec you could run before you could no longer get 100% attack buff uptime.
+
+    <br />
+    ### High Spec Valkyrie Build
+    The AP Buff change has opened the door to higher spec Valkyrie builds. Just like Paladin, Valkyrie has always had great spec scaling, which we can now take full advantage of.
+    <br />
+    Due to Valkyrie's <Skill name="Seraphic Leap" /> having a longer cast point than Paladin's <Skill name="Heavenly Blessings" />, you need a little bit more swiftness to cover the animation time.
+
+
+    <Table maxWidth="600px" center>
+        <TableColumn width="1fr">Gem Levels</TableColumn>
+        <TableColumn width="1.3fr">Minimum Swiftness</TableColumn>
+        <TableColumn width="1.3fr">Comfortable</TableColumn>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 7 Blazing Gem" label="Level 7"/></TableCell>
+            <TableCell>1270</TableCell>
+            <TableCell>1540</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 8 Blazing Gem" label="Level 8"/></TableCell>
+            <TableCell>1185 </TableCell>
+            <TableCell>1440</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 9 Blazing Gem" label="Level 9"/></TableCell>
+            <TableCell>1095 </TableCell>
+            <TableCell>1325</TableCell>
+        </TableRow>
+        <TableRow>
+            <TableCell shaded><Item name="Lv. 10 Blazing Gem" label="Level 10"/></TableCell>
+            <TableCell>1002</TableCell>
+            <TableCell>1200</TableCell>
+        </TableRow>
+    </Table>
+
+    <br />
+
+    <Reveal variant="faq" title="Attack Speed">
+        This build will leave you without capping attack speed, which you will likely want to address.
+
+        - You can drop an engraving for <Engraving name="Spirit Absorption" /> to reach the attack speed cap.
+
+        - If you aren't running super high spec, you can cap out your attack speed with the 5% from an attack speed feast and the 3% from <Item name="Ealyn's Blessing" />. This is achievable at <ArkPassive name="Swiftness" value="21"/> level 21. It's unlikely you will be able to tell the difference on a 50/50 build, which hits 139.4%.
+
+        Remember that <ArkPassive name="Goddess of Blessings" /> grants you 9% attack speed. You need to be at 131% in town to hit the cap in raid.
+    </Reveal>
+
+    <br />
+    It's recommended to start with 14 spec, and slowly reduce your swiftness over time as you get comfortable with the new AP buffs.
+
+</Section>
+
+<Section title="Summary" id="summary">
+    **Class Changes:**
+    - All supports have been majorly buffed.
+    - Brand sources have all had their lengths increased.
+    - <Class name="Bard" /> and <Class name="Artist" />'s AP Skills now instantly apply the whole duration instead of refreshing.
+    - <Class name="Paladin" /> and <Class name="Valkyrie" />'s attack buffs have been reworked to share the same cooldown.
+    - All supports can now comfortably run higher spec (see "Quick Changes" above for details).
 </Section>

@@ -1,0 +1,136 @@
+---
+/**
+ * Frame of the Tracer showcase (/tracer/): the layout, the hero slot, the page's own sections
+ * (default slot), then the Skills, Ark Passive and Ark Grid sections, then the end slot.
+ */
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { classOgImage } from '../../lib/ogImage';
+import ArkSpecCores from '../guide/ArkSpecCores.astro';
+import ArkPassivePanel from '../guide/ArkPassivePanel.astro';
+import ArkPassiveBuild from '../guide/ArkPassiveBuild.astro';
+import ArkItem from '../guide/ArkItem.astro';
+import SkillWindow from './SkillWindow.astro';
+import { arkGridClass, builds, passiveSummary, tracer, windowSkills } from '../../lib/tracer';
+
+interface Props {
+  /** Extra class on the page root. */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const skills = windowSkills();
+const [bow, quasar] = builds;
+---
+
+<GuideLayout
+  title={`${tracer.name} – Class Showcase`}
+  description={tracer.tagline}
+  image={classOgImage('tracer', tracer.name)}
+  parent={{ href: '/', label: 'Home' }}
+>
+  <div class:list={['tracer-page', className]}>
+    <slot name="hero" />
+
+    <slot />
+
+    <section class="section tracer-section" id="skills">
+      <h2>Skills</h2>
+      <p class="tracer-note">
+        Names translated; may not be final.
+      </p>
+      <SkillWindow skills={skills} />
+    </section>
+
+    <section class="section tracer-section" id="ark-passive">
+      <h2>Ark Passive</h2>
+      <p class="tracer-note">
+        Names translated; may not be final.
+      </p>
+      <ArkPassivePanel>
+        <ArkPassiveBuild name={bow.name} icon={bow.icon} accent={bow.accent} description={passiveSummary[bow.id]} active>
+          <ArkItem label="Celestial Bow" class="Tracer" />
+          <ArkItem label="Perfect Release" class="Tracer" />
+          <ArkItem label="Repositioning" class="Tracer" />
+          <ArkItem label="Longbow Mastery" class="Tracer" />
+          <ArkItem label="Over Draw" class="Tracer" />
+          <ArkItem label="Target Obsession" class="Tracer" />
+        </ArkPassiveBuild>
+        <ArkPassiveBuild name={quasar.name} icon={quasar.icon} accent={quasar.accent} description={passiveSummary[quasar.id]}>
+          <ArkItem label="Quasar Protocol" class="Tracer" />
+          <ArkItem label="Solar Infusion" class="Tracer" />
+          <ArkItem label="Cross Chain" class="Tracer" />
+          <ArkItem label="Sharp Movement" class="Tracer" />
+          <ArkItem label="Limit Release" class="Tracer" />
+          <ArkItem label="Afterimage Archer" class="Tracer" />
+        </ArkPassiveBuild>
+      </ArkPassivePanel>
+    </section>
+
+    <section class="section tracer-section" id="ark-grid">
+      <h2>Ark Grid</h2>
+      <p class="tracer-note">
+        Names translated; may not be final.
+      </p>
+      <ArkSpecCores classId={arkGridClass.id} extraClasses={[arkGridClass]} />
+    </section>
+
+    <slot name="end" />
+
+    <p class="tracer-credit">
+      KR game data courtesy of Sekwah.
+      <a href="https://ko-fi.com/F2F62CQXWW" target="_blank" rel="noopener">Support him on Ko-fi</a>
+    </p>
+  </div>
+</GuideLayout>
+
+<style is:global>
+  body:has(.tracer-page) { overflow-x: clip; }
+  /* tighter than the site's 48px, to sit close under the data credit */
+  .page-wrap:has(.tracer-page) > .site-footer { margin-top: 24px; }
+  /* Set by the build switch; this is the first build's accent. */
+  .tracer-page { --accent: #e05aa8; }
+  .tracer-page .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tracer-page .bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+  .tracer-credit {
+    /* the site footer sits 24px below (see the global block); match it above */
+    margin: 48px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .tracer-credit a { color: var(--accent, var(--gold)); margin-left: 4px; }
+  .tracer-credit a:hover { text-decoration: underline; }
+  .tracer-note {
+    color: var(--text-dim);
+    font-size: 13px;
+    margin: -8px 0 16px;
+  }
+  .tracer-mark {
+    display: inline-block;
+    font-size: 9px;
+    padding: 1px 3px;
+    border-radius: 2px;
+    background: var(--gold);
+    color: #000;
+    vertical-align: 1px;
+  }
+  .tracer-kicker {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent, var(--gold));
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 12px rgb(0 0 0 / 0.7);
+  }
+</style>

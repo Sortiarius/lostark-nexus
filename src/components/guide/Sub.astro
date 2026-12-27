@@ -1,18 +1,31 @@
 ---
+import { headingIconSrc } from '../../lib/headingIcon';
+
 interface Props {
   /** Anchor id, e.g. "soul-cores" → #soul-cores */
   id: string;
-  /** Heading text, e.g. "Soul Cores" */
+  /** Heading text, e.g. "Soul Cores". A class title ("Bard") also shows that class's icon. */
   title: string;
+  /**
+   * Icon before the heading and in the table of contents: a class ("Paladin"), minimap
+   * icon ("Chaos Dungeon"), skill, engraving, core, ark passive, item, or an image path.
+   * Defaults to the class icon when the title is a class title. `false` shows no icon.
+   * See `src/lib/headingIcon.ts`.
+   */
+  icon?: string | false;
   /** Heading level (3–6), set by `src/lib/build-ids-plugin.mjs` from the nesting depth. */
   level?: string;
 }
 
-const { id, title, level = '3' } = Astro.props;
+const { id, title, icon, level = '3' } = Astro.props;
 const Heading = `h${level}` as 'h3' | 'h4' | 'h5' | 'h6';
+const src = await headingIconSrc(title, icon);
+const size = level === '3' ? 22 : 18;
 ---
 
 <div class="sub-section" id={id}>
-  <Heading>{title}</Heading>
+  <Heading class:list={[src && 'heading-with-icon']}>
+    {src && <img class="heading-icon" src={src} alt="" width={size} height={size} />}{title}
+  </Heading>
   <slot />
 </div>

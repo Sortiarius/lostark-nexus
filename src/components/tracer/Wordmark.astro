@@ -1,0 +1,91 @@
+---
+/**
+ * The stylized TRACER letters from the trailer's end card (without its badge and date line).
+ *
+ * The image is cut out of the trailer (gamedata/tracer/logo), so it is a transparent
+ * WebP rather than a vector. A soft shine sweeps across it now and then, masked to the
+ * logo's own alpha so it only lights the letters.
+ */
+interface Props {
+  class?: string;
+  /** Hide from assistive tech, when the text is given next to it (e.g. inside an h1). */
+  decorative?: boolean;
+}
+
+const { class: className, decorative = false } = Astro.props;
+
+const LOGO = { src: '/images/tracer/tracer-logo-letters.webp', width: 1200, height: 251 };
+---
+
+<span class:list={['tracer-wordmark', className]} style={`--logo: url(${LOGO.src})`}>
+  <img
+    src={LOGO.src}
+    width={LOGO.width}
+    height={LOGO.height}
+    alt={decorative ? '' : 'Tracer'}
+    decoding="async"
+    fetchpriority="high"
+  />
+  <span class="tracer-wordmark-shine" aria-hidden="true"></span>
+</span>
+
+<style>
+  .tracer-wordmark {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    animation: wm-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* A pale backlight, like the end card's teal haze, so the near-black letters read on dark pages. */
+  .tracer-wordmark::before {
+    content: '';
+    position: absolute;
+    inset: -12% -8%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 42% at 50% 55%, rgb(200 225 235 / 0.3), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 50% 55%, rgb(181 108 255 / 0.16), transparent 75%);
+    filter: blur(8px);
+  }
+  .tracer-wordmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.55));
+  }
+  /* A light band crossing the logo, clipped to the logo's own shape. */
+  .tracer-wordmark-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.28) 48%,
+      rgb(255 236 255 / 0.4) 50%,
+      rgb(255 255 255 / 0.28) 52%,
+      transparent 60%
+    );
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    -webkit-mask: var(--logo) center / 100% 100% no-repeat;
+    mask: var(--logo) center / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+    animation: wm-shine 7s ease-in-out 1.2s infinite;
+  }
+  @keyframes wm-in {
+    /* Motion only, never hidden: if the animation starts late the logo is still there. */
+    from { transform: translateY(10px) scale(0.98); }
+    to { transform: none; }
+  }
+  @keyframes wm-shine {
+    0% { background-position: 100% 0; }
+    30%, 100% { background-position: 0% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tracer-wordmark, .tracer-wordmark-shine { animation: none; }
+    .tracer-wordmark-shine { display: none; }
+  }
+</style>

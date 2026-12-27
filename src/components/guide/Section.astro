@@ -1,15 +1,25 @@
 ---
+import { headingIconSrc } from '../../lib/headingIcon';
+
 interface Props {
   /** Anchor id, e.g. "skills" → #skills */
   id: string;
-  /** Heading text, e.g. "Skills" */
+  /** Heading text, e.g. "Skills". A class title ("Bard") also shows that class's icon. */
   title: string;
+  /**
+   * Icon before the heading and in the table of contents: a class ("Paladin"), minimap
+   * icon ("Chaos Dungeon"), skill, engraving, core, ark passive, item, or an image path.
+   * Defaults to the class icon when the title is a class title. `false` shows no icon.
+   * See `src/lib/headingIcon.ts`.
+   */
+  icon?: string | false;
 }
 
-const { id, title } = Astro.props;
+const { id, title, icon } = Astro.props;
+const src = await headingIconSrc(title, icon);
 ---
 
 <div class="section" id={id}>
-  <h2>{title}</h2>
+  <h2>{src && <img class="heading-icon" src={src} alt="" width="28" height="28" />}{title}</h2>
   <slot />
 </div>

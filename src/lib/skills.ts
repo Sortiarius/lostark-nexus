@@ -10,6 +10,8 @@
  */
 import type { ImageMetadata } from 'astro';
 import skillsData from '../data/skills.json';
+// Classes not in the global data yet (Tracer), from the KR client, in English.
+import krSkillsData from '../data/kr/skills.en.json';
 import { combatDetails, type CombatDetail, type SkillCombat } from './skillCombat';
 import { skillSubtypeOf, type SkillSubtype } from './skillSubtype';
 
@@ -47,8 +49,15 @@ const payload = skillsData as unknown as {
   skills: Record<string, SkillEntry>;
 };
 
-export const allSkills = payload.skills;
-export const skillClasses = payload.classes;
+const kr = krSkillsData as unknown as typeof payload;
+
+export const allSkills: Record<string, SkillEntry> = { ...payload.skills, ...kr.skills };
+export const skillClasses: Record<string, string> = { ...payload.classes, ...kr.classes };
+
+/** KR skills whose name a global skill already has (Stand Up, Multishot): reachable by id
+ *  only, so global guides resolve those names as before. */
+const globalNames = new Set(Object.values(payload.skills).map((skill) => skill.name));
+const unnamed = new Set(Object.keys(kr.skills).filter((id) => globalNames.has(kr.skills[id].name)));
 
 const registry: Record<string, Skill> = {
   astaros: { name: 'Astaros', icon: 'skills/astaros.webp' },
@@ -72,6 +81,7 @@ function nameIndex(): Map<string, string[]> {
   if (!index) {
     index = new Map();
     for (const [id, skill] of Object.entries(allSkills)) {
+      if (unnamed.has(id)) continue;
       const list = index.get(skill.name);
       if (list) list.push(id);
       else index.set(skill.name, [id]);
@@ -116,6 +126,10 @@ export interface ResolvedSkill {
  * reported as ambiguous.
  */
 export function resolveSkill(ref: SkillRef): ResolvedSkill {
+  // A numeric skill id reaches skills whose name is shared (KR Multishot vs the global vehicle skill).
+  if (typeof ref === 'string' && /^\d+$/.test(ref) && allSkills[ref]) {
+    return { name: allSkills[ref].name, id: ref, skill: allSkills[ref] };
+  }
   const display = displayNameOf(ref);
   if (!display) return { name: typeof ref === 'string' ? ref : (ref.label ?? '') };
   const { name, quiet } = display;

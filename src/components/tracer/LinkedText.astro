@@ -1,0 +1,24 @@
+---
+/**
+ * Game-text HTML with Tracer's skill names turned into skill chips (icon, name and the
+ * skill's tooltip on hover). See src/lib/skillLinks.ts for what gets linked.
+ *
+ *   <LinkedText html={skill.description} exclude={[skill.name]} />
+ */
+import Skill from '../guide/Skill.astro';
+import { linkSkillNames } from '../../lib/skillLinks';
+import { tracerSkillNames } from '../../lib/tracer';
+
+interface Props {
+  html: string;
+  /** Names not to link, e.g. the skill a description belongs to. */
+  exclude?: string[];
+  /** Skill names to link. Defaults to Tracer's. */
+  names?: string[];
+}
+
+const { html, exclude = [], names = tracerSkillNames } = Astro.props;
+const segments = linkSkillNames(html, names, exclude);
+---
+
+{segments.map((segment) => (segment.type === 'skill' ? <Skill name={segment.name} /> : <Fragment set:html={segment.html} />))}

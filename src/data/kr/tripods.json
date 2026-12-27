@@ -1,0 +1,1104 @@
+{
+ "skills": {
+  "2051040": {
+   "name": "블리츠 샷",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "약점 공략",
+      "icon": "tripod_tier_1_158",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_158.png",
+      "image": null,
+      "effect": "공격에 적중된 적은 <span style=\"color:#ffff99\">12.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     },
+     {
+      "slot": 3,
+      "name": "실버 리차지",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "더블 샷",
+      "icon": "tripod_tier_2_54",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_54.png",
+      "image": null,
+      "effect": "한번에 두발 씩 발사하여 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "쏜살",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "가벼운 발걸음",
+      "icon": "tripod_tier_2_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_11.png",
+      "image": null,
+      "effect": "스킬 사용 후 <span style=\"color:#ffff99\">3.1</span>초간 이동속도가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "예리한 사격",
+      "icon": "tripod_tier_3_4",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_4.png",
+      "image": null,
+      "effect": "치명타 적중률이 <span style=\"color:#99ff99\">58.0%</span> 증가하고, 치명타 피해가 <span style=\"color:#99ff99\">58.0%</span> 증가하며, 폭이 <span style=\"color:#99ff99\">20.0%</span> 늘어난다."
+     },
+     {
+      "slot": 8,
+      "name": "지속 사격",
+      "icon": "tripod_tier_3_8",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_8.png",
+      "image": null,
+      "effect": "재사용 대기시간이 <span style=\"color:#ff9999\">15.0</span>초 늘어나지만, 스킬 시전 중 경직에 면역이 되고 화살을 쏘는 횟수가 <span style=\"color:#ffff99\">3</span>회에서 <span style=\"color:#99ff99\">5</span>회로 증가하며 적에게 주는 피해가 총 <span style=\"color:#99ff99\">444.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051050": {
+   "name": "멀티 샷",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "약육강식",
+      "icon": "tripod_tier_1_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_61.png",
+      "image": null,
+      "effect": "시드 등급 이하의 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">80.0%</span>만큼 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     },
+     {
+      "slot": 3,
+      "name": "추가 화살",
+      "icon": "tripod_tier_1_83",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_83.png",
+      "image": null,
+      "effect": "스택이 가능하게 변경되며, 최대 <span style=\"color:#99ff99\">-5,000</span>회까지 중첩이 가능해진다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "약자 멸시",
+      "icon": "tripod_tier_2_56",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_56.png",
+      "image": null,
+      "effect": "적중한 적 <span style=\"color:#ffff99\">1</span>명 당 재사용 대기시간이 <span style=\"color:#99ff99\">0.4</span>초씩 최대 <span style=\"color:#99ff99\">3.6</span>초까지 감소한다."
+     },
+     {
+      "slot": 5,
+      "name": "약점 포착",
+      "icon": "tripod_tier_2_33",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_33.png",
+      "image": null,
+      "effect": "피격이상 면역인 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">60.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "쏜살",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "화살촉 강화",
+      "icon": "tripod_tier_3_89",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_89.png",
+      "image": null,
+      "effect": "화살촉을 예리하게 다듬어 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "팬텀 애로우",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "더 이상 공격 적중 시 실버 게이지를  획득할 수 없고, 공격 각도가 <span style=\"color:#ff9999\">30.0%</span> 감소하지만,  환영 화살을 같이 발사하여 공격 적중 횟수가 <span style=\"color:#99ff99\">2</span>배 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051060": {
+   "name": "애로우 레인",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "재빠른 손놀림",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     },
+     {
+      "slot": 3,
+      "name": "약육강식",
+      "icon": "tripod_tier_1_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_61.png",
+      "image": null,
+      "effect": "시드 등급 이하의 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">80.0%</span>만큼 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "무거운 타격",
+      "icon": "tripod_tier_2_60",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_60.png",
+      "image": null,
+      "effect": "공격 적중 시 경직 시간이 길어진다."
+     },
+     {
+      "slot": 5,
+      "name": "강화 릴리즈",
+      "icon": "tripod_tier_2_0",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_0.png",
+      "image": null,
+      "effect": "적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "둔화 화살",
+      "icon": "tripod_tier_2_47",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_47.png",
+      "image": null,
+      "effect": "공격 적중 시, 적의 공격속도 및 이동속도를 <span style=\"color:#ffff99\">1.0</span>초간 <span style=\"color:#99ff99\">-50.0%</span> 감소 시킨다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "집중 폭우",
+      "icon": "tripod_tier_3_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_41.png",
+      "image": null,
+      "effect": "공격 범위가 <span style=\"color:#ff9999\">20.0%</span> 감소하지만, 화살이 쏟아져 내리는 속도가 <span style=\"color:#99ff99\">56.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "장대비",
+      "icon": "tripod_tier_3_7",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_7.png",
+      "image": null,
+      "effect": "공격 범위가 <span style=\"color:#99ff99\">20.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051070": {
+   "name": "피어싱 게일",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "약점 화살",
+      "icon": "tripod_tier_1_94",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_94.png",
+      "image": null,
+      "effect": "적에게 주는 피해가 <span style=\"color:#99ff99\">5.0%</span> 증가한다. 대상이 무력화 상태일 경우, 주는 피해가 추가로 <span style=\"color:#99ff99\">20.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "쏜살",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">5.0%</span> 증가한다."
+     },
+     {
+      "slot": 3,
+      "name": "회전력 강화",
+      "icon": "tripod_tier_1_95",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_95.png",
+      "image": null,
+      "effect": "적에게 주는 피해가 <span style=\"color:#99ff99\">5.0%</span> 증가한다. 대상이 보호막이 있을 경우, 주는 피해가 추가로 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "뇌진탕",
+      "icon": "tripod_tier_2_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_69.png",
+      "image": null,
+      "effect": "스킬의 무력화 단계가 [하] 로 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "실버 리차지",
+      "icon": "tripod_tier_2_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_36.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">30.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "팬텀 애로우",
+      "icon": "tripod_tier_2_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_210.png",
+      "image": null,
+      "effect": "더 이상 공격 적중 시 실버 게이지를  획득할 수 없지만,  환영 화살을 같이 발사하여 공격 적중 횟수가 <span style=\"color:#99ff99\">2</span>배 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "웨이브 해일",
+      "icon": "tripod_tier_3_87",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_87.png",
+      "image": null,
+      "effect": "스킬 시전 중 경직에 면역이 되고, 전방 직선 범위를 빠르게 <span style=\"color:#ffff99\">3</span>회 타격하는 공격으로 변경되며 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "폭풍 해일",
+      "icon": "tripod_tier_3_81",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_81.png",
+      "image": null,
+      "effect": "더 이상 화살이 적을 관통하지 않지만, 공격 적중 시 해당 위치에 회오리를 생성해 <span style=\"color:#ffff99\">4</span>회 타격하는 형태로 변경되고, 적에게 주는 피해가 총 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051080": {
+   "name": "퓨실레이드",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "실버 리차지",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "약점 공략",
+      "icon": "tripod_tier_1_158",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_158.png",
+      "image": null,
+      "effect": "공격에 적중된 적은 <span style=\"color:#ffff99\">24.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다."
+     },
+     {
+      "slot": 3,
+      "name": "숙련된 움직임",
+      "icon": "tripod_tier_1_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_41.png",
+      "image": null,
+      "effect": "다른 스킬 사용 중 이 스킬을 사용 시 준비 동작을 생략한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "안정된 사격",
+      "icon": "tripod_tier_2_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_23.png",
+      "image": null,
+      "effect": "스킬 시전 중 경직에 면역이 되며, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "쏜살",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "약점 포착",
+      "icon": "tripod_tier_2_33",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_33.png",
+      "image": null,
+      "effect": "피격이상 면역인 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">60.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "집중 사격",
+      "icon": "tripod_tier_3_8",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_8.png",
+      "image": null,
+      "effect": "한번에 발사하는 화살이 <span style=\"color:#ffff99\">10</span>발에서 <span style=\"color:#99ff99\">15</span>발로 증가하고, 동일한 대상에게 최대 <span style=\"color:#ffff99\">5</span>발의 화살이 꽂히게 변경되며, 적에게 주는 피해가 <span style=\"color:#99ff99\">20.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "일점 사격",
+      "icon": "tripod_tier_3_82",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_82.png",
+      "image": null,
+      "effect": "발사하는 화살이 <span style=\"color:#ffff99\">1</span>발로 변경되고 공격 폭이 <span style=\"color:#ff9999\">30.0%</span> 감소하지만, 공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">112.8%</span> 증가하고, 공격 거리가 <span style=\"color:#99ff99\">6.0m</span> 증가하며, 적에게 주는 피해가 <span style=\"color:#99ff99\">110.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051090": {
+   "name": "백스텝 스캐터",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "실버 리차지",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "재빠른 손놀림",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가한다."
+     },
+     {
+      "slot": 3,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "선제 사격",
+      "icon": "tripod_tier_2_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_41.png",
+      "image": null,
+      "effect": "공격 거리가 <span style=\"color:#ff9999\">6.0m</span> 감소하지만, 공격 각도가 <span style=\"color:#99ff99\">60</span>도 증가하고, 즉시 화살을 발사한 후 백스텝을 진행하는 형태로 변경되며 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "트리플 택티컬 샷",
+      "icon": "tripod_tier_2_39",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_39.png",
+      "image": null,
+      "effect": "공격 거리가 <span style=\"color:#ff9999\">4.0m</span> 감소하지만, 공격 각도가 <span style=\"color:#99ff99\">30</span>도 증가하고, 공중에서 <span style=\"color:#ffff99\">3</span>발을 연속으로 발사하는 형태로 변경되며 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "강화 릴리즈",
+      "icon": "tripod_tier_2_0",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_0.png",
+      "image": null,
+      "effect": "적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "팬텀 애로우",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "더 이상 공격 적중 시 실버 게이지를 획득할 수 없지만, 화살 발사 시 환영 화살이 추가로 발사되어, 공격 적중 횟수가 증가하고 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다.<br><span style=\"color:#ffff99\">선제 사격 :</span> 환영 화살이 동일 범위로 빠르게 흩뿌리듯 발사되어, 공격 적중 횟수가 <span style=\"color:#ffff99\">3</span>회 증가한다.<br><span style=\"color:#ffff99\">트리플 택티컬 샷 :</span> 화살을 발사할 때마다 환영 화살이 동일 범위로 흩뿌려져 공격 적중 횟수가 <span style=\"color:#ffff99\">3</span>회 증가한다.<br><span style=\"color:#ffff99\">강화 릴리즈 :</span> 환영 화살이 동일 범위로 빠르게 흩뿌리듯 발사되어, 공격 적중 횟수가 <span style=\"color:#ffff99\">4</span>회 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "에어 워킹",
+      "icon": "tripod_tier_3_38",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_38.png",
+      "image": null,
+      "effect": "콤보 조작으로 변경된다. 공중 사격 후 추가 조작 시 마우스 방향으로 <span style=\"color:#ffff99\">6.0m</span> 빠르게 이동할 수 있게되며, 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051100": {
+   "name": "애로우 슬램",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "실버 리차지",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "뇌진탕",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "스킬의 무력화 단계가 [상] 으로 증가한다."
+     },
+     {
+      "slot": 3,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "불굴의 사격",
+      "icon": "tripod_tier_2_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_23.png",
+      "image": null,
+      "effect": "공격 사거리가 <span style=\"color:#ffff99\">6.0m</span> 증가하고, 피격이상에 면역되며, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "헤비 애로우",
+      "icon": "tripod_tier_2_211",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_211.png",
+      "image": null,
+      "effect": "화살을 <span style=\"color:#ffff99\">1</span>발 발사하는 형태로 변경된다. 화살이 땅에 박힌 후 <span style=\"color:#ffff99\">1.5</span>초 뒤 더욱 깊이 파고들며 추가 폭발을 일으켜 바닥을 파괴하고, 적을 날려버린다. 부위파괴 레벨이 <span style=\"color:#99ff99\">2</span>만큼 증가하고 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "동시 탄착 사격",
+      "icon": "tripod_tier_2_39",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_39.png",
+      "image": null,
+      "effect": "스킬 사용 즉시 서로 다른 각도로 화살 <span style=\"color:#ffff99\">3</span>발을 발사하여 목표 지점을 동시에 타격하는 형태로 변경되며, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "화살촉 강화",
+      "icon": "tripod_tier_3_89",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_89.png",
+      "image": null,
+      "effect": "화살촉을 예리하게 다듬어 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "쏜살",
+      "icon": "tripod_tier_3_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051110": {
+   "name": "크로스컷",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "실버 리차지",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "재빠른 손놀림",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가한다."
+     },
+     {
+      "slot": 3,
+      "name": "약육강식",
+      "icon": "tripod_tier_1_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_61.png",
+      "image": null,
+      "effect": "시드 등급 이하의 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">80.0%</span>만큼 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "약점 포착",
+      "icon": "tripod_tier_2_33",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_33.png",
+      "image": null,
+      "effect": "피격이상 면역인 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">80.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "블레이드 컷",
+      "icon": "tripod_tier_2_87",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_87.png",
+      "image": null,
+      "effect": "발사 즉시 화살이 빠르게 적을 베고 지나가는 형태로 변경되어 부위파괴 레벨이 <span style=\"color:#99ff99\">1</span>만큼 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "마찰 강화",
+      "icon": "tripod_tier_2_81",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_81.png",
+      "image": null,
+      "effect": "공격 적중 시 실버 게이지 획득량이 <span style=\"color:#ff9999\">-50.0%</span> 감소하지만, 재사용 대기시간이 <span style=\"color:#99ff99\">-4.0</span>초 감소하고, 와이어의 마찰력이 강화되어 스킬 사용 시 와이어가 펼쳐지지 않고, 공격 적중 시 와이어가 서서히 전개되며 해당 범위를 지속적으로 타격하여 <span style=\"color:#ffff99\">6</span>회 피해를 주는 형태로 변경되고, 적에게 주는 피해량이 총 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "와이어 강화",
+      "icon": "tripod_tier_3_53",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_53.png",
+      "image": null,
+      "effect": "더욱 강력한 와이어를 연결하여 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "약자멸시",
+      "icon": "tripod_tier_3_56",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_56.png",
+      "image": null,
+      "effect": "처치한 적 <span style=\"color:#ffff99\">1</span>명당 재사용 대기시간이 <span style=\"color:#99ff99\">3.0</span>초 감소하고, 시드 등급 이하의 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">80.0%</span>만큼 증가한다."
+     }
+    ]
+   }
+  },
+  "2051120": {
+   "name": "트라이 벡터",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "뇌진탕",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "스킬의 무력화 단계가 [상] 으로 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "극한의 집중력",
+      "icon": "tripod_tier_1_24",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_24.png",
+      "image": null,
+      "effect": "스킬 시전 중 받는 피해가 <span style=\"color:#99ff99\">-30.0%</span> 감소한다."
+     },
+     {
+      "slot": 3,
+      "name": "부위 파괴 강화",
+      "icon": "tripod_tier_1_22",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_22.png",
+      "image": null,
+      "effect": "부위 파괴 레벨이 <span style=\"color:#99ff99\">1</span>만큼 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "숙련된 조준",
+      "icon": "tripod_tier_2_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_41.png",
+      "image": null,
+      "effect": "<span style=\"color:#ffff99\">1</span>단계 및 <span style=\"color:#ffff99\">2</span>단계 드로우의 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "헤비 애로우",
+      "icon": "tripod_tier_2_211",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_211.png",
+      "image": null,
+      "effect": "무거운 화살을 발사하여 적에게 주는 피해가 <span style=\"color:#99ff99\">20.0%</span> 증가하고, <span style=\"color:#ffff99\">3</span>단계 드로우 발사 시 화살이 지나간 후 바닥을 파괴하여 추가 피해를 입히고 날려버리며, 적에게 주는 피해가 총 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "명확한 타이밍",
+      "icon": "tripod_tier_2_42",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_42.png",
+      "image": null,
+      "effect": "<span style=\"color:#ffff99\">1</span>단계 드로우의 시전 속도가 <span style=\"color:#ff9999\">-20.0%</span> 감소하고, <span style=\"color:#ffff99\">1</span>단계 및 <span style=\"color:#ffff99\">2</span>단계 드로우의 피해량이 <span style=\"color:#ff9999\">-99.0%</span> 감소하지만, <span style=\"color:#ffff99\">3</span>단계 드로우의 적에게 주는 피해가 <span style=\"color:#99ff99\">52.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "옵티컬 사이트",
+      "icon": "tripod_tier_3_212",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_212.png",
+      "image": null,
+      "effect": "드로우를 진행할 때 여러 개의 광학 조준판이 전개된다. 조준판을 통과한 화살이 강화되어 공격폭이 <span style=\"color:#99ff99\">20.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "프리 드로우",
+      "icon": "tripod_tier_3_27",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_27.png",
+      "image": null,
+      "effect": "방향 전환이 <span style=\"color:#ffff99\">360</span>도 가능하게 변경되고, 방향 전환 속도가 <span style=\"color:#99ff99\">800.0%</span> 증가하며, 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051130": {
+   "name": "스텔라 트레이스",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     },
+     {
+      "slot": 2,
+      "name": "뇌진탕",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "스킬의 무력화 단계가 [상] 으로 증가한다."
+     },
+     {
+      "slot": 3,
+      "name": "극한의 집중력",
+      "icon": "tripod_tier_1_24",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_24.png",
+      "image": null,
+      "effect": "스킬 시전 중 받는 피해가 <span style=\"color:#99ff99\">-30.0%</span> 감소한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "숙련된 조준",
+      "icon": "tripod_tier_2_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_41.png",
+      "image": null,
+      "effect": "<span style=\"color:#ffff99\">1</span>단계 및 <span style=\"color:#ffff99\">2</span>단계 드로우의 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "명확한 타이밍",
+      "icon": "tripod_tier_2_42",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_42.png",
+      "image": null,
+      "effect": "<span style=\"color:#ffff99\">1</span>단계 드로우의 시전 속도가 <span style=\"color:#ff9999\">-20.0%</span> 감소하고, <span style=\"color:#ffff99\">1</span>단계 및 <span style=\"color:#ffff99\">2</span>단계 드로우의 피해량이 <span style=\"color:#ff9999\">-99.0%</span> 감소하지만, <span style=\"color:#ffff99\">3</span>단계 드로우의 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "별빛 역류",
+      "icon": "tripod_tier_2_8",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_8.png",
+      "image": null,
+      "effect": "일반 조작으로 변경되고, 재사용 대기 시간이 <span style=\"color:#99ff99\">-7.0</span>초 감소하며, 전방으로 화살을 발사하는 형태로 변경된다.<br>발사된 화살은 적을 적중 시, 총 <span style=\"color:#ffff99\">7</span>발의 화살로 갈라지며 하늘로 솟아오르고 <span style=\"color:#ffff99\">7</span>회 타격하며, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "팬텀 애로우",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "더 이상 공격 적중 시 실버 게이지를  획득할 수 없지만,  환영 화살을 같이 발사하여 공격 적중 횟수가 <span style=\"color:#99ff99\">2</span>배 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "옵티컬 사이트",
+      "icon": "tripod_tier_3_212",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_212.png",
+      "image": null,
+      "effect": "드로우를 진행할 때 여러 개의 광학 조준판이 전개된다. 조준판을 통과한 화살이 강화되어 공격폭이 <span style=\"color:#99ff99\">20.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다.<br><span style=\"color:#ffff99\">별빛 역류 :</span> 광학 조준판이 즉시 최대 단계로 전개되고, 적을 적중 시 하늘로 솟아오르는 화살의 공격 범위가 <span style=\"color:#99ff99\">20.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051200": {
+   "name": "레조넌스 볼트",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "약점 공략",
+      "icon": "tripod_tier_1_158",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_158.png",
+      "image": null,
+      "effect": "공격에 적중된 적은 <span style=\"color:#ffff99\">14.0</span>초 동안 자신 및 파티원의 치명타 공격에 받는 피해가 <span style=\"color:#99ff99\">8.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "마나 볼트",
+      "icon": "tripod_tier_1_79",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_79.png",
+      "image": null,
+      "effect": "공진이 적중할 때마다 마나를 <span style=\"color:#99ff99\">53.0</span> 회복한다."
+     },
+     {
+      "slot": 3,
+      "name": "재빠른 손놀림",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "시전 속도가 <span style=\"color:#99ff99\">10.0%</span> 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "가벼운 발걸음",
+      "icon": "tripod_tier_2_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_11.png",
+      "image": null,
+      "effect": "스킬 사용 후 <span style=\"color:#ffff99\">3.1</span>초간 이동속도가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "점착 볼트",
+      "icon": "tripod_tier_2_51",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_51.png",
+      "image": null,
+      "effect": "공진 시간이 <span style=\"color:#ffff99\">1.0</span>초 늘어나고 적을 <span style=\"color:#ffff99\">2</span>회 추가 타격하여 적에게 주는 피해가 총 <span style=\"color:#99ff99\">70.8%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "피해 확산",
+      "icon": "tripod_tier_2_7",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_7.png",
+      "image": null,
+      "effect": "지점 조작으로 변경되고, 지정한 위치에 있는 적을 공진으로 지속적으로 총 <span style=\"color:#ffff99\">5</span>회 타격하여 적들을 당겨오며, 적에게 총 <span style=\"color:#99ff99\">40.0%</span> 증가된 피해를 준다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "공명 강화",
+      "icon": "tripod_tier_3_60",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_60.png",
+      "image": null,
+      "effect": "공격 적중 시 경직 시간이 길어지고, 적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "약육강식",
+      "icon": "tripod_tier_3_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_61.png",
+      "image": null,
+      "effect": "시드 등급 이하의 적에게 공격 적중 시 주는 피해가 <span style=\"color:#99ff99\">145.0%</span>만큼 증가한다."
+     }
+    ]
+   }
+  },
+  "2051210": {
+   "name": "볼트 스톰",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     },
+     {
+      "slot": 2,
+      "name": "추가 볼트",
+      "icon": "tripod_tier_1_83",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_83.png",
+      "image": null,
+      "effect": "스택이 가능하게 변경되며, 최대 <span style=\"color:#99ff99\">-10,000</span>회까지 중첩이 가능해진다."
+     },
+     {
+      "slot": 3,
+      "name": "뇌진탕",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "스킬의 무력화 단계가 [중] 으로 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "전략 조준경 부착",
+      "icon": "tripod_tier_2_52",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_52.png",
+      "image": null,
+      "effect": "공격 거리가 <span style=\"color:#99ff99\">27.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "택티컬 스탭",
+      "icon": "tripod_tier_2_38",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_38.png",
+      "image": null,
+      "effect": "콤보 조작으로 변경된다. 첫 번째 조작 시 <span style=\"color:#ffff99\">8.0m</span> 미끄러지듯 빠르게 이동 후 추가 조작 시 볼트를 발사하는 형태로 변경된다."
+     },
+     {
+      "slot": 6,
+      "name": "안정된 사격",
+      "icon": "tripod_tier_2_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_23.png",
+      "image": null,
+      "effect": "스킬 시전 중 경직에 면역이 된다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "쏜살",
+      "icon": "tripod_tier_3_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "강화된 일격",
+      "icon": "tripod_tier_3_0",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_0.png",
+      "image": null,
+      "effect": "적에게 주는 피해가 <span style=\"color:#99ff99\">50.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051220": {
+   "name": "롤링 스파이럴",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "재빠른 손놀림",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "시전 속도가 <span style=\"color:#99ff99\">10.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "충돌 무시",
+      "icon": "tripod_tier_1_12",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_12.png",
+      "image": null,
+      "effect": "이동 중 모험가 및 몬스터와 충돌이 무시된다."
+     },
+     {
+      "slot": 3,
+      "name": "크로스 패링",
+      "icon": "tripod_tier_1_24",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_24.png",
+      "image": null,
+      "effect": "스킬 시전 중 받는 피해가 <span style=\"color:#99ff99\">-30.0%</span> 감소한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "탁월한 기동성",
+      "icon": "tripod_tier_2_10",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_10.png",
+      "image": null,
+      "effect": "최대 이동 가능 거리가 <span style=\"color:#99ff99\">4.0m</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "더블 콤보",
+      "icon": "tripod_tier_2_38",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_38.png",
+      "image": null,
+      "effect": "콤보 조작으로 변경된다. 첫 번째 조작 시 <span style=\"color:#ffff99\">4.0m</span> 이동하며 활로 원형 공격을 가하고, 추가 조작 시 마우스 방향으로 <span style=\"color:#ffff99\">6.0m</span> 이동하며 크로스 보우를 빠르게 회전시켜 볼트를 난사한다."
+     },
+     {
+      "slot": 6,
+      "name": "팬텀 볼트",
+      "icon": "tripod_tier_2_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_210.png",
+      "image": null,
+      "effect": "더 이상 공격 적중 시 실버 게이지를 획득할 수 없지만, 볼트가 발사된 직후 환영 볼트가 발사되어 공격 적중 횟수가 <span style=\"color:#99ff99\">2</span>배 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "불굴의 사격",
+      "icon": "tripod_tier_3_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_23.png",
+      "image": null,
+      "effect": "스킬 시전 중 피격이상에 면역이 된다."
+     },
+     {
+      "slot": 8,
+      "name": "전략 조준경 부착",
+      "icon": "tripod_tier_3_52",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_52.png",
+      "image": null,
+      "effect": "크로스보우의 공격 범위가 <span style=\"color:#99ff99\">20.0%</span> 증가하며, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051230": {
+   "name": "체이싱 볼트",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "마력 조절",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "마나 소모량이 <span style=\"color:#99ff99\">-50.0%</span> 감소한다."
+     },
+     {
+      "slot": 2,
+      "name": "둔화 볼트",
+      "icon": "tripod_tier_1_47",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_47.png",
+      "image": null,
+      "effect": "공격 적중 시, 적의 이동속도를 <span style=\"color:#ffff99\">3.0</span>초간 <span style=\"color:#99ff99\">-50.0%</span> 감소 시킨다."
+     },
+     {
+      "slot": 3,
+      "name": "가벼운 발걸음",
+      "icon": "tripod_tier_1_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_11.png",
+      "image": null,
+      "effect": "스킬 사용 후 <span style=\"color:#ffff99\">2.1</span>초간 이동속도가 <span style=\"color:#99ff99\">24.6%</span> 증가한다."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "활공",
+      "icon": "tripod_tier_2_10",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_10.png",
+      "image": null,
+      "effect": "최대 이동 가능 거리가 <span style=\"color:#99ff99\">3.0m</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     },
+     {
+      "slot": 5,
+      "name": "쏜살",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "스킬 시전 속도가 <span style=\"color:#99ff99\">15.0%</span> 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     },
+     {
+      "slot": 6,
+      "name": "비장의 한 발",
+      "icon": "tripod_tier_2_81",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_81.png",
+      "image": null,
+      "effect": "세 번째 발사되는 볼트가 적중 시 추가 폭발을 일으켜 부위파괴 레벨이 <span style=\"color:#99ff99\">1</span>만큼 증가하고, 적을 넘어뜨린다. 적에게 주는 피해가 총 <span style=\"color:#99ff99\">40.3%</span> 증가한다."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "더블 액션",
+      "icon": "tripod_tier_3_83",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_83.png",
+      "image": null,
+      "effect": "스택이 가능하게 변경되며, 최대 <span style=\"color:#99ff99\">-5,000</span>회까지 중첩이 가능해지고, 적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 8,
+      "name": "팬텀 볼트",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "더 이상 공격 적중 시 실버 게이지를 획득할 수 없지만, 볼트가 발사된 직후 환영 볼트가 발사되어 공격 적중 횟수가 <span style=\"color:#99ff99\">2</span>배 증가하고, 적에게 주는 피해가 <span style=\"color:#99ff99\">40.0%</span> 증가한다."
+     }
+    ]
+   }
+  },
+  "2051500": {
+   "name": "이그니션 드로우",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "플레임 베일",
+      "icon": "ark_passive_hef_10",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_10.png",
+      "image": null,
+      "effect": "적에게 주는 피해가 <span style=\"color:#99ff99\">30.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "플린트 스트라이크",
+      "icon": "ark_passive_hef_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_11.png",
+      "image": null,
+      "effect": "준비 동작이 간소화되고, 화살을 발사 시 즉시 마우스 방향 <span style=\"color:#ffff99\">22.0m</span>를 소각하는 형태로 발사되며, 적에게 주는 피해가 <span style=\"color:#99ff99\">25.0%</span> 증가한다."
+     }
+    ],
+    "2": [],
+    "3": []
+   }
+  },
+  "2051510": {
+   "name": "익시드 배러지",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "데바스테이트",
+      "icon": "ark_passive_hef_12",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_12.png",
+      "image": null,
+      "effect": "마지막에 발사하는 중앙 화살의 피해가 <span style=\"color:#99ff99\">120.0%</span> 증가한다."
+     },
+     {
+      "slot": 2,
+      "name": "팬텀 배러지",
+      "icon": "ark_passive_hef_13",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_13.png",
+      "image": null,
+      "effect": "더 이상 실버 게이지를 획득할 수 없고, 중앙의 화살을 장전하지 않으며 화살을 연속으로 빠르게 발사하는 형태로 변경된다. 화살을 연속 발사하는 동안 이동이 가능해지고, 전방으로 회전하며 발사되는 다수의 화살 공격의 폭이 <span style=\"color:#99ff99\">50.0%</span> 증가한다. 또한 팬텀 애로우가 함께 발사되어 공격 횟수가 <span style=\"color:#99ff99\">2</span>배로 증가하고 각 타격이 적에게 주는 피해가 <span style=\"color:#99ff99\">20.0%</span> 증가한다."
+     }
+    ],
+    "2": [],
+    "3": []
+   }
+  }
+ }
+}

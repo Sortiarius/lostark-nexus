@@ -6,6 +6,8 @@ import buildIdsPlugin from './src/lib/build-ids-plugin.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+  // Absolute URLs (link previews, canonical links) are built from this.
+  site: 'https://makenomistakes.pages.dev',
   markdown: {
     processor: satteri({ mdastPlugins: [buildIdsPlugin] }),
   },

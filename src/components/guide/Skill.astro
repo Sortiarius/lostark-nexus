@@ -3,7 +3,7 @@ import InlineChip from './InlineChip.astro';
 import { resolveSkill, skillIcon, skillTip, skillLevelFrom } from '../../lib/skills';
 
 interface Props {
-  /** Skill name or registry id, e.g. "Death Yard" or "astaros". */
+  /** Skill name, registry id or numeric skill id, e.g. "Death Yard", "astaros" or "2051050". */
   name: string;
   /** Text shown in the chip — defaults to the skill's name. */
   label?: string;

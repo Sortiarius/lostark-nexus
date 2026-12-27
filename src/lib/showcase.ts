@@ -49,6 +49,8 @@ export interface ShowcaseClass {
   baseClass: string;
   /** Class page of the guides; undefined until the class is published. */
   href?: string;
+  /** Small class icon, as in the guide lists. */
+  icon?: string;
   accent: string;
   particles: string;
   art?: string;
@@ -101,6 +103,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
         title: cls.data.title,
         baseClass: cls.data.baseClass,
         href: isPublished(cls) ? `/guides/${cls.id}/` : undefined,
+        icon: cls.data.icon ? img(cls.data.icon) : undefined,
         accent: look?.accent ?? DEFAULT_ACCENT,
         particles: look?.particles ?? 'motes',
         art: cls.data.background ? img(cls.data.background) : undefined,

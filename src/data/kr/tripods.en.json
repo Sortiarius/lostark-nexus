@@ -1,0 +1,1104 @@
+{
+ "skills": {
+  "2051040": {
+   "name": "Blitz Shot",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Target Weak Point",
+      "icon": "tripod_tier_1_158",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_158.png",
+      "image": null,
+      "effect": "Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">12.0</span>s."
+     },
+     {
+      "slot": 2,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Silver Recharge",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "On hit, Silver Gauge gain +<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Double Shot",
+      "icon": "tripod_tier_2_54",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_54.png",
+      "image": null,
+      "effect": "Fire two shots simultaneously. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Quick Pace",
+      "icon": "tripod_tier_2_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_11.png",
+      "image": null,
+      "effect": "On skill use, Move Speed +<span style=\"color:#99ff99\">30.0%</span> for <span style=\"color:#ffff99\">3.1</span>s."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Keen Shot",
+      "icon": "tripod_tier_3_4",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_4.png",
+      "image": null,
+      "effect": "Crit Rate +<span style=\"color:#99ff99\">58.0%</span>. Crit Damage +<span style=\"color:#99ff99\">58.0%</span>. Damage area +<span style=\"color:#99ff99\">20%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Extensive Shooting",
+      "icon": "tripod_tier_3_8",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_8.png",
+      "image": null,
+      "effect": "Cooldown +<span style=\"color:#ff9999\">15.0</span>s, but grants Paralysis Immunity during skill use, arrows fired go from <span style=\"color:#ffff99\">3</span> to <span style=\"color:#99ff99\">5</span>, and total Damage to foes +<span style=\"color:#99ff99\">444.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051050": {
+   "name": "Multishot",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Law of the Jungle",
+      "icon": "tripod_tier_1_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_61.png",
+      "image": null,
+      "effect": "Damage to Challenge or lower foes +<span style=\"color:#99ff99\">80.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Additional Arrow",
+      "icon": "tripod_tier_1_83",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_83.png",
+      "image": null,
+      "effect": "Skill can now stack up to <span style=\"color:#99ff99\">-5,000</span> times."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Prey on the Weak",
+      "icon": "tripod_tier_2_56",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_56.png",
+      "image": null,
+      "effect": "Per hit foe, cooldown is -<span style=\"color:#99ff99\">0.4</span>s up to <span style=\"color:#99ff99\">3.6</span>s."
+     },
+     {
+      "slot": 5,
+      "name": "Weak Point Detection",
+      "icon": "tripod_tier_2_33",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_33.png",
+      "image": null,
+      "effect": "Damage to Push-Immune foes +<span style=\"color:#99ff99\">60.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Enhanced Arrowhead",
+      "icon": "tripod_tier_3_89",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_89.png",
+      "image": null,
+      "effect": "Sharpens the arrowheads. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Phantom Arrow",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge on hit and Attack Angle -<span style=\"color:#ff9999\">30.0%</span>, but phantom arrows fire alongside, hitting <span style=\"color:#99ff99\">2</span>x as many times. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051060": {
+   "name": "Arrow Rain",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Swift Fingers",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "Casting Speed +<span style=\"color:#99ff99\">15.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Law of the Jungle",
+      "icon": "tripod_tier_1_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_61.png",
+      "image": null,
+      "effect": "Damage to Challenge or lower foes +<span style=\"color:#99ff99\">80.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Heavy Strike",
+      "icon": "tripod_tier_2_60",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_60.png",
+      "image": null,
+      "effect": "On hit, increases Paralysis duration."
+     },
+     {
+      "slot": 5,
+      "name": "Enhanced Release",
+      "icon": "tripod_tier_2_0",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_0.png",
+      "image": null,
+      "effect": "Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Slowing Arrow",
+      "icon": "tripod_tier_2_47",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_47.png",
+      "image": null,
+      "effect": "On hit, foe Atk. Speed and Move Speed -<span style=\"color:#99ff99\">50.0%</span> for <span style=\"color:#ffff99\">1.0</span>s."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Focused Downpour",
+      "icon": "tripod_tier_3_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_41.png",
+      "image": null,
+      "effect": "Attack Range -<span style=\"color:#ff9999\">20.0%</span>, but arrows rain down <span style=\"color:#99ff99\">56.0%</span> faster. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Heavy Rain",
+      "icon": "tripod_tier_3_7",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_7.png",
+      "image": null,
+      "effect": "Attack Range +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051070": {
+   "name": "Piercing Gale",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Weak Point Arrow",
+      "icon": "tripod_tier_1_94",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_94.png",
+      "image": null,
+      "effect": "Damage to foes +<span style=\"color:#99ff99\">5.0%</span>, and a further +<span style=\"color:#99ff99\">20.0%</span> against Staggered foes."
+     },
+     {
+      "slot": 2,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">5.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Enhanced Spinning",
+      "icon": "tripod_tier_1_95",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_95.png",
+      "image": null,
+      "effect": "Damage to foes +<span style=\"color:#99ff99\">5.0%</span>, and a further +<span style=\"color:#99ff99\">50.0%</span> against foes with a shield."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Concussion",
+      "icon": "tripod_tier_2_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_69.png",
+      "image": null,
+      "effect": "Increases the skill's Stagger Level to [Low]. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Silver Recharge",
+      "icon": "tripod_tier_2_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_36.png",
+      "image": null,
+      "effect": "On hit, Silver Gauge gain +<span style=\"color:#99ff99\">30.0%</span>. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Phantom Arrow",
+      "icon": "tripod_tier_2_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_210.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge on hit, but phantom arrows fire alongside, hitting <span style=\"color:#99ff99\">2</span>x as many times. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Wave Streak",
+      "icon": "tripod_tier_3_87",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_87.png",
+      "image": null,
+      "effect": "Grants Paralysis Immunity during skill use. Changes to a fast attack that hits a straight line ahead <span style=\"color:#ffff99\">3</span> times. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Storm Surge",
+      "icon": "tripod_tier_3_81",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_81.png",
+      "image": null,
+      "effect": "Arrows no longer pierce foes; instead, on hit they create a whirlwind at that spot that hits <span style=\"color:#ffff99\">4</span> times. Total Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051080": {
+   "name": "Fusillade",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Silver Recharge",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "On hit, Silver Gauge gain +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Target Weak Point",
+      "icon": "tripod_tier_1_158",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_158.png",
+      "image": null,
+      "effect": "Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">24.0</span>s."
+     },
+     {
+      "slot": 3,
+      "name": "Skilled Defender",
+      "icon": "tripod_tier_1_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_41.png",
+      "image": null,
+      "effect": "Skips the preparatory action when used during another skill."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Steady Shot",
+      "icon": "tripod_tier_2_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_23.png",
+      "image": null,
+      "effect": "Grants Paralysis Immunity during skill use. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Weak Point Detection",
+      "icon": "tripod_tier_2_33",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_33.png",
+      "image": null,
+      "effect": "Damage to Push-Immune foes +<span style=\"color:#99ff99\">60.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Focus Shot",
+      "icon": "tripod_tier_3_8",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_8.png",
+      "image": null,
+      "effect": "Arrows fired at once go from <span style=\"color:#ffff99\">10</span> to <span style=\"color:#99ff99\">15</span>, and up to <span style=\"color:#ffff99\">5</span> arrows can hit the same foe. Damage to foes +<span style=\"color:#99ff99\">20.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Pinpoint Shot",
+      "icon": "tripod_tier_3_82",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_82.png",
+      "image": null,
+      "effect": "Fires only <span style=\"color:#ffff99\">1</span> arrow and Attack Width -<span style=\"color:#ff9999\">30.0%</span>, but Silver Gauge gain on hit +<span style=\"color:#99ff99\">112.8%</span>, Attack Range +<span style=\"color:#99ff99\">6.0m</span> and Damage to foes +<span style=\"color:#99ff99\">110.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051090": {
+   "name": "Backstep Scatter",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Silver Recharge",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "On hit, Silver Gauge gain +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Swift Fingers",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "Casting Speed +<span style=\"color:#99ff99\">15.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Preemptive Shot",
+      "icon": "tripod_tier_2_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_41.png",
+      "image": null,
+      "effect": "Attack Range -<span style=\"color:#ff9999\">6.0m</span>, but Attack Angle +<span style=\"color:#99ff99\">60</span>°. Fires the arrows first, then backsteps. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Triple Tactical Shot",
+      "icon": "tripod_tier_2_39",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_39.png",
+      "image": null,
+      "effect": "Attack Range -<span style=\"color:#ff9999\">4.0m</span>, but Attack Angle +<span style=\"color:#99ff99\">30</span>°. Fires <span style=\"color:#ffff99\">3</span> shots in a row in midair. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Enhanced Release",
+      "icon": "tripod_tier_2_0",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_0.png",
+      "image": null,
+      "effect": "Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Phantom Arrow",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge on hit, but phantom arrows fire alongside, adding hits. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>.<br><span style=\"color:#ffff99\">Preemptive Shot:</span> Phantom arrows scatter rapidly over the same area, adding <span style=\"color:#ffff99\">3</span> hits.<br><span style=\"color:#ffff99\">Triple Tactical Shot:</span> Each shot scatters phantom arrows over the same area, adding <span style=\"color:#ffff99\">3</span> hits.<br><span style=\"color:#ffff99\">Enhanced Release:</span> Phantom arrows scatter rapidly over the same area, adding <span style=\"color:#ffff99\">4</span> hits."
+     },
+     {
+      "slot": 8,
+      "name": "Air Walk",
+      "icon": "tripod_tier_3_38",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_38.png",
+      "image": null,
+      "effect": "Changes to Combo Mode. After the midair shot, enter a combo to move <span style=\"color:#ffff99\">6.0m</span> quickly toward the cursor. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051100": {
+   "name": "Arrow Slam",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Silver Recharge",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "On hit, Silver Gauge gain +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Concussion",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "Increases the skill's Stagger Level to [High]."
+     },
+     {
+      "slot": 3,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Indomitable Shot",
+      "icon": "tripod_tier_2_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_23.png",
+      "image": null,
+      "effect": "Attack Range +<span style=\"color:#ffff99\">6.0m</span>. Grants Push Immunity. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Heavy Arrow",
+      "icon": "tripod_tier_2_211",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_211.png",
+      "image": null,
+      "effect": "Fires only <span style=\"color:#ffff99\">1</span> arrow. <span style=\"color:#ffff99\">1.5</span>s after it lands, it burrows deeper and explodes, breaking the ground and knocking foes into the air. Weak Point Lv. +<span style=\"color:#99ff99\">2</span>. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Simultaneous Impact",
+      "icon": "tripod_tier_2_39",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_39.png",
+      "image": null,
+      "effect": "On use, immediately fires <span style=\"color:#ffff99\">3</span> arrows at different angles that strike the target location at the same time. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Enhanced Arrowhead",
+      "icon": "tripod_tier_3_89",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_89.png",
+      "image": null,
+      "effect": "Sharpens the arrowheads. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_3_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051110": {
+   "name": "Crosscut",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Silver Recharge",
+      "icon": "tripod_tier_1_36",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_36.png",
+      "image": null,
+      "effect": "On hit, Silver Gauge gain +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Swift Fingers",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "Casting Speed +<span style=\"color:#99ff99\">15.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Law of the Jungle",
+      "icon": "tripod_tier_1_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_61.png",
+      "image": null,
+      "effect": "Damage to Challenge or lower foes +<span style=\"color:#99ff99\">80.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Weak Point Detection",
+      "icon": "tripod_tier_2_33",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_33.png",
+      "image": null,
+      "effect": "Damage to Push-Immune foes +<span style=\"color:#99ff99\">80.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Blade Cut",
+      "icon": "tripod_tier_2_87",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_87.png",
+      "image": null,
+      "effect": "The arrows now slash through foes the moment they are fired. Weak Point Lv. +<span style=\"color:#99ff99\">1</span>. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Enhanced Friction",
+      "icon": "tripod_tier_2_81",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_81.png",
+      "image": null,
+      "effect": "Silver Gauge gain on hit -<span style=\"color:#ff9999\">50.0%</span>, but Cooldown -<span style=\"color:#99ff99\">4.0</span>s. Stronger friction keeps the wires from spreading on use; instead, on hit they slowly unfold and keep striking the area, dealing <span style=\"color:#ffff99\">6</span> hits. Total Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Reinforced Wire",
+      "icon": "tripod_tier_3_53",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_53.png",
+      "image": null,
+      "effect": "Attaches stronger wires. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Prey on the Weak",
+      "icon": "tripod_tier_3_56",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_56.png",
+      "image": null,
+      "effect": "Cooldown -<span style=\"color:#99ff99\">3.0</span>s per defeated foe. Damage to Challenge or lower foes +<span style=\"color:#99ff99\">80.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051120": {
+   "name": "Tri-Vector",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Concussion",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "Increases the skill's Stagger Level to [High]."
+     },
+     {
+      "slot": 2,
+      "name": "Extreme Focus",
+      "icon": "tripod_tier_1_24",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_24.png",
+      "image": null,
+      "effect": "During skill use, incoming Damage -<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 3,
+      "name": "Weak Point Enhancement",
+      "icon": "tripod_tier_1_22",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_22.png",
+      "image": null,
+      "effect": "Weak Point Lv. +<span style=\"color:#99ff99\">1</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Skilled Aim",
+      "icon": "tripod_tier_2_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_41.png",
+      "image": null,
+      "effect": "Draw Lv. <span style=\"color:#ffff99\">1</span> and <span style=\"color:#ffff99\">2</span> Cast Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Heavy Arrow",
+      "icon": "tripod_tier_2_211",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_211.png",
+      "image": null,
+      "effect": "Fires heavy arrows. Damage to foes +<span style=\"color:#99ff99\">20.0%</span>. A Draw Lv. <span style=\"color:#ffff99\">3</span> shot breaks the ground after the arrows pass, dealing extra damage and knocking foes into the air. Total Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Precise Timing",
+      "icon": "tripod_tier_2_42",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_42.png",
+      "image": null,
+      "effect": "Draw Lv. <span style=\"color:#ffff99\">1</span> Cast Speed -<span style=\"color:#ff9999\">20.0%</span> and Draw Lv. <span style=\"color:#ffff99\">1</span> and <span style=\"color:#ffff99\">2</span> Damage -<span style=\"color:#ff9999\">99.0%</span>, but Draw Lv. <span style=\"color:#ffff99\">3</span> Damage to foes +<span style=\"color:#99ff99\">52.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Optical Sight",
+      "icon": "tripod_tier_3_212",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_212.png",
+      "image": null,
+      "effect": "Several optical sight plates deploy while drawing. Arrows that pass through them are enhanced: Attack Width +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Free Draw",
+      "icon": "tripod_tier_3_27",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_27.png",
+      "image": null,
+      "effect": "Can turn a full <span style=\"color:#ffff99\">360</span>°, and turning speed +<span style=\"color:#99ff99\">800.0%</span>. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051130": {
+   "name": "Stellar Trace",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Concussion",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "Increases the skill's Stagger Level to [High]."
+     },
+     {
+      "slot": 3,
+      "name": "Extreme Focus",
+      "icon": "tripod_tier_1_24",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_24.png",
+      "image": null,
+      "effect": "During skill use, incoming Damage -<span style=\"color:#99ff99\">30.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Skilled Aim",
+      "icon": "tripod_tier_2_41",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_41.png",
+      "image": null,
+      "effect": "Draw Lv. <span style=\"color:#ffff99\">1</span> and <span style=\"color:#ffff99\">2</span> Cast Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Precise Timing",
+      "icon": "tripod_tier_2_42",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_42.png",
+      "image": null,
+      "effect": "Draw Lv. <span style=\"color:#ffff99\">1</span> Cast Speed -<span style=\"color:#ff9999\">20.0%</span> and Draw Lv. <span style=\"color:#ffff99\">1</span> and <span style=\"color:#ffff99\">2</span> Damage -<span style=\"color:#ff9999\">99.0%</span>, but Draw Lv. <span style=\"color:#ffff99\">3</span> Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Starlight Reversal",
+      "icon": "tripod_tier_2_8",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_8.png",
+      "image": null,
+      "effect": "Changes to Normal Mode. Cooldown -<span style=\"color:#99ff99\">7.0</span>s. Fires the arrow straight ahead instead.<br>On hit, the arrow splits into <span style=\"color:#ffff99\">7</span> arrows that soar into the sky, hitting <span style=\"color:#ffff99\">7</span> times. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Phantom Arrow",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge on hit, but phantom arrows fire alongside, hitting <span style=\"color:#99ff99\">2</span>x as many times. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Optical Sight",
+      "icon": "tripod_tier_3_212",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_212.png",
+      "image": null,
+      "effect": "Several optical sight plates deploy while drawing. Arrows that pass through them are enhanced: Attack Width +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>.<br><span style=\"color:#ffff99\">Starlight Reversal:</span> The optical sight plates deploy at the highest stage at once. Attack Range of the arrows soaring into the sky on hit +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051200": {
+   "name": "Resonance Bolt",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Target Weak Point",
+      "icon": "tripod_tier_1_158",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_158.png",
+      "image": null,
+      "effect": "Foes hit take <span style=\"color:#99ff99\">8.0%</span> more damage from Critical Hits by you and your party for <span style=\"color:#ffff99\">14.0</span>s."
+     },
+     {
+      "slot": 2,
+      "name": "Mana Bolt",
+      "icon": "tripod_tier_1_79",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_79.png",
+      "image": null,
+      "effect": "Recovers <span style=\"color:#99ff99\">53.0</span> MP each time the resonance hits."
+     },
+     {
+      "slot": 3,
+      "name": "Swift Fingers",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "Casting Speed +<span style=\"color:#99ff99\">10.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Quick Pace",
+      "icon": "tripod_tier_2_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_11.png",
+      "image": null,
+      "effect": "On skill use, Move Speed +<span style=\"color:#99ff99\">30.0%</span> for <span style=\"color:#ffff99\">3.1</span>s."
+     },
+     {
+      "slot": 5,
+      "name": "Sticky Bolt",
+      "icon": "tripod_tier_2_51",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_51.png",
+      "image": null,
+      "effect": "Resonance lasts <span style=\"color:#ffff99\">1.0</span>s longer and hits <span style=\"color:#ffff99\">2</span> more times. Total Damage to foes +<span style=\"color:#99ff99\">70.8%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Spreading Damage",
+      "icon": "tripod_tier_2_7",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_7.png",
+      "image": null,
+      "effect": "Changes to Point Mode. Resonance at the target location hits foes <span style=\"color:#ffff99\">5</span> times in total, pulling them in. Total Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Enhanced Resonance",
+      "icon": "tripod_tier_3_60",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_60.png",
+      "image": null,
+      "effect": "On hit, increases Paralysis duration. Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Law of the Jungle",
+      "icon": "tripod_tier_3_61",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_61.png",
+      "image": null,
+      "effect": "Damage to Challenge or lower foes +<span style=\"color:#99ff99\">145.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051210": {
+   "name": "Bolt Storm",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Additional Bolt",
+      "icon": "tripod_tier_1_83",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_83.png",
+      "image": null,
+      "effect": "Skill can now stack up to <span style=\"color:#99ff99\">-10,000</span> times."
+     },
+     {
+      "slot": 3,
+      "name": "Concussion",
+      "icon": "tripod_tier_1_69",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_69.png",
+      "image": null,
+      "effect": "Increases the skill's Stagger Level to [Mid]."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Tactical Scope",
+      "icon": "tripod_tier_2_52",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_52.png",
+      "image": null,
+      "effect": "Attack Range +<span style=\"color:#99ff99\">27%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Tactical Step",
+      "icon": "tripod_tier_2_38",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_38.png",
+      "image": null,
+      "effect": "Changes to Combo Mode. The first input slides you <span style=\"color:#ffff99\">8.0m</span> quickly; the next input fires the bolts."
+     },
+     {
+      "slot": 6,
+      "name": "Steady Shot",
+      "icon": "tripod_tier_2_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_23.png",
+      "image": null,
+      "effect": "During skill use, grants Paralysis Immunity."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_3_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Enhanced Strike",
+      "icon": "tripod_tier_3_0",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_0.png",
+      "image": null,
+      "effect": "Damage to foes +<span style=\"color:#99ff99\">50.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051220": {
+   "name": "Rolling Spiral",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Swift Fingers",
+      "icon": "tripod_tier_1_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_6.png",
+      "image": null,
+      "effect": "Casting Speed +<span style=\"color:#99ff99\">10.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Ignore Collision",
+      "icon": "tripod_tier_1_12",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_12.png",
+      "image": null,
+      "effect": "While moving, ignore collision with Adventurers and Monsters."
+     },
+     {
+      "slot": 3,
+      "name": "Cross Parry",
+      "icon": "tripod_tier_1_24",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_24.png",
+      "image": null,
+      "effect": "During skill use, incoming Damage -<span style=\"color:#99ff99\">30.0%</span>."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Excellent Mobility",
+      "icon": "tripod_tier_2_10",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_10.png",
+      "image": null,
+      "effect": "Max movement distance +<span style=\"color:#99ff99\">4.0m</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Double Combo",
+      "icon": "tripod_tier_2_38",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_38.png",
+      "image": null,
+      "effect": "Changes to Combo Mode. The first input moves you <span style=\"color:#ffff99\">4.0m</span> with a circular bow attack; the next moves you <span style=\"color:#ffff99\">6.0m</span> toward the cursor, spinning the crossbow and spraying bolts."
+     },
+     {
+      "slot": 6,
+      "name": "Phantom Bolt",
+      "icon": "tripod_tier_2_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_210.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge on hit, but a phantom bolt fires right after each bolt, hitting <span style=\"color:#99ff99\">2</span>x as many times."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Indomitable Shot",
+      "icon": "tripod_tier_3_23",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_23.png",
+      "image": null,
+      "effect": "On skill use, grants Push Immunity."
+     },
+     {
+      "slot": 8,
+      "name": "Tactical Scope",
+      "icon": "tripod_tier_3_52",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_52.png",
+      "image": null,
+      "effect": "Crossbow Attack Range +<span style=\"color:#99ff99\">20.0%</span>. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051230": {
+   "name": "Chasing Bolt",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Magick Control",
+      "icon": "tripod_tier_1_34",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_34.png",
+      "image": null,
+      "effect": "MP Cost -<span style=\"color:#99ff99\">50.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Slowing Bolt",
+      "icon": "tripod_tier_1_47",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_47.png",
+      "image": null,
+      "effect": "On hit, foe Move Speed -<span style=\"color:#99ff99\">50.0%</span> for <span style=\"color:#ffff99\">3.0</span>s."
+     },
+     {
+      "slot": 3,
+      "name": "Quick Pace",
+      "icon": "tripod_tier_1_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_1_11.png",
+      "image": null,
+      "effect": "On skill use, Move Speed +<span style=\"color:#99ff99\">24.6%</span> for <span style=\"color:#ffff99\">2.1</span>s."
+     }
+    ],
+    "2": [
+     {
+      "slot": 4,
+      "name": "Glide",
+      "icon": "tripod_tier_2_10",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_10.png",
+      "image": null,
+      "effect": "Max movement distance +<span style=\"color:#99ff99\">3.0m</span>. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     },
+     {
+      "slot": 5,
+      "name": "Swift Shot",
+      "icon": "tripod_tier_2_6",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_6.png",
+      "image": null,
+      "effect": "Skill Casting Speed +<span style=\"color:#99ff99\">15.0%</span>. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     },
+     {
+      "slot": 6,
+      "name": "Ace in the Hole",
+      "icon": "tripod_tier_2_81",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_2_81.png",
+      "image": null,
+      "effect": "The third bolt explodes on hit: Weak Point Lv. +<span style=\"color:#99ff99\">1</span>, and foes are knocked down. Total Damage to foes +<span style=\"color:#99ff99\">40.3%</span>."
+     }
+    ],
+    "3": [
+     {
+      "slot": 7,
+      "name": "Double Action",
+      "icon": "tripod_tier_3_83",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_83.png",
+      "image": null,
+      "effect": "The skill can now stack up to <span style=\"color:#99ff99\">-5,000</span> times. Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 8,
+      "name": "Phantom Bolt",
+      "icon": "tripod_tier_3_210",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/tripod_tier/tripod_tier_3_210.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge on hit, but a phantom bolt fires right after each bolt, hitting <span style=\"color:#99ff99\">2</span>x as many times. Damage to foes +<span style=\"color:#99ff99\">40.0%</span>."
+     }
+    ]
+   }
+  },
+  "2051500": {
+   "name": "Ignition Draw",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Flame Veil",
+      "icon": "ark_passive_hef_10",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_10.png",
+      "image": null,
+      "effect": "Damage to foes +<span style=\"color:#99ff99\">30.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Flint Strike",
+      "icon": "ark_passive_hef_11",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_11.png",
+      "image": null,
+      "effect": "Simplifies the preparatory action. The arrow fires at once, incinerating <span style=\"color:#ffff99\">22.0m</span> toward the cursor. Damage to foes +<span style=\"color:#99ff99\">25.0%</span>."
+     }
+    ],
+    "2": [],
+    "3": []
+   }
+  },
+  "2051510": {
+   "name": "Exceed Barrage",
+   "tiers": {
+    "1": [
+     {
+      "slot": 1,
+      "name": "Devastate",
+      "icon": "ark_passive_hef_12",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_12.png",
+      "image": null,
+      "effect": "Damage of the central arrow fired last +<span style=\"color:#99ff99\">120.0%</span>."
+     },
+     {
+      "slot": 2,
+      "name": "Phantom Barrage",
+      "icon": "ark_passive_hef_13",
+      "cdn": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ark_passive_hef/ark_passive_hef_13.png",
+      "image": null,
+      "effect": "Can no longer gain Silver Gauge. No longer loads the central arrow; instead fires arrows rapidly in a row, and you can move while firing. Width of the spinning arrow volley ahead +<span style=\"color:#99ff99\">50.0%</span>. Phantom arrows also fire alongside, hitting <span style=\"color:#99ff99\">2</span>x as many times, and each hit's Damage to foes +<span style=\"color:#99ff99\">20.0%</span>."
+     }
+    ],
+    "2": [],
+    "3": []
+   }
+  }
+ }
+}

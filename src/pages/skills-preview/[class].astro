@@ -1,0 +1,85 @@
+---
+/**
+ * TEMPORARY: the Tracer showcase's skill window for every other class, one page per class
+ * (/skills-preview/<class id>/), to review before it moves into the class pages.
+ *
+ * The skills come from classSkills() in src/lib/classInfo.ts.
+ */
+import { getCollection } from 'astro:content';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import SkillWindow from '../../components/tracer/SkillWindow.astro';
+import { skillClasses } from '../../lib/skills';
+import { classSkills } from '../../lib/classInfo';
+
+export async function getStaticPaths() {
+  // (getStaticPaths is hoisted out of the frontmatter: everything it uses lives in here)
+  const key = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
+  const classes = await getCollection('classes');
+  const codes = new Map(Object.entries(skillClasses).map(([code, name]) => [key(name), Number(code)]));
+  const list = classes
+    .map((entry) => ({ entry, code: codes.get(key(entry.data.title)) }))
+    .filter((c): c is { entry: (typeof classes)[number]; code: number } => c.code !== undefined)
+    .sort((a, b) => a.entry.data.title.localeCompare(b.entry.data.title));
+  const nav = list.map(({ entry }) => ({ id: entry.id, title: entry.data.title, icon: entry.data.icon }));
+  return list.map(({ entry, code }) => ({
+    params: { class: entry.id },
+    props: { code, title: entry.data.title, icon: entry.data.icon, accent: entry.data.showcase?.accent, nav },
+  }));
+}
+
+interface Props {
+  code: number;
+  title: string;
+  icon?: string;
+  accent?: string;
+  nav: { id: string; title: string; icon?: string }[];
+}
+
+const { code, title, icon, accent, nav } = Astro.props;
+
+const { skills, linkNames } = classSkills(code);
+---
+
+<GuideLayout title={`${title} – Skills (preview)`} parent={{ href: '/', label: 'Home' }}>
+  <div class="skills-preview" style={accent ? `--accent: ${accent}` : undefined}>
+    <nav class="sp-nav" aria-label="Classes">
+      {
+        nav.map((c) => (
+          <a href={`/skills-preview/${c.id}/`} aria-current={c.title === title ? 'page' : undefined} title={c.title}>
+            {c.icon && <img src={`/${c.icon}`} alt="" width="24" height="24" />}
+            <span>{c.title}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <section class="section" id="skills">
+      <h2>
+        {icon && <img src={`/${icon}`} alt="" width="32" height="32" />}
+        {title} Skills
+      </h2>
+      <p class="sp-note">Temporary preview · {skills.length} skills</p>
+      <SkillWindow skills={skills} linkNames={linkNames} splitBySubtype />
+    </section>
+  </div>
+</GuideLayout>
+
+<style>
+  .sp-nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 24px; }
+  .sp-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-dim);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .sp-nav a:hover { color: var(--text-bright); background: var(--bg3); }
+  .sp-nav a[aria-current='page'] { color: var(--text-bright); border-color: var(--accent, var(--gold)); }
+  .sp-nav img { width: 24px; height: 24px; }
+  .skills-preview h2 { display: flex; align-items: center; gap: 10px; }
+  .sp-note { color: var(--text-dim); font-size: 13px; margin: -8px 0 16px; }
+</style>

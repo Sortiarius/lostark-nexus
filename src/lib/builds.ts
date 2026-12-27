@@ -5,6 +5,8 @@ export interface BuildSection {
   title: string;
   /** Heading level: 2 for `<Section>`, 3–6 for `<Sub>` by nesting depth. */
   level: number;
+  /** `icon` prop of the section (see `src/lib/headingIcon.ts`), or false for no icon. */
+  icon?: string | false;
 }
 
 /** One entry of the table of contents: a build and its sections. */
@@ -47,6 +49,7 @@ export function buildContents(
       title: section.title,
       href: `#${scopedSectionId(buildId, section.id)}`,
       level: section.level,
+      icon: section.icon,
     })),
   };
 }
