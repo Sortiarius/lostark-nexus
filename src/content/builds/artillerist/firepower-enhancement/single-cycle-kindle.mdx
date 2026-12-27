@@ -1,28 +1,28 @@
 ---
 spec: artillerist/firepower-enhancement
-label: Jumper Kindle
+label: Single Cycle Kindle
 title: Firepower Enhancement Artillerist Guide
 subtitle: Artillerist
 icon: Pressurized Heatbomb
-summary: "Spammy, speedy gameplay with near-permanent push immunity around a Kindle burst. [[core:Jumper]], [[core:Momentous Leap]] and [[core:Auto Lock-On]]."
+summary: "Consistent burst cycle with a simple build and spend playstyle. [[core:Jumper]], [[core:Momentous Leap]] and [[core:Auto Lock-On]]."
 order: 1
-description: Jumper Kindle Firepower Enhancement Artillerist guide with ark grid, ark passives, engravings, skills, gems and rotation.
-lastUpdated: July 18, 2026
+description: Single Cycle Kindle Firepower Enhancement Artillerist guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: December 27, 2026
 showcase:
   signatureSkills: ["Pressurized Heatbomb", "Missile Launcher", "Barrage Attack", "Multi-Rocket Launcher"]
 ---
 
 <Section id="overview" title="Overview">
-Deals damage in human form using normal skills. Ranged <Engraving name="Hit Master" />, tanky, and provides great push and paralysis immunity with high stagger, at the cost of higher investment.
+Deals damage in human form using normal skills. Ranged <Engraving name="Hit Master" /> with constant push immunity and shielding during burst cycle. Tanky, mobile, and speedy with high stagger.
 
-Focuses on the <Skill name="Kindle" /> burst cycle when <Skill name="Missile Launcher" /> (T) and <Skill name="Barrage Attack" /> (Z) are up every 50 seconds. Spammy, speedy gameplay with mobility and near-permanent push immunity, utilizing normal skills outside the Kindle burst. Max attack speed and movement speed with the support <ArkPassive name="Goddess of Blessings" /> ark passive.
+Focuses on <Skill name="Kindle" /> burst every skill rotation that provides 25% normal skill dmg and 35% MP recovery within the 8 second buff.
 
 <Sub id="identity" title="How does my identity work?">
-Artillerist fills a Firepower Meter (left bar) and a Barrage Meter (right bar) by hitting enemies with any skill.
+Artillerist fills a Firepower Meter (left bar) by hitting enemies with normal skills.
 
-- **Firepower Meter:** grants 10% damage per level, up to 30% at level 3. <ArkPassive name="Overheat" /> provides an additional 57% normal skill damage from meter level 1.
-- **<Skill name="Kindle" />:** can be activated at level 3 for 25% normal skill damage and 35% MP recovery for 8 seconds, after which the meter resets.
-- **Barrage mode:** replaced by <Skill name="Barrage Attack" /> when running Firepower Enhancement.
+- **Firepower Meter:** grants 10% damage per level, up to 30% at level 3. <Skill name="Kindle" /> can be activated once meter hits max.
+- **<ArkPassive name="Overheat" /> Buff:** provides an additional 57% normal skill damage once firepower meter reaches at least level 1.
+- **Z skill:** replaced with <Skill name="Barrage Attack" /> when running <ArkPassive name="Firepower Enhancement" />. Base cooldown of 1 minute and does not require meter to be filled before use.
 </Sub>
 </Section>
 
@@ -99,19 +99,20 @@ On hit, foe Defense **-12%**
 - If your crit rate is above 88.67% before <ArkPassive name="Master" />, go <ArkPassive name="Critical" /> instead.
 - Azena's Blessing or food is a requirement, as this is a mana-intensive build.
 - Swap <ArkPassive name="Limit Break" /> points into <ArkPassive name="Illicit Spell" /> if still having mana issues.
-- If choosing to play Jumper Piano (not Kindling), drop <ArkPassive name="Kindle" /> and take <ArkPassive name="Maintain Firepower" value="2/5" /> 2/5 instead.
 </Section>
 
 <Section id="engravings" title="Engravings">
 ### Core Engravings
 
-<Engravings core engravings={['Grudge', 'Adrenaline', 'Raid Captain', 'Keen Blunt Weapon', 'Cursed Doll']} />
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon', 'Raid Captain']} />
 
 <Engraving name="Raid Captain" /> is used because movement speed is capped with the support <ArkPassive name="Goddess of Blessings" /> buff.
 
-### Alternative
+### Pick One
 
-<Engravings engravings={['Hit Master']} />
+<Engravings engravings={['Cursed Doll', 'Mass Increase', 'Hit Master']} />
+
+Atk. Speed and Move Speed feast counteracts most of <Engraving name="Mass Increase" />'s -10% Atk. Speed reduction.
 </Section>
 
 <Section id="skills" title="Skills">
@@ -133,7 +134,7 @@ Main Damage Skill, High Stagger Skill.
 
 </SkillCard>
 
-<SkillCard name="Homing Barrage" level="Lvl 14" tripods="2-3-2" runes={['Bleed@Legendary']}>
+<SkillCard name="Homing Barrage" level="Lvl 13" tripods="2-1-1" runes={['Wealth@Epic']}>
 
 Main Damage Skill, Weak Point Destruction.
 
@@ -149,7 +150,7 @@ Main Damage Skill.
 
 </SkillCard>
 
-<SkillCard name="Summon Turret" level="Lvl 14" tripods="2-1-2" runes={['Poison@Legendary']}>
+<SkillCard name="Summon Turret" level="Lvl 11" tripods="2-1-2" runes={['Poison@Legendary']}>
 
 Secondary Damage Skill.
 
@@ -157,7 +158,7 @@ Secondary Damage Skill.
 
 </SkillCard>
 
-<SkillCard name="Enhanced Shell" level="Lvl 14" tripods="1-1-2" runes={['Quick Recharge@Legendary']}>
+<SkillCard name="Enhanced Shell" level="Lvl 10" tripods="1-1-2" runes={['Bleed@Legendary']}>
 
 Filler Damage Skill, Synergy Application, High Stagger Skill.
 
@@ -166,7 +167,7 @@ Filler Damage Skill, Synergy Application, High Stagger Skill.
 
 </SkillCard>
 
-<SkillCard name="Jump Barrage" level="Lvl 10" tripods="1-3-2" runes={['Focus@Legendary']}>
+<SkillCard name="Jump Barrage" level="Lvl 10" tripods="1-3-2" runes={['Quick Recharge@Legendary']}>
 
 Destiny Activation.
 
@@ -174,14 +175,7 @@ Destiny Activation.
 
 </SkillCard>
 
-<SkillCard name="Forward Barrage" level="Lvl 3" runes={['Quick Recharge@Epic']}>
-
-Counter.
-
-- Low cooldown.
-- Filler skill to spam to reduce the cooldown of <Skill name="Jump Barrage" />.
-
-</SkillCard>
+<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-2-1" runes={['Wealth@Legendary']} />
 </SkillGrid>
 </Sub>
 </Section>
@@ -238,16 +232,25 @@ Main Damage Skill.
 <Section id="rotation" title="Rotation">
 <Rotation>
 <RotationCard
-  phase="Kindle Burst"
+  phase="T+Z Burst Cycle"
   steps={['Summon Turret', 'Jump Barrage', 'Homing Barrage', 'Air Raid', 'Enhanced Shell', 'Kindle', 'Pressurized Heatbomb', 'Barrage Attack', 'Jump Barrage', 'Missile Launcher', 'Multi-Rocket Launcher']}
   highlight={5}
 />
+<RotationCard
+  phase="Rebuild into Standard Burst Cycle"
+  steps={['Summon Turret', 'Enhanced Shell', 'Napalm Shot', 'Jump Barrage', 'Homing Barrage', 'Air Raid', 'Enhanced Shell', 'Kindle', 'Pressurized Heatbomb', 'Summon Turret', 'Jump Barrage', 'Enhanced Shell', 'Multi-Rocket Launcher', 'Summon Turret', 'Enhanced Shell']}
+  highlight={7}
+/>
 </Rotation>
 
-- The burst rotation is used when <Skill name="Missile Launcher" /> (T) and <Skill name="Barrage Attack" /> (Z) are up. You generally cast it all back to back to maximize damage.
-- <Skill name="Pressurized Heatbomb" /> is your primary damage skill. Prioritize casting it over <Skill name="Multi-Rocket Launcher" /> during Destiny activation.
-- <Skill name="Missile Launcher" /> is your highest single cast skill, 2nd in the damage spread.
-- <Skill name="Barrage Attack" /> is the 3rd highest single cast inside the <Skill name="Kindle" /> window.
-- Utilize <Skill name="Multi-Rocket Launcher" />, <Skill name="Homing Barrage" />, and <Skill name="Air Raid" /> for rebuilding FPE meter after <Skill name="Kindle" /> ends.
-- If opting to play Jumper Piano (no Kindle), cast skills as they come up, prioritizing <Skill name="Pressurized Heatbomb" />.
+- T+Z burst cycle fits within the 8 second window, chain cast skills to maximize <Skill name="Kindle" /> buff.
+  - Push immune and shielded the whole rotation.
+  - Press <Skill name="Kindle" /> ASAP after casting <Skill name="Enhanced Shell" />.
+- Rebuilder skills utilize <Skill name="Summon Turret" />, <Skill name="Enhanced Shell" />, <Skill name="Jump Barrage" /> and <Skill name="Homing Barrage" />.
+  - <Skill name="Homing Barrage" /> lands when Firepower meter is at level 2.
+  - Press <Skill name="Kindle" /> ASAP after casting <Skill name="Enhanced Shell" />.
+- Standard burst cycle provides a more forgiving window of the buff to utilize your normal skills.
+  - <Skill name="Air Raid" /> lands once <Skill name="Kindle" /> is pressed after <Skill name="Enhanced Shell" />.
+  - Push immune and shielded the whole rotation.
+- <Skill name="Jump Barrage" /> is your main positioning tool, the second cast inside the <Skill name="Kindle" /> buff window lets you reposition if needed.
 </Section>
