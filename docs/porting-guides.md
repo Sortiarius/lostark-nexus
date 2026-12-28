@@ -115,7 +115,8 @@ Some passives exist in several classes, such as Instant Spell, Unleashed Power, 
 | Arcanist | Ported. Grace of the Empress (Lightstream) and Order of the Emperor (Standard, Spineflower), plus the chaos build. Cards use `ArcanaCard` (`inline` in prose). The FAQ, two rotation images and the DPS images are lost, so they are TODOs. Spineflower's skill is named Dancing of Spineflower in the game data |
 | Slayer | Ported, without Predator 111 and 211 / 222 (not viable) and Punisher 222 (not played). `--check` lists the Predator "Standard" skills as missing |
 | Wardancer, Shadowhunter | On Mokokompendium, do not port |
-| Valkyrie, Artillerist | Complete in the archive |
+| Artillerist | Ported from Mokokompendium, not from the archive. Barrage Enhancement (Bombardier Tank) and Firepower Enhancement (Single Cycle Kindle, called Jumper Kindle on Mokokompendium). The archive's 3-1-3 build, also called Single Cycle Kindle, and its chaos build are not ported, and `--check` lists their skills as missing |
+| Valkyrie | Complete in the archive |
 | Paladin | Blessed Aura is complete, Judgment has no skills |
 | Gunslinger | Peacemaker ported from Mokokompendium, not from the archive (Echoes of the Banquet only, Eye of the Tigress was removed on request). Time to Hunt is empty in both. The archive's chaos build has no tripods and is not ported |
 | Glaivier | No skills for either spec |

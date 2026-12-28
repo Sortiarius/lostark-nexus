@@ -6,7 +6,7 @@ traits:
   - Transformation
   - Armor Destruction
 order: 1
-defaultBuild: placeholder
-incomplete: true
+defaultBuild: single-cycle-kindle
+editors: Oiskiton
 arkPassive: "Firepower Enhancement"
-tagline: "Keeps the Firepower Meter hot and lets your regular heavy weapons carry the fight."
+tagline: "Kindle burst cycles when Missile Launcher (T) and Barrage Attack (Z) are up, with fast, spammy, mobile normal-skill gameplay outside the burst."

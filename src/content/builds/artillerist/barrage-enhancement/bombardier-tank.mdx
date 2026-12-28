@@ -1,0 +1,308 @@
+---
+spec: artillerist/barrage-enhancement
+label: Bombardier Tank
+title: Barrage Enhancement Artillerist Guide
+subtitle: Artillerist
+icon: "Barrage: Focus Fire"
+summary: "All damage goes into turret W, with Q resetting its cooldown. [[core:Bombardier Tank]], [[core:Safehouse]] and [[core:Vanquish]]."
+order: 1
+description: Bombardier Tank Barrage Enhancement Artillerist guide with ark grid, ark passives, engravings, skills, gems and rotation.
+lastUpdated: September 22, 2026
+showcase:
+  signatureSkills: ["Barrage: Focus Fire", "Barrage: Howitzer", "Barrage: Steel Rain", "Homing Barrage"]
+---
+
+<Section id="overview" title="Overview">
+Utilizes normal skills to generate Barrage Meter. Enter Barrage to become stationary and gain push immunity while getting access to three damage skills, a teleport, and a shield. Once those skills are used, exit Barrage mode and use normal skills to rebuild the meter.
+
+Low gem investment, but highly punishing if you miss major meter-generation skills.
+
+<Sub id="identity" title="How does my identity work?">
+Artillerist fills a Firepower Meter (left bar) and a Barrage Meter (right bar) by hitting enemies with any skill.
+
+- **Firepower Meter:** grants 10% damage per level, up to 30% at level 3.
+- **Barrage Meter:** when it is full you can use <Skill name="Enter Barrage Mode" label="Barrage mode" />, transforming your skills into their Barrage-exclusive forms.
+</Sub>
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+<SynergyBox
+  icon="tripods/tripod_tier_1_98.png"
+  label="Defense Reduction"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Summon Turret', name: 'Summon Turret', duration: '6s' },
+    { icon: 'Barrage: Howitzer', name: 'Barrage: Howitzer', duration: '12s' },
+    { icon: 'Barrage: Focus Fire', name: 'Barrage: Focus Fire', duration: '5s' },
+  ]}
+>
+
+On hit, foe Defense **-12%**
+
+</SynergyBox>
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_69.png"
+  label="Stagger"
+  type="Situational Synergy"
+  skills={[
+    { icon: 'Napalm Shot', name: 'Napalm Shot', duration: '4s' },
+  ]}
+>
+
+On explosion hit, Stagger Damage to the foe **+20%**
+
+</SynergyBox>
+
+<NoteBox>
+
+- <Skill name="Summon Turret" />: applied through the <Tripod skill="Summon Turret" name="Armor Destruction" /> tripod.
+- <Skill name="Barrage: Focus Fire" />: only while the <Core name="Bombardier Tank" /> Destiny effect is active.
+- <Skill name="Napalm Shot" />: applied through the <Tripod skill="Napalm Shot" name="Target Focus" /> tripod.
+
+</NoteBox>
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="10/30" />
+      <ArkItem label="Specialization" value="30/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Keen Sense" value="2/2" />
+      <ArkItem label="Limit Break" value="1/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Zealous Smite" value="2/2" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Critical" value="1/1" />
+      <ArkItem label="Master" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Blunt Thorn" value="2/2" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Barrage Enhancement" value="1/1" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Barrage Charge" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Swiftness Barrage" value="1/5" />
+      <ArkItem label="Barrage Output Enhancement" value="3/3" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Positioning System" value="1/5" />
+      <ArkItem label="Summon A.C.T" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Unleashed Power" class="Artillerist" value="5/5" />
+      <ArkItem label="Release Potential" class="Artillerist" value="5/5" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Improved Payload" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+</Section>
+
+<Section id="engravings" title="Engravings">
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon', 'All-Out Attack']} />
+
+### Pick One
+
+<Engraving name="Cursed Doll" /> is recommended.
+
+<Engravings engravings={['Cursed Doll', 'Hit Master']} />
+</Section>
+
+<Section id="skills" title="Skills">
+<Sub id="core-skills" title="Core Skills">
+<SkillGrid>
+<SkillCard name="Homing Barrage" level="Lvl 14" tripods="2-1-2" runes={['Wealth@Rare']}>
+
+Destruction.
+
+- Hardest hitting skill outside of Barrage.
+
+</SkillCard>
+
+<SkillCard name="Air Raid" level="Lvl 14" tripods="2-1-2" runes={['Wealth@Rare']}>
+
+- Pair with <Skill name="Homing Barrage" />.
+
+</SkillCard>
+
+<SkillCard name="Gravity Explosion" level="Lvl 14" tripods="1-3-2" runes={['Wealth@Epic']}>
+
+Destruction.
+
+- Can hold slightly longer in the perfect zone for a couple extra ticks of meter.
+
+</SkillCard>
+
+<SkillCard name="Flamethrower" level="Lvl 14" tripods="3-2-1" runes={['Wealth@Legendary']}>
+
+Highest meter generation skill.
+
+- If running shieldless, drop this to level 10.
+
+</SkillCard>
+
+<SkillCard name="Forward Barrage" level="Lvl 10" tripods="2-1-1" runes={['Wealth@Epic']}>
+
+Counter, Meter Generation.
+
+- Spam often.
+
+</SkillCard>
+
+<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-1-1" runes={['Wealth@Rare']}>
+
+Counter, Stagger, Destruction, Meter Generation.
+
+- Applies the stagger synergy.
+
+</SkillCard>
+
+<SkillCard name="Summon Turret" level="Lvl 10" tripods="3-3-1" runes={['Bleed@Legendary']}>
+
+Synergy Skill.
+
+- Replace <Item name="Bleed" grade="Legendary" /> with <Item name="Purify" grade="Legendary" /> if a cleanse is required.
+- <Item name="Quick Recharge" grade="Legendary" /> is also a good rune option.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+
+<Sub id="pick-one" title="Pick One">
+<SkillGrid>
+<SkillCard name="Energy Field" level="Lvl 10" tripods="3-2-1">
+
+Safe pick option.
+
+- Use to ensure your <Skill name="Flamethrower" /> and <Skill name="Gravity Explosion" /> don't get canceled.
+- Push immunity for 10 seconds.
+
+</SkillCard>
+
+<SkillCard name="Pressurized Heatbomb" level="Lvl 14" tripods="3-2-2">
+
+Movement ability, Destruction, Meter Generation.
+
+- If running this skill, drop the cooldown gem for <Skill name="Forward Barrage" />.
+
+</SkillCard>
+</SkillGrid>
+</Sub>
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+<SkillGrid>
+<SkillCard name="Barrage: Steel Rain" level="T Skill">
+
+- Can only be used in Barrage; delayed impact upon use.
+
+</SkillCard>
+
+<SkillCard name="Missile Barrage" level="Awakening / Hyper Awakening: A.C.O.M. Bombardment Support">
+
+Meter Generation.
+
+- Fills your Barrage Meter from zero to 100%.
+- Missiles take a few seconds to land, so place them accordingly.
+
+</SkillCard>
+</SkillGrid>
+</Section>
+
+<Section id="gems" title="Gems">
+<GemRow type="dmg" title="Damage Gems" steps={['Enter Barrage Mode', 'Homing Barrage', 'Air Raid', 'Gravity Explosion', 'Pressurized Heatbomb']}>
+
+The first gem is the Barrage Skill gem. The <Skill name="Pressurized Heatbomb" /> gem is only needed if you run the skill.
+
+</GemRow>
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Energy Field', { skill: 'Gravity Explosion', sep: '>' }, { skill: 'Flamethrower', sep: '>' }, { skill: 'Homing Barrage', sep: '>' }, { skill: 'Air Raid', sep: '>' }, { skill: 'Napalm Shot', sep: '>' }, { skill: 'Forward Barrage', sep: '>' }, { skill: 'Pressurized Heatbomb', sep: '>' }]}>
+
+If you run <Skill name="Pressurized Heatbomb" />, drop the cooldown gem for <Skill name="Forward Barrage" />.
+
+</GemRow>
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Bombardier Tank' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Safehouse' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Vanquish' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** 17 in all three Order cores.
+
+Damage is all into turret W (<Skill name="Barrage: Focus Fire" />), with Q (<Skill name="Barrage: Howitzer" />) providing a cooldown reset for W. Extended chair time, so make good use of the turret teleport (<Skill name="Barrage: Location Transmission" />) to maintain W uptime if the boss repositions.
+
+Chaos core alternatives:
+
+- **Sun:** <Core name="Swift Attack" />
+
+</NoteBox>
+</ArkCores>
+{/* TODO (editor): the Mokokompendium guide gives no core priority for this build. */}
+</Section>
+
+<Section id="rotation" title="Rotation">
+<Rotation>
+<RotationCard
+  phase="Meter Gen"
+  steps={['Summon Turret', 'Summon Turret', 'Flamethrower', 'Gravity Explosion', 'Forward Barrage', 'Homing Barrage', 'Air Raid', 'Napalm Shot', 'Enter Barrage Mode']}
+  highlight="last"
+/>
+<RotationCard
+  phase="Burst"
+  steps={['Enter Barrage Mode', 'Barrage: Impregnability', 'Barrage: Steel Rain', 'Barrage: Focus Fire', 'Barrage: Howitzer', 'Barrage: Focus Fire', 'Barrage: Energy Cannon']}
+/>
+</Rotation>
+
+- Use <Skill name="Barrage: Focus Fire" /> always before <Skill name="Barrage: Howitzer" />.
+- Don't let <Skill name="Flamethrower" /> and <Skill name="Gravity Explosion" /> get canceled.
+- Build Barrage Meter with your normal skills, then dump it in Barrage mode.
+- Use <Skill name="Barrage: Location Transmission" /> to reposition during Barrage mode, such as entering support buffs.
+- Always try to pair <Skill name="Flamethrower" /> + <Skill name="Gravity Explosion" /> and <Skill name="Homing Barrage" /> + <Skill name="Air Raid" /> together.
+- Your rotation will de-sync no matter what. Spam <Skill name="Forward Barrage" /> during downtime.
+</Section>
+
+<Section id="dps" title="DPS Distribution">
+<DpsDistribution
+  height={360}
+  data={[
+    { label: 'Barrage: Focus Fire', value: 43.4, color: '#d9652b' },
+    { label: 'Barrage: Steel Rain', value: 24.1, color: '#f0b13c' },
+    { label: 'Barrage: Energy Cannon', value: 7.3, color: '#3f7fd0' },
+    { label: 'Barrage: A.C.T', value: 5.6, color: '#5fc4c0' },
+    { label: 'Barrage: Howitzer', value: 4.5, color: '#8e5fd0' },
+    { label: 'Homing Barrage', value: 3.1, color: '#c04f9a' },
+    { label: 'Air Raid', value: 3.0, color: '#7ab0e4' },
+    { label: 'Gravity Explosion', value: 2.4, color: '#368898' },
+    { label: 'Flamethrower', value: 1.6, color: '#b48ae6' },
+    { label: 'Missile Barrage', value: 1.6, color: '#8fbf5a' },
+    { label: 'Other', value: 3.4, color: '#5a6078' },
+  ]}
+/>
+</Section>
