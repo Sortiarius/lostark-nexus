@@ -1,0 +1,415 @@
+---
+/**
+ * Content creators (`/creators/`): one card per entry in `src/content/creators.json`.
+ * Filters by language (English by default) and class sit in a panel behind the
+ * Filters button. Classes toggle on and off, and a creator shows when they have any
+ * of the classes that are on. Creators with no classes only show while no
+ * class is on.
+ */
+import GuideLayout from '../layouts/GuideLayout.astro';
+import CreatorCard from '../components/creators/CreatorCard.astro';
+import { CREATOR_LANGUAGES, getCreatorClassGroups, getCreators } from '../lib/creators';
+import { DEFAULT_CREATOR_LANGUAGE } from '../lib/creatorOptions';
+
+const [creators, classGroups] = await Promise.all([getCreators(), getCreatorClassGroups()]);
+const languages = Object.entries(CREATOR_LANGUAGES);
+/** The creator list on GitHub, for people who want to add themselves. */
+const LIST_URL = 'https://github.com/Sortiarius/lostark-nexus/blob/master/src/content/creators.json';
+const shownByDefault = creators.filter((c) => c.language === DEFAULT_CREATOR_LANGUAGE).length;
+const plural = (n: number) => `${n} creator${n === 1 ? '' : 's'}`;
+---
+
+<GuideLayout
+  title="Content Creators"
+  description="Lost Ark streamers and video makers from the Nexus community, by class and language."
+  parent={{ href: '/', label: 'Home' }}
+>
+  <div class="creators-page" data-creators data-default-language={DEFAULT_CREATOR_LANGUAGE}>
+    <header class="creators-intro">
+      <p class="creators-kicker">Community</p>
+      <h1 class="creators-title">Content Creators</h1>
+      <p class="creators-lede">
+        Lost Ark players who create guides or record gameplay for their classes.
+      </p>
+      <p class="creators-lede">
+        <em>Not on the list?</em> There are a ton of great content creators who we just aren't aware of yet.
+        If you know of any, please add them <a
+          href={LIST_URL} target="_blank" rel="noopener noreferrer">to this list</a>.
+      </p>
+    </header>
+
+    <div class="creators-bar">
+      <p class="creators-status" data-status aria-live="polite">
+        {plural(shownByDefault)} · {CREATOR_LANGUAGES[DEFAULT_CREATOR_LANGUAGE]}
+      </p>
+      <button type="button" class="creators-toggle" data-toggle aria-expanded="false" aria-controls="creators-filters">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        Filters
+        <span class="creators-count" data-count hidden></span>
+        <svg class="creators-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="creators-filters" id="creators-filters" data-filters hidden>
+      <div class="creators-filter-row" role="group" aria-labelledby="creators-language-label">
+        <span class="creators-filter-label" id="creators-language-label">Language</span>
+        <div class="creators-pills">
+          {
+            languages.map(([id, label]) => (
+              <button type="button" class="creators-pill" data-language={id} aria-pressed={String(id === DEFAULT_CREATOR_LANGUAGE)}>
+                {label}
+              </button>
+            ))
+          }
+          <button type="button" class="creators-pill" data-language="all" aria-pressed="false">All languages</button>
+        </div>
+      </div>
+      <div class="creators-filter-row" role="group" aria-labelledby="creators-class-label">
+        <span class="creators-filter-label" id="creators-class-label">Class</span>
+        <div class="creators-classes">
+          <button type="button" class="creators-class creators-class-all" data-class="" aria-pressed="true">All</button>
+          {
+            classGroups.map((group) => (
+              <>
+                <span class="creators-sep" aria-hidden="true" />
+                {group.classes.map((cls) => (
+                  <button
+                    type="button"
+                    class="creators-class"
+                    data-class={cls.id}
+                    data-title={cls.title}
+                    aria-pressed="false"
+                    aria-label={cls.title}
+                    title={cls.title}
+                  >
+                    <span class="creators-class-emblem" style={`--src: url(${cls.emblem})`} />
+                  </button>
+                ))}
+              </>
+            ))
+          }
+        </div>
+      </div>
+      <div class="creators-filter-foot">
+        <button type="button" class="creators-reset" data-reset>Reset filters</button>
+      </div>
+    </div>
+
+    <div class="creators-grid">
+      {creators.map((creator) => <CreatorCard creator={creator} hidden={creator.language !== DEFAULT_CREATOR_LANGUAGE} />)}
+    </div>
+    <p class="creators-empty" data-empty hidden={shownByDefault > 0}>No creators match these filters yet.</p>
+  </div>
+</GuideLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-creators]');
+  if (root) {
+    const defaultLanguage = root.dataset.defaultLanguage ?? 'en';
+    const languageNames = new Map(
+      [...root.querySelectorAll<HTMLElement>('[data-language]:not([data-creator])')].map((b) => [b.dataset.language!, b.textContent!.trim()]),
+    );
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const panel = root.querySelector<HTMLElement>('[data-filters]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-creator]')];
+    const languageButtons = [...panel.querySelectorAll<HTMLButtonElement>('[data-language]')];
+    const classButtons = [...panel.querySelectorAll<HTMLButtonElement>('[data-class]')];
+
+    let language = defaultLanguage;
+    /** Classes that are on. Empty: no class filter. */
+    const selected = new Set<string>();
+
+    const render = () => {
+      let shown = 0;
+      for (const card of cards) {
+        const classes = card.dataset.classes ? card.dataset.classes.split(' ') : [];
+        const visible =
+          (language === 'all' || card.dataset.language === language) &&
+          (selected.size === 0 || classes.some((id) => selected.has(id)));
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+      languageButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.language === language)));
+      classButtons.forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.class ? selected.has(b.dataset.class) : selected.size === 0)),
+      );
+
+      const active = Number(language !== defaultLanguage) + selected.size;
+      count.hidden = active === 0;
+      count.textContent = String(active);
+      const titles = classButtons.filter((b) => selected.has(b.dataset.class!)).map((b) => b.dataset.title!);
+      const classText = titles.length > 2 ? `${titles.length} classes` : titles.join(' or ');
+      status.textContent = [`${shown} creator${shown === 1 ? '' : 's'}`, languageNames.get(language)?.replace('All languages', 'all languages'), classText]
+        .filter(Boolean)
+        .join(' · ');
+      empty.hidden = shown > 0;
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    });
+    languageButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        language = b.dataset.language!;
+        render();
+      }),
+    );
+    classButtons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.class!;
+        // "All" turns every class off; a class button toggles itself.
+        if (!id) selected.clear();
+        else if (selected.has(id)) selected.delete(id);
+        else selected.add(id);
+        render();
+      }),
+    );
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      language = defaultLanguage;
+      selected.clear();
+      render();
+    });
+  }
+</script>
+
+<style>
+  .creators-page {
+    padding: 48px 0 24px;
+  }
+  .creators-kicker {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .creators-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+  }
+  .creators-title::after {
+    content: none;
+  }
+  .creators-lede {
+    max-width: 640px;
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .creators-lede em {
+    color: var(--text-bright);
+  }
+  .creators-lede a {
+    color: var(--gold);
+  }
+
+  .creators-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 32px 0 14px;
+  }
+  .creators-status {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .creators-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    color: var(--text-bright);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .creators-toggle:hover,
+  .creators-toggle[aria-expanded='true'] {
+    border-color: var(--gold-dim);
+  }
+  .creators-count {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #17130b;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .creators-count[hidden] {
+    display: none;
+  }
+  .creators-chevron {
+    transition: transform 0.2s;
+  }
+  .creators-toggle[aria-expanded='true'] .creators-chevron {
+    transform: rotate(180deg);
+  }
+
+  .creators-filters {
+    display: grid;
+    gap: 18px;
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg2);
+  }
+  .creators-filters[hidden] {
+    display: none;
+  }
+  .creators-filter-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: start;
+    gap: 12px;
+  }
+  .creators-filter-label {
+    padding-top: 8px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .creators-pills,
+  .creators-classes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .creators-pill {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg3);
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .creators-pill:hover {
+    border-color: var(--border-bright);
+    color: var(--text-bright);
+  }
+  .creators-pill[aria-pressed='true'] {
+    border-color: var(--gold-dim);
+    background: var(--gold-glow);
+    color: var(--gold);
+  }
+  .creators-class {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg3);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .creators-class-all {
+    width: auto;
+    padding: 0 14px;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 13px;
+  }
+  .creators-class-emblem {
+    width: 22px;
+    height: 22px;
+    background: var(--text-dim);
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+    transition: background 0.15s;
+  }
+  .creators-class:hover .creators-class-emblem,
+  .creators-class[aria-pressed='true'] .creators-class-emblem {
+    background: var(--gold);
+  }
+  .creators-class[aria-pressed='true'] {
+    border-color: var(--gold-dim);
+    background: var(--gold-glow);
+    color: var(--gold);
+  }
+  .creators-sep {
+    width: 1px;
+    margin: 6px 4px;
+    background: var(--border);
+  }
+  .creators-filter-foot {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .creators-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .creators-reset:hover {
+    color: var(--gold);
+  }
+
+  .creators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+  .creators-empty {
+    padding: 40px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .creators-empty[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .creators-page {
+      padding-top: 32px;
+    }
+    .creators-filter-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .creators-filter-label {
+      padding-top: 0;
+    }
+    .creators-sep {
+      display: none;
+    }
+  }
+</style>

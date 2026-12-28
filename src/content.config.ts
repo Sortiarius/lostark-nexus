@@ -1,7 +1,8 @@
-import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { defineCollection, reference, z } from 'astro:content';
+import { file, glob } from 'astro/loaders';
 import { baseClasses } from './lib/baseClasses';
 import { ARTICLE_PATH_PATTERN } from './lib/articlePaths';
+import { creatorLanguages, creatorPlatforms } from './lib/creatorOptions';
 
 /** Base name of a showcase clip under the media root, without extension, e.g. "souleater/full-moon". */
 const showcaseVideo = z
@@ -270,4 +271,43 @@ const identity = defineCollection({
   }),
 });
 
-export const collections = { classes, specs, builds, specBlocks, articles, chaosBuilds, identity };
+/**
+ * Content creators on `/creators/`: one JSON list in `src/content/creators.json`.
+ * Each object needs a unique `id` (lowercase, hyphens, e.g. "memorizer92") and the
+ * fields below; the page orders them itself (recommended, then informational, then by name).
+ */
+const creators = defineCollection({
+  loader: file('./src/content/creators.json'),
+  schema: z.object({
+    /** Name shown on the card. */
+    name: z.string(),
+    /** Platform of the main link: sets the button ("Watch on YouTube") and the badge on the picture. */
+    platform: z.enum(creatorPlatforms),
+    /** Main link, e.g. "https://www.youtube.com/@memorizer92". */
+    href: z.string().url(),
+    /** Language of their content. The page shows English creators until the visitor picks another language. */
+    language: z.enum(creatorLanguages).default('en'),
+    /** Class they're known for: its art is the card background and its tag is gold. */
+    main: reference('classes').optional(),
+    /**
+     * Other classes they play. Creators with no classes at all count as informational
+     * and only show while no class filter is on.
+     */
+    classes: z.array(reference('classes')).default([]),
+    /** Makes guides or general content too: adds an "Informational" tag and lists them before class players. */
+    informational: z.boolean().default(false),
+    /** One or two sentences about their content. */
+    description: z.string(),
+    /**
+     * Profile picture URL, copied from their YouTube or Twitch channel (not Instagram: its links expire).
+     * Without one, or if the link stops working, the card shows their initials.
+     */
+    avatar: z.string().url().optional(),
+    /** Other links, shown as icons after the main button. */
+    socials: z.array(z.object({ platform: z.enum(creatorPlatforms), href: z.string().url() })).default([]),
+    /** Gold border, and first in the list. */
+    recommended: z.boolean().default(false),
+  }),
+});
+
+export const collections = { classes, specs, builds, specBlocks, articles, chaosBuilds, identity, creators };

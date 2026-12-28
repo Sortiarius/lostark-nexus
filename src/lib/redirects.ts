@@ -18,7 +18,8 @@ import { getPublishedArticles, isPublished } from './published';
  * - `links.json`: site-wide short links, `/<name>/` → URL.
  *
  * Names are lowercase; the 404 page sends mixed-case URLs (`/GL`) to their
- * lowercase form. Destinations are absolute URLs or root paths of files in `public/`.
+ * lowercase form. Destinations are absolute URLs, class guides (`/guides/…`), published
+ * articles (`/<article path>/`) or root paths of files in `public/`.
  */
 type ClassLink = string | { url: string; aliases?: string[] };
 type ClassRedirects = Record<string, { aliases?: string[]; legacyGuide?: string; links?: Record<string, ClassLink> }>;
@@ -35,7 +36,7 @@ interface ClassInfo {
 }
 
 /** First segments of routes the site serves itself. `/guides/<alias>/` is allowed for class aliases. */
-const RESERVED_ROOTS = ['guides', 'classes', 'spec-icons', 'search-index.json', '_astro'];
+const RESERVED_ROOTS = ['guides', 'classes', 'creators', 'spec-icons', 'search-index.json', '_astro'];
 
 const NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
@@ -66,7 +67,7 @@ export function buildRedirects(
       throw new Error(`Redirect "/${from}/" from ${owner} is already a page in public/`);
     }
     owners.set(from, owner);
-    redirects.push({ from, to: checkDestination(to, owner) });
+    redirects.push({ from, to: checkDestination(to, owner, articlePaths) });
   };
 
   const checkName = (name: string, owner: string) => {
@@ -112,11 +113,13 @@ export function buildRedirects(
   return redirects;
 }
 
-/** Absolute URLs pass; root paths must be a file in `public/`. */
-function checkDestination(to: string, owner: string): string {
+/** Absolute URLs, class guides and published articles pass; other root paths must be a file in `public/`. */
+function checkDestination(to: string, owner: string, articlePaths: string[]): string {
   if (/^https?:\/\//.test(to)) return to;
   if (!to.startsWith('/')) throw new Error(`${owner}: destination "${to}" must be an absolute URL or start with "/"`);
   if (to.startsWith('/guides/')) return to;
+  const page = to.split(/[?#]/)[0];
+  if (/\/$/.test(page) && articlePaths.includes(page.slice(1, -1))) return to;
   if (!existsSync(path.join(PUBLIC_DIR, decodeURI(to.split(/[?#]/)[0])))) {
     throw new Error(`${owner}: destination "${to}" is not in public/`);
   }

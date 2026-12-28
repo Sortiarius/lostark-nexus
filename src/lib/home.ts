@@ -83,13 +83,9 @@ export const START_HERE: StartStep[] = [
     cta: 'Ark Grid basics',
     icon: { src: '/images/cores/LOA_Core_Order_Sun.webp' },
   },
-  {
-    title: 'Check the tier list',
-    text: 'Where each spec stands right now, with notes on why.',
-    href: '/tier-list/',
-    cta: 'See the tier list',
-    icon: { src: '/images/gems/dmggem.webp' },
-  },
+  // The tier list step comes back with the updated tier list (`incomplete` in its article for now):
+  // { title: 'Check the tier list', text: 'Where each spec stands right now, with notes on why.',
+  //   href: '/tier-list/', cta: 'See the tier list', icon: { src: '/images/gems/dmggem.webp' } },
   {
     title: 'Ask the community',
     text: 'Stuck on something? Mentors and veterans answer questions every day.',
@@ -104,13 +100,25 @@ const tile = (id: string) => `/images/showcase/tiles/${id}.webp`;
 
 /** Tools and hubs, in their order before favourites. Entries without `href` mirror the original site's tools that are not ported yet. */
 export const QUICK_LINKS: QuickLink[] = [
-  { id: 'class-showcase', title: 'Class Showcase', kind: 'Classes', image: tile('souleater'), href: '#top' },
-  { id: 'tier-list', title: 'Tier List', kind: 'Community', image: '/images/articles/07.jpg', href: '/tier-list/' },
+  // Hidden until the tier list is updated for the next patch:
+  // { id: 'tier-list', title: 'Tier List', kind: 'Community', image: '/images/articles/07.jpg', href: '/tier-list/' },
   { id: 'ark-grid', title: 'Ark Grid', kind: 'Guide', image: '/images/articles/06.jpg', href: '/ark-grid/' },
   { id: 'discord', title: 'Discord', kind: 'Community', image: '/images/articles/08.jpg', href: DISCORD_URL, external: true },
-  { id: 'honing-forecast', title: 'Honing Forecast', kind: 'Calculator', image: '/images/articles/09.jpg' },
-  { id: 'raids', title: 'Raids', kind: 'Database', image: tile('slayer') },
-  { id: 'combat-power', title: 'Combat Power', kind: 'Simulator', image: tile('sorceress') },
+  { id: 'creators', title: 'Content Creators', kind: 'Community', image: tile('artist'), href: '/creators/' },
+  { id: 'logs', title: 'Logs', kind: 'The Bible', image: tile('sharpshooter'), href: 'https://lostark.bible', external: true },
+  { id: 'mokokompendium', title: 'Mokokompendium', kind: 'Class Guides', image: tile('bard'), href: 'https://mokokompendium.pages.dev/', external: true },
+  { id: 'honing-forecast', title: 'Honing Forecast', kind: 'Calculator', image: '/images/articles/09.jpg', href: 'https://honing-forecast.pages.dev/', external: true },
+  {
+    id: 'raids',
+    title: 'Raids',
+    kind: 'Database',
+    image: tile('slayer'),
+    href: 'https://docs.google.com/spreadsheets/d/19r5A56C8USONYF3AHfCZ8TLgrHuzenEuYH9I21OpTQo/edit?gid=1941914294#gid=1941914294',
+    external: true,
+  },
+  { id: 'combat-power', title: 'Combat Power', kind: 'Simulator', image: tile('sorceress'), href: 'https://loa-sim.vercel.app/', external: true },
+  { id: 'paradise', title: 'Paradise', kind: 'Database', image: tile('wildsoul'), href: 'https://vairgrys.fyi/', external: true },
+  // Not updated for the coming season yet: add its href (https://thejunglewalrus.github.io/hell-rewards-picker/) once it is.
   { id: 'hell-rewards', title: 'Hell Rewards', kind: 'Calculator', image: tile('reaper') },
 ];
 
