@@ -4,6 +4,7 @@
  * lose their links, so nothing points at a page that is not published.
  */
 import { getCollection } from 'astro:content';
+import classRedirects from '../data/redirects/classes.json';
 import { baseClasses } from './baseClasses';
 import { buildHref, leafIdOf, recommendedBuild } from './builds';
 import { isPublished } from './published';
@@ -51,6 +52,9 @@ export interface ShowcaseClass {
   baseClass: string;
   /** Class page of the guides; undefined until the class is published. */
   href?: string;
+  /** Off-site guide that `/<class>/` redirects to while the class is unpublished
+   *  (`legacyGuide` in src/data/redirects/classes.json). */
+  externalGuide?: { url: string; source: string };
   /** Small class icon, as in the guide lists. */
   icon?: string;
   accent: string;
@@ -84,6 +88,21 @@ function mediaUrl(name?: string): string | undefined {
   return name ? `${MEDIA_BASE}/showcase/${name}` : undefined;
 }
 
+/** Button text for the hosts of the legacy guides; others show their host name. */
+const GUIDE_SOURCES: Record<string, string> = {
+  'mokokompendium.pages.dev': 'Mokokompendium',
+  'lostark-nexus-archive.pages.dev': 'Nexus Archive',
+  'docs.google.com': 'Google Doc',
+};
+
+/** The legacy guide of an unpublished class, the same destination as its `/<class>/` redirect. */
+function externalGuideOf(id: string): ShowcaseClass['externalGuide'] {
+  const url = (classRedirects as Record<string, { legacyGuide?: string }>)[id]?.legacyGuide;
+  if (!url) return undefined;
+  const host = new URL(url, 'https://example.invalid').host;
+  return { url, source: GUIDE_SOURCES[host] ?? host.replace(/^www\./, '') };
+}
+
 export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
   const [classes, specs, builds] = await Promise.all([
     getCollection('classes'),
@@ -105,6 +124,7 @@ export async function getShowcaseGroups(): Promise<ShowcaseGroup[]> {
         title: cls.data.title,
         baseClass: cls.data.baseClass,
         href: isPublished(cls) ? `/guides/${cls.id}/` : undefined,
+        externalGuide: isPublished(cls) ? undefined : externalGuideOf(cls.id),
         icon: cls.data.icon ? img(cls.data.icon) : undefined,
         accent: look?.accent ?? DEFAULT_ACCENT,
         particles: look?.particles ?? 'motes',

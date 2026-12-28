@@ -2,7 +2,8 @@
 /**
  * Sub-builds of one spec with the details of the selected one, then two links:
  * the guide of the selected build and the overview of the whole class. Specs
- * without a published guide show a short note instead of the guide link.
+ * without a published guide show a short note instead of the guide link, and an
+ * unpublished class with a legacy guide (its `/<class>/` redirect) links to that.
  */
 import BuildRatings from '../guide/BuildRatings.astro';
 import RichText from '../guide/RichText.astro';
@@ -42,7 +43,7 @@ const current = spec.builds.find((build) => build.recommended);
     )
   }
   {
-    (current || cls.href) && (
+    (current || cls.href || cls.externalGuide) && (
       <div class="build-row">
         {current &&
           spec.builds.map((build) => (
@@ -75,6 +76,17 @@ const current = spec.builds.find((build) => build.recommended);
                 <span class="action-name">View Guide</span>
               </span>
               <span class="action-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+          {!cls.href && cls.externalGuide && (
+            <a class="action action-guide action-external" href={cls.externalGuide.url} target="_blank" rel="noopener">
+              <span class="action-inner">
+                <span class="action-text">
+                  <span class="action-kicker">{cls.title} guide on</span>
+                  <span class="action-name">{cls.externalGuide.source}</span>
+                </span>
+              </span>
+              <span class="action-arrow" aria-hidden="true">↗</span>
             </a>
           )}
         </div>
@@ -248,6 +260,10 @@ const current = spec.builds.find((build) => build.recommended);
   .action-guide:hover {
     background: #dcc08a;
     box-shadow: 0 0 28px rgba(200, 169, 110, 0.4);
+  }
+  /* The kicker sits on gold here, not on the dark stage. */
+  .action-external .action-text .action-kicker {
+    color: rgba(20, 17, 10, 0.7);
   }
   .action-class {
     background: rgba(10, 11, 15, 0.62);
