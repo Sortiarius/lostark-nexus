@@ -221,6 +221,8 @@ const articles = defineCollection({
     navGroup: z.string().trim().min(1).optional(),
     /** Hides the article from routes, the home page, search and links until set to false. */
     incomplete: z.boolean().default(false),
+    /** Keeps the article out of the home page, search and the Guides dropdown. It is still built at its path and can be linked to. */
+    hidden: z.boolean().default(false),
   }),
 });
 

@@ -1,0 +1,58 @@
+---
+/**
+ * Boxed folder tree for describing the project layout. Children are <TreeItem>s.
+ *
+ *   <FileTree root="src/content">
+ *     <TreeItem name="builds">The build guides.</TreeItem>
+ *     <TreeItem name="classes">Data about each class.</TreeItem>
+ *   </FileTree>
+ */
+interface Props {
+  /** Folder shown at the top of the tree, e.g. "src/content". */
+  root: string;
+}
+const { root } = Astro.props;
+---
+
+<div class="file-tree">
+  <div class="file-tree-root">
+    <svg class="file-tree-icon" viewBox="0 0 16 16" aria-hidden="true"
+      ><path
+        d="M.513 1.513A1.75 1.75 0 0 1 1.75 1h3.5c.55 0 1.07.26 1.4.7l.9 1.2a.25.25 0 0 0 .2.1H13a1 1 0 0 1 1 1v.5H2.75a.75.75 0 0 0 0 1.5h11.978a1 1 0 0 1 .994 1.117L15 13.25A1.75 1.75 0 0 1 13.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75c0-.464.184-.91.513-1.237Z"
+      ></path></svg
+    >
+    <span>{root.replace(/\/?$/, '/')}</span>
+  </div>
+  <ul class="file-tree-list">
+    <slot />
+  </ul>
+</div>
+
+<style>
+  .file-tree {
+    margin: 20px 0;
+    padding: 16px 20px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+  }
+  .file-tree-root {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text-bright);
+  }
+  .file-tree-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: var(--gold-dim);
+  }
+  .file-tree-list {
+    list-style: none;
+    margin: 6px 0 0 7px;
+    padding: 0;
+  }
+</style>

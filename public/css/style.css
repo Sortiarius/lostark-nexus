@@ -2402,6 +2402,26 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
   text-decoration-color: var(--gold);
 }
 
+/* ─── PROSE CODE ───
+   Fenced code blocks (Shiki) and inline `code` in articles and guides. */
+.prose pre.astro-code {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.prose :not(pre) > code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg4);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--text-bright);
+}
+
 /* ─── NOTE BOX ─── */
 .note-box {
   background: rgba(200,169,110,0.06);

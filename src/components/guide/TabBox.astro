@@ -1,0 +1,148 @@
+---
+/**
+ * Boxed tab switcher: a card with the tab buttons along its top edge and the
+ * selected panel inside. Use it for alternative ways of doing the same thing,
+ * such as command line vs. GitHub Desktop instructions.
+ *
+ *   <TabBox sync="git" tabs={[{ id: 'clone-desktop', key: 'desktop', label: 'GitHub Desktop', active: true }, { id: 'clone-cli', key: 'cli', label: 'Command Line' }]}>
+ *     <Panel id="clone-cli" active>...</Panel>
+ *     <Panel id="clone-desktop">...</Panel>
+ *   </TabBox>
+ *
+ * Panel ids must be unique on the page. Boxes with the same `sync` name switch
+ * together: choosing a tab picks the tab with the same `key` in every box of
+ * that name, and the choice is remembered for the next visit.
+ */
+interface Tab {
+  id: string;
+  label: string;
+  active?: boolean;
+  /** Matches tabs across boxes that share a `sync` name. Defaults to the id. */
+  key?: string;
+}
+
+interface Props {
+  tabs: Tab[];
+  /** Boxes with the same name switch together. */
+  sync?: string;
+}
+
+const { tabs, sync } = Astro.props;
+---
+
+<div class="tab-box" data-tabbox-sync={sync}>
+  <div class="tab-box-nav" role="tablist">
+    {
+      tabs.map((tab) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={['tab-box-btn', tab.active && 'active']}
+          aria-selected={tab.active ? 'true' : 'false'}
+          aria-controls={tab.id}
+          data-tabbox-target={tab.id}
+          data-tabbox-key={tab.key ?? tab.id}
+        >
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+  <div class="tab-box-body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .tab-box {
+    margin: 24px 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg2);
+    overflow: hidden;
+  }
+  .tab-box-nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-box-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 10px 20px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .tab-box-btn:hover {
+    color: var(--text-bright);
+  }
+  .tab-box-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background: var(--gold-glow);
+  }
+  .tab-box-body {
+    padding: 18px 22px 8px;
+  }
+</style>
+
+<script>
+  const STORAGE_PREFIX = 'tabbox-sync:';
+
+  /** Shows the tab of `btn` in its own box. */
+  function activate(btn: HTMLButtonElement) {
+    const box = btn.closest('.tab-box');
+    if (!box) return;
+    const targetId = btn.dataset.tabboxTarget;
+    box.querySelectorAll<HTMLButtonElement>(':scope > .tab-box-nav > .tab-box-btn').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', String(b === btn));
+    });
+    box.querySelectorAll<HTMLElement>(':scope > .tab-box-body > .tab-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === targetId);
+    });
+  }
+
+  /** Shows the tab with `key` in every box named `sync`. */
+  function activateSynced(sync: string, key: string) {
+    document.querySelectorAll<HTMLElement>(`.tab-box[data-tabbox-sync="${CSS.escape(sync)}"]`).forEach((box) => {
+      const match = box.querySelector<HTMLButtonElement>(`:scope > .tab-box-nav > [data-tabbox-key="${CSS.escape(key)}"]`);
+      if (match) activate(match);
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-tabbox-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sync = btn.closest<HTMLElement>('.tab-box')?.dataset.tabboxSync;
+      const key = btn.dataset.tabboxKey;
+      if (!sync || !key) return activate(btn);
+
+      // Keep the clicked tab where it is on screen while the boxes above it change height.
+      const top = btn.getBoundingClientRect().top;
+      activateSynced(sync, key);
+      window.scrollBy(0, btn.getBoundingClientRect().top - top);
+      try {
+        localStorage.setItem(STORAGE_PREFIX + sync, key);
+      } catch {}
+    });
+  });
+
+  // Restore the remembered choice of each synced set of boxes.
+  const syncs = new Set(
+    [...document.querySelectorAll<HTMLElement>('.tab-box[data-tabbox-sync]')].map((box) => box.dataset.tabboxSync!),
+  );
+  syncs.forEach((sync) => {
+    let key: string | null = null;
+    try {
+      key = localStorage.getItem(STORAGE_PREFIX + sync);
+    } catch {}
+    if (key) activateSynced(sync, key);
+  });
+</script>

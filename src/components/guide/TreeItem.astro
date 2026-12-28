@@ -1,0 +1,76 @@
+---
+/**
+ * One folder of a <FileTree>: the folder name, then what it contains.
+ *
+ *   <TreeItem name="builds">The build guides. Most edits happen here.</TreeItem>
+ */
+interface Props {
+  /** Folder name, shown with a trailing "/". */
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<li class="tree-item">
+  <span class="tree-item-name"
+    ><svg class="tree-item-icon" viewBox="0 0 16 16" aria-hidden="true"
+      ><path
+        d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"
+      ></path></svg
+    >{name.replace(/\/?$/, '/')}</span
+  >
+  <span class="tree-item-desc"><slot /></span>
+</li>
+
+<style>
+  /* Tree lines: each item draws the vertical line down its left edge, and an
+     elbow into its name; the last item only keeps the elbow. */
+  .tree-item {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 14px;
+    margin: 0;
+    padding: 7px 0 7px 26px;
+    border-left: 1px solid var(--border-bright);
+    list-style: none;
+  }
+  .tree-item:last-child {
+    border-left-color: transparent;
+  }
+  .tree-item::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 18px;
+    height: calc(7px + 0.8em);
+    border-left: 1px solid var(--border-bright);
+    border-bottom: 1px solid var(--border-bright);
+    border-bottom-left-radius: 5px;
+  }
+  .tree-item-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    min-width: 96px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text-bright);
+  }
+  .tree-item-icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    fill: var(--gold-dim);
+  }
+  .tree-item-desc {
+    flex: 1 1 280px;
+    color: var(--text);
+  }
+  .tree-item-desc :global(p) {
+    margin: 0;
+  }
+</style>
