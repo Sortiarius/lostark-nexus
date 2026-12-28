@@ -11,3 +11,5 @@ defaultBuild: standard
 support: true
 arkPassive: "Full Bloom"
 tagline: "A support who paints healing and protection across the party with Sunrise."
+showcase:
+  signatureSkills: ["Paint: Sunsketch", "Paint: Sun Well", "Stroke: Hopper", "Paint: Illusion Door"]

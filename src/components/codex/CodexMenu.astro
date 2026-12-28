@@ -1,0 +1,22 @@
+---
+/**
+ * The Codex chapter menu. Drawn twice on /codex/: in the side column on wide screens, and in the
+ * top nav's ☰ menu on tablets and phones. src/scripts/codex/codex.js keeps both in step.
+ */
+const CHAPTERS = [
+  ['class', 'Class Selection', 3],
+  ['early', 'Early Progression', 5],
+  ['gear', 'Gearing', 6],
+  ['content', 'Content Guide', 4],
+  ['power', 'Combat Power', 3],
+] as const;
+---
+
+<div class="menu-head"><img src="/images/nexus_trimmed.png" alt=""><div><small>New player</small><b>Adventurer's Codex</b></div></div>
+<nav class="menu-list" aria-label="Chapters">
+  {CHAPTERS.map(([id, name, min], i) => (
+    <a href={`#${id}`} data-go={id}><i>{String(i + 1).padStart(2, '0')}</i>{name}<em>{min} min</em></a>
+  ))}
+</nav>
+<div class="progress"><b data-progress></b></div>
+<p class="progress-text" data-progress-text>0% read</p>

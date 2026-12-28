@@ -10,3 +10,5 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Supreme Art"
 tagline: "Leaves Hype and Energy behind for pure, powerful Martial Arts."
+showcase:
+  signatureSkills: ["Yin Yang Palm", "Supreme Technique", "Supreme Palm", "Supreme Godfist"]

@@ -1,0 +1,96 @@
+---
+/**
+ * Adventurer's Codex (`/codex/`): the new player guide. One chapter shows at a time,
+ * picked in the side menu (URL hash per chapter, e.g. /codex/#gear). The chapters are drawn
+ * by src/scripts/codex/; facts follow the Korean servers (see docs/new-player-guide-plan.md).
+ */
+import GuideLayout from '../layouts/GuideLayout.astro';
+import CodexMenu from '../components/codex/CodexMenu.astro';
+import '../styles/codex/gearing.css';
+import '../styles/codex/codex.css';
+---
+
+<GuideLayout
+  title="Adventurer's Codex"
+  description="A new player's guide to Lost Ark: picking a class, early progression, gearing, the content to do each day and week, and combat power."
+  parent={{ href: '/', label: 'Home' }}
+>
+  <div class="menu codex-navmenu" slot="nav-menu"><CodexMenu /></div>
+  <div class="codex layout">
+  <aside class="menu codex-side"><CodexMenu /></aside>
+
+  <main data-screens>
+    <section class="screen" data-screen="class" hidden>
+      <header class="chapter-head"><div class="kicker">Chapter one</div><h2>Class Selection</h2>
+        <p>Class selection begins with a simple question: do you want to play a DPS or Support? Each party in Lost Ark consists of three DPS players and one Support.</p></header>
+
+      <p class="e-intro">DPS and Supports are geared entirely differently, with a focus on different parts of each progression system. If you're unsure, it's recommended to start with DPS, before making a Support character as an alt later.</p>
+      <div class="roleD roleE" role="tablist" data-role>
+        <button type="button" role="tab" data-role-pick="dps" aria-pressed="true"><span class="dot"><span class="role-mark dps" aria-hidden="true"></span></span>DPS<span class="party" aria-label="Three per party"><span class="role-mark dps"></span><span class="role-mark dps"></span><span class="role-mark dps"></span><em>3 per party</em></span></button>
+        <button type="button" role="tab" data-role-pick="support" aria-pressed="false"><span class="dot"><span class="role-mark support" aria-hidden="true"></span></span>Support<span class="party" aria-label="One per party"><span class="role-mark support"></span></span></button>
+      </div>
+
+      <div data-role-view="dps">
+        <p class="e-lead">Your in-game build is determined by three different factors, from the biggest impact to the smallest.</p>
+        <div class="treeE" data-tree></div>
+        <a class="cs-cta" href="/new/classes/"><span class="q">?</span><span><b>Not sure which class to play?</b><small>Our new player class guide walks you through every class.</small></span><em>Coming soon →</em></a>
+      </div>
+
+      <div data-role-view="support" hidden>
+        <div class="support-stub"><b>Support</b>Placeholder: what supports do, which classes can support, and how their builds differ. To be written.</div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="early" hidden>
+      <header class="chapter-head"><div class="kicker">Chapter two</div><h2>Early Progression</h2>
+        <p>Power passes, how to start, and what to work on in your first weeks.</p></header>
+      <div class="stub">Screen to come: power passes and first steps.</div>
+    </section>
+
+    <section class="screen" data-screen="gear" hidden>
+      <header class="chapter-head">
+        <div class="kicker">Chapter three</div>
+        <h2>Gearing</h2>
+        <p>Every piece of gear you wear can be made stronger in more than one way. Pick a piece to see each upgrade, what it costs and where to do it.</p>
+      </header>
+
+      <div class="cg gearing">
+        <div class="cg-main" data-gearing>
+          <div class="ptabs" role="tablist" aria-label="Character Info" data-gtabs><span class="ptabs-glide" data-gtabs-glide></span></div>
+          <div data-gview></div>
+        </div>
+        <aside class="cg-detail"><div class="cg-detail-inner" aria-live="polite" data-gearing-detail></div></aside>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="content" hidden>
+      <header class="chapter-head">
+        <div class="kicker">Chapter four</div>
+        <h2>Content Guide</h2>
+        <p>Your to-do list, laid out like the in-game Content Guide. Pick a category, then pick a card to see what it is, when it resets and what it gives.</p>
+      </header>
+
+      <div class="cg">
+        <div class="cg-main">
+          <div class="cg-top">
+            <div class="picker" role="tablist" aria-label="Content type" data-picker><span class="picker-glide" data-glide></span></div>
+          </div>
+          <div data-view></div>
+        </div>
+        <aside class="cg-detail"><div class="cg-detail-inner" aria-live="polite" data-detail></div></aside>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="power" hidden>
+      <header class="chapter-head"><div class="kicker">Chapter five</div><h2>Combat Power</h2>
+        <p>What combat power measures and what to focus on to raise it.</p></header>
+      <div class="stub">Screen to come: the combat power breakdown.</div>
+    </section>
+  </main>
+  </div>
+</GuideLayout>
+
+<script>
+  import '../scripts/codex/codex.js';
+  import '../scripts/codex/gearing.js';
+</script>

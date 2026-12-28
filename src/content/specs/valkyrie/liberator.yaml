@@ -14,3 +14,4 @@ arkPassive: "Liberator"
 tagline: "A support who releases her light to heal and strengthen the party."
 showcase:
   video: valkyrie/liberator
+  signatureSkills: ["Seraphic Leap", "Seraphic Oath", "Blessing of Salvation", "Salvation Site"]

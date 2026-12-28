@@ -49,7 +49,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
-    <TopNav parent={parent} siblings={siblings} />
+    <TopNav parent={parent} siblings={siblings}>
+      {Astro.slots.has('nav-menu') && <slot name="nav-menu" slot="menu" />}
+    </TopNav>
     {hasContents && <SideNav builds={contents} defaultId={defaultId} heading={contentsHeading} />}
 
     <div class="page-wrap">

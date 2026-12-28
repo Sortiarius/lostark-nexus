@@ -10,3 +10,5 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Asura's Path"
 tagline: "Alternates Stamina and Shock skills to fill Asura Energy, then unleashes a storm of fists."
+showcase:
+  signatureSkills: ["Asura Destruction Basic Attack", "Heavenly King's War Dance", "Eye of the Storm", "Butterfly Sting"]

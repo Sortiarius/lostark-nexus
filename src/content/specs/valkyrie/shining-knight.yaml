@@ -11,3 +11,5 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Shining Knight"
 tagline: "Takes up the Light Sword and answers with Justice skills."
+showcase:
+  signatureSkills: ["Final Splendor", "Cataclysm", "Requiem Ash", "Requiem Rain"]

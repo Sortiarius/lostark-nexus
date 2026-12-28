@@ -6,6 +6,7 @@ import { getPublishedClasses, getPublishedSpecs } from '../../lib/published';
 import { articleHref, getArticleNavGroups } from '../../lib/articles';
 import { arkPassiveIconSrc } from '../../lib/specIcon';
 import ClassIcon from './ClassIcon.astro';
+import SupportMark from '../showcase/SupportMark.astro';
 import SiteSearch from './SiteSearch.astro';
 
 interface Props {
@@ -14,7 +15,9 @@ interface Props {
 }
 
 const { parent, siblings = [] } = Astro.props;
-const hasLocalNav = Boolean(parent) || siblings.length > 0;
+/** Page links for the ☰ menu (e.g. the Codex's chapters), which then shows up to tablet width. */
+const hasMenu = Astro.slots.has('menu');
+const hasLocalNav = Boolean(parent) || siblings.length > 0 || hasMenu;
 
 const [classes, specs] = await Promise.all([getPublishedClasses(), getPublishedSpecs()]);
 
@@ -32,6 +35,7 @@ const guides = classes
         href: `/guides/${cls.id}/${leafIdOf(spec)}/`,
         label: plainText(spec.data.label),
         icon: arkPassiveIconSrc(spec.data.arkPassive, cls.data.title),
+        support: spec.data.support,
       })),
   }));
 
@@ -46,7 +50,7 @@ const baseGroups = baseClasses
 const articleGroups = await getArticleNavGroups();
 ---
 
-<nav class="site-nav">
+<nav class:list={['site-nav', hasMenu && 'nav-has-menu']}>
   <div class="nav-left">
     {
       parent && (
@@ -104,6 +108,7 @@ const articleGroups = await getArticleNavGroups();
               </select>
             )
           }
+          {hasMenu && <slot name="menu" />}
         </div>
       </details>
     )
@@ -186,7 +191,10 @@ const articleGroups = await getArticleNavGroups();
                               loading="lazy"
                             />
                           )}
-                          {spec.label}
+                          <span>
+                            {spec.support && <SupportMark label="Support:" />}
+                            {spec.label}
+                          </span>
                         </a>
                       ))}
                     </div>
@@ -274,6 +282,9 @@ const articleGroups = await getArticleNavGroups();
   const navLeft = nav?.querySelector<HTMLElement>('.nav-left');
   const hasLocalMenu = Boolean(nav?.querySelector('.nav-local'));
   const phone = window.matchMedia('(max-width: 700px)');
+  // Pages with their own menu links keep the ☰ up to tablet width.
+  const tablet = window.matchMedia('(max-width: 1100px)');
+  const hasPageMenu = Boolean(nav?.classList.contains('nav-has-menu'));
 
   function updateCompact() {
     if (!nav || !navLeft || !hasLocalMenu) return;
@@ -281,7 +292,7 @@ const articleGroups = await getArticleNavGroups();
     nav.classList.remove('nav-compact');
     if (phone.matches) return;
     const overflows = navLeft.scrollWidth > navLeft.clientWidth + 1;
-    nav.classList.toggle('nav-compact', overflows);
+    nav.classList.toggle('nav-compact', overflows || (hasPageMenu && tablet.matches));
   }
 
   if (nav && navLeft && hasLocalMenu) {

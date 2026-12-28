@@ -12,3 +12,5 @@ support: true
 incomplete: true
 arkPassive: "Blessed Aura"
 tagline: "A support whose Holy Aura shields and heals everyone standing in its light."
+showcase:
+  signatureSkills: ["Heavenly Blessings#36200", "Wrath of God", "Holy Protection", "God's Decree"]
