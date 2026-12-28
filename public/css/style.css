@@ -218,23 +218,6 @@ body::before {
 .nav-switch-link:hover { color: var(--gold); }
 .nav-switch-link.active { color: var(--gold); background: var(--gold-glow); }
 
-.nav-classes {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 14px;
-  color: var(--text-bright);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.nav-classes:hover { border-color: var(--gold-dim); color: var(--gold); }
-/* on narrow screens the link moves into the Guides menu */
-.nav-panel-class.nav-classes-mobile { display: none; }
-@media (max-width: 1120px) {
-  .nav-classes { display: none; }
-  .nav-panel-class.nav-classes-mobile { display: flex; }
-}
-
 .nav-dropdown { position: relative; }
 .nav-dropdown summary {
   list-style: none;
@@ -284,6 +267,8 @@ body::before {
   color: var(--text-bright);
   text-decoration: none;
 }
+.nav-panel-spec:has(.nav-panel-spec-icon) { display: flex; align-items: center; gap: 8px; padding-left: 12px; }
+.nav-panel-spec-icon { flex-shrink: 0; border-radius: 4px; object-fit: contain; }
 .nav-panel-spec:hover, .nav-panel-class:hover { background: var(--gold-glow); }
 .nav-panel-heading:hover { background: none; }
 .nav-panel-base + .nav-panel-base { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
@@ -293,6 +278,113 @@ body::before {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-dim);
+}
+
+/* Classes menu: a small button-style link to the class showcase, bottom right. */
+.nav-panel-showcase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 12px 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-panel-showcase:hover { background: var(--gold-glow); }
+
+/* Guides menu on phones: stands in for the header Discord icon, which is hidden there. */
+.nav-panel-discord { display: none; }
+@media (max-width: 700px) {
+  .nav-panel-discord {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 12px;
+    padding: 0 12px;
+    border: 1px solid rgba(88,101,242,0.5);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-bright);
+    text-decoration: none;
+  }
+  .nav-panel-discord svg { color: #5865f2; }
+  .nav-panel-discord:hover { background: rgba(88,101,242,0.12); }
+}
+
+@media (min-width: 701px) {
+  /* Anchor the wide Classes panel to the nav bar's right edge, not its button. */
+  #classesMenu { position: static; }
+  .nav-panel-classes {
+    right: 24px;
+    top: calc(100% - 4px);
+    max-height: calc(100vh - 96px);
+    padding: 16px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1200px) {
+  .nav-panel-classes { right: 16px; }
+}
+
+/* Classes menu above phone size: two panes. The role rail on the left picks which
+   role's classes show on the right (switched by TopNav's script). */
+.nav-panel-rail { display: none; }
+@media (min-width: 701px) {
+  .nav-panel-classes { width: min(760px, calc(100vw - 32px)); }
+  .nav-panel-split {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .nav-panel-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 12px;
+    border-right: 1px solid var(--border);
+  }
+  .nav-panel-rail-item {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  .nav-panel-rail-item:hover,
+  .nav-panel-rail-item.is-active { background: var(--gold-glow); color: var(--gold); }
+  .nav-panel-rail-item { display: flex; align-items: center; gap: 10px; }
+  /* Role crest, drawn as a mask so it takes the item's text colour. */
+  .nav-panel-rail-crest {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: var(--crest) center / contain no-repeat;
+    mask: var(--crest) center / contain no-repeat;
+  }
+  .nav-panel-roles .nav-panel-base { display: none; }
+  .nav-panel-roles .nav-panel-base.is-active {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px 16px;
+    align-content: start;
+  }
+  .nav-panel-roles .nav-panel-base + .nav-panel-base { margin-top: 0; border-top: 0; padding-top: 0; }
+  .nav-panel-roles .nav-panel-base-label { display: none; }
+  .nav-panel-roles .nav-panel-group + .nav-panel-group { margin-top: 0; border-top: 0; padding-top: 0; }
 }
 
 .nav-local { display: none; }
@@ -311,8 +403,10 @@ body::before {
 }
 
 @media (max-width: 700px) {
+  /* Side columns size to their buttons so Classes and Guides both fit beside the logo. */
   .site-nav {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
     padding: 6px 12px;
   }
   .nav-left { display: none; }
@@ -337,17 +431,18 @@ body::before {
   .nav-local summary::-webkit-details-marker { display: none; }
   .nav-local[open] summary,
   .nav-local summary:hover { border-color: var(--gold-dim); color: var(--gold); }
-  .nav-logo-link { grid-column: 2; }
+  .nav-logo-link { grid-column: 2; justify-self: center; }
   .nav-logo { height: 30px; }
-  .nav-right { grid-column: 3; }
+  .nav-right { grid-column: 3; gap: 6px; }
   .nav-back { min-height: 44px; }
   .nav-dropdown { position: static; }
-  .discord-btn { width: 40px; height: 40px; }
+  /* No room for the Discord icon beside Classes and Guides on phones. */
+  .nav-right .discord-btn { display: none; }
   .nav-dropdown summary {
     display: flex;
     align-items: center;
     height: 40px;
-    padding: 0 12px;
+    padding: 0 10px;
     font-size: 13px;
   }
   .nav-panel {
@@ -360,6 +455,7 @@ body::before {
   }
   .nav-panel-class,
   .nav-panel-spec { display: flex; align-items: center; min-height: 44px; }
+  .nav-panel-showcase { min-height: 40px; }
 }
 
 /* ─── SEARCH ─── */
@@ -1331,6 +1427,14 @@ h2 .heading-icon { margin-right: -2px; }
 .ark-spec-toggle-btn:hover img { filter: none; }
 .ark-spec-toggle-btn:hover { color: var(--text-bright); }
 .ark-spec-toggle-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+/* Phones: the spec toggle and the grade toggle each take the full width, specs stacked. */
+@media (max-width: 600px) {
+  .ark-spec-bar:has(.ark-spec-toggle) { flex-direction: column; }
+  .ark-spec-toggle { display: flex; flex-direction: column; }
+  .ark-spec-toggle-btn + .ark-spec-toggle-btn { border-left: 0; border-top: 1px solid var(--border-bright); }
+  .ark-spec-bar:has(.ark-spec-toggle) .ark-grade-toggle { display: flex; }
+  .ark-spec-bar:has(.ark-spec-toggle) .ark-grade-btn { flex: 1; padding: 7px 14px; }
+}
 html:not([data-ark-core-grade="ancient"]) .ark-spec-grid[data-grade-grid="ancient"],
 html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { display: none; }
 .ark-spec-trigger {

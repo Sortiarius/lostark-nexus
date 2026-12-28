@@ -1,0 +1,555 @@
+[
+  {
+    "id": "memorizer92",
+    "name": "memorizer92",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@memorizer92",
+    "language": "en",
+    "main": "guardianknight",
+    "informational": true,
+    "description": "Raid guides, patch reviews and progression advice, usually first to cover new content in English.",
+    "avatar": "https://yt3.googleusercontent.com/67Iw4jjsv57462SJiwUg5mf9GDS--8mgPziNpViqG_wg46boSn70AgJvb9Tj8QQ1-oZXzLhR=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/memorizer"
+      }
+    ],
+    "recommended": true
+  },
+  {
+    "id": "imdefild",
+    "name": "ImDefild",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@ImDefild",
+    "language": "en",
+    "description": "Patch breakdowns, solo raid walkthroughs and guides for new and returning players.",
+    "avatar": "https://yt3.googleusercontent.com/KpyredFs2ns5V8qst3TORdNBfOTFdj-ZMWbS01Gi2A5BDKzA14ILVa-BYIuVpmVJeunjtFm9Wpg=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/imdefild"
+      }
+    ]
+  },
+  {
+    "id": "the-jungle-walrus",
+    "name": "The Jungle Walrus",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@TheJungleWalrus",
+    "language": "en",
+    "description": "Short, practical videos for returners: events, boosters, gold and patch notes.",
+    "avatar": "https://yt3.googleusercontent.com/gryQoBQZIlrD-HrqjiKR_DbHAo6lYHaj6qjqEYiYdQjZlsPGQZQGrm3J-lGVSQ2bOlcB2Bt19A=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "wineblue",
+    "name": "wineblue",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@wineblue",
+    "language": "en",
+    "main": "paladin",
+    "classes": [
+      "bard",
+      "artist",
+      "valkyrie"
+    ],
+    "informational": true,
+    "description": "English translations of Korean director streams and LOA ON, plus support raid commentary on Paladin, Bard, Artist and Valkyrie.",
+    "avatar": "https://yt3.googleusercontent.com/FdloQgEOLAv4vvbsithcsvqW1qtoyDh48jIi8Tty_nviGe3OKGn5YZhKO9UAPfEPID3wfjgCTA=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/wineblue"
+      }
+    ]
+  },
+  {
+    "id": "johnpal",
+    "name": "Johnpal",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@johnpaltv",
+    "language": "en",
+    "description": "Class showcases, tier lists for new players and LOA ON recaps. Also covers Aion 2.",
+    "avatar": "https://yt3.googleusercontent.com/SP6a6klRHwYbWeV7KDq0zOavAnu4lwrn2pb7PYe6qDpsTUAX5gqk--5uvN-MQAAOhf5qYNqDBkI=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/johnpal"
+      }
+    ]
+  },
+  {
+    "id": "saintone",
+    "name": "Saintone",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@Saintone",
+    "language": "en",
+    "informational": true,
+    "description": "The Lore Ark series, one of the few deep dives into Arkesia’s story, from a long-time player returning to the game.",
+    "avatar": "https://yt3.googleusercontent.com/sXelZ1Pv4WDFFpXVtTv0G4YqijVhUws7OxTDz0sLU6R6t_YkQYmV_vdSmQUqd2hjheZ9brQBHSk=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/saintone"
+      }
+    ]
+  },
+  {
+    "id": "soviet-gull",
+    "name": "Soviet Gull",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@sovietgull",
+    "language": "es",
+    "description": "Spanish-language raid guides, gate by gate \"for your noob friend\", from Kazeros to the shadow raids.",
+    "avatar": "https://yt3.googleusercontent.com/VQxOU5hWr1_oMUpfEU9fli2o1C_o4BSLdPvT5kj4N32eKg2wt9rXziDSCEpunl4eXJWHb0FsZg=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/sovietgull"
+      }
+    ]
+  },
+  {
+    "id": "shizukaziye",
+    "name": "Shizukaziye",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@shizukaziye",
+    "language": "en",
+    "main": "gunslinger",
+    "informational": true,
+    "description": "Astrogem maths, gearing advice and raid tips, plus Time to Hunt Gunslinger gameplay.",
+    "avatar": "https://yt3.googleusercontent.com/fRD39nCtopkzhxSkGxIrj09qH38FdQJ_ZaGc5Z-931jvt9TZOTstjdO5N8DA31a55R40NrGnXg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "loteng",
+    "name": "Loteng",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@loteng",
+    "language": "en",
+    "main": "breaker",
+    "classes": [
+      "guardianknight",
+      "dimensionalist",
+      "striker",
+      "souleater",
+      "valkyrie",
+      "aeromancer"
+    ],
+    "description": "Full raid clears on many classes, with the build and item level in every title.",
+    "avatar": "https://yt3.googleusercontent.com/b7PpAZy0g1ELvmQCFKj1Y2zDhjRn1mx3Aqw8B_QxQ8JpH7FcMZXA0qH284E_N3sfyPnq5gr_=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "delay",
+    "name": "Delay",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@delay8848",
+    "language": "en",
+    "classes": [
+      "soulfist",
+      "dimensionalist",
+      "guardianknight",
+      "summoner",
+      "breaker",
+      "wildsoul"
+    ],
+    "description": "Relaxed raid clears with the spec and build noted for each class.",
+    "avatar": "https://yt3.googleusercontent.com/bFexRQ1VO2CGoJTdrNJoOpG-f3ZOzURwdZXz9BNWYKzaxsT4aOriytpT27vxCIyT7nkIsl0M=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "ya-gami",
+    "name": "Ya gami",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@Senjouu_loa",
+    "language": "en",
+    "main": "slayer",
+    "classes": [
+      "guardianknight",
+      "dimensionalist"
+    ],
+    "description": "Retired from Lost Ark, but the Predator and Punisher Slayer clears and parses are still worth a watch.",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mm4xnmHNiG_FIh8gF_UNpB6dnFykyDzDOpoLqCcH0vCg=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "lepino",
+    "name": "Lepino",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@Lepino0",
+    "language": "en",
+    "main": "glaivier",
+    "description": "Pinnacle Glaivier builds and rotation updates after each balance patch.",
+    "avatar": "https://yt3.googleusercontent.com/ynThBEWLWqwCUQymyeAsXFhkuqQlATYwiDm5p6q8_DG-dpDWl6USHR6rGXRGl-YOF3yPq2oD=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "ohbenji",
+    "name": "OhBenji",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@macjoobyung",
+    "language": "en",
+    "main": "guardianknight",
+    "classes": [
+      "dimensionalist"
+    ],
+    "informational": true,
+    "description": "Dreadroar Guardian Knight raid runs, class overviews and takes on Korean patches and director streams.",
+    "avatar": "https://yt3.googleusercontent.com/E-ejJ-R2DicoBcSnLTQEnEw-lmzSzX9YtYIoyxXGcD80nOt6mSd9Z4v6tIuZgDIS-N4q3aHxoA=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "twitch",
+        "href": "https://www.twitch.tv/ohbenjitv"
+      }
+    ]
+  },
+  {
+    "id": "mattshew",
+    "name": "mattshew",
+    "platform": "twitch",
+    "href": "https://www.twitch.tv/mattshew",
+    "language": "en",
+    "main": "deathblade",
+    "classes": [
+      "reaper"
+    ],
+    "description": "Streams Lost Ark and Aion 2. Known for Surge and Remaining Energy Deathblade, with Deathblade and Lunar Reaper guides on YouTube.",
+    "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/d1e83e11-0f12-46b5-a424-b32b8f72ed07-profile_image-300x300.png",
+    "socials": [
+      {
+        "platform": "youtube",
+        "href": "https://www.youtube.com/@mattshewtv"
+      }
+    ]
+  },
+  {
+    "id": "stoopzz",
+    "name": "Stoopzz",
+    "platform": "twitch",
+    "href": "https://www.twitch.tv/stoopzz",
+    "language": "en",
+    "informational": true,
+    "description": "Full-time MMO streamer covering Lost Ark news, first looks and LOA ON watch parties alongside other MMOs.",
+    "avatar": "https://static-cdn.jtvnw.net/jtv_user_pictures/8c229d38-6f49-4d9d-92b2-37b611aa5191-profile_image-300x300.png",
+    "socials": [
+      {
+        "platform": "youtube",
+        "href": "https://www.youtube.com/@Stoopzz"
+      }
+    ]
+  },
+  {
+    "id": "kimsangdeu",
+    "name": "김상드",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@김상드",
+    "language": "ko",
+    "informational": true,
+    "description": "Detailed raid guides for every difficulty, plus tips for Guardian Frontier and progression.",
+    "avatar": "https://yt3.googleusercontent.com/eUuG1ZUmMICIOrf4q23cU5oeYLa644yCGkLJzSRFmnQEFfnPM9sfI5NTs3mB_znO6sJgIaJiw30=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/58153c1aa956637fb83241a35c6b235b"
+      }
+    ]
+  },
+  {
+    "id": "gaminginki",
+    "name": "게임하는인기",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@게임하는인기",
+    "language": "ko",
+    "informational": true,
+    "description": "One of the biggest Lost Ark streamers in Korea: newbie guides, progression tips and update reactions.",
+    "avatar": "https://yt3.googleusercontent.com/AMZ8pRbABqNx7j3Sdb81yw_WQvJK8gXPnEO-dud8GB36NJnQORkPrTDtaT-z65uRwK7kI3mo=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/66d99407a0ad3df28903321ed999954d"
+      }
+    ]
+  },
+  {
+    "id": "ida",
+    "name": "이다",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@이다의게임방송",
+    "language": "ko",
+    "informational": true,
+    "description": "Long-running Korean Lost Ark streamer covering updates, the economy and director letters.",
+    "avatar": "https://yt3.googleusercontent.com/X-itywPPHkrNsMD4AsttzrnvaPj888oa6WfsnO4zoDgCEtD-CfjI7fjtD7QARZ25LzPtf3bsMyo=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/0076a519f147ee9fd0959bf02f9571ca"
+      }
+    ],
+    "recommended": true
+  },
+  {
+    "id": "babo-ondol",
+    "name": "바보온돌",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@바보온돌",
+    "language": "ko",
+    "informational": true,
+    "description": "Condensed raid guides, class guides for newcomers and system breakdowns.",
+    "avatar": "https://yt3.googleusercontent.com/Ild_uY7OCLvvyKziCRyOFjFe_xSI4-JyQLHLEFMnvwx5AWnpLSNzY5fDozgFRr8NAv4shlVslw=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/b31c03bf2d5f2f6ebcfb6cc757e25f14"
+      }
+    ]
+  },
+  {
+    "id": "portia",
+    "name": "포피셜",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@PortiaOfficial",
+    "language": "ko",
+    "informational": true,
+    "description": "Regular briefings on gearing efficiency, stats, engravings and what to spend on.",
+    "avatar": "https://yt3.googleusercontent.com/emgjN09vwfgLIqKK5f03eCMiD1uQ2tAXDD4UI0DAqwZjF0p3-LCbwXgdcBF3vJyHYkZOgoZaQQw=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/f39c3d74e33a81ab3080356b91bb8de5"
+      }
+    ]
+  },
+  {
+    "id": "kimholang",
+    "name": "김홀앵",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@김홀앵",
+    "language": "ko",
+    "classes": [
+      "bard",
+      "paladin",
+      "artist",
+      "valkyrie"
+    ],
+    "informational": true,
+    "description": "Support-only player: support builds, stat advice and support-focused reviews of updates.",
+    "avatar": "https://yt3.googleusercontent.com/aJ88_Mu6c9j6hz1ZNpsxZhlueTVuMrkstawnANJL01aOK4211UXaLpEunXX_mZyiiTDfa692rg=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/8479b18ef921765922514a0ddfdb3251"
+      }
+    ]
+  },
+  {
+    "id": "powdersnow",
+    "name": "눈가루",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@PowderSnow116",
+    "language": "ko",
+    "main": "dimensionalist",
+    "informational": true,
+    "description": "Top-end Extreme and Nightmare clears, plus post-patch class rankings and recommendations.",
+    "avatar": "https://yt3.googleusercontent.com/62QqXSa2-GlECfFQ8TW7UeuyzFs5rStrd-gAcf-pzvzQPFV7VAZScpWOlXZat7CJhZew7Jymbg=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/783f853d5504c4bf2f07ad78ed2a4ff6"
+      }
+    ],
+    "recommended": true
+  },
+  {
+    "id": "ggulmengi",
+    "name": "꿀멩이",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@ggulmengi",
+    "language": "ko",
+    "informational": true,
+    "description": "Four-minute raid guides for running Serca, Belgardin and the Cathedral with companions.",
+    "avatar": "https://yt3.googleusercontent.com/Bk2pIqNSzD3cDyFz287r4FX7rwLLNDh9ioEWHclJcyeTzJgGsIljtMu3WN9YXFxnDE49LLYObA=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/6d19acd7aee6783ede66bbb1261381a5"
+      }
+    ]
+  },
+  {
+    "id": "loalab",
+    "name": "리연 & LOALAB",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@리퍼",
+    "language": "ko",
+    "classes": [
+      "sharpshooter"
+    ],
+    "informational": true,
+    "description": "Efficiency-focused spec-up guidelines, damage coefficient testing and Sharpshooter builds.",
+    "avatar": "https://yt3.googleusercontent.com/STMA7owK_ZSY4IidZgLS7OnUhbPClFBzPzxYQ5TTcPOcsBCqo4H09EIIVHSN1Pv0ODrtBWJ_5A=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/e1d7c110f8d2dd8e8752c97c9d9dc63b"
+      }
+    ]
+  },
+  {
+    "id": "teuning",
+    "name": "트닝",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@teuning9723",
+    "language": "ko",
+    "classes": [
+      "tracer",
+      "destroyer",
+      "scrapper",
+      "shadowhunter",
+      "machinist"
+    ],
+    "informational": true,
+    "description": "Ark Passive and Ark Grid class guides aimed at new and returning players.",
+    "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_llATr0Hcrlsx11St-Ul2NX0vFIt8eR1SK5W5bEp1X9haI=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/64a1ce965bd0d414556be60f545cb5ec"
+      }
+    ]
+  },
+  {
+    "id": "jeongin99",
+    "name": "정인99",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@정인99",
+    "language": "ko",
+    "informational": true,
+    "description": "Guides for new and returning players: story, alts, companions and update summaries.",
+    "avatar": "https://yt3.googleusercontent.com/NnSez5JAJOKDsjcxQdkkwePK1X4Lhk7SyRA1pR2b0-anpBM3seZXRS0DhZoYo-F0DQ0j7s-_8Q=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "hansiseon",
+    "name": "한시선",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@한시선a1616",
+    "language": "ko",
+    "informational": true,
+    "description": "Ark Grid guides and an interview series with class experts on what suits new players.",
+    "avatar": "https://yt3.googleusercontent.com/WG-uBCab7A3AjuutbD95UC_H_sSdw_coqOfgSG2UK_anoxLPp86aiJ8HncXiNUHod4zDkEHnIEk=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/ba2baeb590133885df5528e347faa8d0"
+      }
+    ]
+  },
+  {
+    "id": "nextdoorpenguin",
+    "name": "이웃집펭긴",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@Nextdoorpenguin",
+    "language": "ko",
+    "informational": true,
+    "description": "Clear summaries of daily tasks, gold changes and new systems, plus lore retrospectives.",
+    "avatar": "https://yt3.googleusercontent.com/tOxzuJecniLbLCeyDr_wQ-e0kI2hB7S-fsg3CYQIBjEWHdGl_XP4U3CZ6XPU4McAORpcn1Vz8W0=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/c1fff7c09364995853a887468cace330"
+      }
+    ]
+  },
+  {
+    "id": "doomdoom",
+    "name": "둠둠",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@둠둠E",
+    "language": "ko",
+    "main": "breaker",
+    "description": "Brawl King Breaker guides, rotations and Nightmare clears, with CPM breakdowns.",
+    "avatar": "https://yt3.googleusercontent.com/tKajunlgtHytoNsb_-Nvqg7tnEeB1XxYptL7-a4j-tONgC2hL7CxXi-yZk0T6mdStotbXE8mew=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/7de6b07374052a1a3911f52d2ec33df1"
+      }
+    ]
+  },
+  {
+    "id": "mino",
+    "name": "미노",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@KawaiTeNcy_sm",
+    "language": "ko",
+    "main": "souleater",
+    "classes": [
+      "dimensionalist"
+    ],
+    "description": "Master and Nightmare raid POVs on Soul Eater and Dimensionalist.",
+    "avatar": "https://yt3.googleusercontent.com/e-1J-MUfTJuFSSsUcAzkJ4vgYmWNYKjD9W2m2H2h207HfxP4Kv1Id1igX0AZbAdz_7q6QKVA0w=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "seolha",
+    "name": "설하",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@dandelion_9",
+    "language": "ko",
+    "main": "sorceress",
+    "classes": [
+      "arcanist"
+    ],
+    "description": "Member of 영로티, the first party to clear Kazeros Extreme Nightmare. Raid leader POVs of Nightmare and Extreme clears on Sorceress and Emperor Arcanist.",
+    "avatar": "https://yt3.googleusercontent.com/mOlbgTR8uhUD5XtbibI8ZJ7qrXFHOedNnYIlHLBvehjGx1W2nIKtLC4xIdni7LAvuJSNdIhHaA=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "hyunbungs",
+    "name": "현붕스",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@woo30314",
+    "language": "ko",
+    "main": "summoner",
+    "description": "Member of 영로티, the first party to clear Kazeros Extreme Nightmare. Summoner POVs of Extreme and Nightmare first clears, on both Summoner builds.",
+    "avatar": "https://yt3.googleusercontent.com/YeM1q8yhbM8ydvxbKC68cqeYtZ4EmuOFPsn6aVos6TFghSbSdLxsYrbA7Sm99dT6vhTV4R4APw=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "kimdducksun",
+    "name": "김떡순",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@kimdducksun",
+    "language": "ko",
+    "main": "arcanist",
+    "description": "Member of 영로티, the first party to clear Kazeros Extreme Nightmare. Emperor Arcanist POVs of the group's Extreme and Nightmare first clears.",
+    "avatar": "https://yt3.googleusercontent.com/4vsCyMM-TaQqRtvEa2vqv3Z2N9uA1of62sj75QhethmDjElkNc5OXU3xRN7-4bCvgJAsYKJDQf0=s176-c-k-c0x00ffffff-no-rj"
+  },
+  {
+    "id": "kimmiryeon",
+    "name": "김미련",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@me_lyeon",
+    "language": "ko",
+    "main": "reaper",
+    "classes": [
+      "deathblade"
+    ],
+    "description": "Member of 영로티, the first party to clear Kazeros Extreme Nightmare. Reaper main for six years, with Reaper guides for new and returning players and Deathblade practice.",
+    "avatar": "https://yt3.googleusercontent.com/kffW1VWhwBxRVGaI3ec2Xy31-axDzZCEHBHU78cbGsv41kMdAED7UpJhxn0SIzf-SWmusN6K=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/53a5d2ce0aed9590f3a665e568e8175f"
+      }
+    ]
+  },
+  {
+    "id": "bulbi",
+    "name": "불비",
+    "platform": "youtube",
+    "href": "https://www.youtube.com/@불비유튜브",
+    "language": "ko",
+    "main": "valkyrie",
+    "description": "Member of 영로티, the first party to clear Kazeros Extreme Nightmare. Former pro League of Legends mid laner, with Valkyrie support POVs of the group's first clears.",
+    "avatar": "https://yt3.googleusercontent.com/_tAUbXsW_mX38Epo9y5aKyKbWtqET1hb0c3jgZfz8LjUf4AfO1GliSWLagdBZxXG_a0mCUUF=s176-c-k-c0x00ffffff-no-rj",
+    "socials": [
+      {
+        "platform": "chzzk",
+        "href": "https://chzzk.naver.com/0de85d809d46eceeada0363f1619aa18"
+      }
+    ]
+  }
+]

@@ -1,0 +1,277 @@
+---
+/**
+ * One creator on `/creators/`: picture, name, platform and language, class tags,
+ * description, main link and social icons. `data-language` and `data-classes`
+ * drive the page's filters.
+ */
+import PlatformIcon from './PlatformIcon.astro';
+import { CREATOR_LANGUAGES, CREATOR_PLATFORMS, type Creator } from '../../lib/creators';
+
+interface Props {
+  creator: Creator;
+  /** Rendered hidden: the page's default filters leave it out. */
+  hidden?: boolean;
+}
+
+const { creator: c, hidden = false } = Astro.props;
+const platform = CREATOR_PLATFORMS[c.platform];
+---
+
+<article
+  class:list={['creator', c.recommended && 'recommended']}
+  data-creator
+  data-language={c.language}
+  data-classes={c.classes.map((cls) => cls.id).join(' ')}
+  aria-label={c.recommended ? `Recommended: ${c.name}` : undefined}
+  hidden={hidden}
+>
+  {c.art && <img class="creator-art" src={c.art} alt="" loading="lazy" />}
+
+  <div class="creator-head">
+    <span class="creator-avatar" style={`--ring: ${platform.color}`}>
+      {c.initials}
+      {
+        /* Linked from YouTube or Twitch. If the link breaks (the creator changed their picture), drop the image so the initials show. */
+        c.avatar && (
+          <img src={c.avatar} alt="" loading="lazy" width="56" height="56" referrerpolicy="no-referrer" onerror="this.remove()" />
+        )
+      }
+      <span class="creator-avatar-platform"><PlatformIcon platform={c.platform} size={11} /></span>
+    </span>
+    <div>
+      <h2 class="creator-name">{c.name}</h2>
+      <p class="creator-meta">{platform.label} · {CREATOR_LANGUAGES[c.language]}</p>
+    </div>
+  </div>
+
+  <ul class="creator-classes" aria-label="Classes">
+    {c.informational && <li class="creator-class general">Informational</li>}
+    {
+      c.classes.map((cls) => (
+        <li class:list={['creator-class', cls.id === c.main?.id && 'main']}>
+          <span class="creator-emblem" style={`--src: url(${cls.emblem})`} aria-hidden="true" />
+          {cls.title}
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="creator-desc">{c.description}</p>
+
+  <div class="creator-foot">
+    <a class="creator-cta" href={c.href} target="_blank" rel="noopener noreferrer">
+      <PlatformIcon platform={c.platform} size={14} />
+      {platform.cta}
+    </a>
+    {
+      c.socials.length > 0 && (
+        <div class="creator-socials">
+          {c.socials.map((s) => (
+            <a
+              class="creator-social"
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${c.name} on ${CREATOR_PLATFORMS[s.platform].label}`}
+              title={CREATOR_PLATFORMS[s.platform].label}
+            >
+              <PlatformIcon platform={s.platform} />
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .creator {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    overflow: hidden;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .creator[hidden] {
+    display: none;
+  }
+  .creator:hover {
+    border-color: var(--border-bright);
+  }
+  /* Same as a recommended build card on the class pages. */
+  .creator.recommended,
+  .creator.recommended:hover {
+    border-color: var(--gold-dim);
+  }
+  .creator > :not(.creator-art) {
+    position: relative;
+  }
+  .creator-art {
+    position: absolute;
+    top: 0;
+    right: -30px;
+    width: 70%;
+    height: 150px;
+    object-fit: cover;
+    object-position: 50% 20%;
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+    pointer-events: none;
+  }
+  .creator-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .creator-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--white);
+    background: linear-gradient(135deg, #2b2350, var(--bg4));
+    box-shadow:
+      0 0 0 2px var(--ring),
+      0 0 0 5px var(--bg3);
+  }
+  .creator-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .creator-avatar-platform {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ring);
+  }
+  .creator-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .creator-name::after {
+    content: none;
+  }
+  .creator-meta {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .creator-classes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .creator-class {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 9px 3px 6px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg2);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .creator-class.main {
+    border-color: var(--gold-dim);
+    color: var(--gold);
+  }
+  .creator-class.main .creator-emblem {
+    background: var(--gold);
+  }
+  .creator-class.general {
+    padding-left: 9px;
+    color: var(--text-dim);
+  }
+  .creator-emblem {
+    width: 14px;
+    height: 14px;
+    background: var(--white);
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+  }
+  .creator-desc {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+  .creator-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .creator-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: #17130b;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter 0.15s;
+  }
+  .creator-cta:hover {
+    filter: brightness(1.1);
+  }
+  .creator-socials {
+    display: flex;
+    gap: 6px;
+  }
+  .creator-social {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: 0.15s;
+  }
+  .creator-social:hover {
+    border-color: var(--border-bright);
+    background: var(--bg4);
+    color: var(--white);
+  }
+</style>
