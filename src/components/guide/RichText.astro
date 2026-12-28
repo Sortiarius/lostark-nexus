@@ -18,12 +18,14 @@ interface Props {
 
 const { text } = Astro.props;
 const segments = richSegments(text);
+/** Skills shared by several classes are pinned by name: "Last Request#38230". */
+const pinned = (name: string, id?: string) => (id ? `${name}#${id}` : name);
 ---
 
 {
   segments.map((segment) => {
     if (segment.type === 'text') return segment.value;
-    if (segment.type === 'skill') return <Skill name={segment.name} level={segment.level} />;
+    if (segment.type === 'skill') return <Skill name={pinned(segment.name, segment.id)} level={segment.level} />;
     if (segment.type === 'core') return <Core name={segment.name} id={segment.id} />;
     if (segment.type === 'engraving') return <Engraving name={segment.name} id={segment.id} />;
     if (segment.type === 'passive') return <ArkPassive name={segment.name} value={segment.value} id={segment.id} />;
@@ -31,6 +33,6 @@ const segments = richSegments(text);
     if (segment.type === 'article') return <ArticleLink path={segment.path} preview={segment.preview} />;
     if (segment.type === 'icon') return <Icon id={segment.id} label={segment.label} />;
     if (segment.type === 'arcana') return <ArcanaCard name={segment.name} inline />;
-    return <Tripod skill={segment.skill} name={segment.name} tier={segment.tier} option={segment.option} />;
+    return <Tripod skill={pinned(segment.skill, segment.skillId)} name={segment.name} tier={segment.tier} option={segment.option} />;
   })
 }

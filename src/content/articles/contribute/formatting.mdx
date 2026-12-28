@@ -1,0 +1,1032 @@
+---
+title: Guide Formatting
+path: contribute/formatting
+subtitle: Contributing
+summary: How to format a guide, which tags you can use, and how to make skills, runes, cores and tables show up.
+date: 2026-12-28
+lastUpdated: December 28, 2026
+tags:
+  - contributing
+# Reachable at /contribute/formatting, but left out of the home page, search and the Guides dropdown.
+hidden: true
+---
+
+<Section id="basics" title="The Basics">
+This page covers how to write the guide itself. If you haven't set up the project yet, start with <ArticleLink path="contribute" />.
+
+<Sub id="basics-mdx" title="What is an MDX File?">
+Guides are `.mdx` files. A `.md` file is **Markdown**: plain text with symbols for formatting, like `**bold**` in Discord. An `.mdx` file is the same thing, but it can also use **tags**, which are how we show skills, cores and tables. You can open both in any text editor.
+</Sub>
+
+<Sub id="basics-tags" title="How Tags Work">
+A tag starts with `<`, then its name, then its options. There are two kinds.
+
+<br />
+
+**Tags that stand alone** end with `/>`:
+
+```mdx
+<Skill name="Dual Buckshot" level="Lvl 14" />
+```
+
+**Tags that wrap around text** have an opening and a closing tag:
+
+```mdx
+<NoteBox>
+
+This text is inside the box.
+
+</NoteBox>
+```
+
+- Capital letters matter. `<Skill>` works, but `<skill>` shows nothing.
+- Text goes in quotes: `level="Lvl 14"`.
+- Lists and numbers go in curly braces: `runes={['Galewind@Epic']}`, `height={360}`.
+- Leave an empty line after an opening tag and before a closing tag, and don't indent them.
+</Sub>
+
+<Sub id="basics-file" title="Parts of a Guide File">
+Every guide has page details at the top between two `---` lines, then one `<Section>` per heading:
+
+```mdx
+---
+spec: gunslinger/peacemaker
+label: Echoes of the Banquet
+title: Peacemaker Gunslinger Guide
+---
+
+<Section id="overview" title="Overview">
+
+Your text goes here.
+
+</Section>
+```
+
+There is a [blank guide](#formatting--template) at the bottom of this page that you can copy.
+</Sub>
+</Section>
+
+<Section id="details" title="Page Details">
+The block at the top of the file sets the name, summary and icon of the build. Only `spec`, `label` and `title` are required.
+
+```yaml
+---
+spec: gunslinger/peacemaker
+label: Echoes of the Banquet
+title: Peacemaker Gunslinger Guide
+subtitle: Gunslinger
+icon: "Last Request#38230"
+summary: "Shotgun-focused build around [[skill:Last Request#38230]]."
+cores: ["Echoes of the Banquet", "Weapon Switch", "Blowback"]
+order: 1
+lastUpdated: September 21, 2026
+editors: Your Name
+incomplete: true
+---
+```
+
+<Table>
+<TableColumn width="150px">Option</TableColumn>
+<TableColumn>What it does</TableColumn>
+<TableRow>
+<TableCell>`spec`</TableCell>
+<TableCell>The class and spec folder the build is in, as `class/spec`.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`label`</TableCell>
+<TableCell>The name on the build button.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`title`</TableCell>
+<TableCell>The big heading at the top of the page.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`subtitle`</TableCell>
+<TableCell>The small text above the title.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`icon`</TableCell>
+<TableCell>A skill name. Its icon is shown on the build's card.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`summary`</TableCell>
+<TableCell>One line about the build, shown on its card.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`cores`</TableCell>
+<TableCell>The Order cores, shown on the build's card.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`order`</TableCell>
+<TableCell>The position among the spec's builds. Lower numbers come first.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`lastUpdated`</TableCell>
+<TableCell>The date shown on the page. Change it whenever you update the guide.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`editors`</TableCell>
+<TableCell>Who wrote the build. Without it, the spec's or class's editors are shown.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`incomplete`</TableCell>
+<TableCell>`true` hides the build from the site. Remove the line when the guide is ready.</TableCell>
+</TableRow>
+</Table>
+
+- Put quotes around text that contains a `:` or a `#`, like the icon and summary above.
+- The file name becomes the link to the build, so use lowercase letters and hyphens: `echoes-of-the-banquet.mdx`.
+- Tags don't work in this block. In `summary`, use [double brackets](#formatting--brackets) instead.
+</Section>
+
+<Section id="text" title="Text">
+Normal text uses Markdown:
+
+```mdx
+**bold**, *italic* and [a link](https://lost-ark.maxroll.gg)
+
+- A bullet point
+- Another bullet point
+
+1. A numbered list
+2. Second step
+
+### A small heading
+
+![Caption under the image](./assets/your-image.png)
+```
+
+- Leave an empty line between paragraphs. Without it, they join into one. For a bigger gap, put `<br />` on its own line between them.
+- Images go in an `assets` folder next to the guide.
+- To leave a note that readers can't see, write `{/* your note */}`.
+
+<Sub id="text-sections" title="Sections and Subheadings">
+Each `<Section>` is a heading in the side navigation. Use `<Sub>` inside it for a smaller heading.
+
+```mdx
+<Section id="skills" title="Skills">
+
+<Sub id="shotgun-skills" title="Shotgun Skills">
+
+Your text goes here.
+
+</Sub>
+
+</Section>
+```
+
+`title` is what readers see. `id` is used in links, and each one can only be used once per file.
+
+<br />
+
+If a spec has several builds, use the same ids in each of them, so readers stay on the same section when they switch builds. Our guides use these, in this order:
+
+<br />
+
+`overview`, `synergy`, `ark-passives`, `engravings`, `skills`, `awakening`, `gems`, `ark-grid`, `rotation`, `dps`, `faq`, `useful-links`
+</Sub>
+</Section>
+
+<Section id="skills" title="Skills">
+You only write the skill's name. The icon and tooltip come from the game data.
+
+<Sub id="skills-inline" title="A Skill in a Sentence">
+
+```mdx
+Cast <Skill name="Dual Buckshot" /> after swapping weapons.
+```
+
+Cast <Skill name="Dual Buckshot" /> after swapping weapons.
+
+<br />
+
+The tooltip shows the skill at max level. Add `level="Lvl 10"` to show another level, or `label="DB"` to change the text.
+</Sub>
+
+<Sub id="skills-card" title="Skill Cards">
+Use a `<SkillCard>` for each skill in the build, and put them inside a `<SkillGrid>`:
+
+```mdx
+<SkillGrid>
+
+<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']}>
+
+Primary Damage Skill.
+
+- Notes about the skill go here.
+
+</SkillCard>
+
+<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2" />
+
+</SkillGrid>
+```
+
+<SkillGrid>
+
+<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']}>
+
+Primary Damage Skill.
+
+- Notes about the skill go here.
+
+</SkillCard>
+
+<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2" />
+
+</SkillGrid>
+
+<Table>
+<TableColumn width="150px">Option</TableColumn>
+<TableColumn>What to write</TableColumn>
+<TableRow>
+<TableCell>`name`</TableCell>
+<TableCell>The skill's name.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`level`</TableCell>
+<TableCell>`Lvl 14`, or `T Skill`, `Awakening` or `Hyper Awakening`.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`tripods`</TableCell>
+<TableCell>The tripod number for each row. See below.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`runes`</TableCell>
+<TableCell>The rune's name, `@`, then its rarity: `runes={['Galewind@Epic']}`.</TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`tags`</TableCell>
+<TableCell>Optional coloured labels, shown when the card is opened: `tags={[{ label: 'Counter', type: 'counter' }]}`. The types are `damage`, `synergy`, `meter`, `counter` and `utility`.</TableCell>
+</TableRow>
+</Table>
+
+<br />
+
+Everything between `<SkillCard>` and `</SkillCard>` is hidden until the reader opens the card. If you have no notes, end the tag with `/>` like Peace Keeper above.
+</Sub>
+
+<Sub id="skills-tripods" title="Tripods">
+Count the tripods in each row from left to right, starting at 1. Then write one number per row, with a `-` in between.
+
+- `tripods="1-2-2"`: first tripod in the first row, second in the second row, second in the third row.
+- `tripods="2"`: only the first row, for a level 4 skill.
+- `tripods="1-(2|3)-1"`: either the second or third tripod in the second row.
+- `tripods="1-X-2"`: nothing in the second row.
+
+To mention a tripod in a sentence, write the skill it belongs to as well:
+
+```mdx
+Take <Tripod skill="Dual Buckshot" name="Recoil Evasion" />.
+```
+
+Take <Tripod skill="Dual Buckshot" name="Recoil Evasion" />.
+</Sub>
+
+<Sub id="skills-missing" title="My Skill Doesn't Show Up">
+If a name can't be found, a `<Skill>` shows as plain bold text with no icon, and a `<SkillCard>` has a broken icon. The terminal running the site also tells you which name is wrong:
+
+```text
+[Skill] no skill named "Dual Buckshots"
+```
+
+Write the name exactly as it is in the game, including capital letters, apostrophes and colons.
+</Sub>
+
+<Sub id="skills-shared" title="My Skill Shows the Wrong Class">
+Some skills share a name. Gunslinger and Deadeye both have Last Request, for example, and the site picks Deadeye's. Add `#` and the skill's id after the name to choose the right one:
+
+```mdx
+<Skill name="Last Request#38230" />
+```
+
+This works everywhere you write a skill name, and readers don't see the id. These are the skills that need it:
+
+<Table labelColumn labelWidth="140px">
+<TableColumn>Write it like this</TableColumn>
+<TableRow label="Gunslinger">
+<TableCell>`AT02 Grenade#38120`, `Catastrophe#38080`, `Death Fire#38090`, `Dexterous Shot#38200`, `Equilibrium#38220`, `Last Request#38230`, `Meteor Stream#38100`, `Perfect Shot#38270`, `Plasma Bullet#38140`, `Sharpshooter#38110`, `Shotgun Rapid Fire#38170`, `Somersault Shot#38210`, `Spiral Flame#38060`, `Spiral Tracker#38180`</TableCell>
+</TableRow>
+<TableRow label="Striker">
+<TableCell>`Esoteric Skill: Blast Formation#39020`, `Esoteric Skill: Call of the Wind God#39110`, `Esoteric Skill: Spiral Impact#39030`, `Flash Heat Fang#39060`, `Lightning Kick#39170`, `Moon Flash Kick#39190`, `Phoenix Advent#39130`, `Sky Shattering Blow#39160`, `Sweeping Hidden Dragon#39070`, `Sweeping Kick#39320`, `Swift Wind Kick#39280`, `Triple Fist#39180`</TableCell>
+</TableRow>
+<TableRow label="Breaker">
+<TableCell>`Explosive Fist#47230`</TableCell>
+</TableRow>
+<TableRow label="Deathblade">
+<TableCell>`Maelstrom#25160`</TableCell>
+</TableRow>
+<TableRow label="Scrapper">
+<TableCell>`Supernova#23130`</TableCell>
+</TableRow>
+</Table>
+
+<br />
+
+For any other skill, open `src/data/skills.json` and search for its name. The id is the number on the line above the name. The `class` number below it tells you whose skill it is, and the list of class numbers is at the top of the file.
+
+<br />
+
+The terminal may also say something like `2 skills named "Shoulder Charge"`. If the tooltip on the page is the right one, you can ignore it.
+</Sub>
+</Section>
+
+<Section id="mentions" title="Other Tooltips">
+These work like `<Skill>`: write the name, and the icon and tooltip are added for you.
+
+<Table labelColumn labelWidth="150px">
+<TableColumn width="3fr">Write this</TableColumn>
+<TableColumn width="2fr">To get this</TableColumn>
+<TableRow label="Engraving">
+<TableCell>`<Engraving name="Grudge" />`</TableCell>
+<TableCell><Engraving name="Grudge" /></TableCell>
+</TableRow>
+<TableRow label="Core">
+<TableCell>`<Core name="Blowback" />`</TableCell>
+<TableCell><Core name="Blowback" /></TableCell>
+</TableRow>
+<TableRow label="Ark passive">
+<TableCell>`<ArkPassive name="Limit Break" value="2/3" />`</TableCell>
+<TableCell><ArkPassive name="Limit Break" value="2/3" /></TableCell>
+</TableRow>
+<TableRow label="Rune or item">
+<TableCell>`<Item name="Galewind" grade="Epic" />`</TableCell>
+<TableCell><Item name="Galewind" grade="Epic" /></TableCell>
+</TableRow>
+<TableRow label="Class">
+<TableCell>`<Class name="Gunslinger" />`</TableCell>
+<TableCell><Class name="Gunslinger" /></TableCell>
+</TableRow>
+<TableRow label="Map icon">
+<TableCell>`<Icon name="Legion Raid" />`</TableCell>
+<TableCell><Icon name="Legion Raid" /></TableCell>
+</TableRow>
+<TableRow label="Arcana card">
+<TableCell>`<ArcanaCard name="Emperor" inline />`</TableCell>
+<TableCell><ArcanaCard name="Emperor" inline /></TableCell>
+</TableRow>
+<TableRow label="Article">
+<TableCell>`<ArticleLink path="ark-grid" />`</TableCell>
+<TableCell><ArticleLink path="ark-grid" /></TableCell>
+</TableRow>
+</Table>
+
+- `<Core>` shows the Ancient version. Add `grade="relic"` for the Relic one.
+- `<ArkPassive>` shows the max level unless you add `value`.
+
+<Sub id="brackets" title="Double Brackets">
+Tags don't work in the page details or in a table row's `label`. Use double brackets there:
+
+<br />
+
+`[[skill:Dual Buckshot]]`, `[[skill:Dual Buckshot@14]]`, `[[tripod:Dual Buckshot/Recoil Evasion]]`, `[[engraving:Grudge]]`, `[[core:Blowback]]`, `[[passive:Limit Break@2/3]]`, `[[item:Galewind@Epic]]`, `[[icon:Legion Raid]]`
+
+<br />
+
+In the page details, this works in a build's `summary` and a spec's `tagline`. Skill ids work here too: `[[skill:Last Request#38230]]`.
+</Sub>
+</Section>
+
+<Section id="blocks" title="Build Blocks">
+These are the blocks that make up a build guide. Copy the one you need and change the names.
+
+<Sub id="blocks-codes" title="Skill Codes">
+Adds a button that opens the skill codes, each with a copy button. It goes above the first section.
+
+```mdx
+<SkillCodes>
+<SkillCode title="231 Brutal Spam" skill="Brutal Impact" code="PASTE THE CODE HERE" />
+</SkillCodes>
+```
+</Sub>
+
+<Sub id="blocks-synergy" title="Party Synergies">
+In `skills`, `icon` is the skill's name and `duration` is how long the synergy lasts.
+
+```mdx
+<SynergyBox
+  icon="tripods/tripod_tier_1_99.png"
+  label="Crit Rate Increase"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Spiral Tracker#38180', duration: '6s' },
+    { icon: 'AT02 Grenade#38120', duration: '8s' },
+  ]}
+>
+
+On hit, foe Crit Resistance to attacks by all party members **-10%**
+
+</SynergyBox>
+```
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_99.png"
+  label="Crit Rate Increase"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Spiral Tracker#38180', duration: '6s' },
+    { icon: 'AT02 Grenade#38120', duration: '8s' },
+  ]}
+>
+
+On hit, foe Crit Resistance to attacks by all party members **-10%**
+
+</SynergyBox>
+
+<br />
+
+The picture in the corner is the `icon` at the top. The easiest way to get the right one is to copy it from a guide with the same synergy.
+</Sub>
+
+<Sub id="blocks-passives" title="Ark Passives">
+Each `<ArkColumn>` is a tree, each `<ArkRow>` is a row in it, and each `<ArkItem>` is a node. `value` is the points you put in.
+
+```mdx
+<Box class="ark-passives-box">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Specialization" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Peacemaker: Shotgun" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Release Potential" class="Gunslinger" value="5/5" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+</Box>
+```
+
+<Box class="ark-passives-box">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Specialization" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Peacemaker: Shotgun" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Release Potential" class="Gunslinger" value="5/5" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+</Box>
+
+<br />
+
+Some Leap nodes have the same name on every class, such as Instant Spell, Transcendent Power, Unleashed Power and Release Potential. Add your class to those, like `class="Gunslinger"` above, so the tooltip is the right one.
+</Sub>
+
+<Sub id="blocks-engravings" title="Engravings">
+Add `core` to give the engravings a gold border.
+
+```mdx
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon']} />
+
+<Engravings engravings={['Mass Increase', 'Hit Master']} />
+```
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon']} />
+
+<Engravings engravings={['Mass Increase', 'Hit Master']} />
+</Sub>
+
+<Sub id="blocks-gems" title="Gems">
+List the skills from most to least important. By default, `dmg` puts a `>` between the skills and `cdr` puts a `=`. To change the symbol before a skill, write it like Focused Shot below.
+
+```mdx
+<GemRow type="dmg" title="Damage Gems" steps={['Dual Buckshot', 'Focused Shot']} />
+
+<GemRow
+  type="cdr"
+  title="Cooldown Gems"
+  steps={['Dual Buckshot', { skill: 'Focused Shot', sep: '>' }, 'Target Down']}
+/>
+```
+
+<GemRow type="dmg" title="Damage Gems" steps={['Dual Buckshot', 'Focused Shot']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Dual Buckshot', { skill: 'Focused Shot', sep: '>' }, 'Target Down']} />
+</Sub>
+
+<Sub id="blocks-cores" title="Ark Grid Cores">
+Keep the `icon` lines as they are and change each `label` to your core. The Order cores go first, then the Chaos cores, both as Sun, Moon, Star.
+
+```mdx
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Echoes of the Banquet' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Weapon Switch' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Blowback' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** 17 in all three Order cores.
+
+</NoteBox>
+</ArkCores>
+```
+
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Echoes of the Banquet' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Weapon Switch' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Blowback' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** 17 in all three Order cores.
+
+</NoteBox>
+</ArkCores>
+</Sub>
+
+<Sub id="blocks-rotation" title="Rotations">
+List the skills in the order you cast them. Battle items work too. `desc` is optional small text under the name, and `highlight="last"` makes the last step stand out.
+
+```mdx
+<Rotation>
+<RotationCard
+  phase="Opener"
+  desc="Start of the fight"
+  steps={['Atropine Potion', 'Quick Step', 'Last Request#38230', 'Dual Buckshot']}
+  highlight="last"
+/>
+</Rotation>
+```
+
+<Rotation>
+<RotationCard
+  phase="Opener"
+  desc="Start of the fight"
+  steps={['Atropine Potion', 'Quick Step', 'Last Request#38230', 'Dual Buckshot']}
+  highlight="last"
+/>
+</Rotation>
+</Sub>
+
+<Sub id="blocks-dps" title="DPS Distribution">
+`value` is the skill's share of your damage in percent. `color` is a [hex colour](https://htmlcolorcodes.com/color-picker/). Raise `height` if you list a lot of skills.
+
+```mdx
+<DpsDistribution
+  height={200}
+  data={[
+    { label: 'Seven Shotguns', value: 40, color: '#3f7fd0' },
+    { label: 'Dual Buckshot', value: 35, color: '#7ab0e4' },
+    { label: 'Other', value: 25, color: '#5a6078' },
+  ]}
+/>
+```
+
+<DpsDistribution
+  height={200}
+  data={[
+    { label: 'Seven Shotguns', value: 40, color: '#3f7fd0' },
+    { label: 'Dual Buckshot', value: 35, color: '#7ab0e4' },
+    { label: 'Other', value: 25, color: '#5a6078' },
+  ]}
+/>
+
+<br />
+
+These numbers are made up for the example.
+</Sub>
+</Section>
+
+<Section id="layout" title="Boxes, Tables and Tabs">
+<Sub id="layout-notebox" title="Note Box">
+
+```mdx
+<NoteBox>
+
+Use this for tips and warnings.
+
+</NoteBox>
+```
+
+<NoteBox>
+
+Use this for tips and warnings.
+
+</NoteBox>
+</Sub>
+
+<Sub id="layout-reveal" title="Hidden Text">
+The text stays hidden until the reader clicks the title.
+
+```mdx
+<Reveal title="Click to open">
+
+Hidden text.
+
+</Reveal>
+```
+
+<Reveal title="Click to open">
+
+Hidden text.
+
+</Reveal>
+</Sub>
+
+<Sub id="layout-table" title="Tables">
+Add a `<TableColumn>` for each column. Then add a `<TableRow>` for each row, with one `<TableCell>` per column.
+
+```mdx
+<Table>
+<TableColumn>Pros</TableColumn>
+<TableColumn>Cons</TableColumn>
+<TableRow>
+<TableCell>
+
+- Mobile
+- Ranged
+
+</TableCell>
+<TableCell>
+
+- Squishy
+
+</TableCell>
+</TableRow>
+</Table>
+```
+
+<Table>
+<TableColumn>Pros</TableColumn>
+<TableColumn>Cons</TableColumn>
+<TableRow>
+<TableCell>
+
+- Mobile
+- Ranged
+
+</TableCell>
+<TableCell>
+
+- Squishy
+
+</TableCell>
+</TableRow>
+</Table>
+
+<br />
+
+For a name at the start of each row, write `<Table labelColumn>` and `<TableRow label="Name">`. To set how wide a column is, use `<TableColumn width="200px">`.
+</Sub>
+
+<Sub id="layout-tabs" title="Tabs">
+Useful when a build has more than one setup, such as two sets of ark passives. Each tab's `id` must match the `id` of its `<Panel>`. The one marked `active` is open when the page loads.
+
+```mdx
+<Tabs
+  variant="pills"
+  tabs={[
+    { id: 'eotb-standing-striker', label: 'Standing Striker', active: true },
+    { id: 'eotb-blunt-thorn', label: 'Blunt Thorn' },
+  ]}
+>
+
+<Panel id="eotb-standing-striker" active>
+
+The Standing Striker setup goes here.
+
+</Panel>
+
+<Panel id="eotb-blunt-thorn">
+
+The Blunt Thorn setup goes here.
+
+</Panel>
+
+</Tabs>
+```
+
+<Tabs
+  variant="pills"
+  tabs={[
+    { id: 'eotb-standing-striker', label: 'Standing Striker', active: true },
+    { id: 'eotb-blunt-thorn', label: 'Blunt Thorn' },
+  ]}
+>
+
+<Panel id="eotb-standing-striker" active>
+
+The Standing Striker setup goes here.
+
+</Panel>
+
+<Panel id="eotb-blunt-thorn">
+
+The Blunt Thorn setup goes here.
+
+</Panel>
+
+</Tabs>
+
+<br />
+
+All builds of a spec are on the same page, so start the ids with something from your build's name. Two builds with the same tab id will break each other.
+</Sub>
+
+<Sub id="layout-faq" title="FAQ">
+
+```mdx
+<Faq>
+<FaqItem>
+<FaqQuestion>Is this class hard to play?</FaqQuestion>
+<FaqAnswer>
+
+Your answer goes here.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+```
+
+<Faq>
+<FaqItem>
+<FaqQuestion>Is this class hard to play?</FaqQuestion>
+<FaqAnswer>
+
+Your answer goes here.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+</Sub>
+
+<Sub id="layout-links" title="Useful Links">
+
+```mdx
+<Resources>
+<Resource href="https://lostark.bible" label="lostark.bible" />
+</Resources>
+```
+
+<Resources>
+<Resource href="https://lostark.bible" label="lostark.bible" />
+</Resources>
+</Sub>
+</Section>
+
+<Section id="problems" title="Common Problems">
+Check the page in your browser and the terminal running the site. Most mistakes are one of these:
+
+- **An error replaces the whole page**: a tag is usually missing its closing tag, a quote or a bracket. The error shows the file and line number.
+- **An error about a `<` or `{` in your text**: these two symbols are reserved for tags. Write "less than 1%" instead of `<1%`.
+- **A closing tag breaks after a list**: put an empty line between the list and the closing tag, and don't indent the tag.
+- **An icon or tooltip is missing**: the name doesn't match the game. The terminal shows which one.
+- **The tooltip is from another class**: [add the skill's id](#formatting--skills-shared), or `class="…"` for an ark passive.
+- **The build isn't on the site**: check that `incomplete: true` is gone, from the spec's file in `src/content/specs` too.
+
+Before you send your changes, you can run `npm run build` in the terminal. It stops if a page is broken. Misspelled names don't stop it, so look through the messages for those.
+</Section>
+
+<Section id="template" title="Blank Guide">
+Save this as a new file, such as `my-build.mdx`, in your spec's folder inside `src/content/builds`. It has every section a finished guide uses, filled with Gunslinger examples. Replace them with your own, and delete any section you don't need.
+
+```mdx
+---
+spec: gunslinger/peacemaker
+label: Build Name
+title: Peacemaker Gunslinger Guide
+subtitle: Gunslinger
+summary: One line about the build.
+order: 2
+lastUpdated: December 28, 2026
+editors: Your Name
+incomplete: true
+---
+
+<SkillCodes>
+<SkillCode title="Build Name" skill="Dual Buckshot" code="PASTE THE CODE HERE" />
+</SkillCodes>
+
+<Section id="overview" title="Overview">
+
+What the build is about.
+
+<Table>
+<TableColumn>Pros</TableColumn>
+<TableColumn>Cons</TableColumn>
+<TableRow>
+<TableCell>
+
+- A strength
+
+</TableCell>
+<TableCell>
+
+- A weakness
+
+</TableCell>
+</TableRow>
+</Table>
+
+</Section>
+
+<Section id="synergy" title="Party Synergies">
+
+<SynergyBox
+  icon="tripods/tripod_tier_1_99.png"
+  label="Crit Rate Increase"
+  type="Consistent Synergy"
+  skills={[
+    { icon: 'Spiral Tracker#38180', duration: '6s' },
+  ]}
+>
+
+On hit, foe Crit Resistance to attacks by all party members **-10%**
+
+</SynergyBox>
+
+</Section>
+
+<Section id="ark-passives" title="Ark Passives">
+
+<Box class="ark-passives-box">
+<ArkGrid>
+  <ArkColumn title="Evolution">
+    <ArkRow>
+      <ArkItem label="Crit" value="30/30" />
+      <ArkItem label="Specialization" value="10/30" />
+    </ArkRow>
+    <ArkRow>
+      <ArkItem label="Limit Break" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Enlightenment">
+    <ArkRow>
+      <ArkItem label="Peacemaker: Shotgun" value="3/3" />
+    </ArkRow>
+  </ArkColumn>
+  <ArkColumn title="Leap">
+    <ArkRow>
+      <ArkItem label="Release Potential" class="Gunslinger" value="5/5" />
+    </ArkRow>
+  </ArkColumn>
+</ArkGrid>
+</Box>
+
+</Section>
+
+<Section id="engravings" title="Engravings">
+
+### Core Engravings
+
+<Engravings core engravings={['Grudge', 'Adrenaline', 'Keen Blunt Weapon', 'Cursed Doll']} />
+
+### Pick One
+
+<Engravings engravings={['Mass Increase', 'Hit Master']} />
+
+</Section>
+
+<Section id="skills" title="Skills">
+
+<SkillGrid>
+
+<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']}>
+
+Primary Damage Skill.
+
+</SkillCard>
+
+<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2">
+
+Mobility Skill, Counter.
+
+</SkillCard>
+
+</SkillGrid>
+
+</Section>
+
+<Section id="awakening" title="T Skill & Awakening">
+
+<SkillGrid>
+
+<SkillCard name="Seven Shotguns" level="T Skill">
+
+When to use it.
+
+</SkillCard>
+
+<SkillCard name="Eye of Twilight" level="Awakening">
+
+When to use it.
+
+</SkillCard>
+
+</SkillGrid>
+
+</Section>
+
+<Section id="gems" title="Gems">
+
+<GemRow type="dmg" title="Damage Gems" steps={['Dual Buckshot', 'Focused Shot']} />
+
+<GemRow type="cdr" title="Cooldown Gems" steps={['Dual Buckshot', 'Focused Shot']} />
+
+</Section>
+
+<Section id="ark-grid" title="Ark Grid">
+
+<ArkCores
+  tabs={['Sun', 'Moon', 'Star']}
+  cores={[
+    { icon: 'cores/LOA_Core_Order_Sun.webp', label: 'Echoes of the Banquet' },
+    { icon: 'cores/LOA_Core_Order_Moon.webp', label: 'Weapon Switch' },
+    { icon: 'cores/LOA_Core_Order_Star.webp', label: 'Blowback' },
+    { icon: 'cores/LOA_Core_Chaos_Sun.webp', label: 'Flashy Attack' },
+    { icon: 'cores/LOA_Core_Chaos_Moon.webp', label: 'Smoldering Strike' },
+    { icon: 'cores/LOA_Core_Chaos_Star.webp', label: 'Attack' },
+  ]}
+>
+<NoteBox>
+
+**Minimum points:** 17 in all three Order cores.
+
+</NoteBox>
+</ArkCores>
+
+</Section>
+
+<Section id="rotation" title="Rotation">
+
+<Rotation>
+<RotationCard phase="Standard" steps={['Quick Step', 'Dual Buckshot', 'Focused Shot']} />
+</Rotation>
+
+</Section>
+
+<Section id="dps" title="DPS Distribution">
+
+<DpsDistribution
+  height={200}
+  data={[
+    { label: 'Dual Buckshot', value: 60, color: '#3f7fd0' },
+    { label: 'Focused Shot', value: 30, color: '#7ab0e4' },
+    { label: 'Other', value: 10, color: '#5a6078' },
+  ]}
+/>
+
+</Section>
+
+<Section id="faq" title="FAQ">
+
+<Faq>
+<FaqItem>
+<FaqQuestion>Your question?</FaqQuestion>
+<FaqAnswer>
+
+Your answer.
+
+</FaqAnswer>
+</FaqItem>
+</Faq>
+
+</Section>
+
+<Section id="useful-links" title="Useful Links">
+
+<Resources>
+<Resource href="https://lostark.bible" label="lostark.bible" />
+</Resources>
+
+</Section>
+```
+
+For a full example, look at [Echoes of the Banquet](https://github.com/Sortiarius/lostark-nexus/blob/master/src/content/builds/gunslinger/peacemaker/echoes-of-the-banquet.mdx) and [the page it makes](/guides/gunslinger/peacemaker/). If you get stuck, ask in the Discord.
+</Section>

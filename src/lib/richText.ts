@@ -5,11 +5,13 @@
  * accept a string, such as `<meta>` descriptions.
  *
  *   [[skill:Astaros@14]]            Skill, at level 14
+ *   [[skill:Last Request#38230]]    Skill by id, for names shared by several classes
  *   [[core:Soul Core#673012433]]    Ark Grid core, explicit id
  *   [[engraving:Grudge]]            Engraving
  *   [[passive:Soul Guide@2/5]]      Ark passive, at rank 2/5
  *   [[tripod:Death Yard/Cry of the Dead]]   Tripod by name
  *   [[tripod:Death Yard/2.2]]               Tripod by tier.option
+ *   [[tripod:Last Request#38230/Double Shot]]  Tripod of a skill by id
  *   [[article:ark-grid]]                    Article link with hover preview
  *   [[article:ark-grid|nopreview]]          Article link without hover preview
  *   [[item:Ark Grid Stone]]                 Item by name
@@ -20,17 +22,17 @@
  *   [[icon:legion-raid|nolabel]]            Minimap icon on its own
  *   [[arcana:Emperor]]                      Arcanist Arcana card
  *
- * `@value` and `#id` are optional and can be combined as `@value#id`.
+ * `@value` and `#id` are optional and can be combined in either order.
  */
 import { resolveMapIcon } from './mapIcons.ts';
 
 export type RichSegment =
   | { type: 'text'; value: string }
-  | { type: 'skill'; name: string; level?: string }
+  | { type: 'skill'; name: string; level?: string; id?: string }
   | { type: 'core'; name: string; id?: string }
   | { type: 'engraving'; name: string; id?: string }
   | { type: 'passive'; name: string; value?: string; id?: string }
-  | { type: 'tripod'; skill: string; name?: string; tier?: number; option?: number }
+  | { type: 'tripod'; skill: string; skillId?: string; name?: string; tier?: number; option?: number }
   | { type: 'item'; name: string; id?: string; grade?: string }
   | { type: 'article'; path: string; preview: boolean }
   | { type: 'icon'; id: string; label?: string | false }
@@ -44,8 +46,10 @@ function splitBody(body: string): { target: string; value?: string; id?: string 
   let value: string | undefined;
   const hash = rest.indexOf('#');
   if (hash >= 0) {
-    id = rest.slice(hash + 1).trim();
-    rest = rest.slice(0, hash);
+    // "Name#id@value" means the same as "Name@value#id"
+    const [pinned, after] = rest.slice(hash + 1).split('@');
+    id = pinned.trim();
+    rest = rest.slice(0, hash) + (after === undefined ? '' : `@${after}`);
   }
   const at = rest.indexOf('@');
   if (at >= 0) {
@@ -65,27 +69,28 @@ function refSegment(kind: string, body: string): RichSegment {
     return { type: 'icon', id, label: label === 'nolabel' ? false : label || undefined };
   }
   if (kind === 'arcana') return { type: 'arcana', name: body.trim() };
+  if (kind === 'tripod') {
+    // the id belongs to the skill, so split off the tripod first
+    const slash = body.indexOf('/');
+    const { target: skill, id: skillId } = splitBody(slash >= 0 ? body.slice(0, slash) : body);
+    const tripod = slash >= 0 ? body.slice(slash + 1).trim() : '';
+    const position = tripod.match(/^(\d+)\.(\d+)$/);
+    return position
+      ? { type: 'tripod', skill, skillId, tier: Number(position[1]), option: Number(position[2]) }
+      : { type: 'tripod', skill, skillId, name: tripod };
+  }
   const { target, value, id } = splitBody(body);
   switch (kind) {
     case 'skill':
-      return { type: 'skill', name: target, level: value };
+      return { type: 'skill', name: target, level: value, id };
     case 'core':
       return { type: 'core', name: target, id };
     case 'engraving':
       return { type: 'engraving', name: target, id };
     case 'passive':
       return { type: 'passive', name: target, value, id };
-    case 'item':
+    default:
       return { type: 'item', name: target, id, grade: value };
-    default: {
-      const slash = target.indexOf('/');
-      const skill = slash >= 0 ? target.slice(0, slash).trim() : target;
-      const tripod = slash >= 0 ? target.slice(slash + 1).trim() : '';
-      const position = tripod.match(/^(\d+)\.(\d+)$/);
-      return position
-        ? { type: 'tripod', skill, tier: Number(position[1]), option: Number(position[2]) }
-        : { type: 'tripod', skill, name: tripod };
-    }
   }
 }
 

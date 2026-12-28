@@ -265,7 +265,7 @@ the matching component:
 
 | Reference | Component | Example |
 | :-------- | :-------- | :------ |
-| `[[skill:Name@level]]` | `Skill` | `[[skill:Astaros@14]]` (`@level` optional) |
+| `[[skill:Name@level#id]]` | `Skill` | `[[skill:Astaros@14]]` (`@level` optional, `#id` for shared names) |
 | `[[core:Name#id]]` | `Core` | `[[core:Soul Core]]` (`#id` for ambiguous names) |
 | `[[engraving:Name#id]]` | `Engraving` | `[[engraving:Grudge]]` |
 | `[[passive:Name@rank#id]]` | `ArkPassive` | `[[passive:Soul Guide@2/5]]` |
