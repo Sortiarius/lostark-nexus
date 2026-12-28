@@ -126,7 +126,7 @@ export async function getHomeData(): Promise<HomeData> {
   const [published, groups] = await Promise.all([getPublishedArticles(), getShowcaseGroups()]);
   const classes = groups.flatMap((group) => group.classes);
 
-  const articles = published.map((article) => ({
+  const articles = published.filter((article) => !article.data.hidden).map((article) => ({
     href: articleHref(article),
     title: article.data.title,
     summary: plainText(article.data.summary ?? article.data.description ?? ''),

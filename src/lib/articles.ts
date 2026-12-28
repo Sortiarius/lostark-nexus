@@ -30,7 +30,7 @@ export async function getArticleNavGroups(): Promise<{ label: string; articles: 
   const groups = new Map<string, Article[]>();
   for (const article of await getPublishedArticles()) {
     const label = article.data.navGroup;
-    if (!label) continue;
+    if (!label || article.data.hidden) continue;
     groups.set(label, [...(groups.get(label) ?? []), article]);
   }
 

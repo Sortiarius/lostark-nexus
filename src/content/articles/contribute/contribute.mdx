@@ -1,0 +1,323 @@
+---
+title: Contributing to the Guides
+path: contribute
+subtitle: Contributing
+summary: Install Git and Node.js, fork the project, edit a guide and send your changes as a pull request.
+date: 2026-12-27
+lastUpdated: December 27, 2026
+tags:
+  - contributing
+# Reachable at /contribute, but left out of the home page, search and the Guides dropdown.
+hidden: true
+---
+
+<Section id="overview" title="Overview">
+  Thank you for your interest in contributing. Lost Ark Nexus is a community project that is
+  entirely maintained by the community - we don't run ads or make any money off the site. It's
+  done entirely out of love for the game. The site is entirely open source and can be found
+  [here](https://github.com/Sortiarius/lostark-nexus), or via the link in the home page footer.
+
+  <br />
+
+  We welcome everyone, including people with no technical knowledge at all. If you are interested
+  in contributing, but don't want to learn how to handle the site, you can make your changes on
+  Google Docs or another text editor, and we can easily port the guides to the site.
+
+  <br />
+
+  You don't need to be a programmer to contribute. Guides are plain text files with a few tags for
+  skills, cores and tables. If you can write a Discord message, you can write a guide. The rest of
+  this article will get you up to speed on how you can do this.
+
+  <br />
+
+  If you have any questions about the process, want to contribute resources, or want to help with
+  the site in any other way, please DM me on Discord `@vgdt`, or via the Discord server linked in the page header.
+
+  <Reveal title="Only fixing a typo?">
+    For a small fix you can skip the tools entirely. Open the file on GitHub, click the
+    pencil icon (**Edit this file**), make your change and click **Commit changes…**. GitHub
+    forks the project and opens the pull request for you. For anything bigger than a few
+    words, use the full process below so you can see the page before you send it.
+  </Reveal>
+</Section>
+
+<Section id="prerequisites" title="Prerequisites">
+  In order to contribute to the site, you will need two pieces of software.
+
+  1. [Node.js](https://nodejs.org/en/download) - This runs the development server and the build scripts for the site. If you are unsure what version to download, the latest LTS is recommended.
+  2. [Git](https://git-scm.com/downloads) - This keeps track of the project. You may also find it helpful to download [GitHub Desktop](https://desktop.github.com/) if you are not used to command line tools.
+  3. (Optional) A code editor for easy syntax highlighting when editing the guides. One popular option is [VSCodium](https://vscodium.com/), which is an open source editor with no telemetry.
+</Section>
+
+<Section id="fork" title="Forking the Project">
+  In order to begin, you'll need to create your own copy of the project that you can edit, so
+  that you can preview the changes on your own computer. The first step is to fork the project.
+  Create a GitHub account (or sign in if you already have one), open
+  [the project page](https://github.com/Sortiarius/lostark-nexus), and click **Fork** on the top right.
+
+  ![Click Fork on the project page](./assets/repo-fork.png)
+
+  Leave the name as it is, make sure **Copy the master branch only** is checked, and click **Create fork**. After a few seconds you land on
+  `github.com/your-username/lostark-nexus`, your copy of the project.
+</Section>
+
+<Section id="clone" title="Downloading the Project">
+  Next, download and install the fork to your computer. You only need to complete this step once.
+
+  <TabBox sync="git" tabs={[{ id: 'clone-desktop', key: 'desktop', label: 'GitHub Desktop', active: true }, { id: 'clone-cli', key: 'cli', label: 'Command Line' }]}>
+  <Panel id="clone-cli">
+  To begin, open your command line editor (Command Prompt on Windows) and navigate to the folder
+  where you want to store your copy of the site using the `cd` command. Once there, run the
+  following three commands:
+
+  1. `git clone https://github.com/<your-username>/lostark-nexus.git` - Downloads the project into the `lostark-nexus` folder.
+  2. `cd lostark-nexus` - Enters the newly created directory.
+  3. `npm install` - Installs all the project dependencies and resources. This will take a few minutes the first time you run it, but all the dependencies will remain unless you update the project.
+
+  ![Download the project and install its libraries](./assets/cmd-clone.png)
+  </Panel>
+  <Panel id="clone-desktop" active>
+  To begin, open GitHub Desktop and sign in to your GitHub account (**File → Options → Accounts**).
+  Then go to **File → Clone repository…**. On the **GitHub.com** tab, select
+  `<your-username>/lostark-nexus`, choose where to store your copy of the site under
+  **Local path**, and click **Clone**.
+
+  ![Select your fork and click Clone](./assets/desktop-clone.png)
+
+  Once the download finishes, GitHub Desktop asks how you are planning to use the fork. Choose
+  **To contribute to the parent project** and click **Continue**. This makes your new branches
+  start from the latest version of the site.
+
+  ![Choose To contribute to the parent project](./assets/desktop-fork.png)
+
+  Finally, install the project dependencies. Go to **Repository → Open in Command Prompt** and run
+  `npm install`. This will take a few minutes the first time you run it, but all the
+  dependencies will remain unless you update the project.
+  </Panel>
+  </TabBox>
+
+  Once we're finished, we can begin running the project.
+</Section>
+
+<Section id="running" title="Running the Site">
+  When you want to work on the site, you'll need to first start the dev server. Open a terminal
+  and navigate to the `lostark-nexus` folder on your computer, and run `npm run dev`.
+
+  ![The site is running at localhost:4321](./assets/cmd-run.png)
+
+  Once the process has started, open [http://localhost:4321](http://localhost:4321) in your
+  browser. If you've done everything correctly, you should see the site exactly as it looks
+  online. Minimize the terminal window; as you edit the site, the terminal window will
+  automatically update the browser so that you don't have to refresh the page to see your
+  changes. Once you're finished, you can close the terminal window or press **Ctrl + C** in the
+  terminal window to end the process.
+</Section>
+
+<Section id="editing" title="Editing a Guide">
+  <Sub id="editing-branch" title="Start a Branch">
+    Before you change anything, make a branch: a named set of changes. Branches keep each
+    contribution separate, so you can work on two guides at once and send them separately.
+
+    <TabBox sync="git" tabs={[{ id: 'branch-desktop', key: 'desktop', label: 'GitHub Desktop', active: true }, { id: 'branch-cli', key: 'cli', label: 'Command Line' }]}>
+    <Panel id="branch-cli">
+    Open a **second** terminal in the `lostark-nexus` folder (the first one is running the
+    site) and run:
+
+```powershell
+git switch -c fix-gunslinger-typo
+```
+    </Panel>
+    <Panel id="branch-desktop" active>
+    In GitHub Desktop, click **Current branch** at the top, then **New branch** (or press
+    **Ctrl + Shift + N**). Type a name for the branch and click **Create branch**.
+
+    ![Name the branch and click Create branch](./assets/desktop-branch.png)
+    </Panel>
+    </TabBox>
+
+    Name the branch after what you're changing. Use lowercase letters and hyphens, no spaces.
+  </Sub>
+
+  <Sub id="editing-files" title="Where the Guides Live">
+    All guide content lives in the `src/content` folder. Unless you are a programmer who plans to
+    contribute to the other areas of the site, everything you need can be found in this folder.
+
+    ![Project Layout](./assets/project-layout.png)
+
+    <FileTree root="src/content">
+      <TreeItem name="articles">Standalone pages like this one, or the Ark Grid guide.</TreeItem>
+      <TreeItem name="classes">Data about the many classes in the game, such as their icon, parent class, images, and more.</TreeItem>
+      <TreeItem name="specs">Data about each Ark Passive, such as the icon, default build, and more.</TreeItem>
+      <TreeItem name="chaos">Chaos builds for each class, since those are usually shared between specs.</TreeItem>
+      <TreeItem name="builds">The main meat of the site. Each class has a folder for each spec, and each MDX file is an individual build guide. Most of your edits will be in this folder.</TreeItem>
+    </FileTree>
+
+    For example, the Echoes of the Banquet Peacemaker Gunslinger build can be found at
+    `content/builds/gunslinger/peacemaker/echoes-of-the-banquet.mdx`. The easiest way to find a
+    file is to search for a sentence from the page you want to change within your text editor.
+
+    <br />
+
+    The site automatically generates pages from the files in the content folder. If you want to
+    create a new build, you can just create a new MDX file, copy over the header from the other
+    guide, and it will be live on the page. If you want to keep it hidden for now, add
+    `incomplete: true` to the frontmatter.
+  </Sub>
+
+  <Sub id="editing-format" title="How a Guide File Works">
+    Guide files are written in **MDX**: normal Markdown, like you'd write in Discord, plus tags
+    for the game data. The block between the `---` lines at the top holds the page details, such
+    as the title and summary. Below it, each `<Section>` is one heading in the side navigation:
+
+```mdx
+<Section id="overview" title="Overview">
+Shotgun-focused setup built around <Skill name="Last Request#38230" />.
+
+- **Bold**, *italic* and [links](https://example.com) work like in Discord.
+- Leave an empty line between paragraphs.
+</Section>
+```
+
+    The easiest way to learn the tags is to copy them from an existing guide that has what
+    you need, and change the names. Tags like `<Skill>`, `<Core>` and `<Engraving>` look the
+    names up in the game data, so hovering them on the page shows the in-game tooltip. If a
+    name is misspelled, the page shows an error telling you which one.
+
+    <br />
+
+    For more advanced features, such as tables, DPS Distributions, or Rotations, consult the
+    [README.md](https://github.com/Sortiarius/lostark-nexus/blob/master/README.md), or just shoot
+    me a PM on Discord.
+
+    <br />
+
+    If you'd like to add another image, put the file next to the guide in the `assets/` folder and
+    add it with `![Caption](./assets/your-image.png)`. Note that large images will get optimized
+    down to around 500kb, which may result in a loss of quality.
+  </Sub>
+
+  <Sub id="editing-preview" title="Check Your Changes">
+    Save the file and look at the page in your browser at
+    [http://localhost:4321](http://localhost:4321), which should have updated to reflect your
+    changes. Make sure:
+
+    - The text reads the way you want and the tooltips show the correct skills.
+    - Images and tables look correct.
+    - There are no red error messages on the page or in the terminal running the site.
+
+    Once you're happy with your changes, you can submit them to be updated on the live site.
+  </Sub>
+</Section>
+
+<Section id="commit" title="Uploading your Changes">
+  There are two steps to upload your changes to the site:
+
+  - First, you **Commit** your changes, which saves their state at that moment of time. This means you can make further changes without changing what you upload.
+  - Then, you **Push** your changes, which updates them on the remote host (in this case, on your GitHub fork).
+
+  <TabBox sync="git" tabs={[{ id: 'commit-desktop', key: 'desktop', label: 'GitHub Desktop', active: true }, { id: 'commit-cli', key: 'cli', label: 'Command Line' }]}>
+  <Panel id="commit-cli">
+  Run these in your second terminal:
+
+```powershell
+git add .
+git commit -m "Fix typos in the Gunslinger Peacemaker guide"
+git push -u origin fix-gunslinger-typo
+```
+
+  - `git add .` picks up every file you changed. Run `git status` first if you want to see the list.
+  - `git commit -m "…"` saves them with a short message describing the change.
+  - `git push` uploads the branch to your fork on GitHub.
+
+  <NoteBox>
+    The first time you run `git push`, Git opens a browser window asking you to sign in
+    to GitHub. That's expected: sign in, and Git remembers you from then on.
+  </NoteBox>
+
+  ![Create a branch, commit and push](./assets/cmd-push.png)
+
+  You can commit and push as many times as you like. If you notice a mistake later, fix it,
+  then run the same three commands again (after the first push, plain `git push` is enough).
+  </Panel>
+  <Panel id="commit-desktop" active>
+  GitHub Desktop lists every file you changed on the **Changes** tab, with the exact lines on
+  the right. Untick any file you don't want to send.
+
+  1. Write a short message describing the change in the **Summary** box at the bottom left.
+  2. Click **Commit to fix-gunslinger-typo**.
+  3. Click **Publish branch** at the top to upload the branch to your fork on GitHub.
+
+  ![Write a summary, commit, then publish the branch](./assets/desktop-commit.png)
+
+  You can commit and push as many times as you like. If you notice a mistake later, fix it,
+  commit again, and click **Push origin** (it replaces **Publish branch** once the branch is on GitHub).
+  </Panel>
+  </TabBox>
+
+  After this, you can visit your GitHub page to see that the contribution is live. Now, it's time
+  to add it to the live site, which you can do by opening a Pull Request.
+</Section>
+
+<Section id="pull-request" title="Opening a Pull Request">
+  A pull request asks the maintainers to add the changes from your branch to the live site.
+  Open your fork on GitHub. You'll see a banner saying your branch is ahead of
+  `Sortiarius/lostark-nexus`. Click **Contribute**, then **Open pull request**.
+
+  ![Click Contribute, then Open pull request](./assets/pr-banner.png)
+
+  If you use GitHub Desktop, you can also get to this page by clicking **Create Pull Request**
+  right after publishing your branch (or **Branch → Create pull request**).
+
+  <br />
+
+  We will review your changes and either merge them or leave comments. If we ask for more
+  changes, edit the files on the same branch, then commit and push again: the pull request
+  updates by itself. Once it's merged, your changes go live on the site.
+
+  <br />
+
+  Please note that this process might take some time. If you want to ensure it gets done
+  quickly, please leave a message in Discord. If you contribute frequently, you will be given
+  access to directly merge patches without needing to submit a pull request.
+</Section>
+
+<Section id="next-time" title="Your Next Contribution">
+  You only need to Fork and Clone once. To start new work, bring your copy up to date with the
+  real site, so you aren't editing an old version. First, on your fork's GitHub page,
+  click **Sync fork**, then **Update branch**. Then:
+
+  <TabBox sync="git" tabs={[{ id: 'next-desktop', key: 'desktop', label: 'GitHub Desktop', active: true }, { id: 'next-cli', key: 'cli', label: 'Command Line' }]}>
+  <Panel id="next-cli">
+  In the terminal, go back to `master` and download the update:
+
+```powershell
+git switch master
+git pull
+npm install
+```
+
+  Then start a new branch with `git switch -c <new-branch-name>` and carry on from [Running the Site](#contribute--running).
+  </Panel>
+  <Panel id="next-desktop" active>
+  1. In GitHub Desktop, click **Current branch** and select `master`.
+  2. Click **Fetch origin**, then **Pull origin** once it appears.
+  3. Go to **Repository → Open in Command Prompt** and run `npm install`, in case the project's dependencies changed.
+  4. Create a new branch as in [Start a Branch](#contribute--editing-branch) and carry on from [Running the Site](#contribute--running).
+  </Panel>
+  </TabBox>
+</Section>
+
+<Section id="faq" title="FAQ">
+  <Reveal title="Fresh Install" variant="faq">
+    If you run into an issue with the dependencies, run `npm ci` in the terminal to delete all the
+    dependencies and reinstall them from scratch. This will hopefully resolve any dependency-related issues.
+  </Reveal>
+
+  <Reveal title="Something went wrong" variant="faq">
+    - **`npm run dev` fails after an update**: run `npm install` again, then retry.
+    - **Port 4321 is already in use**: the site is already running in another terminal. Use that one, or close it first.
+    - **`git push` is rejected**: you're probably on the wrong branch. Run `git status` (or check **Current branch** in GitHub Desktop) to see which branch you're on.
+    - **You're stuck**: open the pull request anyway and say what's wrong in the description, or ask in the Discord. Nobody minds helping with a first contribution.
+  </Reveal>
+</Section>

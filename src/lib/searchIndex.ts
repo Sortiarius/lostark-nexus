@@ -61,6 +61,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
   }
 
   for (const article of articles) {
+    if (article.data.hidden) continue;
     entries.push({
       type: 'article',
       title: article.data.title,
