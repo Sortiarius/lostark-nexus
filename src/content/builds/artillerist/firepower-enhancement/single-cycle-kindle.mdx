@@ -40,9 +40,23 @@ On hit, foe Defense **-12%**
 
 </SynergyBox>
 
+<SynergyBox
+  icon="tripods/tripod_tier_1_69.png"
+  label="Stagger"
+  type="Situational Synergy"
+  skills={[
+    { icon: 'Napalm Shot', name: 'Napalm Shot', duration: '4s' },
+  ]}
+>
+
+On explosion hit, Stagger Damage to the foe **+20%**
+
+</SynergyBox>
+
 <NoteBox>
 
-- Applied through the <Tripod skill="Enhanced Shell" name="Armor Destruction" /> tripod. <Tripod skill="Enhanced Shell" name="Internal Ignition" /> reapplies it after 3 seconds, which increases the duration from 8 to 11 seconds.
+- <Skill name="Enhanced Shell" />: applied through the <Tripod skill="Enhanced Shell" name="Armor Destruction" /> tripod. <Tripod skill="Enhanced Shell" name="Internal Ignition" /> reapplies it after 3 seconds, which increases the duration from 8 to 11 seconds.
+- <Skill name="Napalm Shot" />: applied through the <Tripod skill="Napalm Shot" name="Target Focus" /> tripod.
 
 </NoteBox>
 </Section>
@@ -175,7 +189,11 @@ Destiny Activation.
 
 </SkillCard>
 
-<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-2-1" runes={['Wealth@Legendary']} />
+<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-2-1" runes={['Wealth@Legendary']}>
+
+Main Builder.
+
+</SkillCard>
 </SkillGrid>
 </Sub>
 </Section>
