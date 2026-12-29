@@ -9,3 +9,24 @@ order: 2
 defaultBuild: palpatine
 arkPassive: "Reflux"
 tagline: "Skips the burst for shorter cooldowns and nonstop casting."
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: flexible
+  fantasy: magic
+  form: none
+  burst: 2
+  hitWeight: 2
+  focus: 1
+  pace: 2
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 2
+  staggerConsistent: 1
+  destruction: 2
+  mobility: 5
+  toughness: 1
+  movementSkills: ["Blink"]
+  identity: "Rotation-free casting, blinking between spells."
+  drawback: "Fragile, hungry for mana, and needs near-constant uptime."
+  confidence: high

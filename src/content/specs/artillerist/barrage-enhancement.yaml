@@ -12,3 +12,25 @@ arkPassive: "Barrage Enhancement"
 tagline: "Build Barrage Meter with normal skills, then enter Barrage mode to unload your burst before exiting to rebuild. Rewards precise meter generation and skill sequencing."
 showcase:
   video: artillerist/barrage-enhancement
+playstyle:
+  style: hitMaster
+  range: long
+  rotation: cycle
+  fantasy: guns
+  form: transform
+  burst: 4
+  hitWeight: 4
+  focus: 3
+  pace: 1
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 5
+  staggerConsistent: 2
+  destruction: 4
+  mobility: 1
+  toughness: 3
+  protection: "Push immunity and shield in Barrage mode"
+  movementSkills: ["Roll", "Barrage: Location Transmission"]
+  identity: "Charge up, plant yourself as a turret and level the area."
+  drawback: "You stand still for your best damage, and missed builders hurt."
+  confidence: high

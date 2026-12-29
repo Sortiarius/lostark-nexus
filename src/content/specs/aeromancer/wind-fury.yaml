@@ -11,4 +11,26 @@ defaultBuild: 221-current-control
 arkPassive: "Wind Fury"
 tagline: "Focuses on Umbrella Skills alternating between Builder and Spender Skills."
 showcase:
+  signatureSkills: ["Space Cleave", "Thunderwind", "Tornado Dance", "Rage"]
   video: aeromancer/wind-fury
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: flexible
+  fantasy: magic
+  form: none
+  burst: 2
+  hitWeight: 2
+  focus: 1
+  pace: 3
+  complexity: 2
+  difficulty: 1
+  staggerBurst: 3
+  staggerConsistent: 1
+  destruction: 3
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Spread", "Space Cleave", "Sprinting"]
+  identity: "Fast umbrella skills on a simple priority list, always on the move."
+  drawback: "Low defense, and it wants your hands busy the whole fight."
+  confidence: high

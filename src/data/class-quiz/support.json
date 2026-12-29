@@ -1,0 +1,293 @@
+{
+  "role": "support",
+  "incomplete": true,
+  "questions": [
+    {
+      "id": "big-swing",
+      "mode": "short",
+      "prompt": "You are halfway through your best skill when the boss winds up a huge swing, straight at you. What happens next?",
+      "answers": [
+        {
+          "text": "I finish the skill. It will have to hit harder than that.",
+          "wants": { "toughness": 5, "mobility": 2 }
+        },
+        {
+          "text": "I slip past it and I'm hitting again before it lands.",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "Nothing. I'm standing way over here.",
+          "wants": { "range": "long", "toughness": 1 }
+        },
+        {
+          "text": "I cancel, step aside and wait for a better moment.",
+          "wants": { "pace": 1, "burst": 4 }
+        }
+      ]
+    },
+    {
+      "id": "stagger-check",
+      "mode": "short",
+      "prompt": "The boss starts charging an attack that will wipe out everyone. The only way to stop it is to knock it off balance, and you have ten seconds.",
+      "answers": [
+        {
+          "text": "I saved my heaviest hits for exactly this. It's on the floor in three.",
+          "wants": { "staggerBurst": 5 }
+        },
+        {
+          "text": "It's already wobbling. I've been wearing it down the whole fight.",
+          "wants": { "staggerConsistent": 5, "staggerBurst": 2 }
+        },
+        {
+          "text": "I call it out, line up with my party, and we bring it down together.",
+          "wants": { "staggerBurst": 2, "staggerConsistent": 2 }
+        }
+      ]
+    },
+    {
+      "id": "stone-shell",
+      "mode": "deep",
+      "prompt": "The boss grows a shell of solid stone. Only certain attacks can crack it, and until someone does, the whole party is stuck.",
+      "answers": [
+        {
+          "text": "Step aside. Half of what I do cracks stone.",
+          "wants": { "destruction": 5 }
+        },
+        {
+          "text": "I have one or two attacks that will help.",
+          "wants": { "destruction": 3 }
+        },
+        {
+          "text": "I keep the boss busy, and I'm ready to strike the second it opens.",
+          "wants": { "destruction": 1 }
+        }
+      ]
+    },
+    {
+      "id": "low-ally",
+      "mode": "short",
+      "prompt": "A teammate is one hit from the floor. How do you save them?",
+      "answers": [
+        {
+          "text": "Leap across the arena and land next to them.",
+          "wants": { "mobility": 4 },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "Leave something healing where they can pick it up.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "Start the healing song early. I saw this coming.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "They're standing in my light. They'll be fine.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "support-spot",
+      "mode": "short",
+      "prompt": "Where do you want to be while your party fights?",
+      "answers": [
+        {
+          "text": "In the front row, next to them.",
+          "wants": { "range": "melee", "toughness": 4 }
+        },
+        {
+          "text": "A little behind, where I can see everyone.",
+          "wants": { "range": "medium" }
+        }
+      ]
+    },
+    {
+      "id": "support-gear",
+      "mode": "short",
+      "prompt": "You can only bring one thing to inspire your party.",
+      "answers": [
+        {
+          "text": "A harp.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "A paintbrush.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "A holy sword.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "A shield of light.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        }
+      ]
+    },
+    {
+      "id": "support-buffs",
+      "mode": "short",
+      "prompt": "Your party's big buff is ready. How do you like to use it?",
+      "answers": [
+        {
+          "text": "Small and often. There is always more coming.",
+          "wants": { "complexity": 3 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I pick between power and healing, depending on the moment.",
+          "wants": { "complexity": 3 },
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "One wide aura that covers everything at once.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "A burst of light for power, with healing kept in reserve.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        }
+      ]
+    },
+    {
+      "id": "support-busy",
+      "mode": "short",
+      "prompt": "How busy do you want to be?",
+      "answers": [
+        {
+          "text": "Something to press at every moment.",
+          "wants": { "complexity": 4, "pace": 3 }
+        },
+        {
+          "text": "Calm hands, so I can watch the fight.",
+          "wants": { "complexity": 1, "pace": 1 }
+        }
+      ]
+    },
+    {
+      "id": "support-side-job",
+      "mode": "short",
+      "prompt": "Nobody needs saving right now. What do you do?",
+      "answers": [
+        {
+          "text": "Help break the boss. I can hit hard when it counts.",
+          "wants": { "staggerBurst": 5 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "Look for armor to crack.",
+          "wants": { "destruction": 5 },
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "Get into position for the next emergency.",
+          "wants": { "mobility": 4 },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "Line up the next round of buffs.",
+          "wants": { "complexity": 3 },
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "support-far-ally",
+      "mode": "deep",
+      "prompt": "One teammate is stranded on the wrong side of the arena.",
+      "answers": [
+        {
+          "text": "I open them a door.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I jump over to them.",
+          "wants": { "mobility": 4 },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I hold the middle, so nobody is ever too far away.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I time a shield for when the hit reaches them.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        }
+      ]
+    },
+    {
+      "id": "support-thanks",
+      "mode": "deep",
+      "prompt": "After the raid, which message do you want?",
+      "answers": [
+        {
+          "text": "\"My damage has never been this high.\"",
+          "wants": { "complexity": 3 },
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "\"I should have died three times.\"",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "\"You were still standing when we all fell over.\"",
+          "wants": { "toughness": 5 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "\"You had an answer for everything.\"",
+          "wants": { "complexity": 4 },
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "support-learning",
+      "mode": "deep",
+      "prompt": "How do you learn a new role?",
+      "answers": [
+        {
+          "text": "Start simple and be useful right away.",
+          "wants": { "complexity": 1 }
+        },
+        {
+          "text": "Learn every detail of what my teammates need.",
+          "wants": { "complexity": 4, "pace": 2 }
+        }
+      ]
+    },
+    {
+      "id": "support-hit",
+      "mode": "deep",
+      "prompt": "You are about to take a hit meant for someone else.",
+      "answers": [
+        {
+          "text": "That's the job. I barely feel it.",
+          "wants": { "toughness": 5 }
+        },
+        {
+          "text": "I'd rather neither of us was standing there.",
+          "wants": { "mobility": 4, "toughness": 1 }
+        },
+        {
+          "text": "I'm too far back to be hit.",
+          "wants": { "range": "medium" }
+        }
+      ]
+    }
+  ]
+}

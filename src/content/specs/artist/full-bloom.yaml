@@ -13,3 +13,21 @@ arkPassive: "Full Bloom"
 tagline: "A support who paints healing and protection across the party with Sunrise."
 showcase:
   signatureSkills: ["Paint: Sunsketch", "Paint: Sun Well", "Stroke: Hopper", "Paint: Illusion Door"]
+playstyle:
+  style: none
+  range: medium
+  rotation: flexible
+  fantasy: magic
+  form: none
+  pace: 1
+  complexity: 3
+  staggerBurst: 1
+  staggerConsistent: 1
+  destruction: 2
+  mobility: 2
+  toughness: 2
+  protection: "Party shields and healing"
+  movementSkills: ["Paint: Illusion Door"]
+  identity: "Paint buffs, shields and healing across your party."
+  drawback: "Always something to press, with little mobility to bail you out."
+  confidence: high

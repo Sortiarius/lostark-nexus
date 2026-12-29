@@ -12,3 +12,24 @@ arkPassive: "Time to Hunt"
 tagline: "Puts the shotgun away and focuses on precise, hard-hitting rifle shots."
 showcase:
   video: gunslinger/time-to-hunt
+playstyle:
+  style: hitMaster
+  range: long
+  rotation: cycle
+  fantasy: guns
+  form: swap
+  burst: 4
+  hitWeight: 5
+  focus: 2
+  pace: 2
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 3
+  staggerConsistent: 1
+  destruction: 3
+  mobility: 4
+  toughness: 1
+  movementSkills: ["Quick Step", "Dexterous Shot", "Somersault Shot"]
+  identity: "Keep your distance, line up the shot, make it count."
+  drawback: "Fragile, with quiet stretches between big shots and the least stagger of any DPS here."
+  confidence: medium

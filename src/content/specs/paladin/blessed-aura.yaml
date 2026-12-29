@@ -14,3 +14,20 @@ arkPassive: "Blessed Aura"
 tagline: "A support whose Holy Aura shields and heals everyone standing in its light."
 showcase:
   signatureSkills: ["Heavenly Blessings#36200", "Wrath of God", "Holy Protection", "God's Decree"]
+playstyle:
+  style: none
+  range: short
+  rotation: flexible
+  fantasy: blades
+  form: none
+  pace: 1
+  complexity: 2
+  staggerBurst: 5
+  staggerConsistent: 3
+  destruction: 2
+  mobility: 2
+  toughness: 3
+  protection: "Holy Aura damage reduction and party shields"
+  identity: "Plant your banner of light and keep everyone standing."
+  drawback: "Poor mobility, and your own damage doesn't matter."
+  confidence: high

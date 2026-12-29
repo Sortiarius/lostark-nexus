@@ -11,3 +11,24 @@ incomplete: true
 
 arkPassive: "Tactical Bullet"
 tagline: "Switches between all three guns, loading Tactical Bullets with every stance change."
+playstyle:
+  style: back
+  range: short
+  rotation: flexible
+  fantasy: guns
+  form: swap
+  burst: 1
+  hitWeight: 2
+  focus: 2
+  pace: 4
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 5
+  staggerConsistent: 5
+  destruction: 2
+  mobility: 4
+  toughness: 1
+  movementSkills: ["Dexterous Shot", "Somersault Shot", "Tumbling"]
+  identity: "Swap between three guns and get close with the shotgun."
+  drawback: "Fragile, and your best damage is point-blank behind the boss."
+  confidence: low

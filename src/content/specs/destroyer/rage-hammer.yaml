@@ -11,3 +11,25 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Rage Hammer"
 tagline: "Charges Cores, then spends them on slow, massive Gravity Release hits."
+playstyle:
+  style: front
+  range: melee
+  rotation: cycle
+  fantasy: heavy
+  form: none
+  burst: 4
+  hitWeight: 4
+  focus: 4
+  pace: 1
+  complexity: 3
+  difficulty: 3
+  staggerBurst: 5
+  staggerConsistent: 4
+  destruction: 4
+  mobility: 2
+  toughness: 4
+  protection: "Endure Pain (push immunity, 15% less damage) and extra defense on Gravity Release skills"
+  movementSkills: ["Earth Wave"]
+  identity: "Collect cores, then swing slow, enormous hammer blows."
+  drawback: "Long charge-ups that hurt to miss."
+  confidence: high

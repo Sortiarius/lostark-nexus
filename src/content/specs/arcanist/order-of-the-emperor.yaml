@@ -9,3 +9,24 @@ order: 2
 defaultBuild: spineflower
 arkPassive: "Order of the Emperor"
 tagline: "Adds the Emperor to your deck: build cards quickly and play him for a crushing blow."
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: flexible
+  fantasy: magic
+  form: none
+  burst: 3
+  hitWeight: 2
+  focus: 1
+  pace: 5
+  complexity: 4
+  difficulty: 5
+  staggerBurst: 1
+  staggerConsistent: 4
+  destruction: 2
+  mobility: 3
+  toughness: 1
+  movementSkills: ["Dancing of Spineflower"]
+  identity: "Draw cards as fast as you can and react to what fate deals you."
+  drawback: "One of the hardest specs in the game to play well, with luck in the mix."
+  confidence: high

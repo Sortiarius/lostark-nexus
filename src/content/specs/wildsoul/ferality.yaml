@@ -9,3 +9,27 @@ order: 1
 defaultBuild: fox-413
 arkPassive: "Ferality"
 tagline: "Shapeshifts constantly between beasts, growing fiercer with each change."
+showcase:
+  signatureSkills: ["Forbidden Sorcery: Ripping Bear", "One-Hit Bear", "Boulder Bear#33230", "Swish Bear#33200"]
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: magic
+  form: transform
+  burst: 2
+  hitWeight: 4
+  focus: 4
+  pace: 2
+  complexity: 3
+  difficulty: 1
+  staggerBurst: 5
+  staggerConsistent: 3
+  destruction: 2
+  mobility: 2
+  toughness: 3
+  protection: "Shield, plus 30% less damage in bear form"
+  movementSkills: ["Rolling Wheel", "Zoom!"]
+  identity: "Shift between bear and fox, building to a savage finisher."
+  drawback: "Slow to get around, with quiet stretches between finishers."
+  confidence: medium

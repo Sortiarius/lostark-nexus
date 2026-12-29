@@ -12,3 +12,25 @@ arkPassive: "Supreme Art"
 tagline: "Leaves Hype and Energy behind for pure, powerful Martial Arts."
 showcase:
   signatureSkills: ["Yin Yang Palm", "Supreme Technique", "Supreme Palm", "Supreme Godfist"]
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: flexible
+  fantasy: fists
+  form: none
+  burst: 2
+  hitWeight: 2
+  focus: 2
+  pace: 4
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 4
+  staggerConsistent: 4
+  destruction: 2
+  mobility: 4
+  toughness: 3
+  protection: "Diamond Tough: 50% less damage during Supreme Art skills"
+  movementSkills: ["Flash Step", "Illusion Strike", "Nebulous Step"]
+  identity: "Pure martial arts: many different hits, no meter to babysit."
+  drawback: "No signature giant hit. Your damage is spread over the whole bar."
+  confidence: high

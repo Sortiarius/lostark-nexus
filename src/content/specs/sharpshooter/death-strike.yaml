@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Death Strike"
 tagline: "Sends the hawk in to mark the target, then lands everything inside that window."
+showcase:
+  signatureSkills: ["Snipe", "Lock-On#28290", "Silverhawk Assault", "Charged Shot"]
+playstyle:
+  style: hitMaster
+  range: long
+  rotation: cycle
+  fantasy: guns
+  form: none
+  burst: 1
+  hitWeight: 3
+  focus: 3
+  pace: 4
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 3
+  staggerConsistent: 4
+  destruction: 3
+  mobility: 3
+  toughness: 1
+  movementSkills: ["Lock-On", "Moving Slash", "Slide"]
+  identity: "Mark the target, then keep the snipes coming."
+  drawback: "Fragile, and busier than a sniper sounds."
+  confidence: medium

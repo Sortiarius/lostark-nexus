@@ -9,3 +9,24 @@ order: 1
 defaultBuild: lightstream
 arkPassive: "Grace of the Empress"
 tagline: "Stack cards on the enemy, then detonate them with Ruin skills in a fast, flowing loop."
+playstyle:
+  style: hitMaster
+  range: short
+  rotation: cycle
+  fantasy: magic
+  form: none
+  burst: 4
+  hitWeight: 4
+  focus: 3
+  pace: 5
+  complexity: 4
+  difficulty: 4
+  staggerBurst: 2
+  staggerConsistent: 1
+  destruction: 2
+  mobility: 5
+  toughness: 1
+  movementSkills: ["Spiral Edge", "Scratch Dealer", "Vanish"]
+  identity: "Stack marks on the boss while darting around it, then detonate."
+  drawback: "Lose your stacks at the wrong time and the big hit is wasted. Fragile, too."
+  confidence: medium

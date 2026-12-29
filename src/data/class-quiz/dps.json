@@ -1,0 +1,670 @@
+{
+  "role": "dps",
+  "incomplete": false,
+  "questions": [
+    {
+      "id": "boss-vanishes",
+      "mode": "short",
+      "prompt": "You are channeling your biggest skill when the boss suddenly disappears. What do you do?",
+      "answers": [
+        {
+          "text": "I saw it coming. I'd never waste my most important skill, so I held it for the moment it's back.",
+          "wants": { "burst": 5, "hitWeight": 5 }
+        },
+        {
+          "text": "Shrug. There are six more buttons where that came from.",
+          "wants": { "focus": 1, "hitWeight": 2 }
+        },
+        {
+          "text": "Already moving. I bet I know where it lands.",
+          "wants": { "mobility": 5, "pace": 4 }
+        },
+        {
+          "text": "Use the quiet to set up. It will regret coming back.",
+          "wants": { "rotation": "cycle", "burst": 4, "pace": 1 }
+        }
+      ]
+    },
+    {
+      "id": "big-swing",
+      "mode": "short",
+      "prompt": "You are halfway through your best skill when the boss winds up a huge swing, straight at you. What happens next?",
+      "answers": [
+        {
+          "text": "I finish the skill. It will have to hit harder than that.",
+          "wants": { "toughness": 5, "mobility": 2 }
+        },
+        {
+          "text": "I slip past it and I'm hitting again before it lands.",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "Nothing. I'm standing way over here.",
+          "wants": { "range": "long", "toughness": 1 }
+        },
+        {
+          "text": "I cancel, step aside and wait for a better moment.",
+          "wants": { "pace": 1, "burst": 4 }
+        }
+      ]
+    },
+    {
+      "id": "stagger-check",
+      "mode": "short",
+      "prompt": "The boss starts charging an attack that will wipe out everyone. The only way to stop it is to knock it off balance, and you have ten seconds.",
+      "answers": [
+        {
+          "text": "I saved my heaviest hits for exactly this. It's on the floor in three.",
+          "wants": { "staggerBurst": 5 }
+        },
+        {
+          "text": "It's already wobbling. I've been wearing it down the whole fight.",
+          "wants": { "staggerConsistent": 5, "staggerBurst": 2 }
+        },
+        {
+          "text": "I call it out, line up with my party, and we bring it down together.",
+          "wants": { "staggerBurst": 2, "staggerConsistent": 2 }
+        }
+      ]
+    },
+    {
+      "id": "dragon-scale",
+      "mode": "short",
+      "prompt": "You need one scale from a sleeping dragon.",
+      "answers": [
+        {
+          "text": "By the time it wakes up, I'm behind it with the scale in my pocket.",
+          "wants": { "style": "back" }
+        },
+        {
+          "text": "It opens one eye. I look right back and take the scale anyway.",
+          "wants": { "style": "front" }
+        },
+        {
+          "text": "It rolls over in its sleep. No problem, there are scales on every side.",
+          "wants": { "style": "hitMaster" }
+        }
+      ]
+    },
+    {
+      "id": "victory-photo",
+      "mode": "short",
+      "prompt": "Someone takes a picture at the exact moment you beat the boss. Where are you in it?",
+      "answers": [
+        {
+          "text": "Half hidden behind its foot.",
+          "wants": { "range": "melee" }
+        },
+        {
+          "text": "One step away from it, mid-lunge and slightly blurry.",
+          "wants": { "range": "short", "mobility": 4 }
+        },
+        {
+          "text": "Nicely framed in the middle of the shot.",
+          "wants": { "range": "medium" }
+        },
+        {
+          "text": "See that dot on the horizon? I'm waving.",
+          "wants": { "range": "long" }
+        }
+      ]
+    },
+    {
+      "id": "snowball-fight",
+      "mode": "short",
+      "prompt": "It's a snowball fight. What's your strategy?",
+      "answers": [
+        {
+          "text": "Throw constantly. Aiming is for people with fewer snowballs.",
+          "wants": { "pace": 5 }
+        },
+        {
+          "text": "One after another, nice and steady.",
+          "wants": { "pace": 3 }
+        },
+        {
+          "text": "Spend a full minute on one enormous, perfect snowball.",
+          "wants": { "pace": 1, "hitWeight": 4 }
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "mode": "short",
+      "prompt": "You are cooking for friends. How does it go?",
+      "answers": [
+        {
+          "text": "By the recipe. The order matters, and it comes out perfect.",
+          "wants": { "rotation": "cycle", "complexity": 4 }
+        },
+        {
+          "text": "I open the fridge and see what happens.",
+          "wants": { "rotation": "flexible", "complexity": 2 }
+        },
+        {
+          "text": "Three pans, two timers, one hand on the oven. I live for this.",
+          "wants": { "complexity": 4, "pace": 4 }
+        },
+        {
+          "text": "One pot. Everything goes in. It tastes good every time.",
+          "wants": { "complexity": 1, "rotation": "flexible" }
+        }
+      ]
+    },
+    {
+      "id": "orchestra",
+      "mode": "short",
+      "prompt": "The boss fight is a piece of music, and you are in the orchestra. What do you play?",
+      "answers": [
+        {
+          "text": "Timpani. Long silence, then everyone jumps.",
+          "wants": { "hitWeight": 5, "pace": 1, "burst": 5 }
+        },
+        {
+          "text": "Violin, the very fast part.",
+          "wants": { "pace": 5, "hitWeight": 1 }
+        },
+        {
+          "text": "Bass. Steady, all the way through.",
+          "wants": { "burst": 1, "pace": 3 }
+        },
+        {
+          "text": "Conductor. It's all about the timing.",
+          "wants": { "complexity": 4, "rotation": "cycle" }
+        }
+      ]
+    },
+    {
+      "id": "awful-day",
+      "mode": "short",
+      "prompt": "You had an awful day. You're tired, you log in to raid anyway, and you keep making mistakes. How does it go?",
+      "answers": [
+        {
+          "text": "Fine, actually. My class carries me on nights like this.",
+          "wants": { "difficulty": 1 }
+        },
+        {
+          "text": "A bit worse than usual, and that seems fair.",
+          "wants": { "difficulty": 3 }
+        },
+        {
+          "text": "Tonight is just practice. On a good day, nobody can touch me.",
+          "wants": { "difficulty": 5 }
+        }
+      ]
+    },
+    {
+      "id": "after-raid-praise",
+      "mode": "short",
+      "prompt": "The raid is over and a stranger types one message about you. Which one makes your night?",
+      "answers": [
+        {
+          "text": "\"I thought we were about to wipe. Then you knocked it flat.\"",
+          "wants": { "staggerBurst": 5 }
+        },
+        {
+          "text": "\"That one hit did HOW much?\"",
+          "wants": { "hitWeight": 5, "burst": 4 }
+        },
+        {
+          "text": "\"How did nothing ever touch you?\"",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "\"I don't think you stopped attacking once.\"",
+          "wants": { "pace": 5, "burst": 1 }
+        }
+      ]
+    },
+    {
+      "id": "empty-tank",
+      "mode": "short",
+      "prompt": "The boss is stunned and wide open. How long can you keep swinging before you need a breather?",
+      "answers": [
+        {
+          "text": "One swing. That's all it takes to kill it.",
+          "wants": { "hitWeight": 5, "pace": 1 }
+        },
+        {
+          "text": "Ten glorious seconds. Then I have nothing left.",
+          "wants": { "burst": 5, "pace": 3 }
+        },
+        {
+          "text": "A good while. I save a little for later.",
+          "wants": { "burst": 3, "pace": 3 }
+        },
+        {
+          "text": "What's a breather?",
+          "wants": { "burst": 1, "pace": 5 }
+        }
+      ]
+    },
+    {
+      "id": "last-one-standing",
+      "mode": "short",
+      "prompt": "Everyone else is down. The boss has a sliver of health left, and so do you.",
+      "answers": [
+        {
+          "text": "I stand my ground. I've taken worse than this today.",
+          "wants": { "toughness": 5 }
+        },
+        {
+          "text": "It has to catch me first.",
+          "wants": { "mobility": 5, "toughness": 1 }
+        },
+        {
+          "text": "One shot is all I need.",
+          "wants": { "hitWeight": 5, "focus": 4 }
+        },
+        {
+          "text": "I keep poking. It falls over before I do.",
+          "wants": { "hitWeight": 1, "burst": 1 }
+        }
+      ]
+    },
+    {
+      "id": "nerf",
+      "mode": "short",
+      "prompt": "Patch notes are out. Your favorite skill just lost a third of its damage.",
+      "answers": [
+        {
+          "text": "I need a moment. That skill was my whole personality.",
+          "wants": { "focus": 4 }
+        },
+        {
+          "text": "Annoying, but my other big skill is fine.",
+          "wants": { "focus": 3 }
+        },
+        {
+          "text": "Which one? I use ten of them.",
+          "wants": { "focus": 1 }
+        }
+      ]
+    },
+    {
+      "id": "locked-door",
+      "mode": "short",
+      "prompt": "A locked door stands between you and the treasure.",
+      "answers": [
+        {
+          "text": "What door? There's just a hole there now.",
+          "wants": { "fantasy": "heavy" }
+        },
+        {
+          "text": "Two quick cuts, and the hinges fall off.",
+          "wants": { "fantasy": "blades" }
+        },
+        {
+          "text": "I knock. Once.",
+          "wants": { "fantasy": "fists" }
+        },
+        {
+          "text": "I shoot the lock out from across the hall.",
+          "wants": { "fantasy": "guns" }
+        },
+        {
+          "text": "I ask it to open, and it does.",
+          "wants": { "fantasy": "magic" }
+        }
+      ]
+    },
+    {
+      "id": "heist",
+      "mode": "deep",
+      "prompt": "Your crew is robbing a vault. Which job do you take?",
+      "answers": [
+        {
+          "text": "The vault itself. Thirty seconds, no mistakes, and everyone is counting on me.",
+          "wants": { "burst": 5 }
+        },
+        {
+          "text": "The route. Every few minutes there's a new door, and I open it.",
+          "wants": { "burst": 3 }
+        },
+        {
+          "text": "The lookout. I'm watching every camera from start to finish.",
+          "wants": { "burst": 1 }
+        }
+      ]
+    },
+    {
+      "id": "stone-shell",
+      "mode": "deep",
+      "prompt": "The boss grows a shell of solid stone. Only certain attacks can crack it, and until someone does, the whole party is stuck.",
+      "answers": [
+        {
+          "text": "Step aside. Half of what I do cracks stone.",
+          "wants": { "destruction": 5 }
+        },
+        {
+          "text": "I have one or two attacks that will help.",
+          "wants": { "destruction": 3 }
+        },
+        {
+          "text": "I keep the boss busy, and I'm ready to strike the second it opens.",
+          "wants": { "destruction": 1 }
+        }
+      ]
+    },
+    {
+      "id": "dropped-step",
+      "mode": "deep",
+      "prompt": "You press the wrong button in the middle of your routine. Now what?",
+      "answers": [
+        {
+          "text": "I know exactly how to get back to step one. The routine is worth it.",
+          "wants": { "rotation": "cycle", "difficulty": 4 }
+        },
+        {
+          "text": "What routine? I press whatever is ready.",
+          "wants": { "rotation": "flexible", "complexity": 1 }
+        },
+        {
+          "text": "I improvise three moves and end up somewhere better.",
+          "wants": { "rotation": "flexible", "complexity": 4 }
+        }
+      ]
+    },
+    {
+      "id": "lava-floor",
+      "mode": "deep",
+      "prompt": "The floor on your side of the arena turns to lava.",
+      "answers": [
+        {
+          "text": "I was leaving anyway.",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "I finish what I started, then step out.",
+          "wants": { "toughness": 4, "mobility": 2 }
+        },
+        {
+          "text": "I picked my spot early, so I'm already somewhere safe.",
+          "wants": { "mobility": 2, "range": "long" }
+        },
+        {
+          "text": "I grin and stay in the fire. I'm not done here.",
+          "wants": { "toughness": 5, "mobility": 1 }
+        }
+      ]
+    },
+    {
+      "id": "raised-shield",
+      "mode": "deep",
+      "prompt": "You're in a duel, and your opponent hides behind a huge shield.",
+      "answers": [
+        {
+          "text": "I start circling. There's always an opening on the other side.",
+          "wants": { "style": "back" }
+        },
+        {
+          "text": "I hit the shield until they regret holding it.",
+          "wants": { "style": "front" }
+        },
+        {
+          "text": "Over it, under it, around it. They can't block everything.",
+          "wants": { "style": "hitMaster" }
+        }
+      ]
+    },
+    {
+      "id": "fireworks",
+      "mode": "deep",
+      "prompt": "You're in charge of the fireworks at the festival.",
+      "answers": [
+        {
+          "text": "One rocket. They'll see it in the next kingdom.",
+          "wants": { "hitWeight": 5, "focus": 4 }
+        },
+        {
+          "text": "A handful of big ones, with time to cheer in between.",
+          "wants": { "hitWeight": 4 }
+        },
+        {
+          "text": "Thousands of little ones, until you can't see the sky.",
+          "wants": { "hitWeight": 1, "pace": 4 }
+        }
+      ]
+    },
+    {
+      "id": "cockpit",
+      "mode": "deep",
+      "prompt": "You climb into a cockpit. How many dials are there?",
+      "answers": [
+        {
+          "text": "One lever. It says GO.",
+          "wants": { "complexity": 1, "difficulty": 1 }
+        },
+        {
+          "text": "A handful, clearly labeled.",
+          "wants": { "complexity": 2 }
+        },
+        {
+          "text": "A lot, and I can tell you what every one of them does.",
+          "wants": { "complexity": 4 }
+        }
+      ]
+    },
+    {
+      "id": "long-guide",
+      "mode": "deep",
+      "prompt": "The video guide for your new class is forty minutes long. Be honest.",
+      "answers": [
+        {
+          "text": "I skip to the part that tells me what to press.",
+          "wants": { "difficulty": 1, "complexity": 1 }
+        },
+        {
+          "text": "I watch it once, then figure out the rest as I play.",
+          "wants": { "difficulty": 3 }
+        },
+        {
+          "text": "I watch all of it. Then I record my own fights to see what I did wrong.",
+          "wants": { "difficulty": 5 }
+        }
+      ]
+    },
+    {
+      "id": "party-window",
+      "mode": "deep",
+      "prompt": "Your support shouts, \"Buffs are up for ten seconds, GO!\"",
+      "answers": [
+        {
+          "text": "I've been holding everything back for this.",
+          "wants": { "burst": 5, "rotation": "cycle" }
+        },
+        {
+          "text": "Great, I'll do what I always do, but harder.",
+          "wants": { "burst": 1, "rotation": "flexible" }
+        },
+        {
+          "text": "I line up my best hit and hope the boss holds still.",
+          "wants": { "hitWeight": 5, "mobility": 1 }
+        }
+      ]
+    },
+    {
+      "id": "glowing-egg",
+      "mode": "deep",
+      "prompt": "You find a strange glowing egg in the forest. It's humming.",
+      "answers": [
+        {
+          "text": "I pick it up.",
+          "wants": { "range": "melee" }
+        },
+        {
+          "text": "I poke it with a stick, ready to jump back.",
+          "wants": { "range": "short" }
+        },
+        {
+          "text": "I walk a slow circle around it and take notes.",
+          "wants": { "range": "medium" }
+        },
+        {
+          "text": "I climb the nearest hill and throw a rock at it.",
+          "wants": { "range": "long" }
+        }
+      ]
+    },
+    {
+      "id": "waiting-room",
+      "mode": "deep",
+      "prompt": "Your big skills are all recharging. What are the next ten seconds like?",
+      "answers": [
+        {
+          "text": "Peaceful. I stretch, reposition and watch the boss.",
+          "wants": { "pace": 1, "burst": 5 }
+        },
+        {
+          "text": "Busy. That's when I set up the next round.",
+          "wants": { "pace": 4, "rotation": "cycle" }
+        },
+        {
+          "text": "That never happens to me. Something is always ready.",
+          "wants": { "rotation": "flexible", "burst": 1 }
+        }
+      ]
+    },
+    {
+      "id": "stolen-lunch",
+      "mode": "deep",
+      "prompt": "Twelve goblins have stolen your lunch.",
+      "answers": [
+        {
+          "text": "I have it back before they've turned around. Nobody touched me.",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "I let them swing at me until they're tired. Then I pick up my lunch.",
+          "wants": { "toughness": 5 }
+        },
+        {
+          "text": "I send the biggest one through a wall. The rest return it politely.",
+          "wants": { "hitWeight": 5, "pace": 1 }
+        },
+        {
+          "text": "I hit them so fast, they think I brought friends.",
+          "wants": { "pace": 5 }
+        }
+      ]
+    },
+    {
+      "id": "forest-path",
+      "mode": "deep",
+      "prompt": "Something has been following you through the forest for an hour.",
+      "answers": [
+        {
+          "text": "It lost me a while ago. Now I'm following it.",
+          "wants": { "style": "back" }
+        },
+        {
+          "text": "I stop in the middle of the path, turn around and wait.",
+          "wants": { "style": "front" }
+        },
+        {
+          "text": "I keep walking. Whatever side it comes from, I'm ready.",
+          "wants": { "style": "hitMaster" }
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "mode": "deep",
+      "prompt": "You watch a recording of your best fight. What are you proudest of?",
+      "answers": [
+        {
+          "text": "The one moment where everything landed.",
+          "wants": { "burst": 5, "focus": 4 }
+        },
+        {
+          "text": "That there isn't a single gap in it.",
+          "wants": { "burst": 1, "pace": 4 }
+        },
+        {
+          "text": "A save nobody else would even notice was hard.",
+          "wants": { "difficulty": 5, "complexity": 4 }
+        },
+        {
+          "text": "That I made it look easy. It was easy.",
+          "wants": { "difficulty": 1, "complexity": 1 }
+        }
+      ]
+    },
+    {
+      "id": "tug-of-war",
+      "mode": "deep",
+      "prompt": "Tug of war against the boss. How does your side win?",
+      "answers": [
+        {
+          "text": "One enormous pull at the right second.",
+          "wants": { "staggerBurst": 5, "staggerConsistent": 2 }
+        },
+        {
+          "text": "We never let the rope go slack.",
+          "wants": { "staggerConsistent": 5 }
+        },
+        {
+          "text": "While everyone pulls, I'm the one hitting the boss.",
+          "wants": { "staggerBurst": 1, "staggerConsistent": 1 }
+        }
+      ]
+    },
+    {
+      "id": "circus",
+      "mode": "deep",
+      "prompt": "You're the star of a traveling circus. What's your act?",
+      "answers": [
+        {
+          "text": "One trick. It's the reason every seat is sold.",
+          "wants": { "focus": 4 }
+        },
+        {
+          "text": "Three stunts, each setting up the next.",
+          "wants": { "focus": 3, "rotation": "cycle" }
+        },
+        {
+          "text": "Juggling, fire, tightrope, lions. I'm on stage all night.",
+          "wants": { "focus": 1 }
+        }
+      ]
+    },
+    {
+      "id": "one-person-play",
+      "mode": "deep",
+      "prompt": "You're performing a play, and you're the only actor.",
+      "answers": [
+        {
+          "text": "I play one quiet character. In the last act, you find out what they really are.",
+          "wants": { "form": "transform" }
+        },
+        {
+          "text": "I play everyone. I change hats between lines.",
+          "wants": { "form": "swap" }
+        },
+        {
+          "text": "I play one role from start to finish, and I play it perfectly.",
+          "wants": { "form": "none" }
+        }
+      ]
+    },
+    {
+      "id": "pinata",
+      "mode": "deep",
+      "prompt": "There's a piñata at the party.",
+      "answers": [
+        {
+          "text": "The candy's on the floor before the music starts.",
+          "wants": { "destruction": 5 }
+        },
+        {
+          "text": "I get a few good whacks in, then pass the stick on.",
+          "wants": { "destruction": 3 }
+        },
+        {
+          "text": "I'm already standing where the candy will land.",
+          "wants": { "destruction": 1 }
+        }
+      ]
+    }
+  ]
+}

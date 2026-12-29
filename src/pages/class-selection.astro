@@ -1,0 +1,164 @@
+---
+/**
+ * Class selection quiz (`/class-selection/`): pick DPS or support and a length, answer
+ * scenario questions in random order, get matching specs. Questions live in `src/data/class-quiz/`, class
+ * scores in the `playstyle` block of each spec, scoring in `src/lib/classQuiz.ts`.
+ * After changing any of those, run `node scripts/check-class-quiz.mjs --write`.
+ */
+import RichText from '../components/guide/RichText.astro';
+import Skill from '../components/guide/Skill.astro';
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { questionsFor, type QuizRole } from '../lib/classQuiz';
+import { getQuizData } from '../lib/classSelection';
+import '../styles/class-selection.css';
+
+const { data, facts } = await getQuizData();
+const payload = JSON.stringify(data).replace(/</g, '\\u003c');
+
+const roles: { id: QuizRole; label: string; text: string }[] = [
+  { id: 'dps', label: 'DPS', text: 'Deal damage and take the boss down. Three in every party.' },
+  { id: 'support', label: 'Support', text: 'Shield, heal and strengthen your party. One in every party.' },
+];
+const lengths = [
+  { mode: 'short', label: 'Short quiz', text: 'The essentials. You can keep going afterwards for a sharper result.' },
+  { mode: 'deep', label: 'Deep quiz', text: 'Every question we have, for the most accurate result.' },
+] as const;
+const counts = Object.fromEntries(
+  Object.values(data.quizzes).map((quiz) => [
+    quiz.role,
+    { short: questionsFor(quiz, 'short').length, deep: questionsFor(quiz, 'deep').length },
+  ]),
+);
+const firstRole = roles.find((role) => counts[role.id])!.id;
+---
+
+<GuideLayout
+  title="Class Selection Quiz"
+  description="Not sure which Lost Ark class to play? Answer a few questions and find the classes that fit how you like to fight."
+  parent={{ href: '/codex/#class', label: "Adventurer's Codex" }}
+>
+  <main class="cq" data-quiz>
+    <section class="cq-start" data-view="start">
+      <p class="cq-kicker">Class selection</p>
+      <h1 class="cq-title" tabindex="-1">Which class are you?</h1>
+      <p class="cq-lede">
+        A sleeping dragon, a vault to rob, twelve goblins with your lunch. Tell us what you'd do, and we'll find the
+        classes that play that way. There are no wrong answers.
+      </p>
+
+      <h2 class="cq-step">What do you want to play?</h2>
+      <div class="cq-roles" role="group" aria-label="Role">
+        {
+          roles.map((role) => (
+            <button
+              type="button"
+              class={`cq-role ${role.id}`}
+              data-role={role.id}
+              aria-pressed={String(role.id === firstRole)}
+              disabled={!counts[role.id]}
+            >
+              <span class="cq-role-mark" aria-hidden="true" />
+              <span>
+                <b>{role.label}</b>
+                {!counts[role.id] && <em>In the works</em>}
+                <small>{role.text}</small>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <h2 class="cq-step">How long do you have?</h2>
+      <div class="cq-lengths">
+        {
+          lengths.map(({ mode, label, text }) => (
+            <button type="button" class="cq-length" data-start={mode}>
+              <span class="cq-count" data-count={mode}>{counts[firstRole][mode]}</span>
+              <span>
+                <b>{label}</b>
+                <small>{text}</small>
+              </span>
+              <span class="cq-go" aria-hidden="true">→</span>
+            </button>
+          ))
+        }
+      </div>
+      <noscript><p class="cq-lede">The quiz needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="cq-ask" data-view="ask" hidden>
+      <div class="cq-bar">
+        <button type="button" class="cq-link" data-back>← Back</button>
+        <span class="cq-progress" aria-hidden="true"><i data-progress></i></span>
+        <span class="cq-number" data-number></span>
+      </div>
+      <div data-question>
+        <h1 class="cq-prompt" id="cq-prompt" data-prompt tabindex="-1"></h1>
+        <div class="cq-answers" data-answers role="group" aria-labelledby="cq-prompt"></div>
+      </div>
+      <div class="cq-ask-foot">
+        <span class="cq-hint">Go with your gut.<span class="cq-keys"> You can also press A, B, C…</span></span>
+        <span class="cq-ask-actions">
+          <button type="button" class="cq-link" data-review hidden>Review answers</button>
+          <button type="button" class="cq-link" data-next hidden>Next →</button>
+          <button type="button" class="cq-button" data-finish hidden>See my results</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="cq-ask" data-view="review" hidden>
+      <h1 class="cq-prompt" tabindex="-1">Review your answers</h1>
+      <p class="cq-lede cq-review-lede">Not sure about one? Open it and pick something else.</p>
+      <ol class="cq-review" data-review-list></ol>
+      <div class="cq-review-foot">
+        <button type="button" class="cq-button" data-leave-review></button>
+      </div>
+    </section>
+
+    <section class="cq-results" data-view="results" hidden>
+      <p class="cq-kicker" data-result-kicker></p>
+      <h1 class="cq-title" data-result-title tabindex="-1">Your classes</h1>
+      <div class="cq-podium">
+        <article class="cq-best" data-best></article>
+        <div class="cq-side is-second" data-second></div>
+        <div class="cq-side" data-third></div>
+      </div>
+      <h2 class="cq-step">You might also love</h2>
+      <div class="cq-others" data-others></div>
+      <div class="cq-more" data-more hidden>
+        <div>
+          <b>Want a sharper result?</b>
+          <p>Keep your answers and take the <span data-more-count></span> questions of the deep quiz.</p>
+        </div>
+        <button type="button" class="cq-button" data-continue>Keep going</button>
+      </div>
+      <p class="cq-note">
+        These are starting points. Try a class in the Trixion training room before you commit to it.
+      </p>
+      <div class="cq-result-foot">
+        <button type="button" class="cq-link" data-review>Review my answers</button>
+        <button type="button" class="cq-link" data-restart>Start over</button>
+      </div>
+    </section>
+  </main>
+  {/* Copied into the result cards by the script. Not in a <template>, so the tooltips find their data. */}
+  <div hidden>
+    {
+      Object.entries(facts).map(([id, { tagline, skills }]) => (
+        <div data-facts={id}>
+          {tagline && <p class="cq-tagline"><RichText text={tagline} /></p>}
+          {skills.length > 0 && (
+            <div class="cq-skills" role="group" aria-label="Signature skills">
+              {skills.map((name) => <Skill name={name} />)}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+  <script type="application/json" data-quiz-data is:inline set:html={payload} />
+</GuideLayout>
+
+<script>
+  import '../scripts/class-selection.ts';
+</script>

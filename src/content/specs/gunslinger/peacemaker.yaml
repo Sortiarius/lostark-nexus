@@ -10,3 +10,24 @@ defaultBuild: echoes-of-the-banquet
 editors: ISWAR
 arkPassive: "Peacemaker: Handgun"
 tagline: "Focuses on stance swapping to utilize both Shotgun and Rifle skills."
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: flexible
+  fantasy: guns
+  form: swap
+  burst: 3
+  hitWeight: 4
+  focus: 2
+  pace: 2
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 4
+  staggerConsistent: 2
+  destruction: 3
+  mobility: 4
+  toughness: 1
+  movementSkills: ["Quick Step", "Dexterous Shot", "Somersault Shot"]
+  identity: "Three guns, constant swapping, one stylish flow."
+  drawback: "Very fragile, with long animations that lock you in place."
+  confidence: high

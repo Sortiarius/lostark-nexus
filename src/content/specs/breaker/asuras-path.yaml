@@ -12,3 +12,25 @@ arkPassive: "Asura's Path"
 tagline: "Alternates Stamina and Shock skills to fill Asura Energy, then unleashes a storm of fists."
 showcase:
   signatureSkills: ["Asura Destruction Basic Attack", "Heavenly King's War Dance", "Eye of the Storm", "Butterfly Sting"]
+playstyle:
+  style: front
+  range: melee
+  rotation: flexible
+  fantasy: fists
+  form: transform
+  burst: 4
+  hitWeight: 1
+  focus: 5
+  pace: 4
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 4
+  staggerConsistent: 2
+  destruction: 3
+  mobility: 3
+  toughness: 4
+  protection: "Defensive Speculation: 40% of max health as a shield"
+  movementSkills: ["Brawl King's Advance", "Crater Strike", "Heavenly King's War Dance"]
+  identity: "Alternate two skill types, then stand in the boss's face and throw a storm of punches."
+  drawback: "Always casting, and front positioning is not optional."
+  confidence: high

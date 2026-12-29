@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Pinnacle I"
 tagline: "Flows between Flurry and Focus, setting up in one stance and striking in the other."
+showcase:
+  signatureSkills: ["Red Dragon's Horn", "Deadly Red Dragon", "Thrust of Destruction", "Starfall Pounce"]
+playstyle:
+  style: back
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: swap
+  burst: 3
+  hitWeight: 4
+  focus: 3
+  pace: 4
+  complexity: 3
+  difficulty: 1
+  staggerBurst: 1
+  staggerConsistent: 1
+  destruction: 2
+  mobility: 3
+  toughness: 2
+  movementSkills: ["Starfall Pounce", "Mirage Dash", "Deadly Red Dragon"]
+  identity: "Set up in one stance, strike hard in the other."
+  drawback: "Low stagger, and it wants back attacks."
+  confidence: high

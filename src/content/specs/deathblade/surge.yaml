@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Surge Enhancement"
 tagline: "Everything leads to one moment: a full-power Deathblade Surge."
+showcase:
+  signatureSkills: ["Deathblade Surge#25035", "Deathly Slash", "Blade Dance", "Turning Slash"]
+playstyle:
+  style: back
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: none
+  burst: 2
+  hitWeight: 3
+  focus: 4
+  pace: 5
+  complexity: 3
+  difficulty: 3
+  staggerBurst: 1
+  staggerConsistent: 4
+  destruction: 1
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Surprise Attack", "Deathly Slash", "Dark Axel"]
+  identity: "Stack up a flurry of slashes, then cash it all in with one Surge."
+  drawback: "Miss the Surge and the whole cycle was for nothing."
+  confidence: high

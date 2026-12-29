@@ -9,3 +9,23 @@ order: 1
 defaultBuild: ancient-legacy
 arkPassive: "Master Summoner"
 tagline: "Focuses on identity generation and big bursts by utilizing its ancient summons class identity."
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: flexible
+  fantasy: magic
+  form: none
+  burst: 1
+  hitWeight: 4
+  focus: 5
+  pace: 2
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 2
+  staggerConsistent: 2
+  destruction: 2
+  mobility: 2
+  toughness: 1
+  identity: "Call ancient elementals, or in the common build, land huge Ancient Spears."
+  drawback: "Fragile, with no real movement skill."
+  confidence: medium

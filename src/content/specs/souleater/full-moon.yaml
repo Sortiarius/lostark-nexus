@@ -8,3 +8,24 @@ traits:
 order: 1
 defaultBuild: 333-possession
 arkPassive: "Full Moon Harvester"
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: transform
+  burst: 4
+  hitWeight: 3
+  focus: 1
+  pace: 3
+  complexity: 4
+  difficulty: 4
+  staggerBurst: 2
+  staggerConsistent: 4
+  destruction: 2
+  mobility: 3
+  toughness: 2
+  movementSkills: ["Scythe Dash"]
+  identity: "Build up to Deathlord form, then unleash it."
+  drawback: "A long, precise cycle that is hard to recover once it slips."
+  confidence: high

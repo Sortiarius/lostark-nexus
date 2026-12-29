@@ -10,3 +10,20 @@ defaultBuild: placeholder
 support: true
 tagline: "A support who keeps the party standing, with Serenade of Salvation healing long after the last note."
 arkPassive: "Desperate Salvation"
+playstyle:
+  style: none
+  range: medium
+  rotation: flexible
+  fantasy: magic
+  form: none
+  pace: 2
+  complexity: 3
+  staggerBurst: 1
+  staggerConsistent: 1
+  destruction: 3
+  mobility: 2
+  toughness: 2
+  protection: "Party shields and healing"
+  identity: "Keep party buffs rolling, and shield people before they need healing."
+  drawback: "Poor mobility, and you have to watch your party as well as the boss."
+  confidence: medium

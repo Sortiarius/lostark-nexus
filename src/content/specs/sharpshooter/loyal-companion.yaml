@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Loyal Companion"
 tagline: "Keeps Silverhawk in the air for constant pressure and party-wide speed."
+showcase:
+  signatureSkills: ["Rapid Shot", "Spiral Arrow", "Snipe", "Hawk Shot"]
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: flexible
+  fantasy: guns
+  form: none
+  burst: 2
+  hitWeight: 2
+  focus: 3
+  pace: 5
+  complexity: 2
+  difficulty: 3
+  staggerBurst: 1
+  staggerConsistent: 3
+  destruction: 2
+  mobility: 4
+  toughness: 1
+  movementSkills: ["Moving Slash", "Slide"]
+  identity: "You and your hawk, never letting up."
+  drawback: "Fragile, and its damage comes from pressure, not big hits."
+  confidence: medium

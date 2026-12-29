@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Esoteric Flurry"
 tagline: "Uses one Orb at a time for a steady stream of Esoteric skills."
+showcase:
+  signatureSkills: ["Esoteric Skill: Call of the Wind God#39110", "Esoteric Skill: Lightning Tiger Strike", "Esoteric Skill: Tiger Emerges", "Advancing Strike"]
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: fists
+  form: none
+  burst: 3
+  hitWeight: 2
+  focus: 2
+  pace: 3
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 5
+  staggerConsistent: 5
+  destruction: 3
+  mobility: 5
+  toughness: 2
+  movementSkills: ["Storm Dragon Kick", "Esoteric Skill: Call of the Wind God", "Esoteric Skill: Tiger Emerges", "Advancing Strike"]
+  identity: "A fast stream of spenders, one orb at a time."
+  drawback: "Smaller numbers, and you still need the boss's back."
+  confidence: low

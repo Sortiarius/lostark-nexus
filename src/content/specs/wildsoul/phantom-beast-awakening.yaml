@@ -9,3 +9,26 @@ order: 2
 defaultBuild: spiral
 arkPassive: "Phantom Beast Awakening"
 tagline: "Builds Phantom Beast Energy, then awakens the beast within."
+showcase:
+  signatureSkills: ["Ursine Windup", "Boulder Bear#33230", "Floating Foxbear", "Fox Flame#33320"]
+playstyle:
+  style: hitMaster
+  range: short
+  rotation: cycle
+  fantasy: magic
+  form: transform
+  burst: 3
+  hitWeight: 3
+  focus: 2
+  pace: 3
+  complexity: 2
+  difficulty: 1
+  staggerBurst: 3
+  staggerConsistent: 2
+  destruction: 3
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Rolling Wheel", "Fox Leap", "Dart"]
+  identity: "Gather energy, then call the whole forest to fight."
+  drawback: "Hungry for mana, and it needs constant uptime."
+  confidence: low

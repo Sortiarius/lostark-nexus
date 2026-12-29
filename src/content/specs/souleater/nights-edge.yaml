@@ -8,3 +8,24 @@ traits:
 order: 2
 defaultBuild: 413-frenzyscythe
 arkPassive: "Night's Edge"
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: transform
+  burst: 3
+  hitWeight: 4
+  focus: 2
+  pace: 2
+  complexity: 3
+  difficulty: 3
+  staggerBurst: 3
+  staggerConsistent: 1
+  destruction: 2
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Lunatic Edge", "Lethal Spinning", "Scythe Dash"]
+  identity: "Heavy scythe swings that break into a sudden frenzy."
+  drawback: "The tempo switch is forced on you, and stagger is modest."
+  confidence: medium

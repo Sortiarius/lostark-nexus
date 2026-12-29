@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Hunger"
 tagline: "Fills the Chaos Meter and fights at full strength, weaving fast attacks without stopping."
+showcase:
+  signatureSkills: ["Shadow Knife", "Rage Spear", "Glowing Brand", "Dance of Fury"]
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: blades
+  form: transform
+  burst: 2
+  hitWeight: 3
+  focus: 1
+  pace: 5
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 1
+  staggerConsistent: 3
+  destruction: 2
+  mobility: 5
+  toughness: 1
+  movementSkills: ["Distortion", "Shadow Step", "Glowing Brand", "Dance of Fury"]
+  identity: "Fill the meter once, then stay in a frenzy."
+  drawback: "Fragile, fast and tied to the boss's back."
+  confidence: medium

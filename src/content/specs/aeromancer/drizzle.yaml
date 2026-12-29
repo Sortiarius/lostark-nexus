@@ -10,3 +10,26 @@ order: 2
 defaultBuild: standard-drizzle
 arkPassive: "Drizzle"
 tagline: "Focuses on Weather Skills, building Meter then unleashing big damage."
+showcase:
+  signatureSkills: ["Dazzling Days", "Scorching Sun", "Summer Sunlight", "Wiping Wind"]
+playstyle:
+  style: hitMaster
+  range: medium
+  rotation: cycle
+  fantasy: magic
+  form: none
+  burst: 3
+  hitWeight: 3
+  focus: 1
+  pace: 1
+  complexity: 3
+  difficulty: 1
+  staggerBurst: 3
+  staggerConsistent: 1
+  destruction: 3
+  mobility: 2
+  toughness: 2
+  movementSkills: ["Fly"]
+  identity: "Build the meter with weather magic, then let the storm break."
+  drawback: "Cast out of order and your builders are missing when you need them. Damage lands late."
+  confidence: low

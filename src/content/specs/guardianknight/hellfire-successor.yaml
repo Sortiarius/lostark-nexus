@@ -13,3 +13,24 @@ arkPassive: "Hellfire Successor"
 tagline: "Takes on the Guardian's form and burns through Embereth's power with Inferno Burst."
 showcase:
   signatureSkills: ["Exploding Finisher", "Deep Impact", "Blazing Flash", "Inferno Burst#49300"]
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: heavy
+  form: transform
+  burst: 3
+  hitWeight: 3
+  focus: 1
+  pace: 3
+  complexity: 3
+  difficulty: 3
+  staggerBurst: 5
+  staggerConsistent: 5
+  destruction: 3
+  mobility: 4
+  toughness: 3
+  movementSkills: ["Deep Impact", "Blazing Flash", "Blaze Sweep"]
+  identity: "Burn through your embers, turn into a dragon and dive in."
+  drawback: "Mistakes with your resources are punished more than its look suggests."
+  confidence: high

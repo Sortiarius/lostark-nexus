@@ -10,3 +10,24 @@ order: 2
 defaultBuild: 111-tactical-barrage
 arkPassive: "Lone Knight"
 tagline: "Drops the bodyguard role for Assault Stance and a very large gunlance."
+playstyle:
+  style: front
+  range: melee
+  rotation: cycle
+  fantasy: heavy
+  form: none
+  burst: 4
+  hitWeight: 5
+  focus: 3
+  pace: 1
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 5
+  staggerConsistent: 4
+  destruction: 5
+  mobility: 2
+  toughness: 4
+  movementSkills: ["Charge"]
+  identity: "Slow setup, then a cannon to the face."
+  drawback: "Slow, needs the front, and a missed cannon shot is a lot of damage gone."
+  confidence: high

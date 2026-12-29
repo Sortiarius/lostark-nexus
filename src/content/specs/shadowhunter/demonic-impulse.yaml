@@ -10,3 +10,24 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Demonic Impulse"
 tagline: "Transforms into a demon over and over, staying in Demonize as much as possible."
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: flexible
+  fantasy: blades
+  form: transform
+  burst: 2
+  hitWeight: 3
+  focus: 3
+  pace: 3
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 2
+  staggerConsistent: 2
+  destruction: 2
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Leaping Blow", "Ruining Rush", "Rift Walk"]
+  identity: "Turn into a demon, claw everything, repeat."
+  drawback: "Small hitboxes, and your damage lives in demon form."
+  confidence: high

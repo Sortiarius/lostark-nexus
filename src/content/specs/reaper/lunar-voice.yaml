@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Lunar Voice"
 tagline: "Slips into Persona Mode and returns with one brutal Swoop strike."
+showcase:
+  signatureSkills: ["Silent Rage", "Glowing Brand", "Finishing Step", "Shadow Storm"]
+playstyle:
+  style: back
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: transform
+  burst: 4
+  hitWeight: 5
+  focus: 3
+  pace: 4
+  complexity: 3
+  difficulty: 4
+  staggerBurst: 3
+  staggerConsistent: 4
+  destruction: 2
+  mobility: 5
+  toughness: 1
+  movementSkills: ["Shadow Step", "Glowing Brand", "Shadow Trap", "Finishing Step"]
+  identity: "Vanish, reappear behind the boss, land one brutal strike."
+  drawback: "A few hits carry everything, so every miss shows."
+  confidence: medium

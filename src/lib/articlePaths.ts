@@ -6,6 +6,7 @@
 export const RESERVED_ARTICLE_ROOTS = [
   'guides',
   'classes',
+  'class-selection',
   'creators',
   'media',
   'search-index.json',

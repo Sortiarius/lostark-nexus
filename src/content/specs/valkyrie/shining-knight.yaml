@@ -13,3 +13,24 @@ arkPassive: "Shining Knight"
 tagline: "Takes up the Light Sword and answers with Justice skills."
 showcase:
   signatureSkills: ["Final Splendor", "Cataclysm", "Requiem Ash", "Requiem Rain"]
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: none
+  burst: 4
+  hitWeight: 5
+  focus: 4
+  pace: 2
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 4
+  staggerConsistent: 1
+  destruction: 4
+  mobility: 3
+  toughness: 2
+  movementSkills: ["Enter"]
+  identity: "Charge your light, then end the sentence with Final Splendor."
+  drawback: "Over half your damage is one skill, so missing it stings."
+  confidence: high

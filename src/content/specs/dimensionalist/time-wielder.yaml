@@ -11,4 +11,27 @@ incomplete: true
 arkPassive: "Time Wielder"
 tagline: "Splits the timeline itself, using each turn of the Phase Dial to set up the next divergence."
 showcase:
+  signatureSkills: ["Dimensional Break", "Karmic Verdict", "Timeline Collapse", "Temporal Crush"]
   video: dimensionalist/time-wielder
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: blades
+  form: none
+  burst: 2
+  hitWeight: 1
+  focus: 3
+  pace: 5
+  complexity: 4
+  difficulty: 4
+  staggerBurst: 2
+  staggerConsistent: 5
+  destruction: 2
+  mobility: 3
+  toughness: 3
+  protection: "Timeline Collapse: push immunity and 50% less damage for 2 seconds"
+  movementSkills: ["Boundary Break", "Airsplitter", "Spatial Leap"]
+  identity: "Set up a fast sequence on a clock, then bring it all down."
+  drawback: "Busy and sequence-heavy, with a real gap between good and bad play."
+  confidence: low

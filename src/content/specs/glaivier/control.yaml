@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Control"
 tagline: "Stays in Flurry Stance for relentless, fast spear work."
+showcase:
+  signatureSkills: ["Yeon-Style Technique", "Dragon's Rampage", "Half Moon Slash", "Blue Dragon's Claw"]
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: blades
+  form: none
+  burst: 2
+  hitWeight: 3
+  focus: 1
+  pace: 4
+  complexity: 2
+  difficulty: 1
+  staggerBurst: 2
+  staggerConsistent: 2
+  destruction: 3
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Stampeding Slash", "Blue Dragon's Claw", "Soul Cutter"]
+  identity: "One stance, one spear, nonstop pressure."
+  drawback: "You need to stay behind the boss, and no single hit feels huge."
+  confidence: low

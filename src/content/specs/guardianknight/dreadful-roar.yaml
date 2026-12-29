@@ -13,3 +13,25 @@ arkPassive: "Dreadful Roar"
 tagline: "Gives up Incarnation Mode for Guardian's Roar, a burst of power you can call on again and again."
 showcase:
   signatureSkills: ["Soul Divide", "Frenzy Sweep", "Quake Smash", "Guillotine Spin"]
+playstyle:
+  style: front
+  range: melee
+  rotation: flexible
+  fantasy: heavy
+  form: none
+  burst: 2
+  hitWeight: 3
+  focus: 1
+  pace: 2
+  complexity: 2
+  difficulty: 2
+  staggerBurst: 4
+  staggerConsistent: 3
+  destruction: 3
+  mobility: 3
+  toughness: 4
+  protection: "Guardian's Scales: 30% shield, 20% less damage, push immunity"
+  movementSkills: ["Blaze Sweep", "Lunge"]
+  identity: "Stand in front of the boss, shrug off its hits and roar back."
+  drawback: "You have to hold the front, where the boss hits hardest."
+  confidence: high

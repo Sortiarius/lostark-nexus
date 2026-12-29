@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "First Intention"
 tagline: "Gives up Esoteric skills entirely for speed, simplicity and constant damage."
+showcase:
+  signatureSkills: ["Sweeping Kick#22320", "Deadly Dive", "Leaping Dragon", "Energy Combustion#22290"]
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: fists
+  form: none
+  burst: 3
+  hitWeight: 4
+  focus: 3
+  pace: 2
+  complexity: 1
+  difficulty: 1
+  staggerBurst: 4
+  staggerConsistent: 3
+  destruction: 3
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Charging Steps", "Deadly Dive"]
+  identity: "No meter, no tricks. Just kick it."
+  drawback: "Little depth if you like managing resources."
+  confidence: medium

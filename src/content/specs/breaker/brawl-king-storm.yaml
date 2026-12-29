@@ -13,3 +13,24 @@ tagline: "Builds Shock Energy and spends it in Brawl King Stance on one devastat
 showcase:
   video: breaker/brawl-king-storm
   signatureSkills: ["Brawl King Twelve Forms: Falling Blossoms", "Eye of the Storm", "Nebula Crusher", "Brawl King Twelve Forms: Violent Waves"]
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: cycle
+  fantasy: fists
+  form: transform
+  burst: 2
+  hitWeight: 3
+  focus: 3
+  pace: 4
+  complexity: 3
+  difficulty: 3
+  staggerBurst: 5
+  staggerConsistent: 5
+  destruction: 3
+  mobility: 2
+  toughness: 3
+  movementSkills: ["Brawl King's Advance", "Falling Blossoms"]
+  identity: "Charge the meter, enter a stance, unload, repeat about every 11 seconds."
+  drawback: "Missing a meter builder is punishing, and mobility is low."
+  confidence: high

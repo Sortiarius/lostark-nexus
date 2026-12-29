@@ -10,3 +10,25 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Evolutionary Legacy"
 tagline: "Transforms into Hypersync Mk.2 and lets the suit do the talking."
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: flexible
+  fantasy: guns
+  form: transform
+  burst: 2
+  hitWeight: 2
+  focus: 1
+  pace: 5
+  complexity: 3
+  difficulty: 1
+  staggerBurst: 3
+  staggerConsistent: 5
+  destruction: 3
+  mobility: 5
+  toughness: 3
+  protection: "Shield worth 40% of max health on entering Hypersync"
+  movementSkills: ["Comet Strike", "Sonic Impact", "Surge Blow"]
+  identity: "Put on the power suit and fly at the boss."
+  drawback: "High key count, and you are weaker whenever the suit is down."
+  confidence: low

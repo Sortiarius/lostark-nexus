@@ -15,3 +15,21 @@ tagline: "A support who releases her light to heal and strengthen the party."
 showcase:
   video: valkyrie/liberator
   signatureSkills: ["Seraphic Leap", "Seraphic Oath", "Blessing of Salvation", "Salvation Site"]
+playstyle:
+  style: none
+  range: short
+  rotation: flexible
+  fantasy: blades
+  form: none
+  pace: 1
+  complexity: 3
+  staggerBurst: 2
+  staggerConsistent: 1
+  destruction: 1
+  mobility: 3
+  toughness: 3
+  protection: "Party shields and blessings"
+  movementSkills: ["Seraphic Leap", "Salvation Site"]
+  identity: "Leap to your allies and strengthen them with light."
+  drawback: "The least destruction of the four supports, and you often dive in to help."
+  confidence: high

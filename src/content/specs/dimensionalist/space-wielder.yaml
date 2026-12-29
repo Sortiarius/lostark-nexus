@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Space Wielder"
 tagline: "Locks into a single timeline for shorter cooldowns and precise cuts through space."
+showcase:
+  signatureSkills: ["Spatial Slash", "Dimensional Trigger", "Absolute Devotion", "Override"]
+playstyle:
+  style: hitMaster
+  range: melee
+  rotation: flexible
+  fantasy: blades
+  form: none
+  burst: 2
+  hitWeight: 2
+  focus: 4
+  pace: 5
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 1
+  staggerConsistent: 2
+  destruction: 2
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Spatial Manipulation", "Spatial Leap"]
+  identity: "Blink around the boss and cut through space, again and again."
+  drawback: "You have to keep your marked weak point up, and you bring little for stagger checks."
+  confidence: low

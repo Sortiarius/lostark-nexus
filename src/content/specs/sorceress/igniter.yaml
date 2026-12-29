@@ -9,3 +9,23 @@ order: 1
 defaultBuild: triple-doomsday
 arkPassive: "Igniter"
 tagline: "Fills the Arcane gauge, then resets and unloads the biggest spells in the book."
+playstyle:
+  style: hitMaster
+  range: long
+  rotation: cycle
+  fantasy: magic
+  form: none
+  burst: 5
+  hitWeight: 4
+  focus: 4
+  pace: 1
+  complexity: 3
+  difficulty: 2
+  staggerBurst: 2
+  staggerConsistent: 1
+  destruction: 4
+  mobility: 1
+  toughness: 1
+  identity: "Fill the gauge, then drop everything at once."
+  drawback: "If the boss moves during your burst, most of a cycle is gone."
+  confidence: high

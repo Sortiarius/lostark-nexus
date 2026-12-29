@@ -13,3 +13,24 @@ arkPassive: "Ultimate Skill: Taijutsu"
 tagline: "Puts Shock skills aside for a fast, constant stream of Stamina skills."
 showcase:
   video: scrapper/ultimate-skill-taijutsu
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: fists
+  form: none
+  burst: 2
+  hitWeight: 3
+  focus: 3
+  pace: 4
+  complexity: 2
+  difficulty: 3
+  staggerBurst: 1
+  staggerConsistent: 3
+  destruction: 3
+  mobility: 4
+  toughness: 3
+  movementSkills: ["Battering Fists", "Blazing Bombardment", "Duck"]
+  identity: "Fast fists that never run out of fuel."
+  drawback: "Lives behind the boss, at point-blank range."
+  confidence: high

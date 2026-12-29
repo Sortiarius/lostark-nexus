@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Deathblow I"
 tagline: "Gathers Esoteric Orbs and spends them all on one explosive hit."
+showcase:
+  signatureSkills: ["Esoteric Skill: Lightning Tiger Strike", "Esoteric Skill: Charging Kick", "Lightning Kick#39170", "Ultimate Skill: Mountain Lord's Explosive Roar"]
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: fists
+  form: none
+  burst: 2
+  hitWeight: 3
+  focus: 4
+  pace: 4
+  complexity: 2
+  difficulty: 3
+  staggerBurst: 4
+  staggerConsistent: 5
+  destruction: 3
+  mobility: 4
+  toughness: 2
+  movementSkills: ["Lightning Kick", "Moon Flash Kick"]
+  identity: "Build orbs, then spend them all on one empowered kick."
+  drawback: "You need to stay behind the boss, and some orb builders lock you in place."
+  confidence: low

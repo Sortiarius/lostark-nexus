@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Esoteric Skill Enhancement"
 tagline: "Hoards Esoteric Orbs to make every Esoteric skill hit harder."
+showcase:
+  signatureSkills: ["Esoteric skill: Azure Dragon Supreme Fist", "Esoteric Skill: Thunderclap Kick", "Esoteric Skill: Call of the Wind God#22110", "Esoteric Skill: Rising Fire Dragon"]
+playstyle:
+  style: back
+  range: melee
+  rotation: cycle
+  fantasy: fists
+  form: none
+  burst: 3
+  hitWeight: 4
+  focus: 2
+  pace: 2
+  complexity: 4
+  difficulty: 2
+  staggerBurst: 4
+  staggerConsistent: 3
+  destruction: 4
+  mobility: 2
+  toughness: 2
+  movementSkills: ["Charging Steps", "Esoteric Skill: Call of the Wind God"]
+  identity: "Collect orbs, then spend them on a chain of finishers."
+  drawback: "A strict order to follow, with less mobility than you'd expect."
+  confidence: medium

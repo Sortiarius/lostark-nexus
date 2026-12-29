@@ -9,3 +9,24 @@ order: 1
 defaultBuild: 231-brutal-spam
 arkPassive: "Predator"
 tagline: "Constant uptime damage."
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: heavy
+  form: transform
+  burst: 2
+  hitWeight: 3
+  focus: 5
+  pace: 1
+  complexity: 2
+  difficulty: 3
+  staggerBurst: 1
+  staggerConsistent: 4
+  destruction: 1
+  mobility: 3
+  toughness: 3
+  movementSkills: ["Hurricane Sword", "Wild Dash"]
+  identity: "Spin, slam, spin again. The rage never ends."
+  drawback: "Poor at sudden stagger checks, and it wants the boss's back."
+  confidence: medium

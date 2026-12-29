@@ -10,3 +10,26 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Remaining Energy"
 tagline: "Uses Deathblade Surge as fuel, staying fast and slicing without pause."
+showcase:
+  signatureSkills: ["Fatal Wave", "Death Trance#25030", "Deathly Slash", "Twin Shadows"]
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: blades
+  form: none
+  burst: 1
+  hitWeight: 1
+  focus: 3
+  pace: 5
+  complexity: 4
+  difficulty: 4
+  staggerBurst: 1
+  staggerConsistent: 5
+  destruction: 1
+  mobility: 5
+  toughness: 2
+  movementSkills: ["Turning Slash", "Blitz Rush", "Void Strike", "Deathly Slash"]
+  identity: "A blur of small cuts that never stops."
+  drawback: "Very busy hands, a big skill gap and almost no destruction."
+  confidence: high

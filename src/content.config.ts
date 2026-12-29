@@ -3,6 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { baseClasses } from './lib/baseClasses';
 import { ARTICLE_PATH_PATTERN } from './lib/articlePaths';
 import { creatorLanguages, creatorPlatforms } from './lib/creatorOptions';
+import { playstyleSchema } from './lib/playstyle';
 
 /** Base name of a showcase clip under the media root, without extension, e.g. "souleater/full-moon". */
 const showcaseVideo = z
@@ -100,6 +101,8 @@ const specs = defineCollection({
     support: z.boolean().default(false),
     /** Name of the Ark Passive node whose icon is the spec icon, e.g. "Order of the Emperor" for Arcanist. */
     arkPassive: z.string().optional(),
+    /** How the spec plays, scored 1-5 for the class selection quiz. */
+    playstyle: playstyleSchema.optional(),
     /** Extras for the class showcase on the home page. */
     showcase: z.object({ video: showcaseVideo, signatureSkills }).optional(),
     /** Hides the spec and its pages from the site until set to false. */

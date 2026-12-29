@@ -10,3 +10,25 @@ defaultBuild: placeholder
 incomplete: true
 arkPassive: "Mayhem"
 tagline: "Embraces the darkness for good: permanently faster and stronger, with Fury that never runs dry."
+playstyle:
+  style: back
+  range: melee
+  rotation: flexible
+  fantasy: heavy
+  form: transform
+  burst: 2
+  hitWeight: 4
+  focus: 3
+  pace: 2
+  complexity: 1
+  difficulty: 1
+  staggerBurst: 5
+  staggerConsistent: 3
+  destruction: 3
+  mobility: 2
+  toughness: 2
+  protection: "72% less damage, but health is capped at 25%, with weaker healing and shields"
+  movementSkills: ["Overdrive", "Stampede"]
+  identity: "Permanently enraged: heavy sword, simple plan, no downtime."
+  drawback: "Not very mobile, and most of its damage lands from behind."
+  confidence: medium
