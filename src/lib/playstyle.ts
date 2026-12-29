@@ -34,6 +34,8 @@ export const playstyleSchema = z.object({
   /** One-line hook and one honest downside, shown with quiz results. */
   identity: z.string(),
   drawback: z.string(),
+  /** Shown as the reasons in quiz results instead of the scores. For supports, which the scores hardly tell apart. */
+  strengths: z.array(z.string()).optional(),
   confidence: z.enum(['low', 'medium', 'high']),
 });
 

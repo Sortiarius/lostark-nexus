@@ -12,18 +12,23 @@ tagline: "A support who keeps the party standing, with Serenade of Salvation hea
 arkPassive: "Desperate Salvation"
 playstyle:
   style: none
-  range: medium
+  range: melee
   rotation: flexible
   fantasy: magic
   form: none
   pace: 2
-  complexity: 3
+  complexity: 4
   staggerBurst: 1
   staggerConsistent: 1
   destruction: 3
   mobility: 2
-  toughness: 2
+  toughness: 1
   protection: "Party shields and healing"
-  identity: "Keep party buffs rolling, and shield people before they need healing."
-  drawback: "Poor mobility, and you have to watch your party as well as the boss."
+  identity: "Build up one huge buff, then spend it at the perfect moment."
+  drawback: "Hard to master: you fight up close, and you are the least sturdy and least mobile of the four supports."
+  strengths:
+    - "Massive buffs, timed for the moments that matter"
+    - "Lets you choose between more damage and more healing"
+    - "The best of the four at preventing damage"
+    - "The highest skill ceiling of the four"
   confidence: medium

@@ -21,12 +21,14 @@ export interface QuizCard {
   video?: string;
   identity: string;
   drawback: string;
+  /** Reasons to show instead of the ones worked out from the scores. */
+  strengths?: string[];
   /** Best page to read next: our guide, else the older guide, else the class showcase. */
-  link: { href: string; label: string; external: boolean };
+  link: { href: string; label: string; external: boolean; /** Small line above the label. */ kicker?: string };
 }
 
 export interface QuizData {
-  /** Finished quizzes only. */
+  /** Finished quizzes. The dev server also has the unfinished ones, so they can be tried out. */
   quizzes: Partial<Record<QuizRole, Quiz>>;
   balance: Record<QuizRole, Record<QuizMode, Record<string, number>>>;
   specs: Record<string, QuizSpec>;
@@ -54,13 +56,13 @@ export async function getQuizData(): Promise<{ data: QuizData; facts: Record<str
 
     const build = spec.builds.find((b) => b.recommended);
     facts[id] = { tagline: spec.tagline, skills: build?.skills.length ? build.skills : spec.skills };
-    const { identity, drawback, movementSkills, protection, confidence, ...scores } = data.playstyle;
+    const { identity, drawback, movementSkills, protection, confidence, strengths, ...scores } = data.playstyle;
     specs[id] = { ...scores, role: data.support ? 'support' : 'dps' };
     const link = spec.href
-      ? { href: spec.href, label: 'Read the guide', external: false }
+      ? { href: spec.href, label: 'Read the Guide', external: false }
       : cls.externalGuide
-        ? { href: cls.externalGuide.url, label: `Older guide (${cls.externalGuide.source})`, external: true }
-        : { href: `/?class=${cls.id}&spec=${spec.id}`, label: 'See the class', external: false };
+        ? { href: cls.externalGuide.url, label: cls.externalGuide.source, external: true, kicker: 'Older guide on' }
+        : { href: `/?class=${cls.id}&spec=${spec.id}`, label: 'See the Class', external: false };
     cards[id] = {
       title: cls.title,
       label: spec.label,
@@ -72,12 +74,13 @@ export async function getQuizData(): Promise<{ data: QuizData; facts: Record<str
       video: defaultVideo(spec),
       identity,
       drawback,
+      strengths,
       link,
     };
   }
 
   const quizzes = Object.fromEntries(
-    ([dps, support] as unknown as Quiz[]).filter((quiz) => !quiz.incomplete).map((quiz) => [quiz.role, quiz]),
+    ([dps, support] as unknown as Quiz[]).filter((quiz) => import.meta.env.DEV || !quiz.incomplete).map((quiz) => [quiz.role, quiz]),
   );
   return { data: { quizzes, balance, specs, cards }, facts };
 }

@@ -1,93 +1,179 @@
 # Support class quiz (unfinished)
 
-**Unfinished.** Review copy of `src/data/class-quiz/support.json`, which is marked `incomplete`. On hold until the [DPS quiz](class-quiz.md) is done.
+**Unfinished.** Review copy of `src/data/class-quiz/support.json`, which is marked `incomplete`. The questions are approved; it stays off the public site until the user has played it.
 
-The short quiz asks questions 1–8. The deep quiz asks all 13.
+The short quiz asks questions 1–10. The deep quiz asks all 24.
 
 The brackets show what each answer looks for (1–5, see [class-playstyles.md](class-playstyles.md)). Players never see them.
 
 ## Short quiz
 
-**1. You are halfway through your best skill when the boss winds up a huge swing, straight at you. What happens next?**
+**1. A storm rolls in while you and your friends are out on a hike.**
 
-- A. I finish the skill. It will have to hit harder than that. *[toughness 5, mobility 2]*
-- B. I slip past it and I'm hitting again before it lands. *[mobility 5]*
-- C. Nothing. I'm standing way over here. *[range long, toughness 1]*
-- D. I cancel, step aside and wait for a better moment. *[pace 1, burst 4]*
+- A. I'm already running under the closest tree. *[mobility 5, liberator]*
+- B. I plant my feet and open one enormous umbrella. Everybody fits. *[toughness 4, blessed aura]*
+- C. I saw those clouds this morning. The raincoats are already handed out. *[desperate salvation]*
+- D. I set up little shelters along the trail, so there's always one nearby. *[full bloom]*
 
-**2. The boss starts charging an attack that will wipe out everyone. The only way to stop it is to knock it off balance, and you have ten seconds.**
+**2. Your friend is playing their first concert tonight. Where are you?**
 
-- A. I saved my heaviest hits for exactly this. It's on the floor in three. *[burst stagger 5]*
-- B. It's already wobbling. I've been wearing it down the whole fight. *[consistent stagger 5, burst stagger 2]*
-- C. I call it out, line up with my party, and we bring it down together. *[burst stagger 2, consistent stagger 2]*
+- A. Everywhere. I did the lights, the posters and the smoke machine. *[complexity 5, full bloom]*
+- B. Up on the balcony, where I can see the moment something goes wrong. *[range medium, liberator]*
+- C. At the back of the hall, keeping one big light on them all night. *[range medium, blessed aura]*
+- D. On stage with them, saving everything for the last chorus. *[range melee, desperate salvation]*
 
-**3. A teammate is one hit from the floor. How do you save them?**
+**3. Something huge is about to land on a teammate.**
 
-- A. Leap across the arena and land next to them. *[mobility 4, liberator]*
-- B. Leave something healing where they can pick it up. *[full bloom]*
-- C. Start the healing song early. I saw this coming. *[desperate salvation]*
-- D. They're standing in my light. They'll be fine. *[toughness 4, blessed aura]*
+- A. They'll be fine. I shielded them five seconds ago. *[desperate salvation]*
+- B. "One step to your left." It misses. *[liberator]*
+- C. I raise one hand, and it bounces off all of us. *[toughness 4, blessed aura]*
+- D. I open a door behind them. *[full bloom]*
 
-**4. Where do you want to be while your party fights?**
+**4. It's your job to keep the campfire burning all night.**
 
-- A. In the front row, next to them. *[range melee, toughness 4]*
-- B. A little behind, where I can see everyone. *[range medium]*
+- A. Most of this wood is useless. I know which three pieces aren't. *[liberator]*
+- B. One enormous log. See you in the morning. *[complexity 2, blessed aura]*
+- C. One more stick. Always one more stick. *[complexity 5, full bloom]*
+- D. I stack wood all evening, then light up the whole sky at midnight. *[desperate salvation]*
 
-**5. You can only bring one thing to inspire your party.**
+**5. Your party finds an old treasure map.**
 
-- A. A harp. *[desperate salvation]*
-- B. A paintbrush. *[full bloom]*
-- C. A holy sword. *[blessed aura]*
-- D. A shield of light. *[liberator]*
+- A. I've studied it for weeks. We dig at sunrise, not a minute before. *[desperate salvation]*
+- B. I'll go first. Old treasure always has traps. *[liberator]*
+- C. I'll carry the shovel. And the chest, on the way back. *[toughness 4, blessed aura]*
+- D. This one? I have four more at home. *[complexity 5, full bloom]*
 
-**6. Your party's big buff is ready. How do you like to use it?**
+**6. A grumpy troll is blocking the bridge.**
 
-- A. Small and often. There is always more coming. *[complexity 3, full bloom]*
-- B. I pick between power and healing, depending on the moment. *[complexity 3, desperate salvation]*
-- C. One wide aura that covers everything at once. *[complexity 2, blessed aura]*
-- D. A burst of light for power, with healing kept in reserve. *[liberator]*
+- A. Who says we need to take this bridge? There's a better one around the corner. *[full bloom]*
+- B. I ask it to move. You'd be surprised how often that works. *[liberator]*
+- C. I sit down next to it. I can wait all day. *[complexity 2, blessed aura]*
+- D. I've been practicing my troll impression for years. Watch this. *[desperate salvation]*
 
-**7. How busy do you want to be?**
+**7. A wizard casts a spell on you. What animal do you turn into?**
 
-- A. Something to press at every moment. *[complexity 4, pace 3]*
-- B. Calm hands, so I can watch the fight. *[complexity 1, pace 1]*
+- A. An eagle. I want to find out how high I can go. *[desperate salvation]*
+- B. A fox. There's always another way in. *[full bloom]*
+- C. A dolphin. Straight through the hoop, every time. *[mobility 5, liberator]*
+- D. A big, loyal dog. I'm not leaving your side. *[blessed aura]*
 
-**8. Nobody needs saving right now. What do you do?**
+**8. Your party gets split up in a maze.**
 
-- A. Help break the boss. I can hit hard when it counts. *[burst stagger 5, blessed aura]*
-- B. Look for armor to crack. *[destruction 5, desperate salvation]*
-- C. Get into position for the next emergency. *[mobility 4, liberator]*
-- D. Line up the next round of buffs. *[complexity 3, full bloom]*
+- A. I've been marking the walls since we walked in. *[desperate salvation]*
+- B. I stay put and shine a light. They always find their way back to me. *[blessed aura]*
+- C. I run until I've found all three. *[mobility 5, liberator]*
+- D. I find a secret trapdoor that brings us all back together. *[full bloom]*
+
+**9. You get a huge bag of candy. How long does it last?**
+
+- A. All month. One piece a day. *[blessed aura]*
+- B. I'm saving the whole thing for one glorious movie night. *[desperate salvation]*
+- C. It never runs out. I keep topping it up. *[complexity 5, full bloom]*
+- D. I pick out the good ones. You can have the rest. *[liberator]*
+
+**10. Which of these would bother you the most?**
+
+- A. Having nothing to do with my hands. *[complexity 5, full bloom]*
+- B. Watching someone do it the hard way. *[liberator]*
+- C. Having ten things to juggle at once. *[complexity 2, blessed aura]*
+- D. Being stuck with nowhere to go. *[desperate salvation]*
 
 ## Added in the deep quiz
 
-**9. The boss grows a shell of solid stone. Only certain attacks can crack it, and until someone does, the whole party is stuck.**
+**11. You and your party are taking a ship through rough water.**
 
-- A. Step aside. Half of what I do cracks stone. *[destruction 5]*
-- B. I have one or two attacks that will help. *[destruction 3]*
-- C. I keep the boss busy, and I'm ready to strike the second it opens. *[destruction 1]*
+- A. I'm fixing the sails, the map and lunch. Don't stop me now. *[complexity 5, full bloom]*
+- B. I man the anchor. If I see anything ahead, I'm ready to stop. *[blessed aura]*
+- C. I throw a rope to whoever goes overboard. I don't miss. *[range medium, liberator]*
+- D. I'm at the wheel, waiting for the perfect wave. *[desperate salvation]*
 
-**10. One teammate is stranded on the wrong side of the arena.**
+**12. A giant boulder is rolling toward the village.**
 
-- A. I open them a door. *[full bloom]*
-- B. I jump over to them. *[mobility 4, liberator]*
-- C. I hold the middle, so nobody is ever too far away. *[toughness 4, blessed aura]*
-- D. I time a shield for when the hit reaches them. *[desperate salvation]*
+- A. I've got a ramp, a net and a plan C. *[complexity 5, full bloom]*
+- B. I find the crack in it, and it arrives as gravel. *[destruction 3, desperate salvation]*
+- C. I open the gates on both sides and wave it through. *[liberator]*
+- D. I catch it and set it down by the well. The village needed a bench. *[burst stagger 5, toughness 4, blessed aura]*
 
-**11. After the raid, which message do you want?**
+**13. Your party has to spend the night in a haunted house.**
 
-- A. "My damage has never been this high." *[complexity 3, desperate salvation]*
-- B. "I should have died three times." *[liberator]*
-- C. "You were still standing when we all fell over." *[toughness 5, blessed aura]*
-- D. "You had an answer for everything." *[complexity 4, full bloom]*
+- A. I take the bed closest to the door. Good night, everyone. *[toughness 4, blessed aura]*
+- B. I stay up until midnight. I want to meet the big one. *[desperate salvation]*
+- C. I've already found two secret passages and made friends with a ghost. *[full bloom]*
+- D. I check every room twice. Nobody's getting haunted on my watch. *[liberator]*
 
-**12. How do you learn a new role?**
+**14. A friend brings over a new board game.**
 
-- A. Start simple and be useful right away. *[complexity 1]*
-- B. Learn every detail of what my teammates need. *[complexity 4, pace 2]*
+- A. I lose the first three games. Then I never lose again. *[desperate salvation]*
+- B. The one with four hundred pieces? Finally. *[complexity 5, full bloom]*
+- C. I skim the rulebook and jump right in. *[liberator]*
+- D. I'll play anything, as long as everyone's at the table. *[complexity 2, blessed aura]*
 
-**13. You are about to take a hit meant for someone else.**
+**15. You are hosting dinner for three hungry friends. What's on the menu?**
 
-- A. That's the job. I barely feel it. *[toughness 5]*
-- B. I'd rather neither of us was standing there. *[mobility 4, toughness 1]*
-- C. I'm too far back to be hit. *[range medium]*
+- A. Beef Wellington. I've been practicing for months. *[desperate salvation]*
+- B. Dim sum. The little baskets just keep coming. *[complexity 5, full bloom]*
+- C. Carbonara. Four ingredients, no shortcuts. *[liberator]*
+- D. A huge pot of stew. There's always enough for seconds. *[complexity 2, blessed aura]*
+
+**16. A stray kitten follows your party home.**
+
+- A. One scratch, right behind the left ear. Best friends. *[liberator]*
+- B. It fell asleep on me. I live here now. *[blessed aura]*
+- C. I'm teaching it to high-five. We've been at it for six hours. *[desperate salvation]*
+- D. It already has a bed, a hat and three toys. *[complexity 5, full bloom]*
+
+**17. You have a brilliant plan, but nobody is listening.**
+
+- A. That's fine. It works even if they don't. *[blessed aura]*
+- B. I explain it one more time. When it works, it'll be glorious. *[desperate salvation]*
+- C. I have another plan. And one after that. *[complexity 5, full bloom]*
+- D. I'll do my part, and catch whoever falls behind. *[liberator]*
+
+**18. It's your first pottery class. What do you make?**
+
+- A. A vase, three cups and something I can't identify yet. *[complexity 5, full bloom]*
+- B. One small bowl. It came out right the first time. *[liberator]*
+- C. A mug. It's a bit heavy, but it'll never break. *[toughness 4, blessed aura]*
+- D. Nine bowls, all in the bin. The tenth will be perfect. *[desperate salvation]*
+
+**19. A goblin reaches for your party's treasure.**
+
+- A. I let it get close. Wait for it... now. *[range melee, desperate salvation]*
+- B. That's the fake treasure. The real one is somewhere else. *[full bloom]*
+- C. One pebble, right between the eyes, from across the room. *[range medium, liberator]*
+- D. I catch its wrist without looking up. *[blessed aura]*
+
+**20. You make a mistake in front of everyone.**
+
+- A. That's fine. Fixing things is what I'm best at. *[liberator]*
+- B. It takes more than that to shake me. *[toughness 4, blessed aura]*
+- C. I replay it in my head until it can never happen again. *[desperate salvation]*
+- D. I turn it into part of the plan. *[full bloom]*
+
+**21. You're helping a friend move house.**
+
+- A. I'll take the sofa. No, I've got it. *[toughness 4, blessed aura]*
+- B. I packed the van like a puzzle. There isn't a gap anywhere. *[desperate salvation]*
+- C. I'm in charge of lunch. And snacks. And second lunch. *[complexity 5, full bloom]*
+- D. Give me the box marked "fragile." *[liberator]*
+
+**22. You are guarding the village gate tonight.**
+
+- A. Tripwires, lanterns, a decoy gate and a way out the back. *[complexity 5, full bloom]*
+- B. I walk over to the bandits' camp and invite myself to dinner. *[liberator]*
+- C. I stand in the gateway. That's the whole plan. *[complexity 2, blessed aura]*
+- D. I know every sound out here by heart. That wasn't an owl. *[desperate salvation]*
+
+**23. You plant a garden.**
+
+- A. A flower that blooms one night a year. You have to see it. *[desperate salvation]*
+- B. Something is always in bloom. I never really stop planting. *[complexity 5, full bloom]*
+- C. I'm rarely there, but I always turn up right when it needs water. *[liberator]*
+- D. One great oak, with shade for everybody. *[complexity 2, blessed aura]*
+
+**24. You are taking your friends on a road trip.**
+
+- A. No plan. Whatever goes wrong, I'll sort it out on the way. *[liberator]*
+- B. I'll drive. Slow and steady, and everyone can nap. *[complexity 2, blessed aura]*
+- C. I planned the whole trip around one perfect sunset. *[desperate salvation]*
+- D. I packed snacks, games, a tent and two spare tires. *[complexity 5, full bloom]*

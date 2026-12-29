@@ -15,19 +15,24 @@ showcase:
   signatureSkills: ["Paint: Sunsketch", "Paint: Sun Well", "Stroke: Hopper", "Paint: Illusion Door"]
 playstyle:
   style: none
-  range: medium
+  range: melee
   rotation: flexible
   fantasy: magic
   form: none
   pace: 1
-  complexity: 3
+  complexity: 5
   staggerBurst: 1
   staggerConsistent: 1
   destruction: 2
-  mobility: 2
+  mobility: 4
   toughness: 2
   protection: "Party shields and healing"
   movementSkills: ["Paint: Illusion Door"]
-  identity: "Paint buffs, shields and healing across your party."
-  drawback: "Always something to press, with little mobility to bail you out."
+  identity: "Have a trick up your sleeve for every situation."
+  drawback: "A jack of all trades: good at everything, but rarely the best at any one thing."
+  strengths:
+    - "Keeps her identity buff going almost nonstop"
+    - "A tool for every situation, portals included"
+    - "Always something useful to press"
+    - "Shines with a party that plays along"
   confidence: high

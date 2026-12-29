@@ -2,7 +2,7 @@
 
 Review copy of `src/data/class-quiz/dps.json`, which is the source. Players pick DPS or support before the quiz starts; the [support quiz](class-quiz-support.md) is unfinished.
 
-The short quiz asks questions 1–14. The deep quiz asks all 32.
+The short quiz asks questions 1–16. The deep quiz asks all 32.
 
 The brackets show what each answer looks for (1–5, see [class-playstyles.md](class-playstyles.md)). Players never see them.
 
@@ -102,82 +102,82 @@ The brackets show what each answer looks for (1–5, see [class-playstyles.md](c
 - D. I shoot the lock out from across the hall. *[weapon guns]*
 - E. I ask it to open, and it does. *[weapon magic]*
 
-## Added in the deep quiz
-
-**15. Your crew is robbing a vault. Which job do you take?**
-
-- A. The vault itself. Thirty seconds, no mistakes, and everyone is counting on me. *[burst 5]*
-- B. The route. Every few minutes there's a new door, and I open it. *[burst 3]*
-- C. The lookout. I'm watching every camera from start to finish. *[burst 1]*
-
-**16. The boss grows a shell of solid stone. Only certain attacks can crack it, and until someone does, the whole party is stuck.**
-
-- A. Step aside. Half of what I do cracks stone. *[destruction 5]*
-- B. I have one or two attacks that will help. *[destruction 3]*
-- C. I keep the boss busy, and I'm ready to strike the second it opens. *[destruction 1]*
-
-**17. You press the wrong button in the middle of your routine. Now what?**
-
-- A. I know exactly how to get back to step one. The routine is worth it. *[rotation cycle, difficulty 4]*
-- B. What routine? I press whatever is ready. *[rotation flexible, complexity 1]*
-- C. I improvise three moves and end up somewhere better. *[rotation flexible, complexity 4]*
-
-**18. The floor on your side of the arena turns to lava.**
+**15. The floor on your side of the arena turns to lava.**
 
 - A. I was leaving anyway. *[mobility 5]*
 - B. I finish what I started, then step out. *[toughness 4, mobility 2]*
 - C. I picked my spot early, so I'm already somewhere safe. *[mobility 2, range long]*
 - D. I grin and stay in the fire. I'm not done here. *[toughness 5, mobility 1]*
 
-**19. You're in a duel, and your opponent hides behind a huge shield.**
+**16. Twelve goblins have stolen your lunch.**
+
+- A. I have it back before they've turned around. Nobody touched me. *[mobility 5]*
+- B. I let them swing at me until they're tired. Then I pick up my lunch. *[toughness 5]*
+- C. I send the biggest one through a wall. The rest return it politely. *[hit weight 5, pace 1]*
+- D. I hit them so fast, they think I brought friends. *[pace 5]*
+
+## Added in the deep quiz
+
+**17. Your crew is robbing a vault. Which job do you take?**
+
+- A. The vault itself. Thirty seconds, no mistakes, and everyone is counting on me. *[burst 5]*
+- B. The route. Every few minutes there's a new door, and I open it. *[burst 3]*
+- C. The lookout. I'm watching every camera from start to finish. *[burst 1]*
+
+**18. The boss grows a shell of solid stone. Only certain attacks can crack it, and until someone does, the whole party is stuck.**
+
+- A. Step aside. Half of what I do cracks stone. *[destruction 5]*
+- B. I have one or two attacks that will help. *[destruction 3]*
+- C. I keep the boss busy, and I'm ready to strike the second it opens. *[destruction 1]*
+
+**19. You press the wrong button in the middle of your routine. Now what?**
+
+- A. I know exactly how to get back to step one. The routine is worth it. *[rotation cycle, difficulty 4]*
+- B. What routine? I press whatever is ready. *[rotation flexible, complexity 1]*
+- C. I improvise three moves and end up somewhere better. *[rotation flexible, complexity 4]*
+
+**20. You're in a duel, and your opponent hides behind a huge shield.**
 
 - A. I start circling. There's always an opening on the other side. *[style back]*
 - B. I hit the shield until they regret holding it. *[style front]*
 - C. Over it, under it, around it. They can't block everything. *[style hit master]*
 
-**20. You're in charge of the fireworks at the festival.**
+**21. You're in charge of the fireworks at the festival.**
 
 - A. One rocket. They'll see it in the next kingdom. *[hit weight 5, one-skill focus 4]*
 - B. A handful of big ones, with time to cheer in between. *[hit weight 4]*
 - C. Thousands of little ones, until you can't see the sky. *[hit weight 1, pace 4]*
 
-**21. You climb into a cockpit. How many dials are there?**
+**22. You climb into a cockpit. How many dials are there?**
 
 - A. One lever. It says GO. *[complexity 1, difficulty 1]*
 - B. A handful, clearly labeled. *[complexity 2]*
 - C. A lot, and I can tell you what every one of them does. *[complexity 4]*
 
-**22. The video guide for your new class is forty minutes long. Be honest.**
+**23. The video guide for your new class is forty minutes long. Be honest.**
 
 - A. I skip to the part that tells me what to press. *[difficulty 1, complexity 1]*
 - B. I watch it once, then figure out the rest as I play. *[difficulty 3]*
 - C. I watch all of it. Then I record my own fights to see what I did wrong. *[difficulty 5]*
 
-**23. Your support shouts, "Buffs are up for ten seconds, GO!"**
+**24. Your support shouts, "Buffs are up for ten seconds, GO!"**
 
 - A. I've been holding everything back for this. *[burst 5, rotation cycle]*
 - B. Great, I'll do what I always do, but harder. *[burst 1, rotation flexible]*
 - C. I line up my best hit and hope the boss holds still. *[hit weight 5, mobility 1]*
 
-**24. You find a strange glowing egg in the forest. It's humming.**
+**25. You find a strange glowing egg in the forest. It's humming.**
 
 - A. I pick it up. *[range melee]*
 - B. I poke it with a stick, ready to jump back. *[range short]*
 - C. I walk a slow circle around it and take notes. *[range medium]*
 - D. I climb the nearest hill and throw a rock at it. *[range long]*
 
-**25. Your big skills are all recharging. What are the next ten seconds like?**
+**26. Your big skills are all recharging. What are the next ten seconds like?**
 
 - A. Peaceful. I stretch, reposition and watch the boss. *[pace 1, burst 5]*
 - B. Busy. That's when I set up the next round. *[pace 4, rotation cycle]*
 - C. That never happens to me. Something is always ready. *[rotation flexible, burst 1]*
-
-**26. Twelve goblins have stolen your lunch.**
-
-- A. I have it back before they've turned around. Nobody touched me. *[mobility 5]*
-- B. I let them swing at me until they're tired. Then I pick up my lunch. *[toughness 5]*
-- C. I send the biggest one through a wall. The rest return it politely. *[hit weight 5, pace 1]*
-- D. I hit them so fast, they think I brought friends. *[pace 5]*
 
 **27. Something has been following you through the forest for an hour.**
 

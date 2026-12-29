@@ -2,6 +2,8 @@
 import {
   describe,
   pickMatches,
+  playerProfile,
+  profile,
   questionsFor,
   rankSpecs,
   specsFor,
@@ -235,13 +237,19 @@ function icon(card: QuizCard) {
 }
 
 function guideLink(card: QuizCard, className: string) {
-  const link = el('a', className, card.link.label);
+  const link = el('a', `cq-guide ${className}`);
+  const inner = el('span', 'cq-guide-text');
+  if (card.link.kicker) inner.append(el('small', '', card.link.kicker));
+  inner.append(el('b', '', card.link.label));
+  const arrow = el('span', 'cq-guide-arrow', card.link.external ? '↗' : '→');
+  arrow.setAttribute('aria-hidden', 'true');
+  link.append(inner, arrow);
   link.href = card.link.href;
   if (card.link.external) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
   }
-  link.setAttribute('aria-label', `${card.link.label}: ${card.label} ${card.title}`);
+  link.setAttribute('aria-label', `${card.link.kicker ?? ''} ${card.link.label}: ${card.label} ${card.title}`.trim());
   return link;
 }
 
@@ -269,9 +277,57 @@ function art(card: QuizCard) {
   return layer;
 }
 
+function svg(tag: string, attributes: Record<string, string | number>) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
+  return node;
+}
+
+/** Radar chart of what a spec is like, on the 1-5 scores, with the player's answers drawn over it. */
+function chart(id: string) {
+  const values = profile(state.role, data.specs[id]);
+  const player = playerProfile(state.role, asked(), state.picks, data.specs);
+  const [x, y, radius] = [150, 112, 80];
+  const point = (i: number, distance: number) => {
+    const angle = (2 * Math.PI * i) / values.length - Math.PI / 2;
+    return [x + distance * Math.cos(angle), y + distance * Math.sin(angle)].map((n) => Math.round(n * 10) / 10);
+  };
+  const shape = (distance: (i: number) => number) => values.map((_, i) => point(i, distance(i)).join()).join(' ');
+  const summary = values
+    .map(({ label, value }, i) => `${label} ${value} of 5, your answers ${player[i].value?.toFixed(1) ?? 'not asked'}`)
+    .join('; ');
+  const root = svg('svg', { class: 'cq-chart', viewBox: `0 0 300 ${Math.max(...values.map((_, i) => point(i, radius)[1])) + 30}`, role: 'img', 'aria-label': `Class profile: ${summary}` });
+  for (const ring of [1, 2, 3, 4, 5]) root.append(svg('polygon', { class: 'cq-chart-ring', points: shape(() => (radius * ring) / 5) }));
+  values.forEach((_, i) => {
+    const [x2, y2] = point(i, radius);
+    root.append(svg('line', { class: 'cq-chart-ring', x1: x, y1: y, x2, y2 }));
+  });
+  root.append(svg('polygon', { class: 'cq-chart-area', points: shape((i) => (radius * values[i].value) / 5) }));
+  values.forEach(({ label, value }, i) => {
+    const [cx, cy] = point(i, (radius * value) / 5);
+    const [tx, ty] = point(i, radius + 12);
+    const side = Math.abs(tx - x) < 5 ? 'middle' : tx > x ? 'start' : 'end';
+    const text = svg('text', { x: tx, y: ty + (side !== 'middle' ? 4 : ty > y ? 9 : 0), 'text-anchor': side });
+    text.textContent = label;
+    root.append(svg('circle', { class: 'cq-chart-dot', cx, cy, r: 3.5 }), text);
+  });
+  // The player's line skips corners their answers said nothing about.
+  const known = player.flatMap(({ value }, i) => (value === undefined ? [] : [point(i, (radius * value) / 5)]));
+  if (known.length > 2) root.append(svg('polygon', { class: 'cq-chart-you', points: known.map((p) => p.join()).join(' ') }));
+  for (const [cx, cy] of known) root.append(svg('circle', { class: 'cq-chart-you-dot', cx, cy, r: 3 }));
+
+  const figure = el('figure', 'cq-profile');
+  const legend = el('figcaption');
+  legend.append(el('span', 'is-class', data.cards[id].title), el('span', 'is-you', 'Your answers'));
+  const skipped = player.filter(({ value }) => value === undefined).map(({ label }) => label.toLowerCase());
+  if (skipped.length) legend.append(el('small', '', `Your answers didn't cover ${new Intl.ListFormat('en').format(skipped)}.`));
+  figure.append(root, legend);
+  return figure;
+}
+
 function reasons(result: QuizResult, count: number) {
   const list = el('ul', 'cq-reasons');
-  const lines = result.reasons.map((field) => describe(field, data.specs[result.id])).filter((line) => line !== undefined);
+  const lines = data.cards[result.id].strengths ?? result.reasons.map((field) => describe(field, data.specs[result.id])).filter((line) => line !== undefined);
   list.append(...lines.slice(0, count).map((line) => el('li', '', line)));
   return list;
 }
@@ -287,11 +343,12 @@ function facts(id: string) {
   return copy;
 }
 
-function whyItFits(result: QuizResult) {
+function whyItFits(result: QuizResult, withChart = false) {
   const card = data.cards[result.id];
   const details = el('details', 'cq-why');
   const content = el('div');
   content.append(el('p', 'cq-identity', card.identity), reasons(result, 4), drawback(card));
+  if (withChart) content.append(chart(result.id));
   details.append(el('summary', '', 'Why this class fits you'), content);
   return details;
 }
@@ -311,7 +368,8 @@ function renderBest(result: QuizResult) {
   body.append(
     heading(card, 'Your best match'),
     facts(result.id),
-    guideLink(card, 'cq-button'),
+    chart(result.id),
+    guideLink(card, 'is-main'),
     whyItFits(result),
   );
   best.replaceChildren(layer, body);
@@ -336,7 +394,7 @@ function renderOther(result: QuizResult, tag: string, compact = false) {
   const node = el('article', compact ? 'cq-card is-compact' : 'cq-card');
   node.style.setProperty('--accent', card.accent);
   const body = el('div', 'cq-card-body');
-  body.append(heading(card, tag), facts(result.id), guideLink(card, 'cq-card-link'), whyItFits(result));
+  body.append(heading(card, tag), facts(result.id), guideLink(card, ''), whyItFits(result, true));
   node.append(art(card), body);
   return node;
 }
@@ -349,7 +407,10 @@ function renderResults() {
   renderBest(matches[0]);
   $('[data-second]').replaceChildren(renderOther(matches[1], 'Second match'));
   $('[data-third]').replaceChildren(renderOther(matches[2], 'Third match'));
-  const others = matches.slice(3).map((match) => renderOther(match, 'Also worth a look', true));
+  // There are only four supports, so the last card is simply the fourth.
+  const lastOne = Object.keys(specs).length <= 4;
+  $('[data-others-title]').textContent = lastOne ? 'And the fourth support' : 'You might also love';
+  const others = matches.slice(3).map((match) => renderOther(match, lastOne ? 'Fourth match' : 'Also worth a look', true));
   if (wildCard) {
     const card = renderOther(wildCard, 'Wild card', true);
     card.classList.add('is-wild');

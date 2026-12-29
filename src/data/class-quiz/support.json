@@ -3,289 +3,650 @@
   "incomplete": true,
   "questions": [
     {
-      "id": "big-swing",
+      "id": "storm-hike",
       "mode": "short",
-      "prompt": "You are halfway through your best skill when the boss winds up a huge swing, straight at you. What happens next?",
+      "prompt": "A storm rolls in while you and your friends are out on a hike.",
       "answers": [
         {
-          "text": "I finish the skill. It will have to hit harder than that.",
-          "wants": { "toughness": 5, "mobility": 2 }
-        },
-        {
-          "text": "I slip past it and I'm hitting again before it lands.",
-          "wants": { "mobility": 5 }
-        },
-        {
-          "text": "Nothing. I'm standing way over here.",
-          "wants": { "range": "long", "toughness": 1 }
-        },
-        {
-          "text": "I cancel, step aside and wait for a better moment.",
-          "wants": { "pace": 1, "burst": 4 }
-        }
-      ]
-    },
-    {
-      "id": "stagger-check",
-      "mode": "short",
-      "prompt": "The boss starts charging an attack that will wipe out everyone. The only way to stop it is to knock it off balance, and you have ten seconds.",
-      "answers": [
-        {
-          "text": "I saved my heaviest hits for exactly this. It's on the floor in three.",
-          "wants": { "staggerBurst": 5 }
-        },
-        {
-          "text": "It's already wobbling. I've been wearing it down the whole fight.",
-          "wants": { "staggerConsistent": 5, "staggerBurst": 2 }
-        },
-        {
-          "text": "I call it out, line up with my party, and we bring it down together.",
-          "wants": { "staggerBurst": 2, "staggerConsistent": 2 }
-        }
-      ]
-    },
-    {
-      "id": "stone-shell",
-      "mode": "deep",
-      "prompt": "The boss grows a shell of solid stone. Only certain attacks can crack it, and until someone does, the whole party is stuck.",
-      "answers": [
-        {
-          "text": "Step aside. Half of what I do cracks stone.",
-          "wants": { "destruction": 5 }
-        },
-        {
-          "text": "I have one or two attacks that will help.",
-          "wants": { "destruction": 3 }
-        },
-        {
-          "text": "I keep the boss busy, and I'm ready to strike the second it opens.",
-          "wants": { "destruction": 1 }
-        }
-      ]
-    },
-    {
-      "id": "low-ally",
-      "mode": "short",
-      "prompt": "A teammate is one hit from the floor. How do you save them?",
-      "answers": [
-        {
-          "text": "Leap across the arena and land next to them.",
-          "wants": { "mobility": 4 },
+          "text": "I'm already running under the closest tree.",
+          "wants": { "mobility": 5 },
           "specs": ["valkyrie/liberator"]
         },
         {
-          "text": "Leave something healing where they can pick it up.",
-          "wants": {},
-          "specs": ["artist/full-bloom"]
-        },
-        {
-          "text": "Start the healing song early. I saw this coming.",
-          "wants": {},
-          "specs": ["bard/desperate-salvation"]
-        },
-        {
-          "text": "They're standing in my light. They'll be fine.",
+          "text": "I plant my feet and open one enormous umbrella. Everybody fits.",
           "wants": { "toughness": 4 },
           "specs": ["paladin/blessed-aura"]
-        }
-      ]
-    },
-    {
-      "id": "support-spot",
-      "mode": "short",
-      "prompt": "Where do you want to be while your party fights?",
-      "answers": [
-        {
-          "text": "In the front row, next to them.",
-          "wants": { "range": "melee", "toughness": 4 }
         },
         {
-          "text": "A little behind, where I can see everyone.",
-          "wants": { "range": "medium" }
-        }
-      ]
-    },
-    {
-      "id": "support-gear",
-      "mode": "short",
-      "prompt": "You can only bring one thing to inspire your party.",
-      "answers": [
-        {
-          "text": "A harp.",
+          "text": "I saw those clouds this morning. The raincoats are already handed out.",
           "wants": {},
           "specs": ["bard/desperate-salvation"]
         },
         {
-          "text": "A paintbrush.",
+          "text": "I set up little shelters along the trail, so there's always one nearby.",
           "wants": {},
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "first-concert",
+      "mode": "short",
+      "prompt": "Your friend is playing their first concert tonight. Where are you?",
+      "answers": [
+        {
+          "text": "Everywhere. I did the lights, the posters and the smoke machine.",
+          "wants": { "complexity": 5 },
           "specs": ["artist/full-bloom"]
         },
         {
-          "text": "A holy sword.",
-          "wants": {},
+          "text": "Up on the balcony, where I can see the moment something goes wrong.",
+          "wants": { "range": "medium" },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "At the back of the hall, keeping one big light on them all night.",
+          "wants": { "range": "medium" },
           "specs": ["paladin/blessed-aura"]
         },
         {
-          "text": "A shield of light.",
-          "wants": {},
-          "specs": ["valkyrie/liberator"]
+          "text": "On stage with them, saving everything for the last chorus.",
+          "wants": { "range": "melee" },
+          "specs": ["bard/desperate-salvation"]
         }
       ]
     },
     {
-      "id": "support-buffs",
+      "id": "huge-hit",
       "mode": "short",
-      "prompt": "Your party's big buff is ready. How do you like to use it?",
+      "prompt": "Something huge is about to land on a teammate.",
       "answers": [
         {
-          "text": "Small and often. There is always more coming.",
-          "wants": { "complexity": 3 },
-          "specs": ["artist/full-bloom"]
-        },
-        {
-          "text": "I pick between power and healing, depending on the moment.",
-          "wants": { "complexity": 3 },
+          "text": "They'll be fine. I shielded them five seconds ago.",
+          "wants": {},
           "specs": ["bard/desperate-salvation"]
         },
         {
-          "text": "One wide aura that covers everything at once.",
+          "text": "\"One step to your left.\" It misses.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I raise one hand, and it bounces off all of us.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I open a door behind them.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "campfire",
+      "mode": "short",
+      "prompt": "It's your job to keep the campfire burning all night.",
+      "answers": [
+        {
+          "text": "Most of this wood is useless. I know which three pieces aren't.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "One enormous log. See you in the morning.",
           "wants": { "complexity": 2 },
           "specs": ["paladin/blessed-aura"]
         },
         {
-          "text": "A burst of light for power, with healing kept in reserve.",
+          "text": "One more stick. Always one more stick.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I stack wood all evening, then light up the whole sky at midnight.",
           "wants": {},
-          "specs": ["valkyrie/liberator"]
+          "specs": ["bard/desperate-salvation"]
         }
       ]
     },
     {
-      "id": "support-busy",
+      "id": "treasure-map",
       "mode": "short",
-      "prompt": "How busy do you want to be?",
+      "prompt": "Your party finds an old treasure map.",
       "answers": [
         {
-          "text": "Something to press at every moment.",
-          "wants": { "complexity": 4, "pace": 3 }
-        },
-        {
-          "text": "Calm hands, so I can watch the fight.",
-          "wants": { "complexity": 1, "pace": 1 }
-        }
-      ]
-    },
-    {
-      "id": "support-side-job",
-      "mode": "short",
-      "prompt": "Nobody needs saving right now. What do you do?",
-      "answers": [
-        {
-          "text": "Help break the boss. I can hit hard when it counts.",
-          "wants": { "staggerBurst": 5 },
-          "specs": ["paladin/blessed-aura"]
-        },
-        {
-          "text": "Look for armor to crack.",
-          "wants": { "destruction": 5 },
+          "text": "I've studied it for weeks. We dig at sunrise, not a minute before.",
+          "wants": {},
           "specs": ["bard/desperate-salvation"]
         },
         {
-          "text": "Get into position for the next emergency.",
-          "wants": { "mobility": 4 },
-          "specs": ["valkyrie/liberator"]
-        },
-        {
-          "text": "Line up the next round of buffs.",
-          "wants": { "complexity": 3 },
-          "specs": ["artist/full-bloom"]
-        }
-      ]
-    },
-    {
-      "id": "support-far-ally",
-      "mode": "deep",
-      "prompt": "One teammate is stranded on the wrong side of the arena.",
-      "answers": [
-        {
-          "text": "I open them a door.",
+          "text": "I'll go first. Old treasure always has traps.",
           "wants": {},
-          "specs": ["artist/full-bloom"]
-        },
-        {
-          "text": "I jump over to them.",
-          "wants": { "mobility": 4 },
           "specs": ["valkyrie/liberator"]
         },
         {
-          "text": "I hold the middle, so nobody is ever too far away.",
+          "text": "I'll carry the shovel. And the chest, on the way back.",
           "wants": { "toughness": 4 },
           "specs": ["paladin/blessed-aura"]
         },
         {
-          "text": "I time a shield for when the hit reaches them.",
-          "wants": {},
-          "specs": ["bard/desperate-salvation"]
-        }
-      ]
-    },
-    {
-      "id": "support-thanks",
-      "mode": "deep",
-      "prompt": "After the raid, which message do you want?",
-      "answers": [
-        {
-          "text": "\"My damage has never been this high.\"",
-          "wants": { "complexity": 3 },
-          "specs": ["bard/desperate-salvation"]
-        },
-        {
-          "text": "\"I should have died three times.\"",
-          "wants": {},
-          "specs": ["valkyrie/liberator"]
-        },
-        {
-          "text": "\"You were still standing when we all fell over.\"",
-          "wants": { "toughness": 5 },
-          "specs": ["paladin/blessed-aura"]
-        },
-        {
-          "text": "\"You had an answer for everything.\"",
-          "wants": { "complexity": 4 },
+          "text": "This one? I have four more at home.",
+          "wants": { "complexity": 5 },
           "specs": ["artist/full-bloom"]
         }
       ]
     },
     {
-      "id": "support-learning",
-      "mode": "deep",
-      "prompt": "How do you learn a new role?",
+      "id": "troll-bridge",
+      "mode": "short",
+      "prompt": "A grumpy troll is blocking the bridge.",
       "answers": [
         {
-          "text": "Start simple and be useful right away.",
-          "wants": { "complexity": 1 }
+          "text": "Who says we need to take this bridge? There's a better one around the corner.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
         },
         {
-          "text": "Learn every detail of what my teammates need.",
-          "wants": { "complexity": 4, "pace": 2 }
+          "text": "I ask it to move. You'd be surprised how often that works.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I sit down next to it. I can wait all day.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I've been practicing my troll impression for years. Watch this.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
         }
       ]
     },
     {
-      "id": "support-hit",
-      "mode": "deep",
-      "prompt": "You are about to take a hit meant for someone else.",
+      "id": "polymorph",
+      "mode": "short",
+      "prompt": "A wizard casts a spell on you. What animal do you turn into?",
       "answers": [
         {
-          "text": "That's the job. I barely feel it.",
-          "wants": { "toughness": 5 }
+          "text": "An eagle. I want to find out how high I can go.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
         },
         {
-          "text": "I'd rather neither of us was standing there.",
-          "wants": { "mobility": 4, "toughness": 1 }
+          "text": "A fox. There's always another way in.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
         },
         {
-          "text": "I'm too far back to be hit.",
-          "wants": { "range": "medium" }
+          "text": "A dolphin. Straight through the hoop, every time.",
+          "wants": { "mobility": 5 },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "A big, loyal dog. I'm not leaving your side.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "maze",
+      "mode": "short",
+      "prompt": "Your party gets split up in a maze.",
+      "answers": [
+        {
+          "text": "I've been marking the walls since we walked in.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I stay put and shine a light. They always find their way back to me.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I run until I've found all three.",
+          "wants": { "mobility": 5 },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I find a secret trapdoor that brings us all back together.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "candy",
+      "mode": "short",
+      "prompt": "You get a huge bag of candy. How long does it last?",
+      "answers": [
+        {
+          "text": "All month. One piece a day.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I'm saving the whole thing for one glorious movie night.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "It never runs out. I keep topping it up.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I pick out the good ones. You can have the rest.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        }
+      ]
+    },
+    {
+      "id": "pet-peeve",
+      "mode": "short",
+      "prompt": "Which of these would bother you the most?",
+      "answers": [
+        {
+          "text": "Having nothing to do with my hands.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "Watching someone do it the hard way.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "Having ten things to juggle at once.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "Being stuck with nowhere to go.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        }
+      ]
+    },
+    {
+      "id": "at-sea",
+      "mode": "deep",
+      "prompt": "You and your party are taking a ship through rough water.",
+      "answers": [
+        {
+          "text": "I'm fixing the sails, the map and lunch. Don't stop me now.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I man the anchor. If I see anything ahead, I'm ready to stop.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I throw a rope to whoever goes overboard. I don't miss.",
+          "wants": { "range": "medium" },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I'm at the wheel, waiting for the perfect wave.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        }
+      ]
+    },
+    {
+      "id": "boulder",
+      "mode": "deep",
+      "prompt": "A giant boulder is rolling toward the village.",
+      "answers": [
+        {
+          "text": "I've got a ramp, a net and a plan C.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I find the crack in it, and it arrives as gravel.",
+          "wants": { "destruction": 3 },
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I open the gates on both sides and wave it through.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I catch it and set it down by the well. The village needed a bench.",
+          "wants": { "staggerBurst": 5, "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "haunted-house",
+      "mode": "deep",
+      "prompt": "Your party has to spend the night in a haunted house.",
+      "answers": [
+        {
+          "text": "I take the bed closest to the door. Good night, everyone.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I stay up until midnight. I want to meet the big one.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I've already found two secret passages and made friends with a ghost.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I check every room twice. Nobody's getting haunted on my watch.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        }
+      ]
+    },
+    {
+      "id": "board-game",
+      "mode": "deep",
+      "prompt": "A friend brings over a new board game.",
+      "answers": [
+        {
+          "text": "I lose the first three games. Then I never lose again.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "The one with four hundred pieces? Finally.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I skim the rulebook and jump right in.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I'll play anything, as long as everyone's at the table.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "mode": "deep",
+      "prompt": "You are hosting dinner for three hungry friends. What's on the menu?",
+      "answers": [
+        {
+          "text": "Beef Wellington. I've been practicing for months.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "Dim sum. The little baskets just keep coming.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "Carbonara. Four ingredients, no shortcuts.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "A huge pot of stew. There's always enough for seconds.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "kitten",
+      "mode": "deep",
+      "prompt": "A stray kitten follows your party home.",
+      "answers": [
+        {
+          "text": "One scratch, right behind the left ear. Best friends.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "It fell asleep on me. I live here now.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I'm teaching it to high-five. We've been at it for six hours.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "It already has a bed, a hat and three toys.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "brilliant-plan",
+      "mode": "deep",
+      "prompt": "You have a brilliant plan, but nobody is listening.",
+      "answers": [
+        {
+          "text": "That's fine. It works even if they don't.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I explain it one more time. When it works, it'll be glorious.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I have another plan. And one after that.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I'll do my part, and catch whoever falls behind.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        }
+      ]
+    },
+    {
+      "id": "pottery-class",
+      "mode": "deep",
+      "prompt": "It's your first pottery class. What do you make?",
+      "answers": [
+        {
+          "text": "A vase, three cups and something I can't identify yet.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "One small bowl. It came out right the first time.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "A mug. It's a bit heavy, but it'll never break.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "Nine bowls, all in the bin. The tenth will be perfect.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        }
+      ]
+    },
+    {
+      "id": "goblin-thief",
+      "mode": "deep",
+      "prompt": "A goblin reaches for your party's treasure.",
+      "answers": [
+        {
+          "text": "I let it get close. Wait for it... now.",
+          "wants": { "range": "melee" },
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "That's the fake treasure. The real one is somewhere else.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "One pebble, right between the eyes, from across the room.",
+          "wants": { "range": "medium" },
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I catch its wrist without looking up.",
+          "wants": {},
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "public-mistake",
+      "mode": "deep",
+      "prompt": "You make a mistake in front of everyone.",
+      "answers": [
+        {
+          "text": "That's fine. Fixing things is what I'm best at.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "It takes more than that to shake me.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I replay it in my head until it can never happen again.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I turn it into part of the plan.",
+          "wants": {},
+          "specs": ["artist/full-bloom"]
+        }
+      ]
+    },
+    {
+      "id": "moving-day",
+      "mode": "deep",
+      "prompt": "You're helping a friend move house.",
+      "answers": [
+        {
+          "text": "I'll take the sofa. No, I've got it.",
+          "wants": { "toughness": 4 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I packed the van like a puzzle. There isn't a gap anywhere.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I'm in charge of lunch. And snacks. And second lunch.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "Give me the box marked \"fragile.\"",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        }
+      ]
+    },
+    {
+      "id": "village-gate",
+      "mode": "deep",
+      "prompt": "You are guarding the village gate tonight.",
+      "answers": [
+        {
+          "text": "Tripwires, lanterns, a decoy gate and a way out the back.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I walk over to the bandits' camp and invite myself to dinner.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I stand in the gateway. That's the whole plan.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I know every sound out here by heart. That wasn't an owl.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "mode": "deep",
+      "prompt": "You plant a garden.",
+      "answers": [
+        {
+          "text": "A flower that blooms one night a year. You have to see it.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "Something is always in bloom. I never really stop planting.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
+        },
+        {
+          "text": "I'm rarely there, but I always turn up right when it needs water.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "One great oak, with shade for everybody.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        }
+      ]
+    },
+    {
+      "id": "road-trip",
+      "mode": "deep",
+      "prompt": "You are taking your friends on a road trip.",
+      "answers": [
+        {
+          "text": "No plan. Whatever goes wrong, I'll sort it out on the way.",
+          "wants": {},
+          "specs": ["valkyrie/liberator"]
+        },
+        {
+          "text": "I'll drive. Slow and steady, and everyone can nap.",
+          "wants": { "complexity": 2 },
+          "specs": ["paladin/blessed-aura"]
+        },
+        {
+          "text": "I planned the whole trip around one perfect sunset.",
+          "wants": {},
+          "specs": ["bard/desperate-salvation"]
+        },
+        {
+          "text": "I packed snacks, games, a tent and two spare tires.",
+          "wants": { "complexity": 5 },
+          "specs": ["artist/full-bloom"]
         }
       ]
     }

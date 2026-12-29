@@ -60,7 +60,7 @@ const firstRole = roles.find((role) => counts[role.id])!.id;
               <span class="cq-role-mark" aria-hidden="true" />
               <span>
                 <b>{role.label}</b>
-                {!counts[role.id] && <em>In the works</em>}
+                {data.quizzes[role.id]?.incomplete !== false && <em>In the works</em>}
                 <small>{role.text}</small>
               </span>
             </button>
@@ -123,7 +123,7 @@ const firstRole = roles.find((role) => counts[role.id])!.id;
         <div class="cq-side is-second" data-second></div>
         <div class="cq-side" data-third></div>
       </div>
-      <h2 class="cq-step">You might also love</h2>
+      <h2 class="cq-step" data-others-title>You might also love</h2>
       <div class="cq-others" data-others></div>
       <div class="cq-more" data-more hidden>
         <div>

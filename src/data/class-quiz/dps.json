@@ -309,6 +309,52 @@
       ]
     },
     {
+      "id": "lava-floor",
+      "mode": "short",
+      "prompt": "The floor on your side of the arena turns to lava.",
+      "answers": [
+        {
+          "text": "I was leaving anyway.",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "I finish what I started, then step out.",
+          "wants": { "toughness": 4, "mobility": 2 }
+        },
+        {
+          "text": "I picked my spot early, so I'm already somewhere safe.",
+          "wants": { "mobility": 2, "range": "long" }
+        },
+        {
+          "text": "I grin and stay in the fire. I'm not done here.",
+          "wants": { "toughness": 5, "mobility": 1 }
+        }
+      ]
+    },
+    {
+      "id": "stolen-lunch",
+      "mode": "short",
+      "prompt": "Twelve goblins have stolen your lunch.",
+      "answers": [
+        {
+          "text": "I have it back before they've turned around. Nobody touched me.",
+          "wants": { "mobility": 5 }
+        },
+        {
+          "text": "I let them swing at me until they're tired. Then I pick up my lunch.",
+          "wants": { "toughness": 5 }
+        },
+        {
+          "text": "I send the biggest one through a wall. The rest return it politely.",
+          "wants": { "hitWeight": 5, "pace": 1 }
+        },
+        {
+          "text": "I hit them so fast, they think I brought friends.",
+          "wants": { "pace": 5 }
+        }
+      ]
+    },
+    {
       "id": "heist",
       "mode": "deep",
       "prompt": "Your crew is robbing a vault. Which job do you take?",
@@ -362,29 +408,6 @@
         {
           "text": "I improvise three moves and end up somewhere better.",
           "wants": { "rotation": "flexible", "complexity": 4 }
-        }
-      ]
-    },
-    {
-      "id": "lava-floor",
-      "mode": "deep",
-      "prompt": "The floor on your side of the arena turns to lava.",
-      "answers": [
-        {
-          "text": "I was leaving anyway.",
-          "wants": { "mobility": 5 }
-        },
-        {
-          "text": "I finish what I started, then step out.",
-          "wants": { "toughness": 4, "mobility": 2 }
-        },
-        {
-          "text": "I picked my spot early, so I'm already somewhere safe.",
-          "wants": { "mobility": 2, "range": "long" }
-        },
-        {
-          "text": "I grin and stay in the fire. I'm not done here.",
-          "wants": { "toughness": 5, "mobility": 1 }
         }
       ]
     },
@@ -522,29 +545,6 @@
         {
           "text": "That never happens to me. Something is always ready.",
           "wants": { "rotation": "flexible", "burst": 1 }
-        }
-      ]
-    },
-    {
-      "id": "stolen-lunch",
-      "mode": "deep",
-      "prompt": "Twelve goblins have stolen your lunch.",
-      "answers": [
-        {
-          "text": "I have it back before they've turned around. Nobody touched me.",
-          "wants": { "mobility": 5 }
-        },
-        {
-          "text": "I let them swing at me until they're tired. Then I pick up my lunch.",
-          "wants": { "toughness": 5 }
-        },
-        {
-          "text": "I send the biggest one through a wall. The rest return it politely.",
-          "wants": { "hitWeight": 5, "pace": 1 }
-        },
-        {
-          "text": "I hit them so fast, they think I brought friends.",
-          "wants": { "pace": 5 }
         }
       ]
     },

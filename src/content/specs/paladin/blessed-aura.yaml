@@ -16,7 +16,7 @@ showcase:
   signatureSkills: ["Heavenly Blessings#36200", "Wrath of God", "Holy Protection", "God's Decree"]
 playstyle:
   style: none
-  range: short
+  range: medium
   rotation: flexible
   fantasy: blades
   form: none
@@ -25,9 +25,14 @@ playstyle:
   staggerBurst: 5
   staggerConsistent: 3
   destruction: 2
-  mobility: 2
-  toughness: 3
+  mobility: 3
+  toughness: 4
   protection: "Holy Aura damage reduction and party shields"
-  identity: "Plant your banner of light and keep everyone standing."
-  drawback: "Poor mobility, and your own damage doesn't matter."
+  identity: "Be the steady rock that everyone can lean on."
+  drawback: "Simple by design: while your aura is up, about half your skills do very little."
+  strengths:
+    - "Protects the whole party with one long-lasting aura"
+    - "The sturdiest of the four supports"
+    - "The best of the four at stagger checks"
+    - "Works well with any party"
   confidence: high

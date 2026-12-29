@@ -240,7 +240,7 @@ Draft text for the results page.
 - **Lone Knight** keeps its base toughness of 4: the logs show it uses Assault Stance only about once every two minutes.
 - **Toughness adjustments are judged by hand** from skill and passive text. Super armor and self-healing are not counted.
 - **Death Strike** is steady in the logs (33% in the top 20% of windows), not a burst spec. Maxroll's lists for the two Sharpshooter specs were hard to tell apart, so their range needs a check.
-- **Supports:** damage scales and difficulty don't apply to them. They need their own questions.
+- **Supports:** damage scales and difficulty don't apply to them. They need their own questions. Their range, complexity, mobility and toughness now follow the site owner's own ranking of the four, so those scores compare supports only with each other, and the support rows on this page are out of date.
 
 ## Weapons and forms
 

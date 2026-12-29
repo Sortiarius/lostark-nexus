@@ -156,6 +156,55 @@ export function pickMatches(results: QuizResult[], specs: Record<string, QuizSpe
   return { matches, wildCard: pool.sort((a, b) => unlike(a) - unlike(b))[0] };
 }
 
+/** Corners of the result chart, clockwise from the top. Each shows one score, or the average of several. */
+const PROFILE_AXES: Record<QuizRole, [label: string, fields: string[]][]> = {
+  dps: [
+    ['Burst', ['burst']],
+    ['Speed', ['pace']],
+    ['Mobility', ['mobility']],
+    ['Difficulty', ['difficulty']],
+    ['Toughness', ['toughness']],
+    ['Stagger', ['staggerBurst', 'staggerConsistent']],
+  ],
+  // Compares the four supports with each other. They have no damage or difficulty scores.
+  support: [
+    ['Toughness', ['toughness']],
+    ['Mobility', ['mobility']],
+    ['Destruction', ['destruction']],
+    ['Busyness', ['complexity']],
+    ['Stagger', ['staggerBurst', 'staggerConsistent']],
+  ],
+};
+
+/** A spec's scores (1-5) for the result chart. */
+export function profile(role: QuizRole, spec: QuizSpec): { label: string; value: number }[] {
+  return PROFILE_AXES[role].map(([label, fields]) => ({
+    label,
+    value: fields.reduce((sum, field) => sum + Number(spec[field] ?? 1), 0) / fields.length,
+  }));
+}
+
+/**
+ * What the player's answers asked for, on the same corners as `profile`. Answers that describe a spec (supports) count
+ * as that spec's scores, others as the values they want. No value: none of the answers said anything about that corner.
+ */
+export function playerProfile(
+  role: QuizRole,
+  questions: QuizQuestion[],
+  picks: Record<string, number>,
+  specs: Record<string, QuizSpec>,
+): { label: string; value?: number }[] {
+  const answers = questions.flatMap((q) => q.answers[picks[q.id]] ?? []);
+  return PROFILE_AXES[role].map(([label, fields]) => {
+    const values = answers.flatMap((answer) =>
+      (answer.specs?.map((id) => specs[id]) ?? [answer.wants]).flatMap((source) =>
+        fields.map((field) => source[field]).filter((value) => typeof value === 'number'),
+      ),
+    );
+    return { label, value: values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : undefined };
+  });
+}
+
 type Phrases = Record<string, string> | [low: string | null, middle: string | null, high: string | null];
 
 /** Short descriptions of a spec's values, shown as reasons. Null: not worth mentioning. */

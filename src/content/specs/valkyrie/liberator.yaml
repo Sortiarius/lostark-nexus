@@ -17,7 +17,7 @@ showcase:
   signatureSkills: ["Seraphic Leap", "Seraphic Oath", "Blessing of Salvation", "Salvation Site"]
 playstyle:
   style: none
-  range: short
+  range: medium
   rotation: flexible
   fantasy: blades
   form: none
@@ -26,10 +26,15 @@ playstyle:
   staggerBurst: 2
   staggerConsistent: 1
   destruction: 1
-  mobility: 3
+  mobility: 5
   toughness: 3
   protection: "Party shields and blessings"
   movementSkills: ["Seraphic Leap", "Salvation Site"]
-  identity: "Leap to your allies and strengthen them with light."
-  drawback: "The least destruction of the four supports, and you often dive in to help."
+  identity: "Be fast, mobile and precise."
+  drawback: "Her identity can feel clunky: a few skills fill most of the meter, and the rest add very little."
+  strengths:
+    - "The easiest of the four to learn"
+    - "The most mobile of the four"
+    - "Buffs everyone around her, with no circles to stand in"
+    - "Can dash across the arena to save a teammate"
   confidence: high

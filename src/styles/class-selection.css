@@ -122,7 +122,32 @@
 .cq-reasons li::before { content: ''; position: absolute; left: 3px; top: .4em; width: 10px; height: 5px; border: solid var(--gold); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .cq-drawback { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--text); }
 .cq-drawback b { color: var(--text-bright); font-weight: 600; }
-.cq-best .cq-button { margin-top: 24px; }
+/* Guide button, as in the showcase on the home page. */
+.cq-guide { --slant: -8deg; position: relative; display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin: 18px 0 0 4px; padding: 0 40px 0 14px; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border-bright)); background: rgba(10, 11, 15, .62); font-family: var(--font-display); color: var(--text-bright); text-decoration: none; transform: skewX(var(--slant)); transition: background .15s, border-color .15s, box-shadow .2s; }
+.cq-guide:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, rgba(10, 11, 15, .7)); color: var(--white); }
+.cq-guide-text { display: flex; flex-direction: column; gap: 3px; transform: skewX(calc(var(--slant) * -1)); }
+.cq-guide b { font-size: 15px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.cq-guide small { font-size: 11px; font-weight: 600; line-height: 1; opacity: .8; }
+.cq-guide-arrow { position: absolute; top: 50%; right: 16px; transform: translateY(-50%) skewX(calc(var(--slant) * -1)); transition: transform .2s; }
+.cq-guide:hover .cq-guide-arrow { transform: translateY(-50%) skewX(calc(var(--slant) * -1)) translateX(5px); }
+.cq-guide.is-main { min-height: 48px; border: 0; background: var(--gold); color: #14110a; }
+.cq-guide.is-main:hover { background: #dcc08a; box-shadow: 0 0 28px rgba(200, 169, 110, .4); }
+.cq-guide.is-main b { font-size: 16px; }
+.cq-card .cq-facts { margin-bottom: auto; }
+
+.cq-profile { width: 100%; margin: 22px 0 0; }
+.cq-chart { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; overflow: visible; }
+.cq-profile figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 10px; font-size: 13px; font-style: normal; color: var(--text-bright); }
+.cq-profile figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+.cq-profile figcaption span::before { content: ''; width: 18px; border-top: 3px solid color-mix(in srgb, var(--accent) 75%, var(--white)); }
+.cq-profile figcaption .is-you::before { border-top: 2px dashed var(--white); }
+.cq-profile figcaption small { flex-basis: 100%; font-size: 13px; text-align: center; color: var(--text); }
+.cq-chart-you { fill: none; stroke: var(--white); stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.cq-chart-you-dot { fill: var(--white); }
+.cq-chart-ring { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.cq-chart-area { fill: color-mix(in srgb, var(--accent) 35%, transparent); stroke: color-mix(in srgb, var(--accent) 75%, var(--white)); stroke-width: 2; stroke-linejoin: round; }
+.cq-chart-dot { fill: color-mix(in srgb, var(--accent) 75%, var(--white)); stroke: var(--bg3); stroke-width: 1.5; }
+.cq-chart text { fill: var(--text-bright); font-family: var(--font-display); font-size: 13px; font-weight: 600; }
 
 .cq-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
 .cq-card { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--bg3); }
@@ -135,9 +160,10 @@
 .cq-card .cq-spec { font-size: 15px; }
 .cq-card .cq-spec-icon { width: 24px; height: 24px; }
 .cq-wild { margin: 12px 0 0; font-size: 14px; color: var(--gold); }
-.cq-card-link { margin-top: auto; padding-top: 18px; font-size: 14px; font-weight: 600; color: var(--gold); text-decoration: none; }
-.cq-card-link:hover { text-decoration: underline; }
 
+/* An open card should not stretch the others. */
+.cq-others:has(.cq-why[open]) { align-items: start; }
+.cq-others > :only-child { max-width: 400px; }
 .is-compact .cq-art { height: 140px; }
 .cq-card.is-compact .cq-card-body { padding: 84px 16px 16px; }
 .cq-card.is-compact .cq-class { font-size: 21px; }
