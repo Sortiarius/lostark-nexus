@@ -1,6 +1,6 @@
-# Support class quiz (unfinished)
+# Support class quiz
 
-**Unfinished.** Review copy of `src/data/class-quiz/support.json`, which is marked `incomplete`. The questions are approved; it stays off the public site until the user has played it.
+Review copy of `src/data/class-quiz/support.json`.
 
 The short quiz asks questions 1–10. The deep quiz asks all 24.
 

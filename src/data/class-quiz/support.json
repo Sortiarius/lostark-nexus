@@ -1,6 +1,6 @@
 {
   "role": "support",
-  "incomplete": true,
+  "incomplete": false,
   "questions": [
     {
       "id": "storm-hike",
