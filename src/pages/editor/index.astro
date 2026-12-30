@@ -1,0 +1,230 @@
+---
+/**
+ * Editor for articles and class guides (`/editor/`): a rich text editor on the left and the
+ * finished page on the right. The logic is in src/scripts/editor/; the preview is `preview.astro`.
+ * The open documents stay in the visitor's browser.
+ */
+import EditorIcon from '../../components/editor/EditorIcon.astro';
+import '../../styles/editor.css';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Write an article or class guide for Lost Ark Nexus and see the finished page as you type." />
+    <title>Guide editor</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script is:inline>
+      // Before the first paint, so the saved theme doesn't flash.
+      try {
+        if (localStorage.getItem('editor-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body class="ed" data-view="write">
+    <header class="ed-header">
+      <a class="ed-btn ed-btn--icon" href="/" aria-label="Back to the site" title="Back to the site"><EditorIcon name="back" size={20} /></a>
+      <img class="ed-logo" src="/images/nexus_trimmed.png" alt="Lost Ark Nexus" width="40" height="40" />
+      <div class="ed-doc">
+        <strong>Guide editor</strong>
+        <span id="saveStatus" role="status">Loading…</span>
+      </div>
+      <div class="ed-header-actions">
+        <button type="button" class="ed-switch" id="themeToggle" role="switch" aria-checked="true">
+          <EditorIcon name="moon" />
+          <span class="ed-switch-label">Dark mode</span>
+          <span class="ed-switch-track"></span>
+        </button>
+        <button type="button" class="ed-btn" id="openImport"><EditorIcon name="import" />Import</button>
+        <button type="button" class="ed-btn ed-btn--outline" id="openDetails">Details</button>
+        <button type="button" class="ed-btn ed-btn--primary" id="openExport"><EditorIcon name="export" />Export</button>
+      </div>
+    </header>
+
+    <div class="ed-files">
+      <nav class="ed-file-list" id="files" aria-label="Open documents"></nav>
+      <button type="button" class="ed-btn" id="openNew"><EditorIcon name="plus" size={16} />New</button>
+    </div>
+
+    <div class="ed-toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><EditorIcon name="undo" /></button>
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="redo" aria-label="Redo" title="Redo (Ctrl+Y)"><EditorIcon name="redo" /></button>
+      <span class="ed-sep"></span>
+      <span class="ed-select">
+        <select id="blockStyle" aria-label="Text style">
+          <option value="0">Normal text</option>
+          <option value="2">Section heading</option>
+          <option value="3">Subheading</option>
+          <option value="4">Small subheading</option>
+          <option value="5" hidden>Smaller subheading</option>
+          <option value="6" hidden>Smallest subheading</option>
+          <option value="small">Heading in a box</option>
+        </select>
+        <EditorIcon name="down" size={16} />
+      </span>
+      <button type="button" class="ed-btn" data-cmd="headingSettings" hidden>Icon</button>
+      <span class="ed-sep"></span>
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="bold" aria-label="Bold" title="Bold (Ctrl+B)"><b>B</b></button>
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="italic" aria-label="Italic" title="Italic (Ctrl+I)"><i class="ed-italic">I</i></button>
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="link" aria-label="Link" title="Link (Ctrl+K)"><EditorIcon name="link" /></button>
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="bulletList" aria-label="Bulleted list" title="Bulleted list"><EditorIcon name="bullets" /></button>
+      <button type="button" class="ed-btn ed-btn--icon" data-cmd="orderedList" aria-label="Numbered list" title="Numbered list"><EditorIcon name="numbers" /></button>
+      <span class="ed-sep"></span>
+      <span class="ed-toolbar-label">Insert</span>
+      <button type="button" class="ed-btn" data-cmd="mention"><EditorIcon name="gem" />Skill or item</button>
+      <button type="button" class="ed-btn" data-cmd="image"><EditorIcon name="image" />Image</button>
+      <button type="button" class="ed-btn" data-cmd="tipBox"><EditorIcon name="tip" />Tip box</button>
+      <button type="button" class="ed-btn" data-cmd="table"><EditorIcon name="table" />Table</button>
+      <button type="button" class="ed-btn" data-cmd="foldOut"><EditorIcon name="fold" />Fold-out</button>
+      <button type="button" class="ed-btn" data-cmd="article"><EditorIcon name="article" />Article link</button>
+      <button type="button" class="ed-btn" data-cmd="blocks" aria-haspopup="menu"><EditorIcon name="blocks" />Guide block<EditorIcon name="down" size={16} /></button>
+    </div>
+
+    <div class="ed-tabs" role="group" aria-label="View">
+      <button type="button" class="ed-btn" data-view-button="write" aria-pressed="true">Write</button>
+      <button type="button" class="ed-btn" data-view-button="preview" aria-pressed="false">Preview</button>
+    </div>
+
+    <div class="ed-panes">
+      <div class="ed-table-bar" id="tableBar" role="toolbar" aria-label="Table" hidden>
+        <span class="ed-toolbar-label">Table</span>
+        <button type="button" class="ed-btn" data-cmd="addRowAfter">Add row</button>
+        <button type="button" class="ed-btn" data-cmd="addColumnAfter">Add column</button>
+        <span class="ed-sep"></span>
+        <button type="button" class="ed-btn" data-cmd="deleteRow">Delete row</button>
+        <button type="button" class="ed-btn" data-cmd="deleteColumn">Delete column</button>
+        <button type="button" class="ed-btn" data-cmd="deleteTable">Delete table</button>
+        <span class="ed-sep"></span>
+        <button type="button" class="ed-btn" data-cmd="tableSettings">Table settings</button>
+        <button type="button" class="ed-btn" data-cmd="cellSettings">Cell settings</button>
+      </div>
+
+      <main class="ed-write">
+        <div class="ed-sheet">
+          <textarea class="ed-title" id="title" rows="1" placeholder="Title" aria-label="Title" maxlength="120"></textarea>
+          <div id="editor"></div>
+        </div>
+      </main>
+
+      <section class="ed-preview" aria-label="Live preview">
+        <div class="ed-preview-bar">
+          <strong>Live preview</strong>
+          <span class="ed-dim">Updates as you type</span>
+          <span class="ed-preview-sizes" role="group" aria-label="Preview size">
+            <button type="button" class="ed-btn ed-btn--icon" data-size="desktop" aria-pressed="true" aria-label="Computer" title="Computer"><EditorIcon name="desktop" /></button>
+            <button type="button" class="ed-btn ed-btn--icon" data-size="phone" aria-pressed="false" aria-label="Phone" title="Phone"><EditorIcon name="phone" /></button>
+          </span>
+        </div>
+        <p class="ed-preview-problem" id="previewProblem" role="status" hidden></p>
+        <div class="ed-preview-stage" id="previewStage">
+          <iframe id="preview" title="Preview of your page"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <div class="ed-popover" id="picker" role="dialog" aria-labelledby="pickerLabel" hidden>
+      <label id="pickerLabel" for="pickerInput">Find a skill, item or core</label>
+      <div class="ed-search">
+        <EditorIcon name="search" size={16} />
+        <input id="pickerInput" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pickerResults" aria-autocomplete="list" />
+      </div>
+      <div class="ed-results" id="pickerResults" role="listbox" aria-labelledby="pickerLabel"></div>
+      <p class="ed-popover-note" id="pickerNote" role="status"></p>
+    </div>
+
+    <div class="ed-popover ed-blocks" id="blockMenu" role="menu" aria-label="Guide block" hidden></div>
+
+    <form class="ed-popover" id="linkForm" aria-label="Link" hidden novalidate>
+      <label for="linkInput">Web address</label>
+      <div class="ed-search"><input id="linkInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" /></div>
+      <p class="ed-error" id="linkError" role="alert" hidden></p>
+      <div class="ed-popover-actions">
+        <button type="button" class="ed-btn" id="linkRemove">Remove link</button>
+        <button type="submit" class="ed-btn ed-btn--primary">Save link</button>
+      </div>
+    </form>
+
+    <dialog class="ed-dialog" id="details" aria-labelledby="detailsTitle">
+      <form method="dialog">
+        <h2 id="detailsTitle">Details</h2>
+        <div id="detailsForm"></div>
+        <div class="ed-dialog-actions"><button type="submit" class="ed-btn ed-btn--primary">Done</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="ed-dialog ed-dialog--wide" id="block" aria-labelledby="blockTitle">
+      <form method="dialog">
+        <h2 id="blockTitle"></h2>
+        <div id="blockForm"></div>
+        <p class="ed-error" id="blockError" role="alert" hidden></p>
+        <div class="ed-dialog-actions">
+          <button type="submit" class="ed-btn ed-btn--outline" value="" formnovalidate>Cancel</button>
+          <button type="submit" class="ed-btn ed-btn--primary" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="ed-dialog ed-dialog--small" id="new" aria-labelledby="newTitle">
+      <form method="dialog">
+        <h2 id="newTitle">Start something new</h2>
+        <div class="ed-choices">
+          <button type="submit" class="ed-choice" value="article"><b>Article</b><span>An empty page for any topic</span></button>
+          <button type="submit" class="ed-choice" value="build"><b>Class guide</b><span>With the sections most guides have</span></button>
+        </div>
+        <div class="ed-dialog-actions"><button type="submit" class="ed-btn ed-btn--outline" value="">Cancel</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="ed-dialog ed-dialog--small" id="close" aria-labelledby="closeTitle">
+      <form method="dialog">
+        <h2 id="closeTitle">Close this document?</h2>
+        <p id="closeText"></p>
+        <div class="ed-dialog-actions">
+          <button type="submit" class="ed-btn ed-btn--outline" value="">Keep it open</button>
+          <button type="submit" class="ed-btn ed-btn--danger" value="close">Close and delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="ed-dialog ed-dialog--wide" id="import" aria-labelledby="importTitle">
+      <h2 id="importTitle">Import</h2>
+      <div class="ed-drop" id="importDrop">
+        <p>Drop a file here: a .zip from this editor, or an .mdx file with its images.</p>
+        <button type="button" class="ed-btn ed-btn--outline" id="importPick">Choose files</button>
+      </div>
+      <div id="importSite">
+        <label class="ed-field-label" for="importSearch">Or open something from the site</label>
+        <div class="ed-search"><EditorIcon name="search" size={16} /><input id="importSearch" type="text" autocomplete="off" spellcheck="false" placeholder="Search by class, build or title" /></div>
+        <div class="ed-documents" id="importList"></div>
+      </div>
+      <p class="ed-error" id="importError" role="alert" hidden></p>
+      <p class="ed-popover-note" id="importNote" role="status"></p>
+      <div class="ed-dialog-actions"><button type="button" class="ed-btn ed-btn--outline" id="importClose">Cancel</button></div>
+    </dialog>
+
+    <dialog class="ed-dialog" id="export" aria-labelledby="exportTitle">
+      <form method="dialog">
+        <h2 id="exportTitle">Export</h2>
+        <p id="exportText"></p>
+        <ul class="ed-warnings" id="exportWarnings"></ul>
+        <div class="ed-dialog-actions">
+          <button type="submit" class="ed-btn ed-btn--outline" value="">Cancel</button>
+          <button type="submit" class="ed-btn ed-btn--primary" value="download">Download</button>
+        </div>
+      </form>
+    </dialog>
+
+    <input type="file" id="importFile" accept=".zip,.mdx,.md,image/*" multiple hidden />
+    <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+    <div class="ed-toast" id="toast" role="status" hidden></div>
+    <noscript><p class="ed-noscript">The editor needs JavaScript to run.</p></noscript>
+
+    <script>
+      import '../../scripts/editor/main';
+    </script>
+  </body>
+</html>

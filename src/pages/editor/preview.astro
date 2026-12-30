@@ -1,0 +1,52 @@
+---
+/**
+ * Live preview inside the editor (`/editor/`). `src/scripts/editor/preview.ts` fills in what the editor
+ * sends, inside the same page the site puts around an article or a class guide.
+ */
+import * as guide from '../../components/guide';
+import ArticleFrame from '../../components/guide/ArticleFrame.astro';
+import Hero from '../../components/guide/Hero.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+/** Named so that the page includes the styles of every component the preview can draw. */
+const styles = { ...guide, Hero };
+---
+
+<GuideLayout title="Preview" parent={{ href: '/', label: 'Home' }}>
+  <meta slot="head" name="robots" content="noindex" />
+
+  <div class="build-panel" data-components={Object.keys(styles).length}>
+    <div id="articleHead" hidden>
+      <ArticleFrame title="Untitled" kicker="Category" tags={['tag']} updated="today" editors="Editor" banner="/favicon.svg" note="Note" />
+    </div>
+    <div id="guideHead" hidden>
+      <div></div>
+      <div class="build-picker"></div>
+    </div>
+    <div id="blockHead" hidden><h2 id="blockTitle"></h2></div>
+    <div id="page"></div>
+  </div>
+</GuideLayout>
+
+<style is:global>
+  html { color-scheme: dark; scrollbar-width: thin; scrollbar-color: #3d4060 transparent; }
+  .build-picker { margin-top: 24px; }
+  /* The frame's own, empty text area; the text goes in #page. */
+  #articleHead .article-page { display: none; }
+  #page.article-page { max-width: 860px; margin: 32px auto 0; padding: 0 24px 64px; }
+  #blockHead { max-width: 860px; margin: 40px auto 0; padding: 0 24px; }
+  .preview-problem {
+    display: block;
+    margin: 8px 0;
+    padding: 10px 14px;
+    border: 1px solid #e06060;
+    border-radius: 6px;
+    background: rgb(224 96 96 / 0.1);
+    color: #f3b4b4;
+    font: 14px/1.5 var(--font-sans);
+  }
+</style>
+
+<script>
+  import '../../scripts/editor/preview';
+</script>

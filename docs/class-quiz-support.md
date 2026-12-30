@@ -22,12 +22,12 @@ The brackets show what each answer looks for (1–5, see [class-playstyles.md](c
 - C. At the back of the hall, keeping one big light on them all night. *[range medium, blessed aura]*
 - D. On stage with them, saving everything for the last chorus. *[range melee, desperate salvation]*
 
-**3. Something huge is about to land on a teammate.**
+**3. Your friends pick a very scary movie.**
 
-- A. They'll be fine. I shielded them five seconds ago. *[desperate salvation]*
-- B. "One step to your left." It misses. *[liberator]*
-- C. I raise one hand, and it bounces off all of us. *[toughness 4, blessed aura]*
-- D. I open a door behind them. *[full bloom]*
+- A. I've seen it six times. I'll tell you exactly when to close your eyes. *[desperate salvation]*
+- B. I'm the one shouting "Look behind you!" at the screen. *[liberator]*
+- C. I sit in the middle, so everyone has an arm to grab. *[toughness 4, blessed aura]*
+- D. Blankets, popcorn, a night light and a backup movie. *[complexity 5, full bloom]*
 
 **4. It's your job to keep the campfire burning all night.**
 

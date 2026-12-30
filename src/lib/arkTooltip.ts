@@ -104,6 +104,13 @@ const TREE_LABELS: Record<string, string> = {
 };
 
 let started = false;
+const store: Partial<Record<ArkTipKind, Record<string, unknown>>> = {};
+
+/** Adds tooltips that were not on the page when it loaded (the editor's preview), and starts the tooltip if needed. */
+export function addArkTips(kind: ArkTipKind, tips: Record<string, unknown>): void {
+  store[kind] = { ...(store[kind] ?? {}), ...tips };
+  initArkTooltip();
+}
 
 function esc(value: unknown): string {
   return String(value).replace(/[&<>"]/g, (c) =>
@@ -246,9 +253,7 @@ const RENDERERS: Record<ArkTipKind, (data: never) => string> = {
  *  components import this module on the same page. */
 export function initArkTooltip(): void {
   if (started || typeof document === 'undefined') return;
-  started = true;
 
-  const store: Partial<Record<ArkTipKind, Record<string, unknown>>> = {};
   for (const source of document.querySelectorAll<HTMLScriptElement>('script[data-arktip]')) {
     const kind = (source.dataset.arktip || '') as ArkTipKind;
     if (!RENDERERS[kind]) continue;
@@ -260,6 +265,7 @@ export function initArkTooltip(): void {
     }
   }
   if (!Object.values(store).some((bucket) => bucket && Object.keys(bucket).length)) return;
+  started = true;
 
   const card = document.createElement('div');
   card.className = 'ark-tip';

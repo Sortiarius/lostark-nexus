@@ -95,16 +95,16 @@
   },
   "support": {
     "short": {
-      "artist/full-bloom": -0.02,
-      "bard/desperate-salvation": 0.071,
-      "paladin/blessed-aura": -0.043,
-      "valkyrie/liberator": -0.008
+      "artist/full-bloom": -0.027,
+      "bard/desperate-salvation": 0.073,
+      "paladin/blessed-aura": -0.04,
+      "valkyrie/liberator": -0.006
     },
     "deep": {
-      "artist/full-bloom": -0.032,
+      "artist/full-bloom": -0.035,
       "bard/desperate-salvation": 0.068,
-      "paladin/blessed-aura": -0.041,
-      "valkyrie/liberator": 0.005
+      "paladin/blessed-aura": -0.038,
+      "valkyrie/liberator": 0.006
     }
   }
 }

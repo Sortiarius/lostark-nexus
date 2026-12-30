@@ -591,6 +591,24 @@ npm run data:map-icons       # add --check-cdn to HEAD every icon URL
 Names come from the game data. Add names it lacks, such as "Chaos Rift", to
 `EXTRA_NAMES` in `scripts/build-map-icons.mjs`.
 
+## 📝 Guide editor
+
+`/editor/` is a rich text editor with a live preview, for people who don't want to write MDX. It writes articles and class guides. Several documents can be open at once, each in its own tab. They stay in the visitor's browser with their images (IndexedDB, `src/scripts/editor/draft.ts`).
+
+- **Import** opens a `.zip` from the editor, an `.mdx` file with its images, or anything on the site. Files of the site come from the `master` branch on GitHub.
+- **Export** downloads a `.zip` with the `.mdx` and its images, in the folders where they belong. To add it to the site, unzip it in the root of the repo and check the diff. Only the parts that were edited change; everything else is kept as it was written.
+
+| Path | What it does |
+| :-- | :-- |
+| `src/pages/editor/index.astro` | The editor page; styles for both themes are in `src/styles/editor.css` |
+| `src/pages/editor/preview.astro` | The preview, in an iframe. It draws the MDX with the real guide components |
+| `src/pages/editor/*.json.ts` | Names for the search and hover cards, generated from `src/data/` |
+| `src/scripts/editor/mdx/` | Reads and writes MDX and frontmatter, and draws MDX in the browser |
+| `src/scripts/editor/guideBlocks.ts` | The guide components in the editor: their names, settings and starting content. **Update it when you add a component or change its props** |
+| `src/scripts/editor/details.ts` | The settings under "Details". **Update it when you change the schemas in `src/content.config.ts`** |
+| `src/scripts/editor/files.ts` | Import, export and the files on GitHub |
+| `src/lib/guide-components-plugin.mjs` | Compiles the guide components for the browser |
+
 ## 🔀 Short links
 
 The short links of the original Nexus site (`/gl`, `/gunlancer/bus`, `/vykas`, …)

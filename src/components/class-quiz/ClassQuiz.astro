@@ -1,0 +1,176 @@
+---
+/**
+ * The class selection quiz: start, questions, review and results. Used whole on `/class-selection/`,
+ * and `embedded` inside the showcase card of `/codex/`, where the codex script draws the results
+ * (`[data-embedded-results]`) with buttons that add them to the shortlist. Run by `src/scripts/class-quiz.ts`.
+ */
+import RichText from '../guide/RichText.astro';
+import Skill from '../guide/Skill.astro';
+import { questionsFor, type QuizRole } from '../../lib/classQuiz';
+import { getQuizData } from '../../lib/classSelection';
+
+interface Props { embedded?: boolean }
+const { embedded = false } = Astro.props;
+const uid = embedded ? 'cqe' : 'cq';
+const H = embedded ? 'h3' : 'h1';
+const H2 = embedded ? 'h4' : 'h2';
+
+const { data, facts } = await getQuizData();
+const payload = JSON.stringify(data).replace(/</g, '\\u003c');
+
+const roles: { id: QuizRole; label: string; text: string }[] = [
+  { id: 'dps', label: 'DPS', text: 'Deal damage and take the boss down. Three in every party.' },
+  { id: 'support', label: 'Support', text: 'Shield, heal and strengthen your party. One in every party.' },
+];
+const lengths = [
+  { mode: 'short', label: 'Short quiz', text: 'The essentials. You can keep going afterwards for a sharper result.' },
+  { mode: 'deep', label: 'Deep quiz', text: 'Every question we have, for the most accurate result.' },
+] as const;
+const counts = Object.fromEntries(
+  Object.values(data.quizzes).map((quiz) => [
+    quiz.role,
+    { short: questionsFor(quiz, 'short').length, deep: questionsFor(quiz, 'deep').length },
+  ]),
+);
+const firstRole = roles.find((role) => counts[role.id])!.id;
+---
+
+<div class:list={["cq", { "is-embedded": embedded }]} data-quiz data-embedded={embedded ? "" : undefined}>
+    <section class="cq-start" data-view="start">
+      <p class="cq-kicker">Class selection</p>
+      <H class="cq-title" data-head tabindex="-1">Which class are you?</H>
+      <p class="cq-lede">
+        A sleeping dragon, a vault to rob, twelve goblins with your lunch. Tell us what you'd do, and we'll find the
+        classes that play that way. There are no wrong answers.
+      </p>
+
+      <H2 class="cq-step">What do you want to play?</H2>
+      <div class="cq-roles" role="group" aria-label="Role">
+        {
+          roles.map((role) => (
+            <button
+              type="button"
+              class={`cq-role ${role.id}`}
+              data-role={role.id}
+              aria-pressed={String(role.id === firstRole)}
+              disabled={!counts[role.id]}
+            >
+              <span class="cq-role-mark" aria-hidden="true" />
+              <span>
+                <b>{role.label}</b>
+                {data.quizzes[role.id]?.incomplete !== false && <em>In the works</em>}
+                <small>{role.text}</small>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <H2 class="cq-step">How long do you have?</H2>
+      <div class="cq-lengths">
+        {
+          lengths.map(({ mode, label, text }) => (
+            <button type="button" class="cq-length" data-start={mode}>
+              <span class="cq-count" data-count={mode}>{counts[firstRole][mode]}</span>
+              <span>
+                <b>{label}</b>
+                <small>{text}</small>
+              </span>
+              <span class="cq-go" aria-hidden="true">→</span>
+            </button>
+          ))
+        }
+      </div>
+      <noscript><p class="cq-lede">The quiz needs JavaScript to run.</p></noscript>
+    </section>
+
+    <section class="cq-ask" data-view="ask" hidden>
+      <div class="cq-bar">
+        <button type="button" class="cq-link" data-back>← Back</button>
+        <span class="cq-progress" aria-hidden="true"><i data-progress></i></span>
+        <span class="cq-number" data-number></span>
+      </div>
+      <div data-question>
+        <H class="cq-prompt" id={`${uid}-prompt`} data-prompt data-head tabindex="-1"></H>
+        <div class="cq-answers" data-answers role="group" aria-labelledby={`${uid}-prompt`}></div>
+      </div>
+      <div class="cq-ask-foot">
+        <span class="cq-hint">Go with your gut.<span class="cq-keys"> You can also press A, B, C…</span></span>
+        <span class="cq-ask-actions">
+          <button type="button" class="cq-link" data-review hidden>Review answers</button>
+          <button type="button" class="cq-link" data-next hidden>Next →</button>
+          <button type="button" class="cq-button" data-finish hidden>See my results</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="cq-ask" data-view="review" hidden>
+      <H class="cq-prompt" data-head tabindex="-1">Review your answers</H>
+      <p class="cq-lede cq-review-lede">Not sure about one? Open it and pick something else.</p>
+      <ol class="cq-review" data-review-list></ol>
+      <div class="cq-review-foot">
+        <button type="button" class="cq-button" data-leave-review></button>
+      </div>
+    </section>
+
+{embedded ? (
+    <section class="cq-results" data-view="results" hidden>
+      <p class="cq-kicker" data-result-kicker></p>
+      <H class="cq-title" data-result-title data-head tabindex="-1">Your classes</H>
+      <div data-embedded-results></div>
+      <div class="cq-more" data-more hidden>
+        <div>
+          <b>Want a sharper result?</b>
+          <p>Keep your answers and take the <span data-more-count></span> questions of the deep quiz.</p>
+        </div>
+        <button type="button" class="cq-button" data-continue>Keep going</button>
+      </div>
+      <div class="cq-result-foot">
+        <button type="button" class="cq-link" data-review>Review my answers</button>
+        <button type="button" class="cq-link" data-restart>Start over</button>
+      </div>
+    </section>
+    ) : (
+    <section class="cq-results" data-view="results" hidden>
+      <p class="cq-kicker" data-result-kicker></p>
+      <H class="cq-title" data-result-title data-head tabindex="-1">Your classes</H>
+      <div class="cq-podium">
+        <article class="cq-best" data-best></article>
+        <div class="cq-side is-second" data-second></div>
+        <div class="cq-side" data-third></div>
+      </div>
+      <h2 class="cq-step" data-others-title>You might also love</h2>
+      <div class="cq-others" data-others></div>
+      <div class="cq-more" data-more hidden>
+        <div>
+          <b>Want a sharper result?</b>
+          <p>Keep your answers and take the <span data-more-count></span> questions of the deep quiz.</p>
+        </div>
+        <button type="button" class="cq-button" data-continue>Keep going</button>
+      </div>
+      <p class="cq-note">
+        These are starting points. Try a class in the Trixion training room before you commit to it.
+      </p>
+      <div class="cq-result-foot">
+        <button type="button" class="cq-link" data-review>Review my answers</button>
+        <button type="button" class="cq-link" data-restart>Start over</button>
+      </div>
+    </section>
+    )}
+  <script type="application/json" data-quiz-data is:inline set:html={payload} />
+  </div>
+  {!embedded && (<Fragment>{/* Copied into the result cards by the script. Not in a <template>, so the tooltips find their data. */}
+  <div hidden>
+    {
+      Object.entries(facts).map(([id, { tagline, skills }]) => (
+        <div data-facts={id}>
+          {tagline && <p class="cq-tagline"><RichText text={tagline} /></p>}
+          {skills.length > 0 && (
+            <div class="cq-skills" role="group" aria-label="Signature skills">
+              {skills.map((name) => <Skill name={name} />)}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div></Fragment>)}

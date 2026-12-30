@@ -648,20 +648,20 @@
       ]
     },
     {
-      "id": "pinata",
+      "id": "castle-wall",
       "mode": "deep",
-      "prompt": "There's a piñata at the party.",
+      "prompt": "Your party is about to storm a castle. What are you bringing for the wall?",
       "answers": [
         {
-          "text": "The candy's on the floor before the music starts.",
+          "text": "The battering ram. I'll carry it myself.",
           "wants": { "destruction": 5 }
         },
         {
-          "text": "I get a few good whacks in, then pass the stick on.",
+          "text": "A pickaxe on my back, just in case.",
           "wants": { "destruction": 3 }
         },
         {
-          "text": "I'm already standing where the candy will land.",
+          "text": "Nothing. I'm saving my strength for what's behind it.",
           "wants": { "destruction": 1 }
         }
       ]

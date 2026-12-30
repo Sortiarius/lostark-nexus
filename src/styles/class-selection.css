@@ -1,7 +1,7 @@
 /* Class selection quiz (/class-selection). Layered on /css/style.css. */
 .cq { padding: 48px 0 24px; }
 .cq [hidden] { display: none !important; }
-.cq h1:focus { outline: none; }
+.cq [data-head]:focus { outline: none; }
 .cq h1::after, .cq h2::after, .cq h3::after { content: none; }
 .cq button { font-family: var(--font-sans); cursor: pointer; }
 .cq :is(button, a):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -81,7 +81,7 @@
 .cq-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .cq-cutout { position: absolute; object-fit: cover; }
 /* Best match in the middle, second on its left, third on its right. */
-.page-wrap:has(> .cq > .cq-results:not([hidden])) { max-width: 1280px; }
+.page-wrap:has(> main > .cq:not(.is-embedded) > .cq-results:not([hidden])) { max-width: 1280px; }
 .cq-podium { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: 18px; margin-top: 26px; }
 .cq-side { margin-top: 64px; }
 .cq-side.is-second { order: -1; }

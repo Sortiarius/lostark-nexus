@@ -98,6 +98,14 @@ export function itemEntry(id: string): ItemEntry | undefined {
   return bucket ? shardFor(bucket)[id] : undefined;
 }
 
+/** Every item in the name index, as [id, entry]. */
+export function* allItems(): Generator<[string, ItemEntry]> {
+  for (const { bucket, ids } of Object.values(index)) {
+    const shard = shardFor(bucket);
+    for (const id of ids) if (shard[id]) yield [id, shard[id]];
+  }
+}
+
 export interface ResolvedItem {
   name: string;
   id?: string;

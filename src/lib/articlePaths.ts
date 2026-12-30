@@ -8,6 +8,7 @@ export const RESERVED_ARTICLE_ROOTS = [
   'classes',
   'class-selection',
   'creators',
+  'editor',
   'media',
   'search-index.json',
   'css',

@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { satteri } from '@astrojs/markdown-satteri';
 import buildIdsPlugin from './src/lib/build-ids-plugin.mjs';
+import guideComponents from './src/lib/guide-components-plugin.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,6 +13,7 @@ export default defineConfig({
     processor: satteri({ mdastPlugins: [buildIdsPlugin] }),
   },
   integrations: [mdx()],
+  vite: { plugins: [guideComponents()] },
   experimental: {
     // Themed redirect page for every redirect: src/pages/3xx.astro.
     redirectPage: true,

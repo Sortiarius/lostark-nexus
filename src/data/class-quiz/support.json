@@ -57,28 +57,28 @@
       ]
     },
     {
-      "id": "huge-hit",
+      "id": "scary-movie",
       "mode": "short",
-      "prompt": "Something huge is about to land on a teammate.",
+      "prompt": "Your friends pick a very scary movie.",
       "answers": [
         {
-          "text": "They'll be fine. I shielded them five seconds ago.",
+          "text": "I've seen it six times. I'll tell you exactly when to close your eyes.",
           "wants": {},
           "specs": ["bard/desperate-salvation"]
         },
         {
-          "text": "\"One step to your left.\" It misses.",
+          "text": "I'm the one shouting \"Look behind you!\" at the screen.",
           "wants": {},
           "specs": ["valkyrie/liberator"]
         },
         {
-          "text": "I raise one hand, and it bounces off all of us.",
+          "text": "I sit in the middle, so everyone has an arm to grab.",
           "wants": { "toughness": 4 },
           "specs": ["paladin/blessed-aura"]
         },
         {
-          "text": "I open a door behind them.",
-          "wants": {},
+          "text": "Blankets, popcorn, a night light and a backup movie.",
+          "wants": { "complexity": 5 },
           "specs": ["artist/full-bloom"]
         }
       ]

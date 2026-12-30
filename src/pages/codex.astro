@@ -6,8 +6,76 @@
  */
 import GuideLayout from '../layouts/GuideLayout.astro';
 import CodexMenu from '../components/codex/CodexMenu.astro';
+import RichText from '../components/guide/RichText.astro';
+import ClassQuiz from '../components/class-quiz/ClassQuiz.astro';
 import '../styles/codex/gearing.css';
 import '../styles/codex/codex.css';
+import '../styles/codex/booster.css';
+import '../styles/codex/booster-windows.css';
+import '../styles/class-selection.css';
+import '../styles/codex/ch1-designs.css';
+import { getCollection } from 'astro:content';
+import { arkPassiveIconSrc } from '../lib/specIcon';
+import { coreTip, resolveArkGridCore } from '../lib/arkgrid';
+import type { ArkGridCoreTip } from '../lib/arkTooltip';
+import { buildHref, leafIdOf, recommendedBuild } from '../lib/builds';
+import { isPublished } from '../lib/published';
+import { ratedRows, ratingColor } from '../lib/ratings';
+import { skillIcon } from '../lib/skills';
+
+// Every playable class and its specs, for the test-drive shortlist in chapter one (src/scripts/codex/booster.js).
+const plain = (t = '') => t.replace(/\[\[(?:[a-z]+:)?([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a);
+// Every class is listed, guide or not; incomplete only hides the guide link.
+const specs = await getCollection('specs');
+const builds = await getCollection('builds');
+// Showcase clips, as on the home page (src/lib/showcase.ts): public/media by default, or a bucket.
+const MEDIA_BASE = (import.meta.env.PUBLIC_MEDIA_BASE ?? '/media').replace(/\/+$/, '');
+const media = (name?: string) => (name ? `${MEDIA_BASE}/showcase/${name}` : undefined);
+// Ark Grid cores of a build, as BuildCores.astro resolves them: Sun, Moon, Star, with the core tooltips.
+const SLOTS = ['sun', 'moon', 'star'];
+const coreTips: Record<string, ArkGridCoreTip> = {};
+const coresOf = (cores: (string | string[])[] = []) => cores
+  .map((entry) => {
+    const options = (Array.isArray(entry) ? entry : [entry]).map((ref) => {
+      const hash = ref.indexOf('#');
+      const name = (hash >= 0 ? ref.slice(0, hash) : ref).trim();
+      const match = resolveArkGridCore({ label: name, id: hash >= 0 ? ref.slice(hash + 1).trim() : undefined });
+      if (!match.key || !match.entry) return { name };
+      const tip = coreTip(match.entry, match.id!);
+      coreTips[match.key] = tip;
+      return { name, key: match.key, image: tip.image, type: match.entry.type as string };
+    });
+    return { type: options.find((o) => 'type' in o && o.type)?.type ?? '', options: options.map(({ name, key, image }) => ({ name, key, image })) };
+  })
+  .sort((x, y) => (SLOTS.indexOf(x.type) + 1 || 9) - (SLOTS.indexOf(y.type) + 1 || 9));
+const CLASS_LIST = (await getCollection('classes'))
+  .map((c) => ({
+    id: c.id, guide: !c.data.incomplete, name: c.data.title, group: c.data.baseClass, accent: c.data.showcase?.accent ?? '#c8a96e',
+    art: c.data.background ? '/' + c.data.background : undefined, portrait: c.data.showcase?.portrait,
+    specs: specs.filter((s) => s.data.class === c.id).sort((a, b) => a.data.order - b.data.order).map((s) => ({
+      label: s.data.label, tagline: plain(s.data.tagline), traits: s.data.traits.slice(0, 4), support: s.data.support,
+      style: s.data.playstyle?.style ?? 'none', range: s.data.playstyle?.range, identity: s.data.playstyle?.identity,
+             complexity: s.data.playstyle?.complexity, burst: s.data.playstyle?.burst, mobility: s.data.playstyle?.mobility,
+      icon: arkPassiveIconSrc(s.data.arkPassive, c.data.title),
+      video: media(s.data.showcase?.video),
+      builds: (() => {
+        const list = builds.filter((b) => b.data.spec === s.id && !b.data.incomplete && !b.id.endsWith('/placeholder')).sort((a, b) => a.data.order - b.data.order);
+        const best = recommendedBuild(s, list);
+        const specHref = isPublished(c) && isPublished(s) ? `/guides/${c.id}/${leafIdOf(s)}/` : undefined;
+        return list.map((b) => ({
+          id: b.id, label: b.data.label, summary: plain(b.data.summary), icon: b.data.icon ? skillIcon(b.data.icon) : undefined,
+          recommended: b === best, href: specHref ? buildHref(specHref, leafIdOf(b)) : undefined,
+          video: media(b.data.showcase?.video) ?? media(s.data.showcase?.video),
+          cores: coresOf(b.data.cores),
+          ratings: ratedRows(b.data.ratings).map(({ label, value }) => ({ label, value, color: ratingColor(value) })),
+        }));
+      })(),
+    })),
+  }))
+  .filter((c) => c.specs.length)
+  .sort((a, b) => a.name.localeCompare(b.name));
+// Build summaries with their [[skill:…]] chips and tooltips, rendered once here and copied into the showcase by ch1-designs.js.
+const RICH = CLASS_LIST.flatMap((c) => c.specs.flatMap((s) => s.builds)).map((b) => ({ id: b.id, text: builds.find((x) => x.id === b.id)?.data.summary ?? '' })).filter((b) => b.text);
 ---
 
 <GuideLayout
@@ -22,7 +90,21 @@ import '../styles/codex/codex.css';
   <main data-screens>
     <section class="screen" data-screen="class" hidden>
       <header class="chapter-head"><div class="kicker">Chapter one</div><h2>Class Selection</h2>
-        <p>Class selection begins with a simple question: do you want to play a DPS or Support? Each party in Lost Ark consists of three DPS players and one Support.</p></header>
+        <p>Welcome to Lost Ark! This Codex is designed to walk you through your first steps in this MMO. Let's begin by choosing a character. There are two types of characters in this game: <span class="ch1-role dps"><span class="role-mark dps" aria-hidden="true"></span>DPS</span> and <span class="ch1-role support"><span class="role-mark support" aria-hidden="true"></span>Support</span>. Each party consists of three DPS characters and one support character.</p></header>
+      <aside class="ch1-note">
+        <div>
+          <p>Thanks to the <b class="kw ab">Ark Booster</b>, you can change your class at any time until you finish it, when you confirm the final request in Chapter 4. Lost Ark has a ton of classes, so you'll probably want to explore multiple of them until you find one that best fits your playstyle.</p>
+          <p>Each character has two different specializations, and each specialization can have multiple <b class="kw grid">Ark Grid</b> builds. Even after you've locked in your class selection, you can still swap between the specializations and Ark Grid builds at any time.</p>
+          <p>For now, let's pick 3-5 classes you think sound interesting, and write them down to try out later. Hover over the filter details to learn more about each option.</p>
+        </div>
+      </aside>
+      <div data-ch1-design hidden></div>
+      {/* The class quiz, moved into the showcase card when it is opened (ch1-designs.js). */}
+      <div hidden data-quiz-holder><ClassQuiz embedded /></div>
+      <p class="ch1-outro">Once you've selected a few classes you're interested in (or you know what you're planning to main), let's move on to activating and completing the <b class="kw ab">Ark Booster</b>.</p>
+      <div data-ch1-current>
+
+      <div class="ab-banner"><span class="ab-mark" aria-hidden="true">AB</span><p><b>You don't have to get it right first time.</b> A new character started with Ark Booster can switch class as often as it likes, and only locks in when Ark Booster ends. <a href="#class" data-scroll="trial">See how it works ↓</a></p></div>
 
       <p class="e-intro">DPS and Supports are geared entirely differently, with a focus on different parts of each progression system. If you're unsure, it's recommended to start with DPS, before making a Support character as an alt later.</p>
       <div class="roleD roleE" role="tablist" data-role>
@@ -33,18 +115,50 @@ import '../styles/codex/codex.css';
       <div data-role-view="dps">
         <p class="e-lead">Your in-game build is determined by three different factors, from the biggest impact to the smallest.</p>
         <div class="treeE" data-tree></div>
-        <a class="cs-cta" href="/class-selection/"><span class="q">?</span><span><b>Not sure which class to play?</b><small>Take the class quiz and find the ones that fit how you like to fight.</small></span><em>Take the quiz →</em></a>
-      </div>
+        </div>
 
       <div data-role-view="support" hidden>
         <div class="support-stub"><b>Support</b>Placeholder: what supports do, which classes can support, and how their builds differ. To be written.</div>
       </div>
+
+      <section class="ab-sec" id="trial">
+        <div class="e-text"><h3>Try before you lock</h3>
+          <p>Ark Booster is how new characters start in Part 2: a short story intro, then four chapters of requests that take you to item level 1725. Until the very end, you can swap class and style as often as you like. Pick a step to see what you can change there.</p></div>
+        <div class="ab-stepper" data-ab-stepper="trial"></div>
+      </section>
+
+      <section class="ab-sec" data-shortlist>
+        <div class="e-text"><h3>Your shortlist</h3>
+          <p>Pick up to three classes to test drive. Each one gets a short checklist for your Ark Booster run, and your picks are saved on this device.</p></div>
+        <div class="sl" data-sl></div>
+        <a class="cs-cta" href="/class-selection/"><span class="q">?</span><span><b>No idea where to start?</b><small>Take the class quiz and add its top picks here.</small></span><em>Take the quiz →</em></a>
+      </section>
+
+      <section class="ab-sec">
+        <div class="e-text"><h3>Before you start</h3></div>
+        <ul class="ab-warn" data-ab-warn></ul>
+        <a class="ab-next" href="#early">Next: running Ark Booster, step by step <span>→</span></a>
+      </section>
+      </div>
+      <script type="application/json" id="codex-classes" set:html={JSON.stringify(CLASS_LIST)} />
+      <div hidden data-rich-summaries>{RICH.map((b) => <p data-rich={b.id}><RichText text={b.text} /></p>)}</div>
+      <script type="application/json" data-arktip="core" set:html={JSON.stringify(coreTips).replace(/</g, '\\u003c')} />
     </section>
 
     <section class="screen" data-screen="early" hidden>
       <header class="chapter-head"><div class="kicker">Chapter two</div><h2>Early Progression</h2>
-        <p>Power passes, how to start, and what to work on in your first weeks.</p></header>
-      <div class="stub">Screen to come: power passes and first steps.</div>
+        <p><b class="kw ab">Ark Booster</b> takes a character to item level 1725 in about an hour. <b class="kw ab">Ark Booster Plus</b> then rewards one character as it grows to 4,500 Combat Power.</p></header>
+      <p class="ab-region">Korea only for now. Global dates, prices and rules haven't been announced and may differ. Korean names are shown until Global names them.</p>
+      <section class="ab-sec">
+        <div class="e-text"><h3>In game</h3>
+          <p>The two boosters, what you need to use them, and what a run looks like on the world map.</p></div>
+        <div class="abw" data-ab-windows></div>
+      </section>
+      <section class="ab-sec">
+        <div class="e-text"><h3>The route</h3>
+          <p>Every step from a fresh character to 4,500 Combat Power. Pick one to see what happens there.</p></div>
+        <div class="ab-stepper" data-ab-stepper="route"></div>
+      </section>
     </section>
 
     <section class="screen" data-screen="gear" hidden>
@@ -93,4 +207,7 @@ import '../styles/codex/codex.css';
 <script>
   import '../scripts/codex/codex.js';
   import '../scripts/codex/gearing.js';
+  import '../scripts/codex/booster.js';
+  import '../scripts/codex/booster-windows.js';
+  import '../scripts/codex/ch1-designs.js';
 </script>

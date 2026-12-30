@@ -210,8 +210,8 @@ The brackets show what each answer looks for (1–5, see [class-playstyles.md](c
 - B. I play everyone. I change hats between lines. *[form swap]*
 - C. I play one role from start to finish, and I play it perfectly. *[form none]*
 
-**32. There's a piñata at the party.**
+**32. Your party is about to storm a castle. What are you bringing for the wall?**
 
-- A. The candy's on the floor before the music starts. *[destruction 5]*
-- B. I get a few good whacks in, then pass the stick on. *[destruction 3]*
-- C. I'm already standing where the candy will land. *[destruction 1]*
+- A. The battering ram. I'll carry it myself. *[destruction 5]*
+- B. A pickaxe on my back, just in case. *[destruction 3]*
+- C. Nothing. I'm saving my strength for what's behind it. *[destruction 1]*

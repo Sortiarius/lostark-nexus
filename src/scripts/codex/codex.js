@@ -140,7 +140,7 @@ const STAR = (on) => `<svg class="${on ? 'on' : ''}" viewBox="0 0 24 24"><path d
 
 const picker = document.querySelector('[data-picker]');
 const glide = document.querySelector('[data-glide]');
-const view = document.querySelector('[data-view]');
+const view = document.querySelector('.cg-main > [data-view]');
 const detail = document.querySelector('[data-detail]');
 let tab = TABS[0];
 let selected = null;
@@ -403,7 +403,7 @@ function renderTree() {
   tree.innerHTML = `<svg class="tree-lines" aria-hidden="true"></svg>
     <section class="e-row e-1"><div class="e-body">
       <div class="e-text"><h3><i>1</i>Class</h3>
-      <p>Your first choice is your class. This cannot be changed once locked in, so make your choice carefully. Check out our <a href="/">Class Showcase</a> for a brief preview of each class.</p></div>
+      <p>Your first choice is your class. On a new character it stays open the whole way through <b class="kw ab">Ark Booster</b>: switch as often as you like with <b>Class Change</b>, and it locks for good when Ark Booster ends. Check out our <a href="/">Class Showcase</a> for a brief preview of each class.</p></div>
       <div class="tnode d-class" data-node="c"><img class="art" src="${c.art}" alt=""><img class="emb" src="${c.emblem}" alt="">
         <div class="txt"><span class="kick">Example · ${c.group}</span><h3>${c.name}</h3></div></div>
       <div class="e-nav"><button type="button" data-step="-1" aria-label="Previous example">‹</button>${EXAMPLES.map((x) => `<button type="button" data-example="${x.id}" aria-pressed="${x === c}" aria-label="${x.name}"><img src="${x.emblem}" alt=""><span class="tip">${x.name}</span></button>`).join('')}<button type="button" data-step="1" aria-label="Next example">›</button></div>
@@ -414,13 +414,13 @@ function renderTree() {
         <ul>${DPS_TYPES.map((t, i) => `<li style="--i:${i}"><span class="t-head"><img src="${ENG_ICON(t.icon)}" alt=""><span><b>${t.name}</b><small>${t.engraving}</small></span></span><p>${t.text}</p></li>`).join('')}</ul>
       </div>
       <div class="e-text"><h3><i>2</i>Ark Passive</h3>
-      <p>Each class has two unique specializations, designated by the Ark Passive. These specs can have completely different playstyles, but can be swapped between at any time.</p></div>
+      <p>Each class has two unique specializations, designated by the Ark Passive. These specs can have completely different playstyles, but can be swapped between at any time. In Ark Booster the game calls them <b>styles</b>, and you pick one when you create your character.</p></div>
       <div class="e-specs">${c.specs.map((s, i) => `<div class="tnode d-spec e-spec" style="--i:${i}" data-node="s${i}"><div class="d-spec-head"><img src="${s.icon}" alt=""><span><b>${s.label}</b><small>${s.tagline}</small></span></div></div>`).join('')}</div>
     </div></section>
     <div class="e-divider" aria-hidden="true"><span></span></div>
     <section class="e-row e-3"><div class="e-body">
       <div class="e-text"><h3><i>3</i>Ark Grid<img class="h-icon" src="/images/cores/LOA_Core_Order_Sun.webp" alt=""></h3>
-      <p>Ark Grid is an endgame system that modifies your Ark Passive to lightly change the core playstyle of your class. For more information, see our <a href="/ark-grid/">Ark Grid Guide</a>.</p></div>
+      <p>Ark Grid is an endgame system that modifies your Ark Passive to lightly change the core playstyle of your class. Ark Booster hands you an Ark Grid partway through, so you can try a build before you lock in your class. For more information, see our <a href="/ark-grid/">Ark Grid Guide</a>.</p></div>
       <div class="e-builds">${c.specs.map((s, i) => `<div class="e-group"><div class="row">${s.builds.map((b, j) => `<div class="tnode e-build" style="--i:${i * 3 + j}" data-node="s${i}b${j}"><img class="sk" src="${b.icon}" alt=""><span class="b-text"><b>${b.label}</b><small>${b.summary || ''}</small></span></div>`).join('')}</div></div>`).join('')}</div>
     </div></section>`;
   requestAnimationFrame(drawLines);

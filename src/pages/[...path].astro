@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import GuideLayout from '../layouts/GuideLayout.astro';
+import ArticleFrame from '../components/guide/ArticleFrame.astro';
 import * as guide from '../components/guide';
 import { assertArticlePaths } from '../lib/articlePaths';
 import { assertArticleImages, formatArticleDate, type Article } from '../lib/articles';
@@ -51,97 +52,15 @@ const banner = article.data.heroImage ? img(article.data.heroImage) : undefined;
   contents={contents}
   defaultId={leafIdOf(article)}
 >
-  <header class="article-header">
-    {article.data.subtitle && <p class="article-kicker">{article.data.subtitle}</p>}
-    <h1 class="article-title">{title}</h1>
-    <div class="article-meta">
-      {article.data.tags.map((tag) => <span class="article-tag">{tag}</span>)}
-      <span class="article-updated">Updated {updated}</span>
-      {article.data.editors && <span class="article-editors">by {article.data.editors}</span>}
-    </div>
-  </header>
-
-  {banner && (
-    <figure class="article-banner">
-      <img src={banner} alt={title} />
-    </figure>
-  )}
-
-  {article.data.note && <p class="article-note" set:html={article.data.note} />}
-
-  <div class="article-page prose">
+  <ArticleFrame
+    title={title}
+    kicker={article.data.subtitle}
+    tags={article.data.tags}
+    updated={updated}
+    editors={article.data.editors}
+    banner={banner}
+    note={article.data.note}
+  >
     <Content components={{ ...guide }} />
-  </div>
+  </ArticleFrame>
 </GuideLayout>
-
-<style>
-  .article-header,
-  .article-banner,
-  .article-note,
-  .article-page {
-    max-width: 860px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .article-header {
-    margin-top: 40px;
-  }
-  .article-kicker {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold-dim);
-  }
-  .article-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 32px;
-    line-height: 1.2;
-    font-weight: 600;
-    color: var(--text-bright);
-    text-wrap: balance;
-  }
-  .article-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
-    margin-top: 14px;
-    font-size: 13px;
-    color: var(--text-dim);
-  }
-  .article-tag {
-    border: 1px solid var(--gold-dim);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 12px;
-    color: var(--gold);
-  }
-  .article-banner {
-    margin-top: 24px;
-    margin-bottom: 0;
-  }
-  .article-banner img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 32 / 17;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg4);
-  }
-  .article-note {
-    margin-top: 16px;
-    margin-bottom: 0;
-    font-style: italic;
-    color: var(--text-dim);
-  }
-  .article-page {
-    margin-top: 32px;
-    padding-bottom: 64px;
-  }
-</style>

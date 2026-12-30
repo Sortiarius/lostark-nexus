@@ -3,6 +3,8 @@ import path from 'node:path';
 import type { CollectionEntry } from 'astro:content';
 import { getPublishedArticles } from './published';
 
+export { formatArticleDate } from './articleDate';
+
 export type Article = CollectionEntry<'articles'>;
 
 const PUBLIC_IMAGES = path.join(process.cwd(), 'public', 'images');
@@ -47,9 +49,4 @@ export async function getArticleByPath(path: string): Promise<Article> {
   const article = (await getPublishedArticles()).find((entry) => entry.data.path === path);
   if (!article) throw new Error(`No published article at path "${path}"`);
   return article;
-}
-
-/** UTC calendar date, so the output does not depend on the build machine's time zone. */
-export function formatArticleDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
 }
