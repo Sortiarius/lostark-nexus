@@ -1,10 +1,12 @@
 ---
 import InlineChip from './InlineChip.astro';
-import { resolveSkill, skillIcon, skillTip, skillLevelFrom } from '../../lib/skills';
+import { pinSkill, resolveSkill, skillIcon, skillTip, skillLevelFrom } from '../../lib/skills';
 
 interface Props {
   /** Skill name, registry id or numeric skill id, e.g. "Death Yard", "astaros" or "2051050". */
   name: string;
+  /** Class the skill belongs to, e.g. "Gunslinger" — for names shared by several classes. */
+  class?: string;
   /** Text shown in the chip — defaults to the skill's name. */
   label?: string;
   /** e.g. "Lvl 7" — the tooltip shows this level. Defaults to max level. */
@@ -13,7 +15,8 @@ interface Props {
   icon?: string;
 }
 
-const { name, label, level, icon } = Astro.props;
+const { label, level, icon, class: className } = Astro.props;
+const name = pinSkill(Astro.props.name, className);
 
 const resolved = resolveSkill(name);
 if (resolved.warning) console.warn(`[Skill] ${resolved.warning}`);

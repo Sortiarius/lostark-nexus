@@ -1,5 +1,5 @@
 ---
-import { skillIcon, resolveSkill, skillTip, type SkillTipPayload } from '../../lib/skills';
+import { pinSkill, skillIcon, resolveSkill, skillTip, type SkillTipPayload } from '../../lib/skills';
 
 interface DpsItem {
   label: string;
@@ -16,9 +16,11 @@ interface Props {
   height?: number;
   /** Italic caption shown below the charts. */
   note?: string;
+  /** Class the skills belong to, e.g. "Gunslinger" — for names shared by several classes. */
+  class?: string;
 }
 
-const { data = [], height = 280, note } = Astro.props;
+const { data = [], height = 280, note, class: className } = Astro.props;
 // a pinned label ("Last Request#38230") is shown without its id
 const shown = (label: string) => label.replace(/#\d+$/, '');
 const dataId = `dps-${crypto.randomUUID()}`;
@@ -27,7 +29,7 @@ const dataId = `dps-${crypto.randomUUID()}`;
 // chart picks up the CDN image like every other section. The tooltip resolves
 // by label first, then by the icon path ("T-Skill" → skills/fatalfinale.webp).
 const items = data.map((item) => {
-  let match = resolveSkill(item.label);
+  let match = resolveSkill(pinSkill(item.label, className));
   if (!match.skill && item.icon) match = resolveSkill(item.icon);
   const tip = match.skill && match.id ? skillTip(match.id, match.skill) : undefined;
   return {

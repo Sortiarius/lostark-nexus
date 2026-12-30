@@ -165,6 +165,34 @@ export function resolveSkill(ref: SkillRef): ResolvedSkill {
   };
 }
 
+const classKey = (name: string) => name.toLowerCase().replace(/[^a-z]/g, '');
+
+/**
+ * Pin a skill name to one class, for names several classes share: "Last Request" with
+ * class "Gunslinger" becomes "Last Request#38230". References that already carry an id,
+ * icon paths, `{ icon, label }` objects and names that are no skill stay as they are.
+ */
+export function pinSkill<T extends SkillRef | undefined>(ref: T, className?: string): T {
+  if (!className || typeof ref !== 'string' || ref.includes('/') || /^\d+$/.test(ref)) return ref;
+  const name = registry[ref]?.name ?? ref;
+  const ids = nameIndex().get(name);
+  if (splitPinnedId(name).id || !ids) return ref;
+
+  const code = Object.keys(skillClasses).find((id) => classKey(skillClasses[id]) === classKey(className));
+  if (code === undefined) {
+    console.warn(`[skills] no class named "${className}" (skill "${name}")`);
+    return ref;
+  }
+  const own = ids.filter((id) => allSkills[id].class === Number(code));
+  if (!own.length) {
+    // class 0 is shared by every class
+    if (!ids.some((id) => allSkills[id].class === 0)) console.warn(`[skills] ${className} has no skill named "${name}"`);
+    return ref;
+  }
+  const [best] = own.sort((a, b) => rank(allSkills[a]) - rank(allSkills[b]));
+  return `${name}#${best}` as T;
+}
+
 function rank(skill: SkillEntry): number {
   if (/_skill_/.test(skill.icon)) return 0;
   if (/^(vehicle|buff|ar_carddeck)/.test(skill.icon)) return 2;

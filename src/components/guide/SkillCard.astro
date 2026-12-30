@@ -1,5 +1,5 @@
 ---
-import { img, skillIcon, skillName, resolveSkill, skillTip, skillLevelFrom, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+import { img, pinSkill, skillIcon, skillName, resolveSkill, skillTip, skillLevelFrom, type SkillRef, type SkillTipPayload } from '../../lib/skills';
 import {
   tripodSkills,
   parseTripodSelection,
@@ -26,6 +26,8 @@ interface Props {
   icon?: SkillRef;
   /** Skill name only, e.g. "Death Yard". */
   name: string;
+  /** Class the skill belongs to, e.g. "Gunslinger" — for names shared by several classes. */
+  class?: string;
   /** e.g. "Lvl 7" — shown above the name, and sets the tooltip's level. */
   level?: string;
   /**
@@ -42,7 +44,8 @@ interface Props {
   tags?: { label: string; type?: TagType }[];
 }
 
-const { icon, name, level, tripods, runes = [], tags = [] } = Astro.props;
+const { icon, level, tripods, runes = [], tags = [], class: className } = Astro.props;
+const name = pinSkill(Astro.props.name, className);
 
 // Cards without tags or notes have nothing to expand, so they get no toggle.
 const hasNotes = tags.length > 0 || Astro.slots.has('default');

@@ -1,5 +1,5 @@
 ---
-import { skillIcon, skillName, resolveSkill, skillTip, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+import { pinSkill, skillIcon, skillName, resolveSkill, skillTip, type SkillRef, type SkillTipPayload } from '../../lib/skills';
 import { resolveItem, itemTip, ITEM_GRADES } from '../../lib/items';
 import type { ArkItemTip } from '../../lib/arkTooltip';
 
@@ -31,9 +31,11 @@ interface Props {
   steps?: RotationStep[];
   /** Index of a step to highlight, or "last". */
   highlight?: number | 'last';
+  /** Class the skills belong to, e.g. "Gunslinger" — for names shared by several classes. */
+  class?: string;
 }
 
-const { phase, desc, steps = [], highlight } = Astro.props;
+const { phase, desc, steps = [], highlight, class: className } = Astro.props;
 const highlightIndex = highlight === 'last' ? steps.length - 1 : highlight;
 
 interface ResolvedStep {
@@ -62,10 +64,11 @@ function itemStep(ref: ItemStep): ResolvedStep | undefined {
   };
 }
 
-function resolveStep(step: SkillRef | ItemStep): ResolvedStep {
-  if (typeof step === 'object' && 'item' in step) {
-    return itemStep(step) ?? { kind: 'item', name: step.label ?? step.item };
+function resolveStep(ref: SkillRef | ItemStep): ResolvedStep {
+  if (typeof ref === 'object' && 'item' in ref) {
+    return itemStep(ref) ?? { kind: 'item', name: ref.label ?? ref.item };
   }
+  const step = pinSkill(ref, className);
 
   const match = resolveSkill(step);
   // a plain name that is no skill may be a battle item

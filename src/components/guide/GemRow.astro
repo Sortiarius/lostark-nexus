@@ -1,5 +1,5 @@
 ---
-import { skillIcon, skillName, resolveSkill, skillTip, img, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+import { pinSkill, skillIcon, skillName, resolveSkill, skillTip, img, type SkillRef, type SkillTipPayload } from '../../lib/skills';
 
 /** A gem entry: either a plain skill reference, or a reference with an explicit separator. */
 type GemStep = SkillRef | { skill: SkillRef; sep?: string };
@@ -11,16 +11,17 @@ interface Props {
   title: string;
   /** Skills in priority order (most → least important). */
   steps?: GemStep[];
+  /** Class the skills belong to, e.g. "Gunslinger" — for names shared by several classes. */
   class?: string;
 }
 
-const { type, title, steps = [], class: className = '' } = Astro.props;
+const { type, title, steps = [], class: className } = Astro.props;
 const defaultSep = type === 'dmg' ? '>' : '=';
 const gemIcon = type === 'dmg' ? 'gems/dmggem.webp' : 'gems/cdrgem.webp';
 
 const resolved = steps.map((step, index) => {
   const isWrapped = typeof step === 'object' && step !== null && 'skill' in step;
-  const skill = isWrapped ? (step as { skill: SkillRef }).skill : (step as SkillRef);
+  const skill = pinSkill(isWrapped ? (step as { skill: SkillRef }).skill : (step as SkillRef), className);
   const sep = isWrapped ? (step as { sep?: string }).sep : undefined;
 
   const match = resolveSkill(skill);
@@ -42,7 +43,7 @@ const used: Record<string, SkillTipPayload> = {};
 for (const step of resolved) if (step.tip) Object.assign(used, step.tip);
 ---
 
-<div class:list={['gems-box', className]}>
+<div class="gems-box">
   <slot name="intro" />
   <div class="gem-card">
     <div class="gem-left">
