@@ -226,7 +226,8 @@ and 6. Nesting deeper than h6, or a `<Sub>` outside any `<Section>`, fails the b
 Wrap skill cards in `<div class="skill-grid">` to get the Mokokompendium-style
 responsive card grid. Each card shows the icon, level, name and rune pills
 inline; the part of `name` after `:` becomes the small tripod chips on the
-right. Every card has a chevron accordion: `tags` render first inside it,
+right. Every card has a chevron accordion: `tags` (types `damage`, `synergy`, `meter`,
+`counter`, `weakpoint`, `stagger` and `utility`) render first inside it,
 followed by `tripods` and any child content.
 
 Markdown works everywhere (including inside component bodies), so headings,
@@ -508,7 +509,7 @@ plus the name, with the same tooltip. They all share `InlineChip.astro`:
 <ArkPassive name="Soul Guide" value="2/5" />
 ```
 
-- Skill names shared by several classes take an id after the name wherever a skill is referenced: `Last Request#38230`. Find it in `src/data/skills.json`.
+- Skill names shared by several classes take a `class`: `<Skill name="Last Request" class="Gunslinger" />`. It works on `Skill`, `SkillCard` and `Tripod`, and on `SynergyBox`, `GemRow`, `RotationCard` and `DpsDistribution` for all their skills. An id after the name works wherever a skill is referenced: `Last Request#38230`. Find it in `src/data/skills.json`.
 - `Skill` shows max level unless `level` is given (`"Lvl 7"`). `label` overrides the chip text.
 - `ArkPassive` shows max level unless `value` is given (`"2/5"` → level 2). Pass `class` or `id` for shared names.
 - `Core` and `Engraving` only show their max-level tooltip. Pass `id` when a name is ambiguous.

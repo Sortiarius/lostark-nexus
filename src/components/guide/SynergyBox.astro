@@ -1,5 +1,5 @@
 ---
-import { img, skillIcon, skillName, resolveSkill, skillTip, type SkillRef, type SkillTipPayload } from '../../lib/skills';
+import { img, pinSkill, skillIcon, skillName, resolveSkill, skillTip, type SkillRef, type SkillTipPayload } from '../../lib/skills';
 
 interface Skill {
   icon: SkillRef;
@@ -12,22 +12,25 @@ interface Props {
   label: string;
   type?: string;
   skills?: Skill[];
+  /** Class the skills belong to, e.g. "Gunslinger" — for names shared by several classes. */
+  class?: string;
 }
 
-const { icon, label, type, skills = [] } = Astro.props;
+const { icon, label, type, skills = [], class: className } = Astro.props;
 
 const resolved = skills.map((skill) => {
+  const icon = pinSkill(skill.icon, className);
   // tooltip: the display name first (labels such as "Deathlord Mode (Z)" are
   // decoration, so fall back to the icon reference when it does not match)
-  let match = skill.name ? resolveSkill(skill.name) : undefined;
-  if (!match?.skill) match = resolveSkill(skill.icon);
+  let match = skill.name ? resolveSkill(pinSkill(skill.name, className)!) : undefined;
+  if (!match?.skill) match = resolveSkill(icon);
   if (!match?.skill) console.warn(`[SynergyBox] no skill for "${skill.name ?? skill.icon}"`);
 
   const tip = match?.skill && match.id ? skillTip(match.id, match.skill) : undefined;
   return {
     label: skill.name ?? match?.name ?? skillName(skill.icon),
     duration: skill.duration,
-    src: skillIcon(skill.icon),
+    src: skillIcon(icon),
     tipKey: tip?.key,
     tip: tip ? { [tip.key]: tip.tip } : undefined,
   };

@@ -2103,6 +2103,8 @@ html[data-ark-core-grade="ancient"] .ark-spec-grid[data-grade-grid="relic"] { di
 .tag-synergy { color: var(--cyan);           border-color: rgba(74,191,207,0.4);  background: rgba(74,191,207,0.07); }
 .tag-meter   { color: var(--purple-bright);  border-color: rgba(163,125,212,0.4); background: rgba(163,125,212,0.07); }
 .tag-counter { color: var(--gold);           border-color: rgba(200,169,110,0.4); background: rgba(200,169,110,0.07); }
+.tag-weakpoint { color: #e8dc5a;            border-color: rgba(232,220,90,0.4);  background: rgba(232,220,90,0.07); }
+.tag-stagger { color: #e8893c;              border-color: rgba(232,137,60,0.4);  background: rgba(232,137,60,0.07); }
 .tag-utility { color: #5caa7a;              border-color: rgba(92,170,122,0.4);  background: rgba(92,170,122,0.07); }
 
 /* ─── DATA TABLE ─── */

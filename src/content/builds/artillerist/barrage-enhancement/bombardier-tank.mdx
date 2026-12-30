@@ -129,9 +129,7 @@ On explosion hit, Stagger Damage to the foe **+20%**
 <Section id="skills" title="Skills">
 <Sub id="core-skills" title="Core Skills">
 <SkillGrid>
-<SkillCard name="Homing Barrage" level="Lvl 14" tripods="2-1-2" runes={['Wealth@Rare']}>
-
-Destruction.
+<SkillCard name="Homing Barrage" level="Lvl 14" tripods="2-1-2" runes={['Wealth@Rare']} tags={[{ label: 'Weak Point Lv.1', type: 'weakpoint' }]}>
 
 - Hardest hitting skill outside of Barrage.
 
@@ -143,15 +141,13 @@ Destruction.
 
 </SkillCard>
 
-<SkillCard name="Gravity Explosion" level="Lvl 14" tripods="1-3-2" runes={['Wealth@Epic']}>
-
-Destruction.
+<SkillCard name="Gravity Explosion" level="Lvl 14" tripods="1-3-2" runes={['Wealth@Epic']} tags={[{ label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - Can hold slightly longer in the perfect zone for a couple extra ticks of meter.
 
 </SkillCard>
 
-<SkillCard name="Flamethrower" level="Lvl 14" tripods="3-2-1" runes={['Wealth@Legendary']}>
+<SkillCard name="Flamethrower" level="Lvl 14" tripods="3-2-1" runes={['Wealth@Legendary']} tags={[{ label: 'Meter Gen', type: 'meter' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 Highest meter generation skill.
 
@@ -159,25 +155,19 @@ Highest meter generation skill.
 
 </SkillCard>
 
-<SkillCard name="Forward Barrage" level="Lvl 10" tripods="2-1-1" runes={['Wealth@Epic']}>
-
-Counter, Meter Generation.
+<SkillCard name="Forward Barrage" level="Lvl 10" tripods="2-1-1" runes={['Wealth@Epic']} tags={[{ label: 'Meter Gen', type: 'meter' }, { label: 'Counter', type: 'counter' }, { label: 'Low Stagger', type: 'stagger' }]}>
 
 - Spam often.
 
 </SkillCard>
 
-<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-1-1" runes={['Wealth@Rare']}>
-
-Counter, Stagger, Destruction, Meter Generation.
+<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-1-1" runes={['Wealth@Rare']} tags={[{ label: 'Meter Gen', type: 'meter' }, { label: 'Counter', type: 'counter' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - Applies the stagger synergy.
 
 </SkillCard>
 
-<SkillCard name="Summon Turret" level="Lvl 10" tripods="3-3-1" runes={['Bleed@Legendary']}>
-
-Synergy Skill.
+<SkillCard name="Summon Turret" level="Lvl 10" tripods="3-3-1" runes={['Bleed@Legendary']} tags={[{ label: 'Synergy', type: 'synergy' }]}>
 
 - Replace <Item name="Bleed" grade="Legendary" /> with <Item name="Purify" grade="Legendary" /> if a cleanse is required.
 - <Item name="Quick Recharge" grade="Legendary" /> is also a good rune option.
@@ -197,9 +187,7 @@ Safe pick option.
 
 </SkillCard>
 
-<SkillCard name="Pressurized Heatbomb" level="Lvl 14" tripods="3-2-2">
-
-Movement ability, Destruction, Meter Generation.
+<SkillCard name="Pressurized Heatbomb" level="Lvl 14" tripods="3-2-2" tags={[{ label: 'Mobility', type: 'utility' }, { label: 'Meter Gen', type: 'meter' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Mid-High Stagger', type: 'stagger' }]}>
 
 - If running this skill, drop the cooldown gem for <Skill name="Forward Barrage" />.
 
@@ -210,15 +198,13 @@ Movement ability, Destruction, Meter Generation.
 
 <Section id="awakening" title="T Skill & Awakening">
 <SkillGrid>
-<SkillCard name="Barrage: Steel Rain" level="T Skill">
+<SkillCard name="Barrage: Steel Rain" level="T Skill" tags={[{ label: 'High Stagger', type: 'stagger' }]}>
 
 - Can only be used in Barrage; delayed impact upon use.
 
 </SkillCard>
 
-<SkillCard name="Missile Barrage" level="Awakening / Hyper Awakening: A.C.O.M. Bombardment Support">
-
-Meter Generation.
+<SkillCard name="Missile Barrage" level="Awakening / Hyper Awakening: A.C.O.M. Bombardment Support" tags={[{ label: 'Meter Gen', type: 'meter' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - Fills your Barrage Meter from zero to 100%.
 - Missiles take a few seconds to land, so place them accordingly.
