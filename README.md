@@ -226,7 +226,8 @@ and 6. Nesting deeper than h6, or a `<Sub>` outside any `<Section>`, fails the b
 Wrap skill cards in `<div class="skill-grid">` to get the Mokokompendium-style
 responsive card grid. Each card shows the icon, level, name and rune pills
 inline; the part of `name` after `:` becomes the small tripod chips on the
-right. Every card has a chevron accordion: `tags` render first inside it,
+right. Every card has a chevron accordion: `tags` (types `damage`, `synergy`, `meter`,
+`counter`, `weakpoint`, `stagger` and `utility`) render first inside it,
 followed by `tripods` and any child content.
 
 Markdown works everywhere (including inside component bodies), so headings,

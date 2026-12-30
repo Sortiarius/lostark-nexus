@@ -46,7 +46,7 @@ export const BLOCKS: Record<string, Block> = {
         type: 'rows',
         columns: [
           { name: 'label', label: 'Tag', type: 'text' },
-          { name: 'type', label: 'Color', type: 'select', options: ['damage', 'synergy', 'meter', 'counter', 'utility'].map((value) => ({ value, label: value })) },
+          { name: 'type', label: 'Color', type: 'select', options: ['damage', 'synergy', 'meter', 'counter', 'weakpoint', 'stagger', 'utility'].map((value) => ({ value, label: value })) },
         ],
       },
       { name: 'icon', label: 'Icon', type: 'text', help: ICON_HELP, extra: true },

@@ -214,7 +214,11 @@ Use a `<SkillCard>` for each skill in the build, and put them inside a `<SkillGr
   level="Lvl 14"
   tripods="1-2-2"
   runes={['Vision@Legendary']}
-  tags={[{ label: 'Damage', type: 'damage' }]}
+  tags={[
+    { label: 'Damage', type: 'damage' },
+    { label: 'Weak Point Lv.1', type: 'weakpoint' },
+    { label: 'Mid-High Stagger', type: 'stagger' },
+  ]}
 >
 
 - Notes about the skill go here.
@@ -233,7 +237,11 @@ Use a `<SkillCard>` for each skill in the build, and put them inside a `<SkillGr
   level="Lvl 14"
   tripods="1-2-2"
   runes={['Vision@Legendary']}
-  tags={[{ label: 'Damage', type: 'damage' }]}
+  tags={[
+    { label: 'Damage', type: 'damage' },
+    { label: 'Weak Point Lv.1', type: 'weakpoint' },
+    { label: 'Mid-High Stagger', type: 'stagger' },
+  ]}
 >
 
 - Notes about the skill go here.
@@ -265,13 +273,58 @@ Use a `<SkillCard>` for each skill in the build, and put them inside a `<SkillGr
 </TableRow>
 <TableRow>
 <TableCell>`tags`</TableCell>
-<TableCell>Optional coloured labels for what the skill does: `tags={[{ label: 'Damage', type: 'damage' }]}`. Put a comma between two tags. The types are `damage`, `synergy`, `meter`, `counter` and `utility`.</TableCell>
+<TableCell>Optional coloured labels for what the skill does. See below.</TableCell>
 </TableRow>
 </Table>
 
 <br />
 
 Tags and everything between `<SkillCard>` and `</SkillCard>` are hidden until the reader opens the card. Use tags for what the skill does, and text for notes. If you have no notes, end the tag with `/>` like Peace Keeper above.
+</Sub>
+
+<Sub id="skills-tags" title="Skill Tags">
+Each tag has a `label`, which is the text readers see, and a `type`, which sets the color. Put a comma between two tags:
+
+```mdx
+tags={[{ label: 'Synergy', type: 'synergy' }, { label: 'Counter', type: 'counter' }]}
+```
+
+<Table>
+<TableColumn width="150px">Type</TableColumn>
+<TableColumn>Example</TableColumn>
+<TableRow>
+<TableCell>`damage`</TableCell>
+<TableCell><span class="tag tag-damage">Damage</span></TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`synergy`</TableCell>
+<TableCell><span class="tag tag-synergy">Synergy</span></TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`meter`</TableCell>
+<TableCell><span class="tag tag-meter">Meter Gen</span></TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`counter`</TableCell>
+<TableCell><span class="tag tag-counter">Counter</span></TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`weakpoint`</TableCell>
+<TableCell><span class="tag tag-weakpoint">Weak Point Lv.1</span></TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`stagger`</TableCell>
+<TableCell><span class="tag tag-stagger">Mid-High Stagger</span></TableCell>
+</TableRow>
+<TableRow>
+<TableCell>`utility`</TableCell>
+<TableCell><span class="tag tag-utility">Mobility</span></TableCell>
+</TableRow>
+</Table>
+
+<br />
+
+Hover the skill to see its Weak Point level, its stagger and if it counters. Tripods can change these, so check the ones you picked. Stagger goes Low, Mid, Mid-High, High, Max.
 </Sub>
 
 <Sub id="skills-tripods" title="Tripods">
@@ -946,7 +999,11 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
   level="Lvl 14"
   tripods="1-2-2"
   runes={['Vision@Legendary']}
-  tags={[{ label: 'Damage', type: 'damage' }]}
+  tags={[
+    { label: 'Damage', type: 'damage' },
+    { label: 'Weak Point Lv.1', type: 'weakpoint' },
+    { label: 'Mid-High Stagger', type: 'stagger' },
+  ]}
 >
 
 When to use it.

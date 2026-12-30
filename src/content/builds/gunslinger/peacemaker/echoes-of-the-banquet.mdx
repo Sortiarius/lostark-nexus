@@ -140,33 +140,21 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
 <Section id="skills" title="Skills">
 <Sub id="handgun-skills" title="Handgun Skills">
 <SkillGrid>
-<SkillCard name="Spiral Tracker#38180" level="Lvl 4" tripods="2" runes={['Bleed@Legendary']}>
-
-Synergy Skill.
+<SkillCard name="Spiral Tracker#38180" level="Lvl 4" tripods="2" runes={['Bleed@Legendary']} tags={[{ label: 'Synergy', type: 'synergy' }]}>
 
 - Lasts on the ground for around ~1.5s to reapply synergy/bleed, with a 6 second duration and 8 second cooldown.
 
 </SkillCard>
 
-<SkillCard name="AT02 Grenade#38120" level="Lvl 4" tripods="3" runes={['Quick Recharge@Epic']}>
+<SkillCard name="AT02 Grenade#38120" level="Lvl 4" tripods="3" runes={['Quick Recharge@Epic']} tags={[{ label: 'Synergy', type: 'synergy' }]} />
 
-Synergy Skill.
-
-</SkillCard>
-
-<SkillCard name="Dexterous Shot#38200" level="Lvl 4" tripods="2">
-
-Mobility Skill.
+<SkillCard name="Dexterous Shot#38200" level="Lvl 4" tripods="2" tags={[{ label: 'Mobility', type: 'utility' }]}>
 
 - Can be left at level 1.
 
 </SkillCard>
 
-<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2">
-
-Mobility Skill, Counter.
-
-</SkillCard>
+<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2" tags={[{ label: 'Mobility', type: 'utility' }, { label: 'Counter', type: 'counter' }]} />
 
 <SkillCard name="Quick Step" level="Lvl 4" tripods="1">
 
@@ -174,20 +162,16 @@ Mobility Skill, Counter.
 
 </SkillCard>
 
-<SkillCard name="Somersault Shot#38210" level="Lvl 1">
+<SkillCard name="Somersault Shot#38210" level="Lvl 1" tags={[{ label: 'Mobility', type: 'utility' }]} />
 
-Mobility Skill.
-
-</SkillCard>
-
-<SkillCard name="Death Fire#38090" level="Lvl 4" tripods="2">
+<SkillCard name="Death Fire#38090" level="Lvl 4" tripods="2" tags={[{ label: 'Mid Stagger', type: 'stagger' }]}>
 
 - Can be left at level 1.
 - <Tripod skill="Death Fire#38090" name="Tenacity" /> can be taken for on-demand push immunity.
 
 </SkillCard>
 
-<SkillCard name="Bullet Rain" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Epic']}>
+<SkillCard name="Bullet Rain" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Epic']} tags={[{ label: 'Low Stagger', type: 'stagger' }]}>
 
 Filler damage skill.
 
@@ -197,9 +181,7 @@ Filler damage skill.
 
 <Sub id="shotgun-skills" title="Shotgun Skills">
 <SkillGrid>
-<SkillCard name="Last Request#38230" level="Lvl 7" tripods="2-3" runes={['Quick Recharge@Legendary']}>
-
-Mobility Skill, Synergy Skill, Counter.
+<SkillCard name="Last Request#38230" level="Lvl 7" tripods="2-3" runes={['Quick Recharge@Legendary']} tags={[{ label: 'Mobility', type: 'utility' }, { label: 'Synergy', type: 'synergy' }, { label: 'Counter', type: 'counter' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - Cast this before every shotgun skill to buff the following shotgun skill.
 - Can be left at 7. Go level 10 for high stagger with <Tripod skill="Last Request#38230" name="Double Shot" />. <Item name="Overwhelm" grade="Legendary" /> is an alternative rune option at level 10.
@@ -207,19 +189,19 @@ Mobility Skill, Synergy Skill, Counter.
 
 </SkillCard>
 
-<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']} tags={[{ label: 'Damage', type: 'damage' }]}>
+<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Mid-High Stagger', type: 'stagger' }]}>
 
 - <Tripod skill="Dual Buckshot" name="Recoil Evasion" /> is taken due to the <Core name="Blowback" /> core.
 
 </SkillCard>
 
-<SkillCard name="Sharpshooter#38110" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Legendary']} tags={[{ label: 'Damage', type: 'damage' }]}>
+<SkillCard name="Sharpshooter#38110" level="Lvl 14" tripods="3-1-1" runes={['Galewind@Legendary']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - Can be canceled by weapon swapping.
 
 </SkillCard>
 
-<SkillCard name="Shotgun Rapid Fire#38170" level="Lvl 14" tripods="2-1-2" runes={['Galewind@Epic']} tags={[{ label: 'Damage', type: 'damage' }]}>
+<SkillCard name="Shotgun Rapid Fire#38170" level="Lvl 14" tripods="2-1-2" runes={['Galewind@Epic']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Mid-High Stagger', type: 'stagger' }]}>
 
 - Replaces <Skill name="Hour of Judgment" />.
 
@@ -229,27 +211,22 @@ Mobility Skill, Synergy Skill, Counter.
 
 <Sub id="rifle-skills" title="Rifle Skills">
 <SkillGrid>
-<SkillCard name="Focused Shot" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Legendary']} tags={[{ label: 'Damage', type: 'damage' }]}>
+<SkillCard name="Focused Shot" level="Lvl 14" tripods="2-3-2" runes={['Galewind@Legendary']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Mid Stagger', type: 'stagger' }]} />
 
-- Lvl. 1 weak point.
+<SkillCard name="Target Down" level="Lvl 14" tripods="1-3-1" runes={['Vision@Epic']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'Mid-High Stagger', type: 'stagger' }]} />
 
-</SkillCard>
-
-<SkillCard name="Target Down" level="Lvl 14" tripods="1-3-1" runes={['Vision@Epic']} tags={[{ label: 'Damage', type: 'damage' }]} />
-
-<SkillCard name="Catastrophe#38080" level="Lvl 4" tripods="1">
+<SkillCard name="Catastrophe#38080" level="Lvl 4" tripods="1" tags={[{ label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Mid-High Stagger', type: 'stagger' }]}>
 
 Filler damage skill.
 
 - Push immunity.
-- Mid-high stagger.
 - Drop to 0 or 4 in this build.
 
 </SkillCard>
 
-<SkillCard name="Spiral Flame#38060" level="Lvl 4" tripods="2" runes={['Poison@Legendary']}>
+<SkillCard name="Spiral Flame#38060" level="Lvl 4" tripods="2" runes={['Poison@Legendary']} tags={[{ label: 'Mid-High Stagger', type: 'stagger' }]}>
 
-Filler damage skill, Stagger.
+Filler damage skill.
 
 - Drop to 0 or 4 in this build, 4 if running <Item name="Bleed" grade="Legendary" /> or <Item name="Poison" grade="Legendary" />.
 
@@ -260,13 +237,13 @@ Filler damage skill, Stagger.
 
 <Section id="awakening" title="T Skill & Awakening">
 <SkillGrid>
-<SkillCard name="Seven Shotguns" level="T Skill">
+<SkillCard name="Seven Shotguns" level="T Skill" tags={[{ label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Max Stagger', type: 'stagger' }]}>
 
 - Pick this when running <Core name="Echoes of the Banquet" />.
 
 </SkillCard>
 
-<SkillCard name="Eye of Twilight" level="Awakening / Hyper Awakening: Dead End">
+<SkillCard name="Eye of Twilight" level="Awakening / Hyper Awakening: Dead End" tags={[{ label: 'Weak Point Lv.2', type: 'weakpoint' }]}>
 
 - Standard damage awakening.
 

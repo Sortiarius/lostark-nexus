@@ -133,33 +133,25 @@ Atk. Speed and Move Speed feast counteracts most of <Engraving name="Mass Increa
 <Section id="skills" title="Skills">
 <Sub id="core-skills" title="Core Skills">
 <SkillGrid>
-<SkillCard name="Pressurized Heatbomb" level="Lvl 14" tripods="2-2-2" runes={['Galewind@Legendary']}>
-
-Main Damage Skill, High Stagger Skill, Weak Point Destruction.
+<SkillCard name="Pressurized Heatbomb" level="Lvl 14" tripods="2-2-2" runes={['Galewind@Legendary']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Mid-High Stagger', type: 'stagger' }]}>
 
 - Strongest damaging skill.
 
 </SkillCard>
 
-<SkillCard name="Multi-Rocket Launcher" level="Lvl 14" tripods="1-3-2" runes={['Vision@Legendary']}>
-
-Main Damage Skill, High Stagger Skill.
+<SkillCard name="Multi-Rocket Launcher" level="Lvl 14" tripods="1-3-2" runes={['Vision@Legendary']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - Highest single cast stagger skill you have.
 
 </SkillCard>
 
-<SkillCard name="Homing Barrage" level="Lvl 13" tripods="2-1-1" runes={['Wealth@Epic']}>
-
-Main Damage Skill, Weak Point Destruction.
+<SkillCard name="Homing Barrage" level="Lvl 13" tripods="2-1-1" runes={['Wealth@Epic']} tags={[{ label: 'Damage', type: 'damage' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'Low Stagger', type: 'stagger' }]}>
 
 - Delayed landing; pair with <Skill name="Air Raid" />.
 
 </SkillCard>
 
-<SkillCard name="Air Raid" level="Lvl 14" tripods="1-1-2" runes={['Galewind@Legendary']}>
-
-Main Damage Skill.
+<SkillCard name="Air Raid" level="Lvl 14" tripods="1-1-2" runes={['Galewind@Legendary']} tags={[{ label: 'Damage', type: 'damage' }]}>
 
 - Delayed landing; pair with <Skill name="Homing Barrage" />.
 
@@ -173,24 +165,24 @@ Secondary Damage Skill.
 
 </SkillCard>
 
-<SkillCard name="Enhanced Shell" level="Lvl 10" tripods="1-1-2" runes={['Bleed@Legendary']}>
+<SkillCard name="Enhanced Shell" level="Lvl 10" tripods="1-1-2" runes={['Bleed@Legendary']} tags={[{ label: 'Synergy', type: 'synergy' }, { label: 'Low Stagger', type: 'stagger' }]}>
 
-Filler Damage Skill, Synergy Application, High Stagger Skill.
+Filler Damage Skill.
 
 - 11 second duration increased from <Tripod skill="Enhanced Shell" name="Internal Ignition" /> reapplication.
 - Second highest stagger contributor in the fight.
 
 </SkillCard>
 
-<SkillCard name="Jump Barrage" level="Lvl 10" tripods="1-3-2" runes={['Quick Recharge@Legendary']}>
+<SkillCard name="Jump Barrage" level="Lvl 10" tripods="1-3-2" runes={['Quick Recharge@Legendary']} tags={[{ label: 'Mobility', type: 'utility' }, { label: 'Low Stagger', type: 'stagger' }]}>
 
 Destiny Activation.
 
-- 4 second push immunity and mobility skill.
+- 4 second push immunity.
 
 </SkillCard>
 
-<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-2-1" runes={['Wealth@Legendary']}>
+<SkillCard name="Napalm Shot" level="Lvl 10" tripods="3-2-1" runes={['Wealth@Legendary']} tags={[{ label: 'Counter', type: 'counter' }, { label: 'Weak Point Lv.1', type: 'weakpoint' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 Main Builder.
 
@@ -201,9 +193,7 @@ Main Builder.
 
 <Section id="awakening" title="T Skill & Awakening">
 <SkillGrid>
-<SkillCard name="Missile Launcher" level="T Skill">
-
-Main Damage Skill.
+<SkillCard name="Missile Launcher" level="T Skill" tags={[{ label: 'Damage', type: 'damage' }, { label: 'High Stagger', type: 'stagger' }]}>
 
 - You can re-aim each missile shot on your mouse cursor.
 
