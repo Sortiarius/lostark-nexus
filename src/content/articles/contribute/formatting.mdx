@@ -4,7 +4,7 @@ path: contribute/formatting
 subtitle: Contributing
 summary: How to format a guide, which tags you can use, and how to make skills, runes, cores and tables show up.
 date: 2026-12-28
-lastUpdated: December 28, 2026
+lastUpdated: December 30, 2026
 tags:
   - contributing
 # Reachable at /contribute/formatting, but left out of the home page, search and the Guides dropdown.
@@ -209,9 +209,13 @@ Use a `<SkillCard>` for each skill in the build, and put them inside a `<SkillGr
 ```mdx
 <SkillGrid>
 
-<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']}>
-
-Primary Damage Skill.
+<SkillCard
+  name="Dual Buckshot"
+  level="Lvl 14"
+  tripods="1-2-2"
+  runes={['Vision@Legendary']}
+  tags={[{ label: 'Damage', type: 'damage' }]}
+>
 
 - Notes about the skill go here.
 
@@ -224,9 +228,13 @@ Primary Damage Skill.
 
 <SkillGrid>
 
-<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']}>
-
-Primary Damage Skill.
+<SkillCard
+  name="Dual Buckshot"
+  level="Lvl 14"
+  tripods="1-2-2"
+  runes={['Vision@Legendary']}
+  tags={[{ label: 'Damage', type: 'damage' }]}
+>
 
 - Notes about the skill go here.
 
@@ -257,13 +265,13 @@ Primary Damage Skill.
 </TableRow>
 <TableRow>
 <TableCell>`tags`</TableCell>
-<TableCell>Optional coloured labels, shown when the card is opened: `tags={[{ label: 'Counter', type: 'counter' }]}`. The types are `damage`, `synergy`, `meter`, `counter` and `utility`.</TableCell>
+<TableCell>Optional coloured labels for what the skill does: `tags={[{ label: 'Damage', type: 'damage' }]}`. Put a comma between two tags. The types are `damage`, `synergy`, `meter`, `counter` and `utility`.</TableCell>
 </TableRow>
 </Table>
 
 <br />
 
-Everything between `<SkillCard>` and `</SkillCard>` is hidden until the reader opens the card. If you have no notes, end the tag with `/>` like Peace Keeper above.
+Tags and everything between `<SkillCard>` and `</SkillCard>` are hidden until the reader opens the card. Use tags for what the skill does, and text for notes. If you have no notes, end the tag with `/>` like Peace Keeper above.
 </Sub>
 
 <Sub id="skills-tripods" title="Tripods">
@@ -294,16 +302,27 @@ Write the name exactly as it is in the game, including capital letters, apostrop
 </Sub>
 
 <Sub id="skills-shared" title="My Skill Shows the Wrong Class">
-Some skills share a name. Gunslinger and Deadeye both have Last Request, for example, and the site picks Deadeye's. Add `#` and the skill's id after the name to choose the right one:
+Some skills share a name. Gunslinger and Deadeye both have Last Request, for example, and the site picks Deadeye's. Add `class` to choose the right one:
 
 ```mdx
-<Skill name="Last Request#38230" />
+<Skill name="Last Request" class="Gunslinger" />
 ```
 
-This works everywhere you write a skill name, and readers don't see the id. These are the skills that need it:
+This works in `<Skill>`, `<SkillCard>` and `<Tripod>`. In `<SynergyBox>`, `<GemRow>`, `<RotationCard>` and `<DpsDistribution>`, write it once and it covers every skill in the list:
+
+```mdx
+<GemRow
+  type="dmg"
+  title="Damage Gems"
+  class="Gunslinger"
+  steps={['Sharpshooter', 'Dual Buckshot']}
+/>
+```
+
+You can also write the skill's id after its name, like `Last Request#38230`. Use this in the page details and in double brackets, where `class` doesn't work. Readers don't see the id. These are the skills that need a class or an id:
 
 <Table labelColumn labelWidth="140px">
-<TableColumn>Write it like this</TableColumn>
+<TableColumn>Skills with their ids</TableColumn>
 <TableRow label="Gunslinger">
 <TableCell>`AT02 Grenade#38120`, `Catastrophe#38080`, `Death Fire#38090`, `Dexterous Shot#38200`, `Equilibrium#38220`, `Last Request#38230`, `Meteor Stream#38100`, `Perfect Shot#38270`, `Plasma Bullet#38140`, `Sharpshooter#38110`, `Shotgun Rapid Fire#38170`, `Somersault Shot#38210`, `Spiral Flame#38060`, `Spiral Tracker#38180`</TableCell>
 </TableRow>
@@ -323,7 +342,7 @@ This works everywhere you write a skill name, and readers don't see the id. Thes
 
 <br />
 
-For any other skill, open `src/data/skills.json` and search for its name. The id is the number on the line above the name. The `class` number below it tells you whose skill it is, and the list of class numbers is at the top of the file.
+To find the id of any other skill, open `src/data/skills.json` and search for its name. The id is the number on the line above the name. The `class` number below it tells you whose skill it is, and the list of class numbers is at the top of the file.
 
 <br />
 
@@ -408,9 +427,10 @@ In `skills`, `icon` is the skill's name and `duration` is how long the synergy l
   icon="tripods/tripod_tier_1_99.png"
   label="Crit Rate Increase"
   type="Consistent Synergy"
+  class="Gunslinger"
   skills={[
-    { icon: 'Spiral Tracker#38180', duration: '6s' },
-    { icon: 'AT02 Grenade#38120', duration: '8s' },
+    { icon: 'Spiral Tracker', duration: '6s' },
+    { icon: 'AT02 Grenade', duration: '8s' },
   ]}
 >
 
@@ -423,9 +443,10 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
   icon="tripods/tripod_tier_1_99.png"
   label="Crit Rate Increase"
   type="Consistent Synergy"
+  class="Gunslinger"
   skills={[
-    { icon: 'Spiral Tracker#38180', duration: '6s' },
-    { icon: 'AT02 Grenade#38120', duration: '8s' },
+    { icon: 'Spiral Tracker', duration: '6s' },
+    { icon: 'AT02 Grenade', duration: '8s' },
   ]}
 >
 
@@ -578,7 +599,8 @@ List the skills in the order you cast them. Battle items work too. `desc` is opt
 <RotationCard
   phase="Opener"
   desc="Start of the fight"
-  steps={['Atropine Potion', 'Quick Step', 'Last Request#38230', 'Dual Buckshot']}
+  class="Gunslinger"
+  steps={['Atropine Potion', 'Quick Step', 'Last Request', 'Dual Buckshot']}
   highlight="last"
 />
 </Rotation>
@@ -588,7 +610,8 @@ List the skills in the order you cast them. Battle items work too. `desc` is opt
 <RotationCard
   phase="Opener"
   desc="Start of the fight"
-  steps={['Atropine Potion', 'Quick Step', 'Last Request#38230', 'Dual Buckshot']}
+  class="Gunslinger"
+  steps={['Atropine Potion', 'Quick Step', 'Last Request', 'Dual Buckshot']}
   highlight="last"
 />
 </Rotation>
@@ -807,7 +830,7 @@ Check the page in your browser and the terminal running the site. Most mistakes 
 - **An error about a `<` or `{` in your text**: these two symbols are reserved for tags. Write "less than 1%" instead of `<1%`.
 - **A closing tag breaks after a list**: put an empty line between the list and the closing tag, and don't indent the tag.
 - **An icon or tooltip is missing**: the name doesn't match the game. The terminal shows which one.
-- **The tooltip is from another class**: [add the skill's id](#formatting--skills-shared), or `class="…"` for an ark passive.
+- **The tooltip is from another class**: [add `class`](#formatting--skills-shared) with your class's name.
 - **The build isn't on the site**: check that `incomplete: true` is gone, from the spec's file in `src/content/specs` too.
 
 Before you send your changes, you can run `npm run build` in the terminal. It stops if a page is broken. Misspelled names don't stop it, so look through the messages for those.
@@ -862,8 +885,9 @@ What the build is about.
   icon="tripods/tripod_tier_1_99.png"
   label="Crit Rate Increase"
   type="Consistent Synergy"
+  class="Gunslinger"
   skills={[
-    { icon: 'Spiral Tracker#38180', duration: '6s' },
+    { icon: 'Spiral Tracker', duration: '6s' },
   ]}
 >
 
@@ -917,17 +941,24 @@ On hit, foe Crit Resistance to attacks by all party members **-10%**
 
 <SkillGrid>
 
-<SkillCard name="Dual Buckshot" level="Lvl 14" tripods="1-2-2" runes={['Vision@Legendary']}>
+<SkillCard
+  name="Dual Buckshot"
+  level="Lvl 14"
+  tripods="1-2-2"
+  runes={['Vision@Legendary']}
+  tags={[{ label: 'Damage', type: 'damage' }]}
+>
 
-Primary Damage Skill.
+When to use it.
 
 </SkillCard>
 
-<SkillCard name="Peace Keeper" level="Lvl 4" tripods="2">
-
-Mobility Skill, Counter.
-
-</SkillCard>
+<SkillCard
+  name="Peace Keeper"
+  level="Lvl 4"
+  tripods="2"
+  tags={[{ label: 'Mobility', type: 'utility' }, { label: 'Counter', type: 'counter' }]}
+/>
 
 </SkillGrid>
 
